@@ -15,13 +15,13 @@ export function amazonSearch(query: string) {
   const u = new URL(AFFILIATES.amazon.searchUrl);
   u.searchParams.set('k', query);
   u.searchParams.set('i', 'baby-products');
-  u.searchParams.set('tag', AFFILIATES.amazon.tag); // TODO(owner): placeholder until Associates approval
+  u.searchParams.set('tag', AFFILIATES.amazon.tag);
   return u.toString();
 }
 
 export function amazonRegistry() {
   const u = new URL(AFFILIATES.amazon.registryUrl);
-  u.searchParams.set('tag', AFFILIATES.amazon.tag); // TODO(owner): placeholder tag, replace with real Associates ID
+  u.searchParams.set('tag', AFFILIATES.amazon.tag);
   return u.toString();
 }
 

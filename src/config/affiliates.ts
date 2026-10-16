@@ -1,14 +1,14 @@
 // Central affiliate configuration. Every outbound retailer link goes through src/lib/links.ts,
 // so swapping placeholder tags for real ones is a one-file change.
 //
-// TODO(owner): None of these programs have been joined. Values below are PLACEHOLDERS.
-// Placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
+// Amazon Associates is live (owner's tracking ID below). Everything else is still a PLACEHOLDER;
+// placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
 
 export const AFFILIATES = {
   amazon: {
-    // TODO(owner): Amazon Associates tracking ID, e.g. "yourtag-20". Baby Products: 3% + $3 per registry signup bounty.
-    tag: 'TODO_AMAZON_ASSOCIATES_TAG',
-    registryUrl: 'https://www.amazon.com/baby-reg/homepage',
+    // Owner's Amazon Associates tracking ID (spelled exactly like this, no 'n'). Every Amazon link gets ?tag=<this>.
+    tag: 'babysaleseaso-20',
+    registryUrl: 'https://www.amazon.com/baby-reg/homepage', // Amazon's baby registry landing page
     searchUrl: 'https://www.amazon.com/s',
   },
   target: {
