@@ -1,0 +1,111 @@
+---
+import { SITE } from '../config/site';
+interface Props { source?: string; compact?: boolean }
+const { source = 'unknown', compact = false } = Astro.props;
+const id = source.replace(/[^a-z0-9]/gi, '-');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Year options are filled in client-side from the visitor's clock (so they never go stale); these are the build-time defaults.
+const y = new Date().getUTCFullYear();
+const YEARS = [y - 2, y - 1, y, y + 1];
+---
+<form action="/api/subscribe" method="post" class:list={['newsletter-form', compact ? '' : 'card p-6 md:p-8']} data-source={source}>
+  {!compact && (
+    <>
+      <p class="text-xs uppercase tracking-wide text-clay-dark font-medium">Free weekly email</p>
+      <h2 class="font-display text-2xl mt-1">{SITE.newsletterName}</h2>
+      <p class="text-muted mt-2 text-sm max-w-prose">One short email every week: the premium gear that's actually at a good price, what's worth holding off on, and which sales are coming. No spam, unsubscribe anytime.</p>
+    </>
+  )}
+  <div class="mt-4 flex flex-col sm:flex-row gap-2">
+    <label class="sr-only" for={`email-${id}`}>Email address</label>
+    <input id={`email-${id}`} name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-ink focus-ring" />
+    <input type="hidden" name="source" value={source} />
+    <div class="hidden" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <button type="submit" class="rounded-full bg-clay text-white px-6 py-2.5 font-medium hover:bg-clay-dark focus-ring">Get the weekly email</button>
+  </div>
+
+  <details class="baby-fields mt-3 text-sm">
+    <summary class="cursor-pointer text-muted hover:text-ink select-none">+ Add your due date or baby's birthday <span class="text-muted">(optional)</span></summary>
+    <div class="mt-3 rounded-2xl border border-line bg-paper p-4 space-y-3">
+      <fieldset class="flex flex-wrap gap-2" aria-label="Expecting or baby's here">
+        <label class="stage-pill"><input type="radio" name="baby_stage" value="expecting" class="sr-only peer" checked /><span>Expecting</span></label>
+        <label class="stage-pill"><input type="radio" name="baby_stage" value="born" class="sr-only peer" /><span>Baby's here</span></label>
+      </fieldset>
+      <div class="grid grid-cols-2 gap-2 max-w-sm">
+        <label class="block">
+          <span class="due-label block text-xs text-muted mb-1">Due month</span>
+          <select name="due_month" class="w-full rounded-xl border border-line bg-white px-3 py-2 focus-ring">
+            <option value="">Month</option>
+            {MONTHS.map((m, i) => <option value={i + 1}>{m}</option>)}
+          </select>
+        </label>
+        <label class="block">
+          <span class="block text-xs text-muted mb-1">Year</span>
+          <select name="due_year" class="year-select w-full rounded-xl border border-line bg-white px-3 py-2 focus-ring">
+            <option value="">Year</option>
+            {YEARS.map((yy) => <option value={yy}>{yy}</option>)}
+          </select>
+        </label>
+      </div>
+      <label class="block max-w-sm">
+        <span class="block text-xs text-muted mb-1">Know the exact date? <span class="text-muted">(optional)</span></span>
+        <input type="date" name="due_date" class="w-full rounded-xl border border-line bg-white px-3 py-2 focus-ring" />
+      </label>
+      <p class="text-xs text-muted">🔒 Only used to send gear tips that fit your timeline. Never shared or sold; remove it anytime. <a class="underline" href="/privacy#due-date">Privacy</a></p>
+    </div>
+  </details>
+  <p class="form-msg text-sm mt-2 text-muted" role="status" aria-live="polite"></p>
+</form>
+<script>
+  // Progressive enhancement: submit without a page reload when JS is available,
+  // and prefill the optional baby fields from the /plan page (localStorage) or the URL.
+  type Plan = { stage?: string; month?: string; year?: string; date?: string };
+  function readPlan(): Plan | null {
+    const q = new URLSearchParams(location.search);
+    if (q.get('due')) { const [y, m] = q.get('due')!.split('-'); return { stage: q.get('stage') || 'expecting', year: y, month: String(Number(m)), date: q.get('date') || '' }; }
+    try { return JSON.parse(localStorage.getItem('bss-plan') || 'null'); } catch { return null; }
+  }
+  document.querySelectorAll<HTMLFormElement>('form.newsletter-form').forEach((form) => {
+    const msg = form.querySelector('.form-msg')!;
+    const years = form.querySelector<HTMLSelectElement>('.year-select')!;
+    const now = new Date().getFullYear();
+    years.innerHTML = '<option value="">Year</option>' + [now - 2, now - 1, now, now + 1].map((y) => `<option value="${y}">${y}</option>`).join('');
+    const label = form.querySelector('.due-label')!;
+    const syncLabel = () => { label.textContent = (form.querySelector<HTMLInputElement>('input[name=baby_stage]:checked')?.value === 'born') ? 'Birth month' : 'Due month'; };
+    form.querySelectorAll('input[name=baby_stage]').forEach((r) => r.addEventListener('change', syncLabel));
+    // exact date fills month/year so the two never disagree
+    form.querySelector<HTMLInputElement>('input[name=due_date]')!.addEventListener('change', (e) => {
+      const v = (e.target as HTMLInputElement).value; if (!v) return;
+      (form.elements.namedItem('due_year') as HTMLSelectElement).value = v.slice(0, 4);
+      (form.elements.namedItem('due_month') as HTMLSelectElement).value = String(Number(v.slice(5, 7)));
+    });
+    const plan = readPlan();
+    if (plan && (plan.month || plan.date)) {
+      const r = form.querySelector<HTMLInputElement>(`input[name=baby_stage][value=${plan.stage === 'born' ? 'born' : 'expecting'}]`); if (r) r.checked = true;
+      (form.elements.namedItem('due_month') as HTMLSelectElement).value = plan.month || '';
+      (form.elements.namedItem('due_year') as HTMLSelectElement).value = plan.year || '';
+      (form.elements.namedItem('due_date') as HTMLInputElement).value = plan.date || '';
+      syncLabel();
+      if (form.closest('[data-open-baby]') || new URLSearchParams(location.search).get('due')) form.querySelector('details')!.open = true;
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      // Only send the baby fields if a month or date was actually picked
+      if (!data.due_month && !data.due_date) { delete data.baby_stage; delete data.due_month; delete data.due_year; delete data.due_date; }
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(data) });
+        const j = await r.json();
+        msg.textContent = j.ok ? j.message : j.error;
+        if (j.ok) form.reset();
+      } catch { msg.textContent = 'Something went wrong. Please try again.'; }
+    });
+  });
+</script>
+<style>
+  .stage-pill span { display: inline-block; border: 1px solid var(--color-line, #e7dfd3); border-radius: 9999px; padding: 0.35rem 0.9rem; background: white; cursor: pointer; }
+  .stage-pill input:checked + span { background: var(--color-ink, #2b2622); color: white; border-color: transparent; }
+  .stage-pill input:focus-visible + span { outline: 2px solid var(--color-clay, #c0714f); outline-offset: 2px; }
+  details.baby-fields > summary { list-style: none; }
+  details.baby-fields > summary::-webkit-details-marker { display: none; }
+</style>

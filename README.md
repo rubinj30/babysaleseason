@@ -1,0 +1,72 @@
+# BabySaleSeason (v1)
+
+Shows new parents when premium baby gear goes on sale and whether today's price is a good one.
+Astro 5 (fully static) + Tailwind 4, hosted on Cloudflare Pages. Data lives in JSON and JSONL in `/data`.
+
+Live: https://babysaleseason.com (also https://babysaleseason.pages.dev; www redirects to the apex via a zone Redirect Rule)
+
+## Run it
+```bash
+npm install                # Node 22+ (wrangler requires it; see .nvmrc)
+npm run build              # astro build -> dist/, plus dist/_worker.js + dist/_routes.json for /api/*
+npm run preview            # wrangler pages dev on http://127.0.0.1:8788 (same runtime as production)
+npm run dev                # Astro dev server (pages only; /api/subscribe needs `npm run preview`)
+npm run check && npm test  # type checks + unit tests (signup, worker handler, plan timeline)
+```
+
+## Data (`/data`)
+| File | What it holds |
+|---|---|
+| `products.json` | 62 products: brand, category, MSRP (with source), retailer URLs, notes |
+| `price-snapshots.jsonl` | Append-only, dated price readings. **Never edit by hand, never backfill.** |
+| `sale-events.json` | Sale calendar. Every date has a source link. Unannounced dates say "typically <month>" with a source. |
+| `brands.json` | When each brand has gone on sale before (with sources) |
+| `known-sale-prices.json` | Sourced past sale prices (e.g. Black Friday 2025), used by the verdict |
+| `retailers.json` | Retailer names and whether we can collect prices from them |
+
+## Refresh prices
+```bash
+npm run refresh                          # all products, brand + Albee Baby + MacroBaby
+npm run refresh -- --only=uppababy-vista-v3 --dry
+node scripts/derive-msrp.mjs             # fill missing MSRPs from brand-site list prices
+npm run build                            # rebuild the pages with the new data
+```
+The refresher reads only public product pages. It respects robots.txt, waits 2.5 s between requests to the same site, and identifies itself with a bot user agent. It only uses prices from structured data (schema.org JSON-LD and product meta tags). If it can't find a price, it records nothing. **It does not collect Amazon or Target prices.** Amazon needs the Product Advertising API (requires Associates approval). Target needs an approved data source.
+To schedule it: run `npm run refresh && npm run build` daily (e.g. GitHub Actions cron), then commit `data/price-snapshots.jsonl` and redeploy.
+
+## Plan my baby gear (`/plan`)
+- Enter a due month (or exact date) or the baby's birthday and get 6 steps, each with a buy window, the sales from `data/sale-events.json` inside that window, and 2–3 catalog picks with today's verdict. Confirmed dates are marked "Confirmed". Repeats of past events are marked "Expected" with the dates they're based on.
+- Steps, windows, copy and AAP/NHTSA sources: `src/config/plan.ts`. Math: `src/lib/plan-core.ts` (pure, runs in the browser). Build-time JSON: `src/lib/plan-data.ts`, embedded in the page. No accounts, no server calls; the choice is kept in `localStorage` (`bss-plan`) only.
+- "Get these reminders by email" links to `/newsletter?due=YYYY-MM&stage=…`, which pre-fills the optional signup fields.
+
+## Verdicts
+`src/lib/verdict.ts` is the single source of truth. The same text is shown on every product page under "How we decide".
+
+## Affiliates
+All tags live in `src/config/affiliates.ts`. They are placeholders (`TODO_...`) today. Links still work but earn nothing. After joining a program, fill in the tag, then update `src/pages/disclosure.astro`.
+
+## Newsletter
+- Signup form → `POST /api/subscribe` (Cloudflare Worker, `worker/index.ts`) → `src/lib/subscribe-core.ts` → Mailchimp Marketing API: `PUT /3.0/lists/{list}/members/{md5(email)}` with `status_if_new: "pending"` (double opt-in), then tags the member `website` (and `src-<form>`). The datacenter comes from the key suffix (e.g. `-us20`).
+- Already-subscribed addresses get "You're already on the list". People who unsubscribed earlier get a fresh confirmation email. Invalid or fake addresses and compliance-blocked ones get a clear message.
+- **Without `MAILCHIMP_API_KEY` and `MAILCHIMP_LIST_ID`**, nothing is stored. Visitors see "Signups open very soon…" (HTTP 503 / redirect to `/newsletter?error=unavailable`).
+- Production (Pages project `babysaleseason`): `MAILCHIMP_API_KEY` is an encrypted secret and `MAILCHIMP_LIST_ID` (`1d93ecc0ac`, audience "Baby Sale Season") is a plain variable. Change them with `npx wrangler pages secret put MAILCHIMP_API_KEY --project-name babysaleseason` or in the dashboard, then redeploy. Locally: copy `.dev.vars.example` to `.dev.vars` (never commit it, or `.mailchimp.env`).
+- Optional due date / baby's birthday on every signup form (collapsed by default). It's saved to Mailchimp merge fields **DUEDATE** (date: the exact date, or the 1st of the month if only a month was picked) and **BABYSTAGE** (`expecting` / `born`). It's only sent when filled in, out-of-range values are ignored, and if Mailchimp rejects the fields the signup is retried without them. Logic: `normalizeBaby()` in `src/lib/subscribe-core.ts`.
+- Draft an issue from the current data: `npm run newsletter -- --issue=2` → `content/newsletter/issue-002.md`. Edit the `<!-- EDIT -->` parts before sending.
+
+## Screenshots
+`npm run preview` in one shell, then `npm run screenshots` → `screenshots/` (`BASE_URL=https://babysaleseason.pages.dev SHOTS_DIR=screenshots/live` for the live site).
+
+## Deploy (Cloudflare Pages, project `babysaleseason`)
+```bash
+npx wrangler login     # once (or set CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
+SITE_URL=https://babysaleseason.com npm run deploy
+```
+`npm run deploy` = `npm run build && wrangler pages deploy --project-name babysaleseason --branch main`.
+- `SITE_URL` (build time): canonical URLs, sitemap and robots.txt. Use the custom domain once one is attached. Default: https://babysaleseason.com.
+- `MAILCHIMP_API_KEY` (Pages secret) + `MAILCHIMP_LIST_ID` (Pages variable), runtime: enable real signups. Optional `MAILCHIMP_TAG` (default `website`).
+- Daily refresh + deploy: `.github/workflows/daily-refresh.yml` (inactive until the secrets, variable and schedule described in the file are set).
+- Preview deployments: `npx wrangler pages deploy --project-name babysaleseason --branch <name>` (any branch except `main`) gives `https://<name>.babysaleseason.pages.dev`. Preview has no Mailchimp vars, so signups show the fallback.
+- `scripts/make-embedded-worker.mjs` (set `BRANCH=<name>` for a preview) is a fallback used for the first deploy through the Cloudflare API (it packs all pages into the Worker). Prefer `npm run deploy`. Its uploaded assets replace the embedded ones.
+
+## TODO (owner)
+Affiliate tags, contact email (`src/config/site.ts`), legal review of Privacy/Disclosure, Mailchimp audience settings (see below), custom domain, analytics (none installed).

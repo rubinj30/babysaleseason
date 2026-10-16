@@ -1,0 +1,22 @@
+{
+  "brand": {
+    "name": "Brand site",
+    "note": "Manufacturer's own US store"
+  },
+  "albee": {
+    "name": "Albee Baby",
+    "note": "Specialty baby retailer (NYC)"
+  },
+  "macrobaby": {
+    "name": "MacroBaby",
+    "note": "Specialty baby retailer (Orlando)"
+  },
+  "amazon": {
+    "name": "Amazon",
+    "note": "Prices not collected yet. Requires Amazon Product Advertising API access (needs an Associates account)."
+  },
+  "target": {
+    "name": "Target",
+    "note": "Prices not collected yet. Search link only."
+  }
+}

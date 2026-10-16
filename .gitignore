@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+data/subscribers.jsonl
+screenshots/*.tmp
+.wrangler
+.dev.vars
+.deploy
+.mailchimp.env

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+<Base title="Privacy policy" description="What BabySaleSeason collects (very little) and how we use it.">
+  <section class="mx-auto max-w-3xl px-5 pt-10 prose-lite">
+    <h1 class="font-display text-4xl">Privacy policy</h1>
+    <p class="text-sm text-muted">Last updated October 16, 2026. <em>(TODO(owner): have this reviewed before launch and update it when you add analytics or an email provider.)</em></p>
+    <h2 class="font-display text-2xl mt-6">What we collect</h2>
+    <ul class="list-disc pl-5 space-y-1">
+      <li><strong>Newsletter:</strong> if you subscribe, your email address, the date and which page you signed up from are stored by our email provider, Mailchimp (Intuit), which sends a confirmation email first. We only use it to send the newsletter. Every email has an unsubscribe link.</li>
+      <li id="due-date"><strong>Due date or baby's birthday (optional):</strong> if you add it when subscribing, we store it in Mailchimp with your email (the exact date, or the 1st of the month if you only pick a month), plus whether you're expecting or your baby is here. We only use it to time the gear tips in our emails. We never share or sell it. To remove it, write to us or unsubscribe.</li>
+      <li><strong>Plan my baby gear (/plan):</strong> the date you enter there stays in your own browser (localStorage) so your plan is there next time. It isn't sent to us. The "Clear" link on that page removes it.</li>
+      <li><strong>No accounts, no ad trackers.</strong> This site sets no cookies of its own (the /plan page keeps your date in your browser's local storage only).</li>
+      <li><strong>Server logs:</strong> our host may keep standard request logs (IP address, browser) for security.</li>
+    </ul>
+    <h2 class="font-display text-2xl mt-6">Affiliate links</h2>
+    <p>When you click through to a retailer, that retailer (and its affiliate network) may set cookies to attribute a purchase to us. Their privacy policies apply on their sites.</p>
+    <h2 class="font-display text-2xl mt-6">Your choices</h2>
+    <p>To have your email deleted, unsubscribe or write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+    <p>This site is meant for adults (parents and parents-to-be), not children.</p>
+  </section>
+</Base>

@@ -1,0 +1,43 @@
+---
+// Dependency-free SVG price-history chart, rendered at build time.
+import type { Snapshot } from '../lib/data';
+import { fmtMoney, fmtDate } from '../lib/data';
+interface Props { history: Snapshot[]; retailerNames: Record<string, string>; msrp?: number | null; knownSales?: { price: number; event: string; date: string }[] }
+const { history, retailerNames, msrp, knownSales = [] } = Astro.props;
+const W = 640, H = 220, padL = 56, padR = 16, padT = 16, padB = 32;
+const colors = ['#c2754f', '#4f7a5f', '#5a6fa8', '#b8862b'];
+const series = Object.entries(history.reduce((m: Record<string, Snapshot[]>, s) => ((m[s.retailer] ||= []).push(s), m), {}));
+// One point per retailer per day (latest of the day)
+const daily = series.map(([r, pts]) => [r, Object.values(Object.fromEntries(pts.map((p) => [p.date, p])))] as [string, Snapshot[]]);
+const dates = [...new Set(history.map((s) => s.date))].sort();
+const prices = history.map((s) => s.price).concat(msrp ? [msrp] : []);
+const minP = Math.min(...prices) * 0.95, maxP = Math.max(...prices) * 1.03;
+const t0 = dates.length ? Date.parse(dates[0]) : 0, t1 = dates.length ? Date.parse(dates[dates.length - 1]) : 1;
+const span = Math.max(t1 - t0, 86400000 * 6); // at least a week wide so a single day sits at the left
+const x = (d: string) => padL + ((Date.parse(d) - t0) / span) * (W - padL - padR);
+const y = (p: number) => padT + (1 - (p - minP) / (maxP - minP || 1)) * (H - padT - padB);
+const ticks = [minP, (minP + maxP) / 2, maxP];
+---
+{history.length === 0 ? (
+  <div class="card p-6 text-sm text-muted">No verified prices yet. This chart fills in as our refresh script collects them.</div>
+) : (
+  <figure class="card p-4">
+    <svg viewBox={`0 0 ${W} ${H}`} class="w-full h-auto" role="img" aria-label="Price history chart">
+      {ticks.map((t) => (<g><line x1={padL} x2={W - padR} y1={y(t)} y2={y(t)} stroke="#ebe3d8" /><text x={padL - 8} y={y(t) + 4} text-anchor="end" font-size="11" fill="#6b6470">{fmtMoney(Math.round(t))}</text></g>))}
+      {msrp && (<g><line x1={padL} x2={W - padR} y1={y(msrp)} y2={y(msrp)} stroke="#2d2a32" stroke-dasharray="4 4" opacity=".45" /><text x={W - padR} y={y(msrp) - 5} text-anchor="end" font-size="11" fill="#2d2a32" opacity=".7">MSRP {fmtMoney(msrp)}</text></g>)}
+      {daily.map(([r, pts], i) => (
+        <g>
+          {pts.length > 1 && <polyline fill="none" stroke={colors[i % colors.length]} stroke-width="2.5" points={pts.map((p) => `${x(p.date)},${y(p.price)}`).join(' ')} />}
+          {pts.map((p) => <circle cx={x(p.date)} cy={y(p.price)} r="5" fill={colors[i % colors.length]} stroke="#fffdf9" stroke-width="2"><title>{`${retailerNames[r] ?? r}: ${fmtMoney(p.price)} on ${fmtDate(p.date)}`}</title></circle>)}
+        </g>
+      ))}
+      <text x={padL} y={H - 8} font-size="11" fill="#6b6470">{fmtDate(dates[0])}</text>
+      {dates.length > 1 && <text x={x(dates[dates.length - 1])} y={H - 8} text-anchor="end" font-size="11" fill="#6b6470">{fmtDate(dates[dates.length - 1])}</text>}
+    </svg>
+    <figcaption class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+      {daily.map(([r], i) => <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style={`background:${colors[i % colors.length]}`}></span>{retailerNames[r] ?? r}</span>)}
+      {dates.length === 1 && <span class="w-full mt-1">Tracking started {fmtDate(dates[0])}. The line fills in as our daily refresh adds snapshots. We never backfill or estimate past prices.</span>}
+      {knownSales.length > 0 && <span class="w-full">Verified past sale prices (not plotted, since we didn't collect them ourselves): {knownSales.map((k) => `${fmtMoney(k.price)} (${k.event})`).join(' · ')}</span>}
+    </figcaption>
+  </figure>
+)}

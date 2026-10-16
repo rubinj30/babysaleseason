@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { SITE } from '../../config/site';
+import { MESSAGES } from '../../lib/subscribe-core';
+---
+<Base title={`${SITE.newsletterName}: weekly baby-gear deals email`} description="One short email a week: premium baby gear at a genuinely good price, what to wait for, and upcoming sales.">
+  <section class="mx-auto max-w-2xl px-5 pt-12">
+    <h1 class="font-display text-4xl">The weekly email</h1>
+    <p class="text-muted mt-3">Every week: the premium gear that hit a good price, what's worth waiting for, and the next sales on the calendar. Written by a parent, with real data and sources.</p>
+    <p id="err" class="mt-4 hidden rounded-lg bg-rose-soft text-rose px-3 py-2 text-sm"></p>
+    <div class="mt-6"><NewsletterForm source="newsletter-page" /></div>
+  </section>
+  <script is:inline define:vars={{ MESSAGES }}>
+    const e = new URLSearchParams(location.search).get('error');
+    if (e) { const el = document.getElementById('err'); el.textContent = MESSAGES[e] || MESSAGES.error; el.classList.remove('hidden'); }
+  </script>
+</Base>

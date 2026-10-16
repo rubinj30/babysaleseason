@@ -1,0 +1,40 @@
+{
+  "name": "babysaleseason",
+  "version": "1.0.0",
+  "description": "BabySaleSeason: when premium baby gear actually goes on sale",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/build-worker.mjs",
+    "preview": "wrangler pages dev --ip 127.0.0.1 --port 8788",
+    "start": "wrangler pages dev --ip 127.0.0.1 --port 8788",
+    "refresh": "node --max-http-header-size=131072 scripts/refresh-prices.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "newsletter": "tsx scripts/draft-newsletter.ts",
+    "refresh:all": "npm run refresh && node scripts/derive-msrp.mjs",
+    "deploy": "npm run build && wrangler pages deploy --project-name babysaleseason --branch main",
+    "check": "astro check && tsc -p worker/tsconfig.json",
+    "test": "tsx scripts/tests/subscribe-core.test.ts && tsx scripts/tests/worker.test.ts && TODAY=2026-10-16 tsx scripts/tests/plan-core.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^5.18.2",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@cloudflare/workers-types": "^5.20261016.1",
+    "playwright": "^1.64.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.151.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

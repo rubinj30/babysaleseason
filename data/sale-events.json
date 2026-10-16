@@ -1,0 +1,367 @@
+[
+  {
+    "id": "black-friday-cyber-monday",
+    "name": "Black Friday & Cyber Monday",
+    "retailer": "Most retailers and brand sites",
+    "kind": "retailer-event",
+    "summary": "The single most reliable window for premium baby gear. Brands that almost never discount (SNOO, UPPAbaby) have marked down here.",
+    "occurrences": [
+      {
+        "start": "2025-11-20",
+        "end": "2025-12-02",
+        "label": "Black Friday 2025 (Nov 28) and Cyber Week",
+        "sources": [
+          {
+            "title": "The Bump: Cyber Week baby deals 2025 (Black Friday was Nov 28)",
+            "url": "https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals"
+          },
+          {
+            "title": "Owlet: Black Friday 2025 promo terms (Nov 20 to Dec 2, 2025)",
+            "url": "https://owletcare.com/pages/black-friday-2025-promo-terms"
+          }
+        ]
+      },
+      {
+        "start": "2026-11-27",
+        "end": "2026-11-30",
+        "label": "Black Friday Nov 27, 2026 · Cyber Monday Nov 30, 2026",
+        "announced": "calendar",
+        "note": "The dates are fixed by the calendar (the day after Thanksgiving, Nov 26). Retailer start dates for 2026 haven't been announced yet. In 2025, brand sales started around Nov 20 and many ran into December.",
+        "sources": [
+          {
+            "title": "Yahoo Shopping: Target Black Friday 2026 predictions (no official start date yet)",
+            "url": "https://shopping.yahoo.com/deals/articles/target-black-friday-predictions-2026-203424957.html"
+          }
+        ]
+      }
+    ],
+    "babyGear": [
+      "SNOO was 30% off at Happiest Baby for Black Friday 2025",
+      "UPPAbaby ran a rare sale (about 20% off Vista V3 and select Cruz V3 colors at retailers)",
+      "Owlet: $100 off Dream Sock, $110 off Dream Duo 3",
+      "Stokke: up to 30% off sitewide through Dec 8, 2025",
+      "Ergobaby: up to 40% off select carriers through Dec 31, 2025"
+    ],
+    "tips": "Set your shortlist now. Many 2025 deals started a week early and some (Stokke, Ergobaby) ran well past Cyber Monday."
+  },
+  {
+    "id": "prime-big-deal-days",
+    "name": "Amazon Prime Big Deal Days",
+    "retailer": "Amazon",
+    "kind": "retailer-event",
+    "summary": "Amazon's October Prime-members event. Usually a good time for monitors (Nanit, Owlet) and carriers.",
+    "occurrences": [
+      {
+        "start": "2026-10-06",
+        "end": "2026-10-07",
+        "label": "Oct 6–7, 2026",
+        "announced": true,
+        "sources": [
+          {
+            "title": "About Amazon: Prime Big Deal Days 2026 is Oct 6–7",
+            "url": "https://www.aboutamazon.com/news/retail/amazon-prime-big-deals-day-2026-when-october-6-7"
+          }
+        ]
+      }
+    ],
+    "typicalMonth": "October",
+    "tips": "Prime-only. Check whether the price beats your Amazon registry completion discount, which you can use too.",
+    "babyGear": [
+      "Owlet Dream Sock $219.99, Dream Duo 3 $299.99",
+      "Nanit monitor $217.49",
+      "Stokke YOYO³ $399.20",
+      "Ergobaby Omni Classic $128.24",
+      "Baby Brezza Bottle Washer Pro $239.99",
+      "Bugaboo Donkey 6 $1,359.20"
+    ],
+    "extraSources": [
+      {
+        "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+        "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+      }
+    ]
+  },
+  {
+    "id": "amazon-prime-day",
+    "name": "Amazon Prime Day",
+    "retailer": "Amazon",
+    "kind": "retailer-event",
+    "summary": "Amazon's big summer Prime-members event. In 2026 it moved to June and ran four days.",
+    "occurrences": [
+      {
+        "start": "2026-06-23",
+        "end": "2026-06-26",
+        "label": "June 23–26, 2026",
+        "announced": true,
+        "sources": [
+          {
+            "title": "About Amazon: Prime Day 2026 runs June 23–26",
+            "url": "https://www.aboutamazon.com/news/retail/amazon-prime-day-june-2026"
+          }
+        ]
+      }
+    ],
+    "typicalMonth": "June–July",
+    "babyGear": [
+      "Nanit runs a Prime Day sale on its own site too"
+    ],
+    "extraSources": [
+      {
+        "title": "Nanit: Prime Day sale page",
+        "url": "https://www.nanit.com/pages/prime-day-sale"
+      }
+    ]
+  },
+  {
+    "id": "amazon-big-spring-sale",
+    "name": "Amazon Big Spring Sale",
+    "retailer": "Amazon",
+    "kind": "retailer-event",
+    "summary": "A week-long spring event open to all shoppers (not just Prime).",
+    "occurrences": [
+      {
+        "start": "2026-03-25",
+        "end": "2026-03-31",
+        "label": "March 25–31, 2026",
+        "announced": true,
+        "sources": [
+          {
+            "title": "About Amazon: Big Spring Sale 2026, March 25–31",
+            "url": "https://www.aboutamazon.com/news/retail/amazon-big-spring-sale-faq"
+          }
+        ]
+      }
+    ],
+    "typicalMonth": "late March"
+  },
+  {
+    "id": "target-car-seat-trade-in",
+    "name": "Target Car Seat Trade-In",
+    "retailer": "Target",
+    "kind": "trade-in",
+    "summary": "Drop off any old car seat at a participating Target store and get a 20% Target Circle bonus on new baby gear (exclusions apply). It runs twice a year.",
+    "occurrences": [
+      {
+        "start": "2026-04-19",
+        "end": "2026-05-02",
+        "label": "Spring: April 19 – May 2, 2026",
+        "announced": true,
+        "sources": [
+          {
+            "title": "Target: Car Seat Trade-In, April 19 – May 2, 2026",
+            "url": "https://corporate.target.com/news-features/article/2026/04/target-car-seat-trade-in-10-years-baby-event"
+          }
+        ]
+      },
+      {
+        "start": "2026-09-20",
+        "end": "2026-10-03",
+        "label": "Fall: Sept 20 – Oct 3, 2026 (bonus usable through Oct 17)",
+        "announced": true,
+        "redeemUntil": "2026-10-17",
+        "sources": [
+          {
+            "title": "Target: Car Seat Trade-In returns Sept 20 – Oct 3, 2026",
+            "url": "https://corporate.target.com/press/fact-sheet/2026/09/target-car-seat-trade-in-fall-2026"
+          },
+          {
+            "title": "Safe in the Seat: fall 2026 coupon usable through Oct 17, can be used twice",
+            "url": "https://www.safeintheseat.com/post/target-car-seat-trade-in-event"
+          }
+        ]
+      }
+    ],
+    "typicalMonth": "April and September",
+    "tips": "The bonus stacks with other Target offers. Check Target's exclusions, since some premium brands are excluded."
+  },
+  {
+    "id": "target-circle-deal-days",
+    "name": "Target Circle Deal Days (Circle Week)",
+    "retailer": "Target",
+    "kind": "retailer-event",
+    "summary": "Target's answer to Prime Big Deal Days, for free Target Circle members.",
+    "occurrences": [
+      {
+        "start": "2026-10-06",
+        "end": "2026-10-07",
+        "label": "Oct 6–7, 2026 (Circle 360 early access Oct 5)",
+        "announced": true,
+        "sources": [
+          {
+            "title": "Target: Circle Deal Days returns (press release)",
+            "url": "https://corporate.target.com/press/release/2026/09/target-circle-deal-days-returns-with-major-savings-on-stylish-fall-and-holiday-finds"
+          }
+        ]
+      }
+    ],
+    "typicalMonth": "October (alongside Prime Big Deal Days)"
+  },
+  {
+    "id": "walmart-deals",
+    "name": "Walmart Deals",
+    "retailer": "Walmart",
+    "kind": "retailer-event",
+    "summary": "Walmart's sale events run against Amazon's: a summer event and a longer October one.",
+    "occurrences": [
+      {
+        "start": "2026-06-22",
+        "end": "2026-06-28",
+        "label": "Summer: June 22–28, 2026",
+        "announced": true,
+        "sources": [
+          {
+            "title": "Walmart: Walmart Deals returns June 22–28, 2026",
+            "url": "https://corporate.walmart.com/news/2026/06/09/walmart-deals-returns-june-22-through-28-2026"
+          }
+        ]
+      },
+      {
+        "start": "2026-10-05",
+        "end": "2026-10-11",
+        "label": "Fall Deal Days: Oct 5–11, 2026",
+        "announced": true,
+        "sources": [
+          {
+            "title": "NBC Select: Walmart Deal Days Oct 5–11, 2026",
+            "url": "https://www.nbcnews.com/select/shopping/walmart-october-deal-days-announcement-2026-rcna598998"
+          }
+        ]
+      }
+    ],
+    "typicalMonth": "June and October"
+  },
+  {
+    "id": "nordstrom-anniversary-sale",
+    "name": "Nordstrom Anniversary Sale",
+    "retailer": "Nordstrom",
+    "kind": "retailer-event",
+    "summary": "Nordstrom's big summer sale. New-season items go on sale before their regular price kicks in. Nordstrom carries premium baby brands like Nuna, UPPAbaby and Stokke.",
+    "occurrences": [
+      {
+        "start": "2026-07-18",
+        "end": "2026-08-09",
+        "label": "July 18 – Aug 9, 2026 (cardmember early access from July 14)",
+        "announced": true,
+        "sources": [
+          {
+            "title": "Nordstrom via PR Newswire: Anniversary Sale July 18 – Aug 9, 2026",
+            "url": "https://www.prnewswire.com/news-releases/youre-invited-to-the-party-of-the-year-the-nordstrom-anniversary-sale-302818511.html"
+          }
+        ]
+      }
+    ],
+    "typicalMonth": "mid-July to early August",
+    "tips": "We haven't verified which baby products were in the 2026 sale yet. We'll check the 2027 catalog when it's out."
+  },
+  {
+    "id": "registry-completion-discounts",
+    "name": "Registry completion discounts",
+    "retailer": "Amazon · Target · Babylist",
+    "kind": "always-on",
+    "summary": "Always on, and often the best deal on brands that rarely discount. Once your registry has been active for a while, you get about 15% off whatever's left on it.",
+    "details": [
+      {
+        "who": "Amazon",
+        "what": "15% off eligible remaining registry items for Prime members (savings capped at $300). The registry must be active 14 days. Window: 60 days before to 90 days after the arrival date.",
+        "source": {
+          "title": "Amazon Help: Baby Registry Completion Discount",
+          "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GV4FFW94JAGFL4RH"
+        }
+      },
+      {
+        "who": "Target",
+        "what": "15% Target Circle offer, available 8 weeks before arrival. The registry must be active 14 days. Usable twice (online and in store) and expires after 6 months.",
+        "source": {
+          "title": "Target Help: registry completion offer",
+          "url": "https://www.target.com/help/article/000062273"
+        }
+      },
+      {
+        "who": "Babylist",
+        "what": "15% off items bought in the Babylist Shop ($600 max discount). The registry must be active 30 days. Window: 60 days before to 90 days after arrival.",
+        "source": {
+          "title": "Babylist: Registry Completion Discount",
+          "url": "https://www.babylist.com/registry-discount"
+        }
+      }
+    ],
+    "occurrences": []
+  },
+  {
+    "id": "model-year-changeovers",
+    "name": "Model-year changeovers (UPPAbaby, Nuna)",
+    "retailer": "Brands",
+    "kind": "model-year",
+    "summary": "When a new version ships, the outgoing one often gets cleared out. UPPAbaby previews new gear at trade shows in spring and summer and launches in late summer or fall. Nuna has launched in both January and late summer.",
+    "details": [
+      {
+        "who": "UPPAbaby Vista V3",
+        "what": "Shown in May 2024 at the ABC Expo, on sale later in 2024.",
+        "source": {
+          "title": "PR Newswire: UPPAbaby showcases latest innovations at 20th ABC Expo (May 2024)",
+          "url": "https://www.prnewswire.com/news-releases/uppababy-showcases-latest-innovations-at-20th-abc-expo-in-las-vegas-302138704.html"
+        }
+      },
+      {
+        "who": "UPPAbaby Cruz V3",
+        "what": "Launched Aug 5, 2025.",
+        "source": {
+          "title": "PR Newswire: UPPAbaby's new Cruz V3 just dropped (Aug 5, 2025)",
+          "url": "https://www.prnewswire.com/news-releases/uppababys-new-cruz-v3-just-dropped-and-its-kind-of-a-big-deal-302518794.html"
+        }
+      },
+      {
+        "who": "UPPAbaby (upcoming)",
+        "what": "UPPAbaby previews its new gear at the ABC Kids Expo.",
+        "source": {
+          "title": "UPPAbaby blog: ABC Kids Expo 2025 preview",
+          "url": "https://uppababy.com/blog/abc-kids-expo-2025-uppababy-preview/"
+        }
+      },
+      {
+        "who": "Nuna RAVA next",
+        "what": "Launched January 2026, replacing the RAVA.",
+        "source": {
+          "title": "PR Newswire: Nuna launches RAVA next",
+          "url": "https://www.prnewswire.com/news-releases/nuna-expands-its-premium-car-seat-portfolio-with-the-launch-of-the-rava-next-convertible-car-seat-302655408.html"
+        }
+      }
+    ],
+    "occurrences": [],
+    "tips": "If you don't need the newest version, look for the previous generation in the weeks after a launch. (That's our advice, not a guaranteed pattern.)"
+  },
+  {
+    "id": "buy-buy-baby",
+    "name": "buybuy BABY: online only",
+    "retailer": "buybuy BABY",
+    "kind": "status",
+    "summary": "Still around, but online only. All physical stores had closed by the end of 2024. Beyond, Inc. bought the brand in 2025 and relaunched the website. We're not tracking its sales yet.",
+    "details": [
+      {
+        "who": "Status",
+        "what": "Online only at buybuybaby.bedbathandbeyond.com.",
+        "source": {
+          "title": "buybuy BABY website",
+          "url": "https://buybuybaby.bedbathandbeyond.com/"
+        }
+      },
+      {
+        "who": "History",
+        "what": "All stores closed by the end of 2024, then the business moved online.",
+        "source": {
+          "title": "USA Today: buybuy BABY closing all locations, online only (Oct 2024)",
+          "url": "https://www.usatoday.com/story/money/retail/2024/10/22/buybuy-baby-locations-closing/75792448007/"
+        }
+      },
+      {
+        "who": "Ownership",
+        "what": "Beyond, Inc. acquired the brand in Feb 2025.",
+        "source": {
+          "title": "Retail Dive: Beyond buys buybuy BABY for $5M",
+          "url": "https://www.retaildive.com/news/beyond-acquires-buybuy-baby-for-5-million-bed-bath-beyond/738999/"
+        }
+      }
+    ],
+    "occurrences": []
+  }
+]

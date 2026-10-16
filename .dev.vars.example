@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local `npm run preview`. Leave empty to test the "signups open soon" fallback.
+MAILCHIMP_API_KEY=
+MAILCHIMP_LIST_ID=

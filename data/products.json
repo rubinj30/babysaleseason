@@ -1,0 +1,1259 @@
+[
+  {
+    "slug": "uppababy-vista-v3",
+    "name": "UPPAbaby Vista V3",
+    "brand": "UPPAbaby",
+    "category": "strollers",
+    "tagline": "Full-size, converts to a double",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/strollers/full-size/vista-v3/"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/uppababy-vista-v3-stroller-greyson-charcoal-melange-carbon-frame-saddle-leather-1"
+      }
+    ],
+    "brandPriceRange": {
+      "low": 899.99,
+      "high": 999.99,
+      "source": "https://uppababy.com/strollers/full-size/vista-v3/",
+      "verifiedOn": "2026-10-16",
+      "note": "Brand-site price varies by color/version"
+    }
+  },
+  {
+    "slug": "uppababy-cruz-v3",
+    "name": "UPPAbaby Cruz V3",
+    "brand": "UPPAbaby",
+    "category": "strollers",
+    "tagline": "Full-size, slimmer and lighter than Vista",
+    "msrp": {
+      "amount": 899.99,
+      "source": "https://uppababy.com/strollers/full-size/cruz-v3/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/strollers/full-size/cruz-v3/"
+      }
+    ]
+  },
+  {
+    "slug": "uppababy-minu-v3",
+    "name": "UPPAbaby Minu V3",
+    "brand": "UPPAbaby",
+    "category": "strollers",
+    "tagline": "Compact travel stroller",
+    "msrp": {
+      "amount": 499.99,
+      "source": "https://uppababy.com/strollers/lightweight/minu-v3/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/strollers/lightweight/minu-v3/"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/uppababy-minu-v3-compact-stroller-dillan-stone-blue-carbon-frame-sand-leather"
+      }
+    ]
+  },
+  {
+    "slug": "uppababy-kona",
+    "name": "UPPAbaby Kona",
+    "brand": "UPPAbaby",
+    "category": "strollers",
+    "tagline": "Newer full-size UPPAbaby stroller",
+    "msrp": {
+      "amount": 649.99,
+      "source": "https://uppababy.com/strollers/full-size/kona/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/strollers/full-size/kona/"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-mixx-next",
+    "name": "Nuna MIXX next",
+    "brand": "Nuna",
+    "category": "strollers",
+    "tagline": "Full-size with magnetic buckle",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-mixx-next-stroller-with-magnetic-buckle-granite"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-trvl-lx",
+    "name": "Nuna TRVL lx",
+    "brand": "Nuna",
+    "category": "strollers",
+    "tagline": "Self-folding compact stroller",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-trvl-lx-self-folding-compact-stroller-granite"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/nuna-trvl-lx-compact-stroller-caviar-chocolate"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-swiv",
+    "name": "Nuna SWIV",
+    "brand": "Nuna",
+    "category": "strollers",
+    "tagline": "Lightweight, 360° swivel wheels",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-swiv-lightweight-stroller-granite"
+      }
+    ]
+  },
+  {
+    "slug": "bugaboo-fox-5-renew",
+    "name": "Bugaboo Fox 5 Renew",
+    "brand": "Bugaboo",
+    "category": "strollers",
+    "tagline": "All-terrain full-size with bassinet",
+    "msrp": {
+      "amount": 1499,
+      "source": "https://www.bugaboo.com/us-en/strollers/bugaboo-fox-5-renew/bugaboo-fox-5-renew-2-in-1-stroller-PM007634.html",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.bugaboo.com/us-en/strollers/bugaboo-fox-5-renew/bugaboo-fox-5-renew-2-in-1-stroller-PM007634.html"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/bugaboo-fox-5-renew-complete-stroller-black-heritage-black-heritage-black"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/bugaboo-fox-5-renew-complete-bassinet-seat-heritage-black"
+      }
+    ]
+  },
+  {
+    "slug": "bugaboo-butterfly-2",
+    "name": "Bugaboo Butterfly 2",
+    "brand": "Bugaboo",
+    "category": "strollers",
+    "tagline": "Ultra-compact travel stroller",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/bugaboo-butterfly-2-complete-stroller-black-heritage-black-heritage-black"
+      }
+    ]
+  },
+  {
+    "slug": "bugaboo-dragonfly",
+    "name": "Bugaboo Dragonfly",
+    "brand": "Bugaboo",
+    "category": "strollers",
+    "tagline": "City stroller that folds with one hand",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/bugaboo-dragonfly-complete-lightweight-compact-stroller-black-midnight-black-midnight-black"
+      }
+    ]
+  },
+  {
+    "slug": "cybex-eos",
+    "name": "Cybex Eos",
+    "brand": "Cybex",
+    "category": "strollers",
+    "tagline": "Lightweight stroller with travel-system option",
+    "msrp": {
+      "amount": 499.95,
+      "source": "https://www.cybex-online.com/en/us/p/st-go-eos.html",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.cybex-online.com/en/us/p/st-go-eos.html"
+      }
+    ]
+  },
+  {
+    "slug": "stokke-yoyo3",
+    "name": "Stokke YOYO³",
+    "brand": "Stokke",
+    "category": "strollers",
+    "tagline": "Iconic carry-on travel stroller",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.stokke.com/USA/en-us/strollers/yoyo-strollers/6480.html"
+      }
+    ],
+    "note": "We have not set an MSRP: Stokke is running a site sale and its page does not show a regular price for this item. Amazon listed it as \"was $499.99\" during Prime Big Deal Days 2026 (see verified past sale prices).",
+    "msrpLocked": true
+  },
+  {
+    "slug": "thule-urban-glide-3",
+    "name": "Thule Urban Glide 3",
+    "brand": "Thule",
+    "category": "strollers",
+    "tagline": "Jogging stroller",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/thule-urban-glide-3-single-jogging-stroller-with-magnetic-buckle-black"
+      }
+    ]
+  },
+  {
+    "slug": "uppababy-mesa-v3",
+    "name": "UPPAbaby Mesa V3",
+    "brand": "UPPAbaby",
+    "category": "car-seats",
+    "tagline": "Infant seat, clicks into Vista/Cruz/Minu",
+    "msrp": {
+      "amount": 349.99,
+      "source": "https://uppababy.com/car-seats/infant/mesa-v3/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/car-seats/infant/mesa-v3/"
+      }
+    ]
+  },
+  {
+    "slug": "uppababy-aria-v2",
+    "name": "UPPAbaby Aria V2",
+    "brand": "UPPAbaby",
+    "category": "car-seats",
+    "tagline": "Lightweight infant seat",
+    "msrp": {
+      "amount": 449.99,
+      "source": "https://uppababy.com/car-seats/infant/aria-v2/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/car-seats/infant/aria-v2/"
+      }
+    ]
+  },
+  {
+    "slug": "uppababy-rove",
+    "name": "UPPAbaby Rove",
+    "brand": "UPPAbaby",
+    "category": "car-seats",
+    "tagline": "Convertible car seat",
+    "msrp": {
+      "amount": 499.99,
+      "source": "https://uppababy.com/car-seats/convertible/rove/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/car-seats/convertible/rove/"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-pipa-aire-rx",
+    "name": "Nuna PIPA aire rx",
+    "brand": "Nuna",
+    "category": "car-seats",
+    "tagline": "Featherweight infant seat with load-leg base",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-pipa-aire-rx-infant-car-seat-pipa-relx-base-with-load-leg-granite"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/nuna-pipa-aire-rx-infant-car-seat-with-base-granite"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-rava-next",
+    "name": "Nuna RAVA next",
+    "brand": "Nuna",
+    "category": "car-seats",
+    "tagline": "Convertible car seat",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-rava-next-convertible-car-seat-granite"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/nuna-rava-next-convertible-car-seat-caviar"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-exec-next",
+    "name": "Nuna EXEC next",
+    "brand": "Nuna",
+    "category": "car-seats",
+    "tagline": "All-in-one car seat",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-exec-next-all-in-one-convertible-car-seat-granite"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/nuna-exec-next-convertible-car-seat-granite"
+      }
+    ]
+  },
+  {
+    "slug": "doona-plus",
+    "name": "Doona+ Car Seat & Stroller",
+    "brand": "Doona",
+    "category": "car-seats",
+    "tagline": "Infant car seat with built-in wheels",
+    "msrp": {
+      "amount": 550,
+      "source": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/doona-infant-car-seat-stroller-nitro-black"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/doona-infant-car-seat-stroller-nitro-black"
+      }
+    ]
+  },
+  {
+    "slug": "doona-x",
+    "name": "Doona X Car Seat & Stroller",
+    "brand": "Doona",
+    "category": "car-seats",
+    "tagline": "Newest Doona, with base",
+    "msrp": {
+      "amount": 850,
+      "source": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-x-ocean-blue",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-x-ocean-blue"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/doona-x-infant-car-seat-latch-base-nitro-black"
+      }
+    ]
+  },
+  {
+    "slug": "cybex-cloud-t",
+    "name": "Cybex Cloud T SensorSafe",
+    "brand": "Cybex",
+    "category": "car-seats",
+    "tagline": "Rotating, lie-flat-capable infant seat",
+    "msrp": {
+      "amount": 649.95,
+      "source": "https://www.cybex-online.com/en/us/p/cs-pl-cloud-t-sensorsafe-3.html",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.cybex-online.com/en/us/p/cs-pl-cloud-t-sensorsafe-3.html"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/cybex-cloud-t-sensorsafe-infant-car-seat-mirage-grey"
+      }
+    ]
+  },
+  {
+    "slug": "cybex-aton-g-swivel",
+    "name": "Cybex Aton G Swivel",
+    "brand": "Cybex",
+    "category": "car-seats",
+    "tagline": "Swiveling infant seat",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/cybex-aton-g-swivel-sensorsafe-infant-car-seat-beach-blue-1"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/cybex-aton-g-swivel-infant-car-seat-with-180-degree-rotate-lava-grey"
+      }
+    ]
+  },
+  {
+    "slug": "cybex-sirona-s",
+    "name": "Cybex Sirona S SensorSafe",
+    "brand": "Cybex",
+    "category": "car-seats",
+    "tagline": "Rotating convertible seat",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.cybex-online.com/en/us/p/cs-go-sirona-s-sensorsafe-3.html"
+      }
+    ]
+  },
+  {
+    "slug": "clek-foonf",
+    "name": "Clek Foonf",
+    "brand": "Clek",
+    "category": "car-seats",
+    "tagline": "Narrow, rigid-LATCH convertible",
+    "msrp": {
+      "amount": 649.99,
+      "source": "https://clekinc.com/products/foonf",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://clekinc.com/products/foonf"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/clek-foonf-narrow-convertible-car-seat-with-anti-rebound-bar-railroad-ziip-flame-retardant-free"
+      }
+    ]
+  },
+  {
+    "slug": "clek-liing",
+    "name": "Clek Liing",
+    "brand": "Clek",
+    "category": "car-seats",
+    "tagline": "Infant seat with load leg",
+    "msrp": {
+      "amount": 599.99,
+      "source": "https://clekinc.com/products/liing",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://clekinc.com/products/liing"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/clek-liing-2024-lightweight-infant-car-seat-with-load-leg-railroad-ziip"
+      }
+    ]
+  },
+  {
+    "slug": "happiest-baby-snoo",
+    "name": "Happiest Baby SNOO Smart Sleeper",
+    "brand": "Happiest Baby",
+    "category": "sleep",
+    "tagline": "Responsive smart bassinet",
+    "msrp": {
+      "amount": 1995,
+      "source": "https://www.happiestbaby.com/products/snoo-smart-bassinet",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.happiestbaby.com/products/snoo-smart-bassinet"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/happiest-baby-snoo-smart-sleeper-bassinet"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/happiest-baby-snoo-smart-sleeper-bassinet"
+      }
+    ]
+  },
+  {
+    "slug": "halo-bassinest-swivel-3",
+    "name": "HALO BassiNest Swivel Sleeper 3.0",
+    "brand": "HALO",
+    "category": "sleep",
+    "tagline": "Bedside swivel bassinet",
+    "msrp": {
+      "amount": 249.99,
+      "source": "https://www.halosleep.com/products/bassinest-swivel-sleeper-3-0-4792",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.halosleep.com/products/bassinest-swivel-sleeper-3-0-4792"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/halo-bassinest-swivel-sleeper-3-0-solid-grey"
+      }
+    ]
+  },
+  {
+    "slug": "uppababy-remi",
+    "name": "UPPAbaby Remi Playard",
+    "brand": "UPPAbaby",
+    "category": "sleep",
+    "tagline": "Playard with bassinet level",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/at-home/playard/remi/"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/uppababy-remi-playard-charlie-sand-melange"
+      }
+    ],
+    "brandPriceRange": {
+      "low": 299.99,
+      "high": 379,
+      "source": "https://uppababy.com/at-home/playard/remi/",
+      "verifiedOn": "2026-10-16",
+      "note": "Brand-site price varies by color/version"
+    }
+  },
+  {
+    "slug": "4moms-mamaroo-sleep",
+    "name": "4moms MamaRoo Sleep Bassinet",
+    "brand": "4moms",
+    "category": "sleep",
+    "tagline": "Motion bassinet",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/4moms-mamaroo-sleep-bassinet"
+      }
+    ]
+  },
+  {
+    "slug": "cradlewise-smart-crib",
+    "name": "Cradlewise Smart Crib",
+    "brand": "Cradlewise",
+    "category": "sleep",
+    "tagline": "Bassinet-to-crib with auto-bounce",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://cradlewise.com/en-US/product/smart-crib"
+      }
+    ],
+    "brandPriceRange": {
+      "low": 1499,
+      "high": 1799,
+      "source": "https://cradlewise.com/en-US/product/smart-crib",
+      "verifiedOn": "2026-10-16",
+      "note": "Brand-site price varies by color/version"
+    }
+  },
+  {
+    "slug": "stokke-sleepi-mini",
+    "name": "Stokke Sleepi Mini Bundle",
+    "brand": "Stokke",
+    "category": "sleep",
+    "tagline": "Oval mini crib for small rooms",
+    "msrp": {
+      "amount": 1585,
+      "source": "https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/stokke-sleepi-mini-bundle.html",
+      "basis": "Brand site's listed original price",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/stokke-sleepi-mini-bundle.html"
+      }
+    ]
+  },
+  {
+    "slug": "nanit-pro",
+    "name": "Nanit Pro Smart Baby Monitor",
+    "brand": "Nanit",
+    "category": "monitors",
+    "tagline": "Overhead camera with sleep tracking",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.nanit.com/products/smart-baby-monitor"
+      }
+    ],
+    "brandPriceRange": {
+      "low": 289.99,
+      "high": 399,
+      "source": "https://www.nanit.com/products/smart-baby-monitor",
+      "verifiedOn": "2026-10-16",
+      "note": "Brand-site price varies by color/version"
+    }
+  },
+  {
+    "slug": "owlet-dream-sock",
+    "name": "Owlet Dream Sock",
+    "brand": "Owlet",
+    "category": "monitors",
+    "tagline": "FDA-cleared sock monitor",
+    "msrp": {
+      "amount": 299.99,
+      "source": "https://owletcare.com/products/owlet-dream-sock",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://owletcare.com/products/owlet-dream-sock"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/owlet-dream-sock-smart-baby-monitor-mint"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/owlet-dream-sock-monitor-mint"
+      }
+    ]
+  },
+  {
+    "slug": "owlet-dream-duo-3",
+    "name": "Owlet Dream Duo (Gen 3)",
+    "brand": "Owlet",
+    "category": "monitors",
+    "tagline": "Sock + HD camera bundle",
+    "msrp": {
+      "amount": 379.99,
+      "source": "https://owletcare.com/products/dream-duo-3",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://owletcare.com/products/dream-duo-3"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/owlet-dream-duo-gen-3-smart-baby-monitoring-system-dusty-rose"
+      }
+    ]
+  },
+  {
+    "slug": "owlet-dream-sight",
+    "name": "Owlet Dream Sight Camera",
+    "brand": "Owlet",
+    "category": "monitors",
+    "tagline": "HD video monitor",
+    "msrp": {
+      "amount": 99.99,
+      "source": "https://owletcare.com/products/dream-sight",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://owletcare.com/products/dream-sight"
+      }
+    ]
+  },
+  {
+    "slug": "miku-pro",
+    "name": "Miku Pro Smart Baby Monitor",
+    "brand": "Miku",
+    "category": "monitors",
+    "tagline": "Contact-free breathing monitor",
+    "msrp": {
+      "amount": 130,
+      "source": "https://mikucare.com/products/miku-pro-smart-baby-monitor",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://mikucare.com/products/miku-pro-smart-baby-monitor"
+      }
+    ]
+  },
+  {
+    "slug": "stokke-tripp-trapp",
+    "name": "Stokke Tripp Trapp",
+    "brand": "Stokke",
+    "category": "high-chairs",
+    "tagline": "Grows from baby to adult",
+    "msrp": {
+      "amount": 349,
+      "source": "https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html",
+      "basis": "Brand site's listed original price",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/stokke-tripp-trapp-chair-natural"
+      }
+    ]
+  },
+  {
+    "slug": "stokke-clikk",
+    "name": "Stokke Clikk",
+    "brand": "Stokke",
+    "category": "high-chairs",
+    "tagline": "Light, tool-free high chair",
+    "msrp": {
+      "amount": 189,
+      "source": "https://www.stokke.com/USA/en-us/high-chairs/clikk-highchairs/5521.html",
+      "basis": "Brand site's listed original price",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.stokke.com/USA/en-us/high-chairs/clikk-highchairs/5521.html"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/stokke-clikk-high-chair-cloud-grey"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/stokke-clikk-high-chair-cloud-grey"
+      }
+    ]
+  },
+  {
+    "slug": "stokke-nomi",
+    "name": "Stokke Nomi",
+    "brand": "Stokke",
+    "category": "high-chairs",
+    "tagline": "Modern grow-with-me chair",
+    "msrp": {
+      "amount": 429,
+      "source": "https://www.stokke.com/USA/en-us/high-chairs/nomi-highchairs/NM01.html",
+      "basis": "Brand site's listed original price",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.stokke.com/USA/en-us/high-chairs/nomi-highchairs/NM01.html"
+      }
+    ]
+  },
+  {
+    "slug": "uppababy-ciro-v2",
+    "name": "UPPAbaby Ciro V2",
+    "brand": "UPPAbaby",
+    "category": "high-chairs",
+    "tagline": "Compact-fold high chair",
+    "msrp": {
+      "amount": 199.99,
+      "source": "https://uppababy.com/at-home/high-chair/ciro-v2/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://uppababy.com/at-home/high-chair/ciro-v2/"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-zaaz",
+    "name": "Nuna ZAAZ",
+    "brand": "Nuna",
+    "category": "high-chairs",
+    "tagline": "Pull-up-to-the-table high chair",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-zaaz-high-chair-frost"
+      }
+    ]
+  },
+  {
+    "slug": "nuna-bryn",
+    "name": "Nuna BRYN",
+    "brand": "Nuna",
+    "category": "high-chairs",
+    "tagline": "Wood-accent high chair",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/nuna-bryn-high-chair-heritage"
+      }
+    ]
+  },
+  {
+    "slug": "bugaboo-giraffe",
+    "name": "Bugaboo Giraffe",
+    "brand": "Bugaboo",
+    "category": "high-chairs",
+    "tagline": "Adjustable wooden-leg chair",
+    "msrp": {
+      "amount": 419,
+      "source": "https://www.bugaboo.com/us-en/high-chair/bugaboo-giraffe/bugaboo-giraffe-PM008226.html",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.bugaboo.com/us-en/high-chair/bugaboo-giraffe/bugaboo-giraffe-PM008226.html"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/bugaboo-giraffe-complete-high-chair-neutral-wood-white-1"
+      }
+    ]
+  },
+  {
+    "slug": "ergobaby-omni-deluxe",
+    "name": "Ergobaby Omni Deluxe",
+    "brand": "Ergobaby",
+    "category": "carriers",
+    "tagline": "Newborn-to-toddler carrier",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://ergobaby.com/products/omni-deluxe-baby-carrier"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/ergobaby-omni-deluxe-baby-carrier-for-newborn-to-toddlers"
+      }
+    ],
+    "brandPriceRange": {
+      "low": 164,
+      "high": 219,
+      "source": "https://ergobaby.com/products/omni-deluxe-baby-carrier",
+      "verifiedOn": "2026-10-16",
+      "note": "Brand-site price varies by color/version"
+    }
+  },
+  {
+    "slug": "ergobaby-omni-classic",
+    "name": "Ergobaby Omni Classic",
+    "brand": "Ergobaby",
+    "category": "carriers",
+    "tagline": "The all-positions classic",
+    "msrp": {
+      "amount": 179,
+      "source": "https://ergobaby.com/products/omni-classic-baby-carrier",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://ergobaby.com/products/omni-classic-baby-carrier"
+      }
+    ]
+  },
+  {
+    "slug": "ergobaby-embrace",
+    "name": "Ergobaby Embrace",
+    "brand": "Ergobaby",
+    "category": "carriers",
+    "tagline": "Soft newborn carrier",
+    "msrp": {
+      "amount": 99,
+      "source": "https://ergobaby.com/products/embrace-newborn-carrier",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://ergobaby.com/products/embrace-newborn-carrier"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/ergobaby-embrace-carrier-pure-black"
+      }
+    ]
+  },
+  {
+    "slug": "ergobaby-aerloom",
+    "name": "Ergobaby Aerloom",
+    "brand": "Ergobaby",
+    "category": "carriers",
+    "tagline": "Knit, breathable carrier",
+    "msrp": {
+      "amount": 179,
+      "source": "https://ergobaby.com/products/aerloom-baby-carrier",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://ergobaby.com/products/aerloom-baby-carrier"
+      }
+    ]
+  },
+  {
+    "slug": "babybjorn-harmony",
+    "name": "BabyBjörn Baby Carrier Harmony",
+    "brand": "BabyBjörn",
+    "category": "carriers",
+    "tagline": "Premium mesh carrier",
+    "msrp": {
+      "amount": 249.99,
+      "source": "https://www.babybjorn.com/products/baby-carriers/baby-carrier-harmony/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.babybjorn.com/products/baby-carriers/baby-carrier-harmony/"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/babybjorn-baby-carrier-harmony-3d-mesh-navy"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/babybjorn-baby-carrier-harmony-3d-mesh-dark-green"
+      }
+    ]
+  },
+  {
+    "slug": "babybjorn-mini",
+    "name": "BabyBjörn Baby Carrier Mini",
+    "brand": "BabyBjörn",
+    "category": "carriers",
+    "tagline": "Simple newborn carrier",
+    "msrp": {
+      "amount": 119.99,
+      "source": "https://www.babybjorn.com/products/baby-carriers/baby-carrier-mini/",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.babybjorn.com/products/baby-carriers/baby-carrier-mini/"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/babybjorn-baby-carrier-mini-3d-jersey-light-gray"
+      }
+    ]
+  },
+  {
+    "slug": "baby-brezza-formula-pro-advanced",
+    "name": "Baby Brezza Formula Pro Advanced",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "Makes a warm formula bottle at the push of a button",
+    "msrp": {
+      "amount": 229.99,
+      "source": "https://babybrezza.com/products/formula-pro-advanced",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://babybrezza.com/products/formula-pro-advanced"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/baby-brezza-formula-pro-advance"
+      }
+    ],
+    "note": "On Oct 16, 2026 babybrezza.com also showed $183.99 (20% off) on website-exclusive colors. The price in our table is the standard (white) version from the page's structured data."
+  },
+  {
+    "slug": "baby-brezza-formula-pro-advanced-wifi",
+    "name": "Baby Brezza Formula Pro Advanced WiFi",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "App-connected formula maker",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/baby-brezza-formula-pro-advanced-mixing-system-wifi-black"
+      }
+    ]
+  },
+  {
+    "slug": "baby-brezza-formula-pro-mini",
+    "name": "Baby Brezza Formula Pro Mini",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "Compact formula maker",
+    "msrp": {
+      "amount": 199.99,
+      "source": "https://babybrezza.com/products/formula-pro-mini",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://babybrezza.com/products/formula-pro-mini"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/baby-brezza-formula-pro-mini"
+      }
+    ]
+  },
+  {
+    "slug": "baby-brezza-bottle-washer-pro",
+    "name": "Baby Brezza Bottle Washer Pro",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "Washes, sterilizes and dries bottles",
+    "msrp": {
+      "amount": 299.99,
+      "source": "https://babybrezza.com/products/bottle-washer-pro",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://babybrezza.com/products/bottle-washer-pro"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/baby-brezza-bottle-washer-pro-sterilizer-and-dryer-white"
+      }
+    ]
+  },
+  {
+    "slug": "baby-brezza-sterilizer-dryer-advanced",
+    "name": "Baby Brezza Sterilizer Dryer Advanced",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "Steam sterilizer with HEPA dryer",
+    "msrp": {
+      "amount": 149.99,
+      "source": "https://babybrezza.com/products/sterilizer-and-dryer-advanced",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://babybrezza.com/products/sterilizer-and-dryer-advanced"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/baby-brezza-one-step-baby-bottle-sterilizer-and-dryer-advanced"
+      }
+    ]
+  },
+  {
+    "slug": "baby-brezza-superfast-sterilizer-dryer",
+    "name": "Baby Brezza Superfast Sterilizer Dryer",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "Faster-cycle sterilizer and dryer",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/baby-brezza-superfast-sterilizer-dryer"
+      }
+    ]
+  },
+  {
+    "slug": "baby-brezza-bottle-breastmilk-warmer",
+    "name": "Baby Brezza Bottle & Breastmilk Warmer",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "Warms bottles and breast milk evenly",
+    "msrp": {
+      "amount": 69.99,
+      "source": "https://babybrezza.com/products/bottle-breastmilk-warmer",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://babybrezza.com/products/bottle-breastmilk-warmer"
+      }
+    ]
+  },
+  {
+    "slug": "baby-brezza-food-maker-deluxe",
+    "name": "Baby Brezza One Step Food Maker Deluxe",
+    "brand": "Baby Brezza",
+    "category": "feeding",
+    "tagline": "Steams and blends baby food",
+    "msrp": {
+      "amount": 149.99,
+      "source": "https://babybrezza.com/products/one-step-baby-food-maker-deluxe",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://babybrezza.com/products/one-step-baby-food-maker-deluxe"
+      }
+    ]
+  },
+  {
+    "slug": "doona-latch-base",
+    "name": "Doona LATCH Base",
+    "brand": "Doona",
+    "category": "car-seats",
+    "tagline": "Extra base for Doona/Doona+ (US version of the \"Doona i\" base idea)",
+    "msrp": {
+      "amount": 170,
+      "source": "https://www.doona.com/en-us/car-seat-stroller/accessories/latch-base",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.doona.com/en-us/car-seat-stroller/accessories/latch-base"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/doona-infant-car-seat-base"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/doona-infant-car-seat-stroller-extra-base"
+      }
+    ],
+    "note": "Doona's \"i\" bases (i-Size/ISOFIX) are sold outside the US. In the US, the equivalent is this LATCH base."
+  },
+  {
+    "slug": "doona-x-latch-base",
+    "name": "Doona X LATCH Base",
+    "brand": "Doona",
+    "category": "car-seats",
+    "tagline": "Extra base for Doona X",
+    "msrp": {
+      "amount": 230,
+      "source": "https://www.doona.com/en-us/car-seat-stroller/accessories/doona-x-latch-base",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-10-16"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.doona.com/en-us/car-seat-stroller/accessories/doona-x-latch-base"
+      },
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/doona-x-infant-car-seat-latch-base"
+      }
+    ]
+  },
+  {
+    "slug": "doona-liki-trike-s5",
+    "name": "Doona Liki Trike S5",
+    "brand": "Doona",
+    "category": "strollers",
+    "tagline": "Folding trike, 10 months to 3 years",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/doona-liki-trike-s5-nitro-black"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/doona-liki-trike-s5-nitro-black"
+      }
+    ]
+  },
+  {
+    "slug": "doona-liki-trike-s3",
+    "name": "Doona Liki Trike S3",
+    "brand": "Doona",
+    "category": "strollers",
+    "tagline": "Simpler folding trike",
+    "msrp": null,
+    "retailers": [
+      {
+        "retailer": "albee",
+        "url": "https://www.albeebaby.com/products/doona-liki-trike-s3-desert-green"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/doona-liki-trike-s3-desert-green"
+      }
+    ]
+  }
+]

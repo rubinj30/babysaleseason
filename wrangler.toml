@@ -1,0 +1,14 @@
+# Cloudflare Pages (direct upload). The site is fully static (./dist); dist/_worker.js (built from
+# worker/index.ts) handles only /api/* (see dist/_routes.json). Everything else is served as static files.
+#
+# Deploy:   npm run deploy           (needs `wrangler login` or CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
+# Local:    npm run preview          (wrangler pages dev on http://127.0.0.1:8788)
+# Secret:   npx wrangler pages secret put MAILCHIMP_API_KEY --project-name babysaleseason
+# Variable: MAILCHIMP_LIST_ID (set in the dashboard or below under [vars])
+# SITE_URL is a BUILD-time variable (canonical URLs, sitemap, robots.txt): SITE_URL=https://... npm run build
+name = "babysaleseason"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-10-01"
+
+[vars]
+MAILCHIMP_LIST_ID = "1d93ecc0ac" # audience "Baby Sale Season" (not secret)

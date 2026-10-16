@@ -1,0 +1,90 @@
+{
+  "happiest-baby-snoo": [
+    {
+      "price": 1186.5,
+      "event": "Black Friday 2025 (30% off at Happiest Baby)",
+      "date": "2025-11-28",
+      "source": {
+        "title": "SheKnows: SNOO Black Friday 2025",
+        "url": "https://www.sheknows.com/parenting/articles/2895257/snoo-sale/"
+      }
+    }
+  ],
+  "doona-plus": [
+    {
+      "price": 550,
+      "event": "Black Friday 2025 at Albee Baby",
+      "date": "2025-11-29",
+      "source": {
+        "title": "Smarter Savings: Doona+ $550 (Nov 2025)",
+        "url": "https://smartersavings.net/2025/11/doona-infant-car-seat-stroller-for-only-550-shipped-was-650.html"
+      }
+    }
+  ],
+  "owlet-dream-duo-3": [
+    {
+      "price": 299.99,
+      "event": "Prime Big Deal Days 2026 on Amazon (was $379.99)",
+      "date": "2026-10-06",
+      "source": {
+        "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+        "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+      }
+    }
+  ],
+  "owlet-dream-sock": [
+    {
+      "price": 219.99,
+      "event": "Prime Big Deal Days 2026 on Amazon (was $299.99)",
+      "date": "2026-10-06",
+      "source": {
+        "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+        "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+      }
+    }
+  ],
+  "nanit-pro": [
+    {
+      "price": 217.49,
+      "event": "Prime Big Deal Days 2026 on Amazon, Nanit Smart Baby Video Monitor (was $289.99)",
+      "date": "2026-10-06",
+      "source": {
+        "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+        "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+      }
+    }
+  ],
+  "stokke-yoyo3": [
+    {
+      "price": 399.2,
+      "event": "Prime Big Deal Days 2026 on Amazon (was $499.99)",
+      "date": "2026-10-06",
+      "source": {
+        "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+        "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+      }
+    }
+  ],
+  "ergobaby-omni-classic": [
+    {
+      "price": 128.24,
+      "event": "Prime Big Deal Days 2026 on Amazon (was $179)",
+      "date": "2026-10-06",
+      "source": {
+        "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+        "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+      }
+    }
+  ],
+  "baby-brezza-bottle-washer-pro": [
+    {
+      "price": 239.99,
+      "event": "Prime Big Deal Days 2026 on Amazon (was $299.99)",
+      "date": "2026-10-06",
+      "source": {
+        "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+        "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+      }
+    }
+  ]
+}

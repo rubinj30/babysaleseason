@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { VERDICT_RULES } from '../lib/verdict';
+import { productViews, firstTrackedDate, fmtDate } from '../lib/data';
+const verified = productViews.filter((p) => p.best).length;
+---
+<Base title="About BabySaleSeason and how we track prices" description="Who makes BabySaleSeason, how we collect prices from public retailer pages, and the exact rule behind our Good price / Fair / Wait verdicts.">
+  <section class="mx-auto max-w-3xl px-5 pt-10 prose-lite">
+    <h1 class="font-display text-4xl">About BabySaleSeason</h1>
+    <p class="text-lg text-muted">Premium baby gear is expensive, and "sales" are often noise. We built one calm place to answer two questions: <em>when should I buy this?</em> and <em>is today's price actually good?</em></p>
+    <p>BabySaleSeason is made by a frontend engineer and parent of a young baby who got tired of refreshing five tabs to find out whether a stroller was really on sale.</p>
+
+    <h2 id="how-we-collect-prices" class="font-display text-2xl mt-10">How we collect prices</h2>
+    <ul class="list-disc pl-5 space-y-2">
+      <li>We read the price from each retailer's <strong>public product page</strong>, using the structured data (schema.org) that the page publishes for search engines. We don't log in, use private APIs or get around bot protection, and we respect each site's robots.txt.</li>
+      <li>Every price we collect is saved as a <strong>dated snapshot</strong>. History only grows. We never backfill, estimate or invent past prices.</li>
+      <li>If we can't verify a price, we say so rather than guess. Today {verified} of {productViews.length} products have a verified price. Tracking started {fmtDate(firstTrackedDate)}.</li>
+      <li>We don't collect Amazon or Target prices yet. Amazon prices require its Product Advertising API, which we'll use once our Associates account is approved. Until then we link to a search.</li>
+      <li>Prices are for the specific color or version we link. Others can differ.</li>
+    </ul>
+
+    <h2 id="verdicts" class="font-display text-2xl mt-10">How the verdict works</h2>
+    <ul class="list-disc pl-5 space-y-2">{VERDICT_RULES.map((r) => <li>{r}</li>)}</ul>
+    <p>"Verified past sale price" means a sale price from a past event that we can point to a source for, such as a brand's own promo terms or a dated deal write-up. Each one is linked on the product page.</p>
+
+    <h2 class="font-display text-2xl mt-10">How we make money</h2>
+    <p>Some retailer links are affiliate links, so we may earn a commission if you buy. We may also run clearly labeled sponsorships in the future. Neither ever changes a verdict; the rule above is the same for every product. See our <a href="/disclosure">affiliate disclosure</a>.</p>
+  </section>
+</Base>

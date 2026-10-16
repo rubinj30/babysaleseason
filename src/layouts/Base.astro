@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { SITE, CATEGORIES } from '../config/site';
+interface Props { title: string; description?: string; canonical?: string; jsonLd?: object | object[]; noindex?: boolean }
+const { title, description = SITE.description, jsonLd, noindex } = Astro.props;
+const cleanPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/$/, '') : '/';
+const canonical = Astro.props.canonical ?? new URL(cleanPath, Astro.site).toString();
+const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#fbf7f1" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-paper">Skip to content</a>
+    <header class="border-b border-line bg-cream/90 backdrop-blur sticky top-0 z-20">
+      <div class="mx-auto max-w-6xl px-5 py-3 flex items-center gap-6">
+        <a href="/" class="flex items-center gap-2 font-display text-xl font-semibold text-ink no-underline focus-ring rounded">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2754f"/><path d="M9 18c2 3 4.5 4.5 7 4.5S21 21 23 18" stroke="#fffdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="12.5" r="1.8" fill="#fffdf9"/><circle cx="20.5" cy="12.5" r="1.8" fill="#fffdf9"/></svg>
+          BabySaleSeason
+        </a>
+        <nav class="hidden md:flex items-center gap-5 text-sm text-muted" aria-label="Main">
+          <a href="/plan" class:list={['hover:text-ink', path.startsWith('/plan') && 'text-ink font-medium']}>Plan</a>
+          <a href="/sales-calendar" class:list={['hover:text-ink', path.startsWith('/sales-calendar') && 'text-ink font-medium']}>Sale calendar</a>
+          {CATEGORIES.map((c) => <a href={`/${c.slug}`} class:list={['hover:text-ink', path.startsWith(`/${c.slug}`) && 'text-ink font-medium']}>{c.name}</a>)}
+        </nav>
+        <a href="/newsletter" class="ml-auto text-sm rounded-full bg-ink text-cream px-4 py-1.5 hover:bg-clay-dark focus-ring">Weekly email</a>
+      </div>
+      <nav class="md:hidden flex gap-4 overflow-x-auto px-5 pb-2 text-sm text-muted" aria-label="Main mobile">
+        <a href="/plan" class="whitespace-nowrap">Plan</a>
+        <a href="/sales-calendar" class="whitespace-nowrap">Calendar</a>
+        {CATEGORIES.map((c) => <a href={`/${c.slug}`} class="whitespace-nowrap">{c.name}</a>)}
+      </nav>
+    </header>
+    <main id="main" class="flex-1"><slot /></main>
+    <footer class="border-t border-line mt-20 bg-paper">
+      <div class="mx-auto max-w-6xl px-5 py-10 grid gap-8 md:grid-cols-4 text-sm text-muted">
+        <div class="md:col-span-2">
+          <p class="font-display text-lg text-ink">BabySaleSeason</p>
+          <p class="mt-2 max-w-md">{SITE.tagline} Made by a parent, with every price we show read from a public retailer page and dated.</p>
+          <p class="mt-4 max-w-md text-xs leading-relaxed"><strong class="text-ink">Affiliate disclosure:</strong> Some links on this site are affiliate links. If you buy through them we may earn a commission, at no extra cost to you. It never changes our verdicts. <a class="underline" href="/disclosure">Read more</a>.</p>
+        </div>
+        <div>
+          <p class="text-ink font-medium mb-2">Browse</p>
+          <ul class="space-y-1">{CATEGORIES.map((c) => <li><a class="hover:text-ink" href={`/${c.slug}`}>{c.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="text-ink font-medium mb-2">About</p>
+          <ul class="space-y-1">
+            <li><a class="hover:text-ink" href="/plan">Plan my baby gear</a></li>
+            <li><a class="hover:text-ink" href="/sales-calendar">Sale calendar</a></li>
+            <li><a class="hover:text-ink" href="/about">About & how we track prices</a></li>
+            <li><a class="hover:text-ink" href="/disclosure">Affiliate disclosure</a></li>
+            <li><a class="hover:text-ink" href="/privacy">Privacy</a></li>
+            <li><a class="hover:text-ink" href="/newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-center text-xs text-muted pb-8">Prices change often. Always confirm on the retailer's site before you buy.</p>
+    </footer>
+  </body>
+</html>

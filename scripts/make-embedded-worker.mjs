@@ -1,0 +1,63 @@
+// FALLBACK deploy path, used for the first deploy through the Cloudflare API connector (which can't do
+// Pages' JWT asset upload). Bundles every file in ./dist INTO a single _worker.js that serves them
+// itself, plus /api/subscribe. Then wraps it in a JS payload for the connector's `execute` tool.
+// Normal path is still `npm run deploy` (wrangler pages deploy), which uploads assets the standard way.
+import fs from 'node:fs'; import path from 'node:path'; import { build } from 'esbuild';
+const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'application/javascript; charset=utf-8', svg:'image/svg+xml', xml:'application/xml; charset=utf-8', txt:'text/plain; charset=utf-8', json:'application/json' };
+const skip = new Set(['_worker.js','_routes.json','_headers','_redirects']);
+const walk = (d) => fs.readdirSync(d,{withFileTypes:true}).flatMap(e => e.isDirectory()? walk(path.join(d,e.name)) : [path.join(d,e.name)]);
+const files = {};
+for (const f of walk('dist')) {
+  const rel = path.relative('dist', f).split(path.sep).join('/'); if (skip.has(rel)) continue;
+  const ext = path.extname(f).slice(1); if (!mime[ext]) throw new Error('binary/unknown file type, use wrangler: ' + rel);
+  files['/' + rel] = [mime[ext], fs.readFileSync(f, 'utf8')];
+}
+fs.mkdirSync('.deploy', { recursive: true });
+fs.writeFileSync('.deploy/files.json', JSON.stringify(files));
+fs.writeFileSync('.deploy/entry.ts', `
+import { handleSubscribe, type Env } from '../worker/index';
+import FILES from './files.json';
+const F = FILES as unknown as Record<string, [string, string]>;
+const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'DENY' };
+function serve(key: string, status: number, head: boolean, noindex = false) {
+  const [ct, body] = F[key];
+  const cache = key.startsWith('/_astro/') ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate';
+  return new Response(head ? null : body, { status, headers: { 'content-type': ct, 'cache-control': cache, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) } });
+}
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/subscribe') return handleSubscribe(request, env);
+    if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+    const head = request.method === 'HEAD';
+    // Preview deployments (<hash>.babysaleseason.pages.dev, <branch>.babysaleseason.pages.dev) stay out of search engines
+    const ni = url.hostname !== 'babysaleseason.com' && url.hostname !== 'babysaleseason.pages.dev';
+    let p = decodeURIComponent(url.pathname);
+    const redirect = (to: string) => Response.redirect(url.origin + to + url.search, 308);
+    if (p.endsWith('/index.html')) return redirect(p.slice(0, -10) || '/');
+    if (p.endsWith('.html')) return redirect(p.slice(0, -5));
+    if (p.length > 1 && p.endsWith('/')) return redirect(p.replace(/\\/+$/, ''));
+    if (p === '/') return serve('/index.html', 200, head, ni);
+    if (F[p]) return serve(p, 200, head, ni);
+    if (F[p + '.html']) return serve(p + '.html', 200, head, ni);
+    if (F[p + '/index.html']) return serve(p + '/index.html', 200, head, ni);
+    return serve('/404.html', 404, head, ni);
+  },
+};
+`);
+await build({ entryPoints: ['.deploy/entry.ts'], bundle: true, format: 'esm', target: 'es2022', platform: 'neutral', outfile: '.deploy/_worker.js', legalComments: 'none' });
+const worker = fs.readFileSync('.deploy/_worker.js', 'utf8');
+const BRANCH_ = process.env.BRANCH || 'main';
+const code = `async () => {
+  const BRANCH = ${JSON.stringify(BRANCH_)};
+  const worker = ${JSON.stringify(worker)};
+  const b = 'BSS' + Date.now(); const parts = [];
+  const add = (name, val, ct, filename) => parts.push('--' + b, 'Content-Disposition: form-data; name="' + name + '"' + (filename ? '; filename="' + filename + '"' : ''), ...(ct ? ['Content-Type: ' + ct] : []), '', val);
+  add('manifest', '{}'); add('branch', BRANCH); add('commit_message', 'BabySaleSeason (embedded-assets worker via API), branch ' + BRANCH);
+  add('_worker.js', worker, 'application/javascript+module', '_worker.js');
+  parts.push('--' + b + '--', '');
+  const d = await cloudflare.request({ method: 'POST', path: '/accounts/' + accountId + '/pages/projects/babysaleseason/deployments', body: parts.join('\\r\\n'), contentType: 'multipart/form-data; boundary=' + b, rawBody: true });
+  return { success: d.success, errors: d.errors, id: d.result && d.result.id, url: d.result && d.result.url, aliases: d.result && d.result.aliases, stage: d.result && d.result.latest_stage };
+}`;
+fs.writeFileSync('.deploy/payload-embedded.js', code);
+console.log('files', Object.keys(files).length, 'worker bytes', worker.length, 'payload bytes', code.length);

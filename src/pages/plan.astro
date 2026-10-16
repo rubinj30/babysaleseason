@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import { planData } from '../lib/plan-data';
+import { fmtDate, TODAY } from '../lib/data';
+const data = planData();
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+---
+<Base title="Plan my baby gear: what to buy when, and which sales to wait for · BabySaleSeason" description="Enter your due date or your baby's birthday and get a calm, 6-step baby gear timeline with buy-by windows, the verified sales inside each window, and today's verdict on top picks.">
+  <section class="mx-auto max-w-3xl px-5 pt-10 md:pt-14">
+    <p class="text-sm text-clay-dark font-medium">Baby gear timeline</p>
+    <h1 class="font-display text-4xl md:text-5xl leading-tight mt-2">Plan your baby gear, calmly.</h1>
+    <p class="text-lg text-muted mt-3">Tell us your due date (or your baby's birthday). We'll lay out what to buy when, which real sales fall in each window, and whether today's price is a good one.</p>
+
+    <form id="plan-form" class="card p-5 md:p-6 mt-6" onsubmit="return false">
+      <fieldset class="flex flex-wrap gap-2" aria-label="Expecting or baby's here">
+        <label class="plan-pill"><input type="radio" name="stage" value="expecting" class="sr-only" checked /><span>Expecting</span></label>
+        <label class="plan-pill"><input type="radio" name="stage" value="born" class="sr-only" /><span>Baby's here</span></label>
+      </fieldset>
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-[1fr_1fr_1.3fr] gap-3 items-end">
+        <label class="block">
+          <span id="month-label" class="block text-xs text-muted mb-1">Due month</span>
+          <select name="month" class="w-full rounded-xl border border-line bg-white px-3 py-2.5 focus-ring">
+            <option value="">Month</option>
+            {MONTHS.map((m, i) => <option value={i + 1}>{m}</option>)}
+          </select>
+        </label>
+        <label class="block">
+          <span class="block text-xs text-muted mb-1">Year</span>
+          <select name="year" id="plan-year" class="w-full rounded-xl border border-line bg-white px-3 py-2.5 focus-ring"><option value="">Year</option></select>
+        </label>
+        <label class="block col-span-2 sm:col-span-1">
+          <span class="block text-xs text-muted mb-1">Exact date <span class="text-muted">(optional)</span></span>
+          <input type="date" name="date" class="w-full rounded-xl border border-line bg-white px-3 py-2 focus-ring" />
+        </label>
+      </div>
+      <p class="text-xs text-muted mt-3">Saved only in this browser so the plan is here next time. Nothing is sent to us. <button type="button" id="plan-clear" class="underline">Clear</button></p>
+    </form>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-5 pb-6">
+    <div id="plan-out" aria-live="polite"></div>
+    <noscript><p class="mt-6 text-muted">The timeline needs JavaScript. Meanwhile, the <a class="underline" href="/sales-calendar">sale calendar</a> shows every verified sale date.</p></noscript>
+    <p class="text-xs text-muted mt-8">General shopping guidance, not medical advice. Safety notes link to the American Academy of Pediatrics (AAP) and NHTSA; ask your pediatrician about your own baby. Prices and verdicts were checked {fmtDate(TODAY)}; sale dates come from our <a class="underline" href="/sales-calendar">sale calendar</a>, and "expected" dates are estimates from past years.</p>
+  </section>
+
+  <script type="application/json" id="plan-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import { buildPlan, fmtRange, fmtDay, fmtMonth, toISO, type PlanData, type PlanInput, type PlanStep } from '../lib/plan-core';
+  const data: PlanData = JSON.parse(document.getElementById('plan-data')!.textContent!);
+  const form = document.getElementById('plan-form') as HTMLFormElement;
+  const out = document.getElementById('plan-out')!;
+  const KEY = 'bss-plan';
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const today = toISO(Date.now() - new Date().getTimezoneOffset() * 60000);
+
+  // Year options from the visitor's clock
+  const yearSel = document.getElementById('plan-year') as HTMLSelectElement;
+  const y0 = new Date().getFullYear();
+  for (const y of [y0 - 2, y0 - 1, y0, y0 + 1]) yearSel.add(new Option(String(y), String(y)));
+
+  const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
+  const stage = () => (form.querySelector<HTMLInputElement>('input[name=stage]:checked')?.value === 'born' ? 'born' : 'expecting');
+
+  function read(): PlanInput { return { stage: stage(), month: Number(el('month').value) || undefined, year: Number(el('year').value) || undefined, date: el('date').value || undefined }; }
+  function write(p: { stage?: string; month?: string; year?: string; date?: string }) {
+    const r = form.querySelector<HTMLInputElement>(`input[name=stage][value=${p.stage === 'born' ? 'born' : 'expecting'}]`); if (r) r.checked = true;
+    el('month').value = p.month || ''; el('year').value = p.year || ''; el('date').value = p.date || '';
+  }
+
+  const TONE: Record<string, string> = { good: 'bg-sage-soft text-sage border-sage/30', fair: 'bg-honey-soft text-honey border-honey/30', wait: 'bg-rose-soft text-rose border-rose/30', neutral: 'bg-sky-soft text-muted border-line' };
+  const STATUS: Record<string, string> = { later: 'bg-sage-soft text-sage', now: 'bg-honey-soft text-honey', done: 'bg-sky-soft text-muted' };
+  const STATUS_LABEL: Record<string, string> = { later: "You've got time", now: 'Good time now', done: 'Usually done by now' };
+
+  function stepHtml(s: PlanStep, i: number) {
+    const sales = s.sales.length
+      ? `<ul class="mt-2 space-y-2">${s.sales.map((x) => `<li class="flex flex-wrap items-baseline gap-x-2 text-sm"><span class="font-medium">${esc(x.name)}</span><span class="text-muted">${fmtRange(x.start, x.end)}</span><span class="text-[11px] rounded-full px-2 py-0.5 ${x.expected ? 'bg-sky-soft text-muted' : 'bg-sage-soft text-sage'}">${x.expected ? 'Expected' : 'Confirmed'}</span>${x.source ? `<a class="text-xs underline text-muted" href="${esc(x.source.url)}" rel="noopener" target="_blank">source</a>` : ''}${x.expected ? `<span class="basis-full text-xs text-muted">${esc(x.label)}</span>` : ''}</li>`).join('')}</ul>`
+      : `<p class="mt-2 text-sm text-muted">No big sales on our calendar in this window, so buy when you see a fair price.</p>`;
+    const picks = s.picks.map((p) => `<a href="${p.path}" class="flex items-center justify-between gap-3 sm:flex-col sm:items-stretch rounded-xl border border-line bg-white px-3 py-2.5 sm:p-3 hover:border-clay/50 focus-ring"><span class="min-w-0 font-medium leading-snug">${esc(p.name)}</span><span class="shrink-0 flex items-center gap-2 sm:justify-between"><span class="font-semibold">${esc(p.priceText)}</span><span class="text-[11px] rounded-full border px-2 py-0.5 whitespace-nowrap ${TONE[p.tone] ?? TONE.neutral}">${esc(p.verdict)}</span></span></a>`).join('');
+    const safety = s.safety ? `<div class="mt-3 rounded-xl bg-cream border border-line p-3 text-sm"><span class="font-medium">Safety note:</span> ${esc(s.safety.text)} ${s.safety.sources.map((x) => `<a class="underline text-clay-dark" href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.title.split(':')[0])}</a>`).join(' · ')}</div>` : '';
+    return `<li class="card p-5 md:p-6 ${s.status === 'done' ? 'opacity-80' : ''}">
+      <div class="sm:flex items-start gap-3">
+        <span class="hidden sm:grid shrink-0 w-8 h-8 rounded-full bg-clay/10 text-clay-dark font-semibold place-items-center">${i + 1}</span>
+        <div class="min-w-0 flex-1">
+          <p class="sm:hidden text-xs font-medium text-clay-dark mb-0.5">Step ${i + 1}</p>
+          <div class="flex flex-wrap items-center gap-2"><h2 class="font-display text-xl leading-snug">${esc(s.title)}</h2><span class="text-xs rounded-full px-2.5 py-0.5 ${STATUS[s.status]}">${STATUS_LABEL[s.status]}</span></div>
+          <p class="text-sm mt-1"><span class="font-medium">Buy window:</span> ${fmtRange(s.start, s.end)} <span class="text-muted">· ${esc(s.windowLabel)}</span></p>
+          <p class="text-sm text-muted mt-1">${esc(s.statusText)}</p>
+          <p class="mt-3">${esc(s.why)}</p>
+          ${safety}
+          <h3 class="mt-4 text-xs uppercase tracking-wide text-muted">Sales in this window</h3>${sales}
+          <h3 class="mt-4 text-xs uppercase tracking-wide text-muted">Top picks today</h3>
+          <div class="mt-2 grid sm:grid-cols-3 gap-2">${picks}</div>
+          <a class="inline-block mt-3 text-sm underline text-clay-dark" href="/${s.category}">See all ${esc(s.categoryName.toLowerCase())} →</a>
+        </div>
+      </div>
+    </li>`;
+  }
+
+  function render() {
+    const input = read();
+    (document.getElementById('month-label')!).textContent = input.stage === 'born' ? 'Birth month' : 'Due month';
+    const plan = buildPlan(data, input, today);
+    if (!plan) { out.innerHTML = `<p class="mt-6 text-muted">Pick a month and year above to see your plan.</p>`; return; }
+    localStorage.setItem(KEY, JSON.stringify({ stage: input.stage, month: el('month').value, year: el('year').value, date: el('date').value }));
+    const exact = !!input.date;
+    const when = exact ? fmtDay(plan.anchor) : fmtMonth(plan.anchor);
+    const intro = input.stage === 'expecting'
+      ? `Due ${exact ? 'on' : 'in'} <strong>${when}</strong>. You've got this. Here's a relaxed order to do things in, with the sales worth waiting for.`
+      : `Baby arrived ${exact ? 'on' : 'in'} <strong>${when}</strong>. Congratulations! Here's what usually comes next, and when it tends to go on sale.`;
+    const registry = plan.registry.length ? `<div class="card p-5 mt-6"><h2 class="font-display text-lg">Registry completion discounts</h2><p class="text-sm text-muted mt-1">Often the best deal on brands that rarely go on sale. Based on your date, they open around:</p><ul class="mt-2 space-y-1.5 text-sm">${plan.registry.map((r) => `<li><span class="font-medium">${esc(r.who)}:</span> ${fmtDay(r.opens)}. <span class="text-muted">${esc(r.what.split('. ')[0])}.</span> <a class="underline text-xs text-muted" href="${esc(r.source.url)}" rel="noopener" target="_blank">source</a></li>`).join('')}</ul></div>` : '';
+    const q = new URLSearchParams({ due: plan.anchor.slice(0, 7), stage: input.stage, ...(exact ? { date: input.date! } : {}) });
+    out.innerHTML = `<p class="mt-8 text-lg">${intro}</p>${registry}<ol class="mt-6 space-y-4">${plan.steps.map(stepHtml).join('')}</ol>
+      <div class="card p-5 mt-6 flex flex-col sm:flex-row sm:items-center gap-3 justify-between"><div><p class="font-display text-lg">Want a nudge when each window opens?</p><p class="text-sm text-muted">Our weekly email can follow your timeline. Optional, and you can unsubscribe anytime.</p></div><a href="/newsletter?${q}" class="shrink-0 rounded-full bg-clay text-white px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring text-center">Get these reminders by email</a></div>`;
+  }
+
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'date' && t.value) { el('year').value = t.value.slice(0, 4); el('month').value = String(Number(t.value.slice(5, 7))); }
+    render();
+  });
+  document.getElementById('plan-clear')!.addEventListener('click', () => { localStorage.removeItem(KEY); write({}); render(); });
+
+  // Start from ?due=YYYY-MM (shareable), else the saved choice
+  const q = new URLSearchParams(location.search);
+  if (q.get('due')) { const [y, m] = q.get('due')!.split('-'); write({ stage: q.get('stage') || 'expecting', year: y, month: String(Number(m)), date: q.get('date') || '' }); }
+  else { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) write(s); } catch { /* ignore */ } }
+  render();
+</script>
+<style>
+  .plan-pill span { display: inline-block; border: 1px solid var(--color-line); border-radius: 9999px; padding: 0.45rem 1.1rem; background: white; cursor: pointer; font-weight: 500; }
+  .plan-pill input:checked + span { background: var(--color-ink); color: white; border-color: transparent; }
+  .plan-pill input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--color-clay) 50%, transparent); outline-offset: 2px; }
+</style>

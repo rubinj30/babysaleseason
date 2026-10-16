@@ -1,0 +1,133 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import productsJson from '../../data/products.json';
+import retailersJson from '../../data/retailers.json';
+import eventsJson from '../../data/sale-events.json';
+import brandsJson from '../../data/brands.json';
+import knownJson from '../../data/known-sale-prices.json';
+import { computeVerdict, type Verdict } from './verdict';
+
+export type Source = { title: string; url: string };
+export type Snapshot = {
+  date: string; ts: string; product: string; retailer: string; price: number; priceHigh: number | null;
+  listPrice: number | null; availability: string | null; method: string; url: string;
+};
+export type Product = {
+  slug: string; name: string; brand: string; category: string; tagline: string;
+  msrp: { amount: number; source: string; basis: string; verifiedOn: string } | null;
+  note?: string;
+  brandPriceRange?: { low: number; high: number; source: string; verifiedOn: string; note: string };
+  retailers: { retailer: string; url: string }[];
+};
+export type KnownSale = { price: number; event: string; date: string; source: Source };
+export type Occurrence = { start: string; end: string; label: string; announced?: boolean | string; note?: string; redeemUntil?: string; sources: Source[] };
+export type SaleEvent = {
+  id: string; name: string; retailer: string; kind: string; summary: string; occurrences: Occurrence[];
+  typicalMonth?: string; babyGear?: string[]; tips?: string; extraSources?: Source[];
+  details?: { who: string; what: string; source: Source }[];
+};
+
+export const TODAY = process.env.TODAY || new Date().toISOString().slice(0, 10);
+export const products = productsJson as Product[];
+export const retailers = retailersJson as Record<string, { name: string; note: string }>;
+export const events = eventsJson as SaleEvent[];
+export const brands = brandsJson as Record<string, { pattern: string; windows: { when: string; detail: string; source: Source }[] }>;
+const known = knownJson as Record<string, KnownSale[]>;
+
+function loadSnapshots(): Snapshot[] {
+  const f = path.resolve(process.cwd(), 'data/price-snapshots.jsonl');
+  if (!fs.existsSync(f)) return [];
+  return fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+}
+export const snapshots = loadSnapshots();
+
+export const firstTrackedDate = snapshots.reduce((m, s) => (s.date < m ? s.date : m), TODAY);
+
+export function fmtMoney(n: number | null | undefined, opts: { cents?: boolean } = {}) {
+  if (n == null) return '—';
+  const cents = opts.cents ?? !Number.isInteger(n);
+  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+}
+export function fmtDate(iso: string, opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' }) {
+  return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' });
+}
+export function daysBetween(a: string, b: string) {
+  return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+}
+
+export type RetailerRow = {
+  retailer: string; retailerName: string; url: string; latest: Snapshot | null; collectable: boolean;
+};
+
+export type ProductView = Product & {
+  path: string;
+  rows: RetailerRow[];
+  history: Snapshot[];
+  best: Snapshot | null; // lowest in-stock current price across retailers (latest snapshot per retailer)
+  lowestSeen: Snapshot | null;
+  trackingSince: string | null;
+  daysTracked: number;
+  knownSales: KnownSale[];
+  verdict: Verdict;
+  pctBelowMsrp: number | null;
+};
+
+const IN_STOCK = (s: Snapshot) => !s.availability || /InStock|LowStock|LimitedAvailability|PreOrder|BackOrder|OnlineOnly/i.test(s.availability);
+
+export function productView(p: Product): ProductView {
+  const history = snapshots.filter((s) => s.product === p.slug).sort((a, b) => a.ts.localeCompare(b.ts));
+  const rows: RetailerRow[] = p.retailers.map((r) => {
+    const latest = [...history].reverse().find((s) => s.retailer === r.retailer) ?? null;
+    return { retailer: r.retailer, retailerName: r.retailer === 'brand' ? `${p.brand} (brand site)` : retailers[r.retailer]?.name ?? r.retailer, url: r.url, latest, collectable: true };
+  });
+  // Latest snapshot day per retailer, only count prices from the most recent check of each retailer
+  const current = rows.map((r) => r.latest).filter((s): s is Snapshot => !!s && IN_STOCK(s));
+  const best = current.reduce<Snapshot | null>((m, s) => (!m || s.price < m.price ? s : m), null);
+  const lowestSeen = history.filter(IN_STOCK).reduce<Snapshot | null>((m, s) => (!m || s.price < m.price ? s : m), null); // in-stock prices only
+  const trackingSince = history[0]?.date ?? null;
+  const daysTracked = trackingSince ? daysBetween(trackingSince, TODAY) + 1 : 0;
+  const knownSales = known[p.slug] ?? [];
+  const pctBelowMsrp = best && p.msrp ? (p.msrp.amount - best.price) / p.msrp.amount : null;
+  const verdict = computeVerdict({ best: best?.price ?? null, lowestSeen: lowestSeen?.price ?? null, knownSale: knownSales.length ? Math.min(...knownSales.map((k) => k.price)) : null, msrp: p.msrp?.amount ?? null, daysTracked, nextBigSale: nextBigSaleDays(), brandRange: p.brandPriceRange ? [p.brandPriceRange.low, p.brandPriceRange.high] : null });
+  return { ...p, path: `/${p.category}/${p.slug}`, rows, history, best, lowestSeen, trackingSince, daysTracked, knownSales, verdict, pctBelowMsrp };
+}
+
+export const productViews = products.map(productView);
+export const byCategory = (cat: string) => productViews.filter((p) => p.category === cat);
+
+// ---------- Sale calendar ----------
+export type EventStatus = { state: 'live' | 'upcoming' | 'typical' | 'ended' | 'always'; occurrence: Occurrence | null; last: Occurrence | null; daysAway: number | null; label: string };
+
+export function eventStatus(e: SaleEvent): EventStatus {
+  if (e.kind === 'always-on') return { state: 'always', occurrence: null, last: null, daysAway: null, label: 'Always on' };
+  const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
+  const live = occ.find((o) => o.start <= TODAY && o.end >= TODAY);
+  if (live) return { state: 'live', occurrence: live, last: live, daysAway: 0, label: 'Happening now' };
+  const next = occ.find((o) => o.start > TODAY);
+  if (next) return { state: 'upcoming', occurrence: next, last: occ.filter((o) => o.end < TODAY).pop() ?? null, daysAway: daysBetween(TODAY, next.start), label: next.announced === 'calendar' ? 'Date fixed by calendar' : 'Announced' };
+  const last = occ.filter((o) => o.end < TODAY).pop() ?? null;
+  if (last && e.typicalMonth) return { state: 'typical', occurrence: null, last, daysAway: null, label: `Typically ${e.typicalMonth}` };
+  return { state: 'ended', occurrence: null, last, daysAway: null, label: last ? 'Ended' : 'Info' };
+}
+
+// Order for the calendar: live, upcoming (soonest first), then "typically" events by month-of-year of their last occurrence, rolling from today.
+export function calendarOrder() {
+  const md = (iso: string) => iso.slice(5);
+  const todayMd = md(TODAY);
+  const rank = (e: SaleEvent) => {
+    const s = eventStatus(e);
+    if (s.state === 'live') return '0';
+    if (s.state === 'upcoming') return '1' + String(s.daysAway).padStart(4, '0');
+    if (s.state === 'typical' && s.last) { const m = md(s.last.start); return '2' + (m >= todayMd ? '0' : '1') + m; }
+    return '9';
+  };
+  return events.filter((e) => e.occurrences.length).sort((a, b) => rank(a).localeCompare(rank(b)));
+}
+
+export function nextBigSaleDays(): number | null {
+  const bf = events.find((e) => e.id === 'black-friday-cyber-monday');
+  if (!bf) return null;
+  const s = eventStatus(bf);
+  return s.daysAway;
+}
+export function blackFriday() { const e = events.find((x) => x.id === 'black-friday-cyber-monday')!; return { event: e, status: eventStatus(e) }; }

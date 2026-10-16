@@ -1,0 +1,15 @@
+---
+import type { Verdict } from '../lib/verdict';
+interface Props { verdict: Verdict; size?: 'sm' | 'lg' }
+const { verdict, size = 'sm' } = Astro.props;
+const tone = {
+  good: 'bg-sage-soft text-sage border-sage/30',
+  fair: 'bg-honey-soft text-honey border-honey/30',
+  wait: 'bg-rose-soft text-rose border-rose/30',
+  neutral: 'bg-sky-soft text-muted border-line',
+}[verdict.tone];
+const dot = { good: 'bg-sage', fair: 'bg-honey', wait: 'bg-rose', neutral: 'bg-muted/50' }[verdict.tone];
+---
+<span class:list={['inline-flex items-center gap-1.5 rounded-full border font-medium', tone, size === 'lg' ? 'px-3.5 py-1.5 text-base' : 'px-2.5 py-0.5 text-xs']}>
+  <span class:list={['inline-block rounded-full', dot, size === 'lg' ? 'w-2.5 h-2.5' : 'w-1.5 h-1.5']}></span>{verdict.label}
+</span>

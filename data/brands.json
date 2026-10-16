@@ -1,0 +1,228 @@
+{
+  "UPPAbaby": {
+    "pattern": "Rarely discounted. Prices are usually the same everywhere. The real windows are Black Friday and the clearance of the outgoing model after a new version launches.",
+    "windows": [
+      {
+        "when": "Black Friday / Cyber Monday",
+        "detail": "In 2025: about 20% off Vista V3 and select Cruz V3 colors at retailers, called a \"rare\" sale.",
+        "source": {
+          "title": "Parents: UPPAbaby's rare Black Friday sale (2025)",
+          "url": "https://www.parents.com/uppababy-black-friday-cyber-monday-sale-2025-11845707"
+        }
+      },
+      {
+        "when": "New-model launches",
+        "detail": "Cruz V3 launched Aug 5, 2025. Vista V3 was shown in May 2024.",
+        "source": {
+          "title": "PR Newswire: Cruz V3 launch",
+          "url": "https://www.prnewswire.com/news-releases/uppababys-new-cruz-v3-just-dropped-and-its-kind-of-a-big-deal-302518794.html"
+        }
+      },
+      {
+        "when": "Registry completion discount",
+        "detail": "Usually the most dependable way to get money off UPPAbaby.",
+        "source": {
+          "title": "Amazon Help: completion discount",
+          "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GV4FFW94JAGFL4RH"
+        }
+      }
+    ]
+  },
+  "Nuna": {
+    "pattern": "Nuna doesn't sell direct in the US. Discounts come from retailers, mostly around Black Friday and Cyber Week.",
+    "windows": [
+      {
+        "when": "Cyber Week",
+        "detail": "In 2025: 30% off the PIPA urbn + MIXX next travel system at Nordstrom.",
+        "source": {
+          "title": "The Bump: Cyber Week baby deals 2025",
+          "url": "https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals"
+        }
+      },
+      {
+        "when": "New-model launches",
+        "detail": "RAVA next launched January 2026.",
+        "source": {
+          "title": "PR Newswire: RAVA next launch",
+          "url": "https://www.prnewswire.com/news-releases/nuna-expands-its-premium-car-seat-portfolio-with-the-launch-of-the-rava-next-convertible-car-seat-302655408.html"
+        }
+      }
+    ]
+  },
+  "Happiest Baby": {
+    "pattern": "SNOO rarely goes on sale. Black Friday has been the big one.",
+    "windows": [
+      {
+        "when": "Black Friday / Cyber Week",
+        "detail": "In 2025: 30% off at Happiest Baby, bringing it from about $1,695 to about $1,186. The same discount showed up on Amazon.",
+        "source": {
+          "title": "SheKnows: SNOO Black Friday 2025",
+          "url": "https://www.sheknows.com/parenting/articles/2895257/snoo-sale/"
+        }
+      }
+    ]
+  },
+  "Owlet": {
+    "pattern": "Brand-site promos around Black Friday, plus Prime events.",
+    "windows": [
+      {
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "detail": "Prime Big Deal Days 2026: Dream Sock $219.99 and Dream Duo 3 $299.99 on Amazon.",
+        "source": {
+          "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+          "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+        }
+      },
+      {
+        "when": "Black Friday 2025 (Nov 20 – Dec 2)",
+        "detail": "$100 off Dream Sock, $110 off Dream Duo 3, $30 off Dream Sight on owletcare.com.",
+        "source": {
+          "title": "Owlet: Black Friday 2025 promo terms",
+          "url": "https://owletcare.com/pages/black-friday-2025-promo-terms"
+        }
+      }
+    ]
+  },
+  "Nanit": {
+    "pattern": "Prime Day and Black Friday/Cyber Week.",
+    "windows": [
+      {
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "detail": "Prime Big Deal Days 2026: Nanit monitor $217.49 (was $289.99) on Amazon.",
+        "source": {
+          "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+          "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+        }
+      },
+      {
+        "when": "Prime Day",
+        "detail": "Nanit runs its own Prime Day sale page.",
+        "source": {
+          "title": "Nanit: Prime Day sale",
+          "url": "https://www.nanit.com/pages/prime-day-sale"
+        }
+      },
+      {
+        "when": "Cyber Week 2025",
+        "detail": "Up to 40% off Nanit monitors on Amazon.",
+        "source": {
+          "title": "The Bump: Cyber Week baby deals 2025",
+          "url": "https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals"
+        }
+      }
+    ]
+  },
+  "Stokke": {
+    "pattern": "Stokke runs sales on its own site fairly often (one is on right now), plus a sitewide Cyber Week sale.",
+    "windows": [
+      {
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "detail": "Prime Big Deal Days 2026: YOYO³ $399.20 (was $499.99) on Amazon.",
+        "source": {
+          "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+          "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+        }
+      },
+      {
+        "when": "Cyber Week 2025",
+        "detail": "Up to 30% off sitewide through Dec 8, 2025.",
+        "source": {
+          "title": "The Bump: Cyber Week baby deals 2025",
+          "url": "https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals"
+        }
+      },
+      {
+        "when": "Right now (Oct 2026)",
+        "detail": "Stokke's US sale page is live. We saw Tripp Trapp, Clikk, Nomi and Sleepi Mini marked down on Oct 16, 2026.",
+        "source": {
+          "title": "Stokke US: Sale",
+          "url": "https://www.stokke.com/USA/en-us/category/sale"
+        }
+      }
+    ]
+  },
+  "Ergobaby": {
+    "pattern": "Long holiday sale on its own site.",
+    "windows": [
+      {
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "detail": "Prime Big Deal Days 2026: Omni Classic $128.24 (was $179) on Amazon.",
+        "source": {
+          "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+          "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+        }
+      },
+      {
+        "when": "Holiday 2025",
+        "detail": "Up to 40% off select carriers, strollers and swaddles through Dec 31, 2025.",
+        "source": {
+          "title": "The Bump: Cyber Week baby deals 2025",
+          "url": "https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals"
+        }
+      }
+    ]
+  },
+  "Doona": {
+    "pattern": "Retailer discounts around Black Friday. Heads up: Doona+ is now $550 on doona.com, the same price it was on sale for at Black Friday 2025.",
+    "windows": [
+      {
+        "when": "Black Friday 2025",
+        "detail": "Doona+ for $550 (was $650) at Albee Baby, Nov 2025.",
+        "source": {
+          "title": "Smarter Savings: Doona+ $550 (Nov 2025)",
+          "url": "https://smartersavings.net/2025/11/doona-infant-car-seat-stroller-for-only-550-shipped-was-650.html"
+        }
+      },
+      {
+        "when": "Now",
+        "detail": "doona.com lists Doona+ at $550 and Doona X at $850 (checked Oct 16, 2026).",
+        "source": {
+          "title": "Doona US: Doona+ Nitro Black",
+          "url": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black"
+        }
+      }
+    ]
+  },
+  "Bugaboo": {
+    "pattern": "Bugaboo runs a Black Friday event and a permanent outlet on its own site.",
+    "windows": [
+      {
+        "when": "Black Friday",
+        "detail": "Bugaboo runs a Black Friday page on bugaboo.com. Off-season, it points to Bugaboo Outlet.",
+        "source": {
+          "title": "Bugaboo US: Black Friday",
+          "url": "https://www.bugaboo.com/us-en/black-friday/"
+        }
+      }
+    ]
+  },
+  "Baby Brezza": {
+    "pattern": "Baby Brezza runs a rotating weekly sale on its own site and joins Amazon's Prime events. Formula makers and the Bottle Washer Pro have been about 20–25% off in recent events.",
+    "windows": [
+      {
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "detail": "Bottle Washer Pro was $239.99 (was $299.99) on Amazon.",
+        "source": {
+          "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
+          "url": "https://www.thebump.com/a/amazon-prime-day-deals"
+        }
+      },
+      {
+        "when": "Prime Day (June 2026)",
+        "detail": "Bottle Washer Pro was 25% off ($75 off) on Amazon.",
+        "source": {
+          "title": "Forbes Vetted: Prime Day baby deals 2026",
+          "url": "https://www.forbes.com/sites/forbes-personal-shopper/2026/06/25/amazon-prime-day-baby-deals/"
+        }
+      },
+      {
+        "when": "Weekly brand-site sale",
+        "detail": "babybrezza.com has an always-on \"weekly sale\" collection. The products on it rotate.",
+        "source": {
+          "title": "Baby Brezza: Sale",
+          "url": "https://babybrezza.com/collections/sale-all-products"
+        }
+      }
+    ]
+  }
+}
