@@ -41,13 +41,15 @@ jobs:
         run: npm run check && npm test
 
       - name: Build
+        # Builds every page from /data, including /plan: its timeline JSON (steps, catalog picks with today's
+        # verdicts, and sales from data/sale-events.json) is generated at build time and embedded in the page.
         run: npm run build
 
       - name: Commit new snapshots
         run: |
           git config user.name "babysaleseason-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/price-snapshots.jsonl data/refresh-status.json data/products.json
+          git add data/
           git diff --cached --quiet || git commit -m "chore(data): daily price refresh $(date -u +%F)"
           git push
 
