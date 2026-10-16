@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { SITE, CATEGORIES } from '../config/site';
 interface Props { title: string; description?: string; canonical?: string; jsonLd?: object | object[]; noindex?: boolean }
 const { title, description = SITE.description, jsonLd, noindex } = Astro.props;
-const cleanPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/$/, '') : '/';
+const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/'; // build.format 'file' gives /about.html; the public URL is /about
 const canonical = Astro.props.canonical ?? new URL(cleanPath, Astro.site).toString();
 const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
 const path = Astro.url.pathname;
