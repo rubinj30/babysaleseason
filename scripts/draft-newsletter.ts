@@ -1,81 +1,206 @@
-// Drafts a newsletter issue (markdown) from the real data in /data.
-// Usage: npm run newsletter -- --issue=1   -> content/newsletter/issue-001.md
-// It's a DRAFT: read it, edit the voice, then paste it into your email tool.
+// Drafts a newsletter issue from the real data in /data.
+// Usage: npm run newsletter -- --issue=1
+//   -> content/newsletter/issue-001.md   (readable draft, edit the voice here)
+//   -> content/newsletter/issue-001.html (Mailchimp-ready "code your own" HTML, inline styles, merge tags)
+// It's a DRAFT. Nothing is sent. Every price/date comes from data/*.json(l) and carries its source.
+// Run `npm run refresh` first so prices are from today.
 import fs from 'node:fs';
-import { productViews, calendarOrder, eventStatus, fmtMoney, fmtDate, TODAY, blackFriday, events, brands } from '../src/lib/data';
+import { productViews, calendarOrder, eventStatus, fmtMoney, fmtDate, TODAY, blackFriday, events, brands, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
+import { amazonRegistry } from '../src/lib/links';
 
 const issue = Number((process.argv.find((a) => a.startsWith('--issue=')) || '--issue=1').split('=')[1]);
 const url = (path: string) => `${SITE.url}${path}`;
+const today = fmtDate(TODAY, { month: 'long', day: 'numeric', year: 'numeric' });
+
+// ---------- data ----------
+const priced = productViews.filter((p) => p.best);
+const lastCheck = priced.map((p) => p.best!.ts).sort().pop()!;
+const where = (p: ProductView) => p.rows.find((r) => r.latest === p.best)?.retailerName ?? '';
 const good = productViews.filter((p) => p.verdict.tone === 'good').sort((a, b) => (b.pctBelowMsrp ?? 0) - (a.pctBelowMsrp ?? 0));
-const wait = productViews.filter((p) => p.verdict.tone === 'wait').sort((a, b) => (b.best?.price ?? 0) - (a.best?.price ?? 0));
+const fair = productViews.filter((p) => p.verdict.tone === 'fair');
+const doona = productViews.filter((p) => p.brand === 'Doona');
+const brezza = productViews.filter((p) => p.brand === 'Baby Brezza' && p.best);
+const waitBig = productViews.filter((p) => p.verdict.tone === 'wait' && p.brand !== 'Doona' && p.brand !== 'Baby Brezza').sort((a, b) => (b.best?.price ?? 0) - (a.best?.price ?? 0)).slice(0, 8);
 const bf = blackFriday();
-const upcoming = calendarOrder().slice(0, 5);
+const bfOcc = bf.status.occurrence!;
+const bfLast = bf.event.occurrences.filter((o) => o.end < TODAY).pop();
+const weeksToBf = Math.round((bf.status.daysAway ?? 0) / 7);
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
 const tradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && o.redeemUntil >= TODAY && o.end < TODAY);
-const verified = productViews.filter((p) => p.best).length;
+// Sales that just ended (last 21 days) and the next "typical" one after Black Friday.
+const order = calendarOrder();
+const justEnded = order.map((e) => ({ e, s: eventStatus(e) })).filter(({ e }) => !(tradeIn && e.id === 'target-car-seat-trade-in')).filter(({ s }) => s.last && s.last.end < TODAY && daysBetween(s.last.end, TODAY) <= 21 && s.state !== 'upcoming');
+const nextTypical = order.map((e) => ({ e, s: eventStatus(e) })).find(({ s }) => s.state === 'typical');
+const bw = (brand: string, starts: string) => brands[brand]?.windows.find((w) => w.when.startsWith(starts));
+const src = (u: string, label = 'source') => `[${label}](${u})`;
 
-const line = (p: (typeof productViews)[number]) => {
-  const where = p.best ? p.rows.find((r) => r.latest === p.best)?.retailerName : '';
+// Black Friday distance is said once in the section header, so drop it from each line.
+const why = (p: ProductView) => p.verdict.reason.replace(/, and Black Friday is \d+ days away\./, '.').replace(/ Black Friday is \d+ days away\./, '');
+const line = (p: ProductView) => {
   const off = p.msrp && p.best && p.msrp.amount > p.best.price ? ` (MSRP ${fmtMoney(p.msrp.amount)})` : '';
-  return `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best!.price)} at ${where}${off}. ${p.verdict.reason}`;
+  return `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best!.price)} at ${where(p)}${off}. ${why(p)}`;
 };
+const shortLine = (p: ProductView) => p.best
+  ? `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best.price)} at ${where(p)}. *${p.verdict.label}.* ${why(p)}`
+  : `- **[${p.name}](${url(p.path)})**: no verified price today.`;
 
+const goodBrands = [...new Set(good.map((p) => p.brand))];
+const subject = `Black Friday is ${weeksToBf} weeks out: what to buy now, what to wait for`;
+const preview = `${goodBrands.join(' & ')} ${goodBrands.length === 1 ? 'is' : 'are'} genuinely on sale. Doona, UPPAbaby and Baby Brezza are full price. Here's the plan.`;
+
+// ---------- markdown ----------
 const md = `---
 title: "${SITE.newsletterName}: Issue #${issue}"
+subject: "${subject}"
+preview: "${preview}"
 date: ${TODAY}
+prices_checked: ${lastCheck}
 status: draft
 ---
 
 # ${SITE.newsletterName}
-*Issue #${issue} · ${fmtDate(TODAY, { month: 'long', day: 'numeric', year: 'numeric' })}*
+*Issue #${issue} · ${today}*
 
-Hi! This is the first issue of BabySaleSeason's weekly email. Every week, I check prices on ${productViews.length} premium baby products (strollers, car seats, bassinets, monitors, high chairs, carriers and feeding gear) and tell you plainly: **buy now, it's fine, or wait.**
+<!-- EDIT: intro in your own words -->
+Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on premium baby gear and tells you plainly whether to **buy now or wait**.
 
-Quick note on honesty: every price below was read from a public retailer page on ${fmtDate(TODAY)}, and we started tracking this week. So for now, our verdicts compare to MSRP and to past sale prices we can source. Real price history builds from here. (${verified} of ${productViews.length} products have a verified price today.)
+That's [BabySaleSeason](${url('/')}), and this is the first email. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."
 
-## ✅ Good prices right now
+One honest note up front: we started tracking prices this week, so today's calls compare against MSRP and past sale prices we could source. Every price below was read from a public retailer page on ${fmtDate(lastCheck.slice(0, 10))} (${priced.length} of ${productViews.length} products have a verified price today). Prices change, so check the link before you buy.
 
-${good.slice(0, 8).map(line).join('\n')}
+## 📅 Coming up in the next few weeks
+
+- **Black Friday & Cyber Monday: ${bfOcc.label}** (${bf.status.daysAway} days away). ${bfOcc.note ?? ''} Sources: ${bfOcc.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}${bfLast ? `; 2025 timing: ${bfLast.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}` : ''}.
+${tradeIn ? `- **Last call, Target car seat trade-in bonus:** if you traded in a car seat at Target this fall, your 20% Target Circle bonus works through **${fmtDate(tradeIn.redeemUntil!)}**${daysBetween(TODAY, tradeIn.redeemUntil!) <= 1 ? ' (that\'s tomorrow!)' : ''}, and you can use it twice. ${src(tradeIn.sources[tradeIn.sources.length - 1].url)}\n` : ''}${justEnded.length ? `- **Just ended:** ${justEnded.map(({ e, s }) => `${e.name.replace(/ \(.*\)$/, '')} (${fmtDate(s.last!.start, { month: 'short', day: 'numeric' })}–${fmtDate(s.last!.end, { month: 'short', day: 'numeric' })})`).join(', ')}. If you missed them, Black Friday is the next big one.\n` : ''}${nextTypical ? `- **After that:** ${nextTypical.e.name}, typically ${nextTypical.e.typicalMonth} (last one: ${fmtDate(nextTypical.s.last!.start)}–${fmtDate(nextTypical.s.last!.end)}). ${src(nextTypical.s.last!.sources[0].url)}\n` : ''}
+[Full sale calendar →](${url('/sales-calendar')})
+
+## ✅ Good prices right now (the real deals)
+
+${good.map(line).join('\n')}
+${fair.map(line).join('\n')}
 
 <!-- EDIT: personal take for this week -->
-**My take:** Stokke is running a sale on its own site right now (Tripp Trapp, Clikk, Nomi, Sleepi Mini). If a Tripp Trapp is on your list, this is a real discount, not a fake "sale." Note that the cheapest Tripp Trapp listing we found (Albee Baby) is one specific color.
+**My take:** Stokke is running a sale on its own site right now ${src(bw('Stokke', 'Right now')!.source.url, 'sale page')}. If a Tripp Trapp has been on your list, this is a real discount against Stokke's own list price, not a fake "sale." Prices can differ by color, so double-check the one you want before checking out.
+
+## 🚗 Doona check (the full lineup)
+
+${doona.map(shortLine).join('\n')}
+
+Heads up: Doona+ is ${fmtMoney(doona.find((p) => p.slug === 'doona-plus')!.best!.price)} today, which is the same price it hit at Black Friday 2025 (it was on sale for $550, down from $650, at Albee Baby ${src(bw('Doona', 'Black Friday 2025')!.source.url)}). So $550 is the everyday price now. If Black Friday brings it lower, I'll tell you.
 
 ## ⏳ Worth waiting for
 
-Black Friday is **${bf.status.daysAway} days away** (${bf.status.occurrence?.label}). These are at full price today with Black Friday close. Where we could source a past sale for the brand, it's on the product page:
+These are at or near full price today. With Black Friday ${weeksToBf} weeks away, I'd hold off:
 
-${wait.slice(0, 10).map(line).join('\n')}
+${waitBig.map(line).join('\n')}
 
-- **SNOO context:** Last Black Friday it was 30% off at Happiest Baby (about $1,186). ([source](${brands['Happiest Baby'].windows[0].source.url}))
-- **Owlet & Nanit:** Both were discounted during Prime Big Deal Days last week: Dream Sock $219.99, Dream Duo 3 $299.99, Nanit $217.49 on Amazon ([source](https://www.thebump.com/a/amazon-prime-day-deals)). If you missed it, Owlet's Black Friday 2025 promo was $100 off the Dream Sock ([source](${brands['Owlet'].windows.find((w) => w.when.startsWith('Black Friday'))!.source.url})).
+**What last Black Friday looked like** (so you know what "good" is):
 
-## 🍼 Feeding gear check (Baby Brezza & co.)
+- **SNOO:** 30% off at Happiest Baby, about $1,695 down to about $1,186. ${src(brands['Happiest Baby'].windows[0].source.url)}
+- **UPPAbaby:** ${bw('UPPAbaby', 'Black Friday')!.detail} ${src(bw('UPPAbaby', 'Black Friday')!.source.url)}
+- **Nuna:** ${bw('Nuna', 'Cyber Week')!.detail} ${src(bw('Nuna', 'Cyber Week')!.source.url)}
+- **Owlet:** ${bw('Owlet', 'Black Friday 2025')!.detail} ${src(bw('Owlet', 'Black Friday 2025')!.source.url)}
+- **Stokke:** ${bw('Stokke', 'Cyber Week 2025')!.detail} ${src(bw('Stokke', 'Cyber Week 2025')!.source.url)}
 
-${productViews.filter((p) => p.category === 'feeding' && p.best).map((p) => `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best!.price)}, *${p.verdict.label}*. ${p.verdict.reason}`).join('\n')}
+Past sales don't guarantee this year's, but they're the best guide we have.
 
-Baby Brezza discounts its own site weekly and joined Prime Big Deal Days (Bottle Washer Pro was $239.99 on Amazon Oct 6–7). ([source](https://www.thebump.com/a/amazon-prime-day-deals))
+## 🍼 Baby Brezza & feeding gear
 
-## 📅 Sales on the calendar
+${brezza.map(shortLine).join('\n')}
 
-${upcoming.map((e) => { const s = eventStatus(e); const when = s.occurrence ? s.occurrence.label : `Typically ${e.typicalMonth} (last: ${fmtDate(s.last!.start)}–${fmtDate(s.last!.end)})`; return `- **${e.name}**: ${when}. [Source](${(s.occurrence ?? s.last)!.sources[0].url})`; }).join('\n')}
-${tradeIn ? `\n**Ending soon:** If you traded in a car seat at Target this fall, your 20% Target Circle bonus works through **${fmtDate(tradeIn.redeemUntil!)}**. You can use it twice. ([source](${tradeIn.sources[tradeIn.sources.length - 1].url}))\n` : ''}
+Baby Brezza runs a rotating weekly sale on its own site ${src(bw('Baby Brezza', 'Weekly')!.source.url)}, and the Bottle Washer Pro was $239.99 on Amazon during Prime Big Deal Days (Oct 6–7) ${src(bw('Baby Brezza', 'Prime Big Deal Days')!.source.url)}.
+
+<!-- EDIT: from the note in data/products.json (baby-brezza-formula-pro-advanced); recheck before sending -->
+Small tip: earlier today babybrezza.com also showed the Formula Pro Advanced at $183.99 (20% off) in its website-exclusive colors. The $229.99 above is the standard white one.
+
+## 🗓️ Not sure what to buy when? Try the due-date planner
+
+Put in your due date (or your baby's birthday) at **[babysaleseason.com/plan](${url('/plan')})** and you'll get a simple 6-step timeline: what to buy in each window, which sales land inside it, and a few picks with today's verdict. No account needed. I built it for exactly the "we're due in March, do we buy the stroller on Black Friday?" question.
+
 ## 💡 The deal most people forget: registry completion discounts
 
 For brands that almost never discount (hi, UPPAbaby), a registry completion discount is often your best bet:
 
-${reg.details!.map((d) => `- **${d.who}:** ${d.what} ([source](${d.source.url}))`).join('\n')}
+${reg.details!.map((d) => `- **${d.who}:** ${d.what} ${src(d.source.url)}`).join('\n')}
 
-[See the full sale calendar →](${url('/sales-calendar')})
+Haven't started one yet? [Start an Amazon baby registry →](${amazonRegistry()})
 
 ---
 
-*Some links are affiliate links; we may earn a commission at no cost to you. It never changes a verdict. [How our verdicts work](${url('/about#verdicts')}).*
+That's it for issue #1. If this was useful, forward it to a friend who's expecting. Next issue, I'll have a week of real price history and (fingers crossed) the first Black Friday dates.
 
-<!-- TODO(owner): add unsubscribe link + physical mailing address (CAN-SPAM) via your email provider's template. -->
+Jonathan
+BabySaleSeason
+
+---
+
+*As an Amazon Associate I earn from qualifying purchases. Some links in this email (including the Amazon registry link) are affiliate links, so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](${url('/about#verdicts')}) · [Disclosure](${url('/disclosure')})*
+
+*You're getting this because you signed up at babysaleseason.com. [Unsubscribe](*|UNSUB|*) · [Update your preferences](*|UPDATE_PROFILE|*)*
+*|LIST:ADDRESSLINE|*
+`;
+
+// ---------- HTML (Mailchimp "code your own") ----------
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const C = { ink: '#1f2a37', muted: '#5b6675', accent: '#2f6f5e', bg: '#f6f3ee', card: '#ffffff', line: '#e6e0d6' };
+const A = `color:${C.accent};text-decoration:underline;`;
+function inline(s: string) {
+  // links first (so * inside merge tags is safe), then bold/italic
+  const links: string[] = [];
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, h) => { links.push(`<a href="${h}" style="${A}">${t}</a>`); return `\u0000${links.length - 1}\u0000`; });
+  s = esc(s);
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*|])\*([^*|][^*]*?)\*(?!\|)/g, '$1<em>$2</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => links[Number(i)].replace(/>([^<]*)</, (m, t) => '>' + inline(t) + '<'));
+}
+const body = md.replace(/^---[\s\S]*?---\n/, '').replace(/<!--[\s\S]*?-->\n?/g, '');
+const lines = body.split('\n');
+let html = ''; let list = false; let footer = false;
+const P = (extra = '') => `margin:0 0 14px;font-size:16px;line-height:1.55;color:${C.ink};${extra}`;
+for (const raw of lines) {
+  const l = raw.trimEnd();
+  if (!l.startsWith('- ') && list) { html += '</ul>\n'; list = false; }
+  if (!l) continue;
+  if (l === '---') { html += `<hr style="border:0;border-top:1px solid ${C.line};margin:24px 0;">\n`; footer = /That's it/.test(html.split('<hr').pop() ?? '') || footer; continue; }
+  if (l.startsWith('# ')) html += `<h1 style="margin:0 0 4px;font-size:26px;line-height:1.25;color:${C.ink};font-family:Georgia,serif;">${inline(l.slice(2))}</h1>\n`;
+  else if (l.startsWith('## ')) html += `<h2 style="margin:28px 0 12px;font-size:20px;line-height:1.3;color:${C.ink};font-family:Georgia,serif;">${inline(l.slice(3))}</h2>\n`;
+  else if (l.startsWith('- ')) { if (!list) { html += `<ul style="margin:0 0 16px;padding-left:20px;">\n`; list = true; } html += `<li style="margin:0 0 10px;font-size:15px;line-height:1.5;color:${C.ink};">${inline(l.slice(2))}</li>\n`; }
+  else if (l.startsWith('*') && l.endsWith('*') && !l.startsWith('**') && !l.startsWith('*|')) html += `<p style="${P(`font-size:${footer ? 12 : 14}px;color:${C.muted};`)}">${inline(l.slice(1, -1))}</p>\n`;
+  else if (l.startsWith('*|')) html += `<p style="${P(`font-size:12px;color:${C.muted};`)}">${l === '*|LIST:ADDRESSLINE|*' ? '*|HTML:LIST_ADDRESS_HTML|*' : esc(l)}</p>\n`;
+  else html += `<p style="${P()}">${inline(l)}</p>\n`;
+}
+if (list) html += '</ul>\n';
+
+const doc = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>*|MC:SUBJECT|*</title>
+<!-- BabySaleSeason issue #${issue} · generated ${TODAY} from data (prices checked ${lastCheck}) · DRAFT, nothing sent.
+     Mailchimp: Campaign > Design > "Code your own" > paste. Subject: ${subject}
+     Preview text: ${preview} -->
+</head>
+<body style="margin:0;padding:0;background:${C.bg};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preview)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.bg};">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
+<tr><td style="padding:0 8px 14px;font-family:Helvetica,Arial,sans-serif;font-size:14px;color:${C.accent};font-weight:bold;letter-spacing:.3px;"><a href="${url('/')}" style="color:${C.accent};text-decoration:none;">BabySaleSeason</a></td>
+<td align="right" style="padding:0 8px 14px;font-family:Helvetica,Arial,sans-serif;font-size:12px;"><a href="*|ARCHIVE|*" style="color:${C.muted};">View in browser</a></td></tr>
+<tr><td colspan="2" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;padding:28px 28px 20px;font-family:Helvetica,Arial,sans-serif;">
+${html}</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
 `;
 
 fs.mkdirSync('content/newsletter', { recursive: true });
-const out = `content/newsletter/issue-${String(issue).padStart(3, '0')}.md`;
-fs.writeFileSync(out, md);
-console.log('wrote', out);
+const base = `content/newsletter/issue-${String(issue).padStart(3, '0')}`;
+fs.writeFileSync(base + '.md', md);
+fs.writeFileSync(base + '.html', doc);
+console.log('wrote', base + '.md', base + '.html');
+console.log('subject:', subject);
+console.log('preview:', preview);
