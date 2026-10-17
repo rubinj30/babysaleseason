@@ -10,7 +10,9 @@ status: draft
 # Real baby-gear deals this week (and what to wait for)
 *Issue #1 · October 17, 2026*
 
-Hi, I'm Jonathan, a dad of two (our youngest arrived in July). I built [BabySaleSeason](https://babysaleseason.com/) to answer one question about premium baby gear: buy now, or wait for a sale? Here's this week's answer.
+Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on premium baby gear and tells you plainly whether to **buy now or wait**.
+
+That's [BabySaleSeason](https://babysaleseason.com/), and this is the first email. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."
 
 ## 🔥 Best deals this week
 

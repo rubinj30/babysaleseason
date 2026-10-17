@@ -91,7 +91,15 @@ type Block =
   | { t: 'h2'; text: string } | { t: 'p'; text: string; small?: boolean } | { t: 'ul'; items: string[] }
   | { t: 'deals'; items: ProductView[] } | { t: 'button'; text: string; href: string } | { t: 'hr' } | { t: 'raw'; md: string; html: string };
 const B: Block[] = [];
-B.push({ t: 'p', text: `Hi, I'm Jonathan, a dad of two (our youngest arrived in July). I built [BabySaleSeason](${url('/')}) to answer one question about premium baby gear: buy now, or wait for a sale? Here's this week's answer.` });
+// Intro: the longer personal intro for the first two issues, then the short 2-sentence version.
+if (issue <= 2) {
+  B.push({ t: 'p', text: `Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on premium baby gear and tells you plainly whether to **buy now or wait**.` });
+  B.push({ t: 'p', text: issue === 1
+    ? `That's [BabySaleSeason](${url('/')}), and this is the first email. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."`
+    : `That's [BabySaleSeason](${url('/')}), and this is the second email. Thanks for sticking around! Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."` });
+} else {
+  B.push({ t: 'p', text: `Hi, I'm Jonathan, a dad of two (our youngest arrived in July). I built [BabySaleSeason](${url('/')}) to answer one question about premium baby gear: buy now, or wait for a sale? Here's this week's answer.` });
+}
 
 B.push({ t: 'h2', text: '🔥 Best deals this week' });
 if (topDeals.length) B.push({ t: 'deals', items: topDeals });
