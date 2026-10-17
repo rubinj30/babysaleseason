@@ -35,9 +35,8 @@ const bfOcc = bf.status.occurrence!;
 const bfLast = bf.event.occurrences.filter((o) => o.end < TODAY).pop();
 const weeksToBf = Math.round((bf.status.daysAway ?? 0) / 7);
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
-// Sales that just ended (last 21 days) and the next "typical" one after Black Friday.
+// Calendar section lists only live/upcoming sales and the next expected one. Never past or ended sales.
 const order = calendarOrder();
-const justEnded = order.map((e) => ({ e, s: eventStatus(e) })).filter(({ e }) => e.id !== 'target-car-seat-trade-in').filter(({ s }) => s.last && s.last.end < TODAY && daysBetween(s.last.end, TODAY) <= 21 && s.state !== 'upcoming');
 const nextTypical = order.map((e) => ({ e, s: eventStatus(e) })).find(({ s }) => s.state === 'typical');
 const bw = (brand: string, starts: string) => brands[brand]?.windows.find((w) => w.when.startsWith(starts));
 const src = (u: string, label = 'source') => `[${label}](${u})`;
@@ -78,7 +77,7 @@ One honest note up front: we started tracking prices this week, so today's calls
 ## 📅 Coming up in the next few weeks
 
 - **Black Friday & Cyber Monday: ${bfOcc.label}** (${bf.status.daysAway} days away). ${bfOcc.note ?? ''} Sources: ${bfOcc.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}${bfLast ? `; 2025 timing: ${bfLast.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}` : ''}.
-${justEnded.length ? `- **Just ended:** ${justEnded.map(({ e, s }) => `${e.name.replace(/ \(.*\)$/, '')} (${fmtDate(s.last!.start, { month: 'short', day: 'numeric' })}–${fmtDate(s.last!.end, { month: 'short', day: 'numeric' })})`).join(', ')}. If you missed them, Black Friday is the next big one.\n` : ''}${nextTypical ? `- **After that:** ${nextTypical.e.name}, typically ${nextTypical.e.typicalMonth} (last one: ${fmtDate(nextTypical.s.last!.start)}–${fmtDate(nextTypical.s.last!.end)}). ${src(nextTypical.s.last!.sources[0].url)}\n` : ''}
+${nextTypical ? `- **After that:** ${nextTypical.e.name}, expected ${nextTypical.e.typicalMonth} (dates not announced yet). ${src(nextTypical.s.last!.sources[0].url)}\n` : ''}
 [Full sale calendar →](${url('/sales-calendar')})
 
 ## ✅ Good prices right now (the real deals)

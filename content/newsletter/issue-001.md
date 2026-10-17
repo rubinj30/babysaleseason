@@ -19,8 +19,7 @@ One honest note up front: we started tracking prices this week, so today's calls
 ## 📅 Coming up in the next few weeks
 
 - **Black Friday & Cyber Monday: Black Friday Nov 27, 2026 · Cyber Monday Nov 30, 2026** (41 days away). The dates are fixed by the calendar (the day after Thanksgiving, Nov 26). Retailer start dates for 2026 haven't been announced yet. In 2025, brand sales started around Nov 20 and many ran into December. Sources: [Yahoo Shopping](https://shopping.yahoo.com/deals/articles/target-black-friday-predictions-2026-203424957.html); 2025 timing: [The Bump](https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals), [Owlet](https://owletcare.com/pages/black-friday-2025-promo-terms).
-- **Just ended:** Walmart Deals (Oct 5–Oct 11), Amazon Prime Big Deal Days (Oct 6–Oct 7), Target Circle Deal Days (Oct 6–Oct 7). If you missed them, Black Friday is the next big one.
-- **After that:** Amazon Big Spring Sale, typically late March (last one: Mar 25, 2026–Mar 31, 2026). [source](https://www.aboutamazon.com/news/retail/amazon-big-spring-sale-faq)
+- **After that:** Amazon Big Spring Sale, expected late March (dates not announced yet). [source](https://www.aboutamazon.com/news/retail/amazon-big-spring-sale-faq)
 
 [Full sale calendar →](https://babysaleseason.com/sales-calendar)
 
