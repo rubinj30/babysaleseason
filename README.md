@@ -69,4 +69,4 @@ SITE_URL=https://babysaleseason.com npm run deploy
 - `scripts/make-embedded-worker.mjs` (set `BRANCH=<name>` for a preview) is a fallback used for the first deploy through the Cloudflare API (it packs all pages into the Worker). Prefer `npm run deploy`. Its uploaded assets replace the embedded ones.
 
 ## TODO (owner)
-Affiliate tags, contact email (`src/config/site.ts`), legal review of Privacy/Disclosure, Mailchimp audience settings (see below), custom domain, analytics (none installed).
+Affiliate tags (Amazon done; Target and others pending), legal review of Privacy/Disclosure, Mailchimp audience settings (see below), custom domain, analytics (none installed).

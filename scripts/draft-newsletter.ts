@@ -2,6 +2,7 @@
 // Usage: npm run newsletter -- --issue=1
 //   -> content/newsletter/issue-001.md   (readable draft, edit the voice here)
 //   -> content/newsletter/issue-001.html (Mailchimp-ready "code your own" HTML, inline styles, merge tags)
+//      Subject + preview text are printed below and stored in the .md front matter (set them in the campaign).
 // It's a DRAFT. Nothing is sent. Every price/date comes from data/*.json(l) and carries its source.
 // Run `npm run refresh` first so prices are from today.
 import fs from 'node:fs';
@@ -16,21 +17,27 @@ const today = fmtDate(TODAY, { month: 'long', day: 'numeric', year: 'numeric' })
 // ---------- data ----------
 const priced = productViews.filter((p) => p.best);
 const lastCheck = priced.map((p) => p.best!.ts).sort().pop()!;
+const firstBestDate = priced.map((p) => p.best!.date).sort()[0];
 const where = (p: ProductView) => p.rows.find((r) => r.latest === p.best)?.retailerName ?? '';
 const good = productViews.filter((p) => p.verdict.tone === 'good').sort((a, b) => (b.pctBelowMsrp ?? 0) - (a.pctBelowMsrp ?? 0));
 const fair = productViews.filter((p) => p.verdict.tone === 'fair');
 const doona = productViews.filter((p) => p.brand === 'Doona');
 const brezza = productViews.filter((p) => p.brand === 'Baby Brezza' && p.best);
-const waitBig = productViews.filter((p) => p.verdict.tone === 'wait' && p.brand !== 'Doona' && p.brand !== 'Baby Brezza').sort((a, b) => (b.best?.price ?? 0) - (a.best?.price ?? 0)).slice(0, 8);
+const waitBig = productViews.filter((p) => p.verdict.tone === 'wait' && p.brand !== 'Doona' && p.brand !== 'Baby Brezza' && p.slug !== 'happiest-baby-snoo').sort((a, b) => (b.best?.price ?? 0) - (a.best?.price ?? 0)).slice(0, 8);
+const snoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;
+// Verified qualifiers (Oct 17, 2026) for deals that need context to be honest.
+const QUALIFY: Record<string, string> = {
+  'stokke-nomi': 'Only in select colors: it\'s a Stokke outlet promo ("50% off select colors, limited quantities, final sale"). Other colors are $429.',
+  'stokke-tripp-trapp': 'This is the US version with the Baby Set and harness included.',
+};
 const bf = blackFriday();
 const bfOcc = bf.status.occurrence!;
 const bfLast = bf.event.occurrences.filter((o) => o.end < TODAY).pop();
 const weeksToBf = Math.round((bf.status.daysAway ?? 0) / 7);
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
-const tradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && o.redeemUntil >= TODAY && o.end < TODAY);
 // Sales that just ended (last 21 days) and the next "typical" one after Black Friday.
 const order = calendarOrder();
-const justEnded = order.map((e) => ({ e, s: eventStatus(e) })).filter(({ e }) => !(tradeIn && e.id === 'target-car-seat-trade-in')).filter(({ s }) => s.last && s.last.end < TODAY && daysBetween(s.last.end, TODAY) <= 21 && s.state !== 'upcoming');
+const justEnded = order.map((e) => ({ e, s: eventStatus(e) })).filter(({ e }) => e.id !== 'target-car-seat-trade-in').filter(({ s }) => s.last && s.last.end < TODAY && daysBetween(s.last.end, TODAY) <= 21 && s.state !== 'upcoming');
 const nextTypical = order.map((e) => ({ e, s: eventStatus(e) })).find(({ s }) => s.state === 'typical');
 const bw = (brand: string, starts: string) => brands[brand]?.windows.find((w) => w.when.startsWith(starts));
 const src = (u: string, label = 'source') => `[${label}](${u})`;
@@ -39,7 +46,7 @@ const src = (u: string, label = 'source') => `[${label}](${u})`;
 const why = (p: ProductView) => p.verdict.reason.replace(/, and Black Friday is \d+ days away\./, '.').replace(/ Black Friday is \d+ days away\./, '');
 const line = (p: ProductView) => {
   const off = p.msrp && p.best && p.msrp.amount > p.best.price ? ` (MSRP ${fmtMoney(p.msrp.amount)})` : '';
-  return `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best!.price)} at ${where(p)}${off}. ${why(p)}`;
+  return `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best!.price)} at ${where(p)}${off}. ${p.slug === 'stokke-nomi' ? '50% below list price, but read the fine print.' : why(p)}${QUALIFY[p.slug] ? ' ' + QUALIFY[p.slug] : ''}`;
 };
 const shortLine = (p: ProductView) => p.best
   ? `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best.price)} at ${where(p)}. *${p.verdict.label}.* ${why(p)}`
@@ -62,17 +69,16 @@ status: draft
 # ${SITE.newsletterName}
 *Issue #${issue} · ${today}*
 
-<!-- EDIT: intro in your own words -->
 Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on premium baby gear and tells you plainly whether to **buy now or wait**.
 
 That's [BabySaleSeason](${url('/')}), and this is the first email. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."
 
-One honest note up front: we started tracking prices this week, so today's calls compare against MSRP and past sale prices we could source. Every price below was read from a public retailer page on ${fmtDate(lastCheck.slice(0, 10))} (${priced.length} of ${productViews.length} products have a verified price today). Prices change, so check the link before you buy.
+One honest note up front: we started tracking prices this week, so today's calls compare against MSRP and past sale prices we could source. Every price below was read from a public retailer page on ${firstBestDate === lastCheck.slice(0, 10) ? fmtDate(firstBestDate) : `${fmtDate(firstBestDate, { month: 'short', day: 'numeric' })}–${fmtDate(lastCheck.slice(0, 10))}`} (${priced.length} of ${productViews.length} products have a verified price today). Prices change, so check the link before you buy.
 
 ## 📅 Coming up in the next few weeks
 
 - **Black Friday & Cyber Monday: ${bfOcc.label}** (${bf.status.daysAway} days away). ${bfOcc.note ?? ''} Sources: ${bfOcc.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}${bfLast ? `; 2025 timing: ${bfLast.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}` : ''}.
-${tradeIn ? `- **Last call, Target car seat trade-in bonus:** if you traded in a car seat at Target this fall, your 20% Target Circle bonus works through **${fmtDate(tradeIn.redeemUntil!)}**${daysBetween(TODAY, tradeIn.redeemUntil!) <= 1 ? ' (that\'s tomorrow!)' : ''}, and you can use it twice. ${src(tradeIn.sources[tradeIn.sources.length - 1].url)}\n` : ''}${justEnded.length ? `- **Just ended:** ${justEnded.map(({ e, s }) => `${e.name.replace(/ \(.*\)$/, '')} (${fmtDate(s.last!.start, { month: 'short', day: 'numeric' })}–${fmtDate(s.last!.end, { month: 'short', day: 'numeric' })})`).join(', ')}. If you missed them, Black Friday is the next big one.\n` : ''}${nextTypical ? `- **After that:** ${nextTypical.e.name}, typically ${nextTypical.e.typicalMonth} (last one: ${fmtDate(nextTypical.s.last!.start)}–${fmtDate(nextTypical.s.last!.end)}). ${src(nextTypical.s.last!.sources[0].url)}\n` : ''}
+${justEnded.length ? `- **Just ended:** ${justEnded.map(({ e, s }) => `${e.name.replace(/ \(.*\)$/, '')} (${fmtDate(s.last!.start, { month: 'short', day: 'numeric' })}–${fmtDate(s.last!.end, { month: 'short', day: 'numeric' })})`).join(', ')}. If you missed them, Black Friday is the next big one.\n` : ''}${nextTypical ? `- **After that:** ${nextTypical.e.name}, typically ${nextTypical.e.typicalMonth} (last one: ${fmtDate(nextTypical.s.last!.start)}–${fmtDate(nextTypical.s.last!.end)}). ${src(nextTypical.s.last!.sources[0].url)}\n` : ''}
 [Full sale calendar →](${url('/sales-calendar')})
 
 ## ✅ Good prices right now (the real deals)
@@ -80,8 +86,7 @@ ${tradeIn ? `- **Last call, Target car seat trade-in bonus:** if you traded in a
 ${good.map(line).join('\n')}
 ${fair.map(line).join('\n')}
 
-<!-- EDIT: personal take for this week -->
-**My take:** Stokke is running a sale on its own site right now ${src(bw('Stokke', 'Right now')!.source.url, 'sale page')}. If a Tripp Trapp has been on your list, this is a real discount against Stokke's own list price, not a fake "sale." Prices can differ by color, so double-check the one you want before checking out.
+**My take:** Stokke's own site is running "up to 20% off" right now, and the banner says it ends **Oct 23** ${src(bw('Stokke', 'Right now')!.source.url, 'sale page')}. If a Tripp Trapp has been on your list, $295.90 for the US version (which comes with the Baby Set and harness) is a real discount off Stokke's $349 list price, not a fake "sale." The Nomi deal is the outlet kind: half off, but only in select colors and final sale, so be sure about it before you buy.
 
 ## 🚗 Doona check (the full lineup)
 
@@ -97,7 +102,7 @@ ${waitBig.map(line).join('\n')}
 
 **What last Black Friday looked like** (so you know what "good" is):
 
-- **SNOO:** 30% off at Happiest Baby, about $1,695 down to about $1,186. ${src(brands['Happiest Baby'].windows[0].source.url)}
+- **SNOO:** 30% off at Happiest Baby, from just under $1,700 down to $1,186 ${src(brands['Happiest Baby'].windows[0].source.url)}. Since then the regular price has gone up: Happiest Baby lists it at ${fmtMoney(snoo.rows.find((r) => r.retailer === 'brand')!.latest!.price)} today with no sale ${src(snoo.rows.find((r) => r.retailer === 'brand')!.url, 'Happiest Baby')}. (You may see $1,695 at Albee Baby or MacroBaby, but both show it as sold out.) If the same 30% comes back, that would be about ${fmtMoney(Math.round(snoo.rows.find((r) => r.retailer === 'brand')!.latest!.price * 0.7))}; no promise it will.
 - **UPPAbaby:** ${bw('UPPAbaby', 'Black Friday')!.detail} ${src(bw('UPPAbaby', 'Black Friday')!.source.url)}
 - **Nuna:** ${bw('Nuna', 'Cyber Week')!.detail} ${src(bw('Nuna', 'Cyber Week')!.source.url)}
 - **Owlet:** ${bw('Owlet', 'Black Friday 2025')!.detail} ${src(bw('Owlet', 'Black Friday 2025')!.source.url)}
@@ -110,9 +115,6 @@ Past sales don't guarantee this year's, but they're the best guide we have.
 ${brezza.map(shortLine).join('\n')}
 
 Baby Brezza runs a rotating weekly sale on its own site ${src(bw('Baby Brezza', 'Weekly')!.source.url)}, and the Bottle Washer Pro was $239.99 on Amazon during Prime Big Deal Days (Oct 6–7) ${src(bw('Baby Brezza', 'Prime Big Deal Days')!.source.url)}.
-
-<!-- EDIT: from the note in data/products.json (baby-brezza-formula-pro-advanced); recheck before sending -->
-Small tip: earlier today babybrezza.com also showed the Formula Pro Advanced at $183.99 (20% off) in its website-exclusive colors. The $229.99 above is the standard white one.
 
 ## 🗓️ Not sure what to buy when? Try the due-date planner
 
@@ -129,6 +131,8 @@ Haven't started one yet? [Start an Amazon baby registry →](${amazonRegistry()}
 ---
 
 That's it for issue #1. If this was useful, forward it to a friend who's expecting. Next issue, I'll have a week of real price history and (fingers crossed) the first Black Friday dates.
+
+Got a question about a specific stroller, car seat or bottle gadget? Just hit reply. It comes straight to me, and I read every one.
 
 Jonathan
 BabySaleSeason
@@ -177,9 +181,6 @@ const doc = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>*|MC:SUBJECT|*</title>
-<!-- BabySaleSeason issue #${issue} · generated ${TODAY} from data (prices checked ${lastCheck}) · DRAFT, nothing sent.
-     Mailchimp: Campaign > Design > "Code your own" > paste. Subject: ${subject}
-     Preview text: ${preview} -->
 </head>
 <body style="margin:0;padding:0;background:${C.bg};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preview)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>

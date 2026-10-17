@@ -5,7 +5,7 @@ export const SITE = {
     'BabySaleSeason tracks prices on premium strollers, car seats, bassinets, monitors, high chairs and carriers, and tells you when they actually go on sale.',
   // TODO(owner): final domain. Also set SITE_URL env var at build time.
   url: 'https://babysaleseason.com',
-  contactEmail: 'hello@babysaleseason.com', // TODO(owner): real inbox once domain + email provider exist
+  contactEmail: 'hello@babysaleseason.com', // Working inbox: Cloudflare Email Routing forwards to the owner's Gmail (confirmed Oct 17, 2026)
   newsletterName: 'Real baby-gear deals this week (and what to wait for)',
 };
 

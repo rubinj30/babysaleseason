@@ -105,6 +105,15 @@ function extractListPrice(html, price) {
   return valid.length ? Math.min(...valid) : null;
 }
 
+// Shopify stores (Albee Baby, MacroBaby) without JSON-LD: the page's own public product JSON carries
+// "price":<cents>,"price_min":..,"price_max":..,"available":true|false. Without this, sold-out items
+// read as in stock (meta tags have no availability), e.g. SNOO at Albee on Oct 16, 2026.
+function shopifyAvailability(html, price) {
+  const cents = Math.round(price * 100);
+  const m = html.match(new RegExp(`"price":${cents},"price_min":\\d+,"price_max":\\d+,"available":(true|false)`));
+  return m ? (m[1] === 'true' ? 'InStock' : 'OutOfStock') : null;
+}
+
 export function extractPrice(html) {
   const out = { price: null, currency: null, availability: null, method: null, name: null };
   // 1) JSON-LD
@@ -140,7 +149,7 @@ export function extractPrice(html) {
   };
   const p = toNumber(meta('product:price:amount') || meta('og:price:amount'));
   const c = meta('product:price:currency') || meta('og:price:currency');
-  if (p && (!c || c === 'USD')) return { ...out, price: p, listPrice: extractListPrice(html, p), currency: c || 'USD', method: 'meta' };
+  if (p && (!c || c === 'USD')) return { ...out, price: p, listPrice: extractListPrice(html, p), currency: c || 'USD', availability: shopifyAvailability(html, p), method: 'meta' };
   // 3) schema.org Offer embedded (escaped) inside framework payloads, e.g. Next.js RSC data
   const un = html.replace(/\\+"/g, '"');
   const offers = [...un.matchAll(/"@type"\s*:\s*"Offer"[^{}]*?"price"\s*:\s*"?([0-9.]+)"?[^{}]*?"priceCurrency"\s*:\s*"USD"/g)].map((m) => toNumber(m[1])).filter(Boolean);
