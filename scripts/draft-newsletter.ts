@@ -51,6 +51,20 @@ const shortLine = (p: ProductView) => p.best
   ? `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best.price)} at ${where(p)}. *${p.verdict.label}.* ${why(p)}`
   : `- **[${p.name}](${url(p.path)})**: no verified price today.`;
 
+// Brand sections: list good/fair prices individually; collapse everything else into one sentence.
+const brandBlock = (brand: string, items: ProductView[], catPath: string, catName: string) => {
+  const deals = items.filter((p) => p.verdict.tone === 'good' || p.verdict.tone === 'fair');
+  const waits = items.filter((p) => p.verdict.tone === 'wait');
+  const rest = items.length - deals.length - waits.length;
+  const out = deals.map(shortLine);
+  if (waits.length) {
+    const all = !deals.length;
+    const full = waits.every((p) => p.verdict.reason.startsWith('Full price')) ? 'at full price' : 'at or near full price';
+    const counts = waits.length === items.length ? `Every item we track is ${full}` : `${waits.length} of the ${items.length} items we track ${waits.length === 1 ? 'is' : 'are'} ${full}${rest ? `, and ${rest === 1 ? "the other one is" : `the other ${rest} are`} too new to call` : ''}`;
+    out.push(`${all ? `No ${brand} deals right now.` : `Everything else from ${brand}:`} ${counts}. Wait for Black Friday. [See all ${catName} prices →](${url(catPath)})`);
+  }
+  return out.join('\n');
+};
 const goodBrands = [...new Set(good.map((p) => p.brand))];
 const subject = `Black Friday is ${weeksToBf} weeks out: what to buy now, what to wait for`;
 const preview = `${goodBrands.join(' & ')} ${goodBrands.length === 1 ? 'is' : 'are'} genuinely on sale. Doona, UPPAbaby and Baby Brezza are full price. Here's the plan.`;
@@ -72,11 +86,9 @@ Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and e
 
 That's [BabySaleSeason](${url('/')}), and this is the first email. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."
 
-One honest note up front: we started tracking prices this week, so today's calls compare against MSRP and past sale prices we could source. Every price below was read from a public retailer page on ${firstBestDate === lastCheck.slice(0, 10) ? fmtDate(firstBestDate) : `${fmtDate(firstBestDate, { month: 'short', day: 'numeric' })}–${fmtDate(lastCheck.slice(0, 10))}`} (${priced.length} of ${productViews.length} products have a verified price today). Prices change, so check the link before you buy.
-
 ## 📅 Coming up in the next few weeks
 
-- **Black Friday & Cyber Monday: ${bfOcc.label}** (${bf.status.daysAway} days away). ${bfOcc.note ?? ''} Sources: ${bfOcc.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}${bfLast ? `; 2025 timing: ${bfLast.sources.map((s) => src(s.url, s.title.split(':')[0])).join(', ')}` : ''}.
+- **Black Friday ${fmtDate(bfOcc.start, { month: 'short', day: 'numeric' })} · Cyber Monday ${fmtDate(bfOcc.end, { month: 'short', day: 'numeric' })}.** Last year, brand sales started about a week early (around ${fmtDate(bfLast!.start, { month: 'short', day: 'numeric' })}). ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}
 ${nextTypical ? `- **After that:** ${nextTypical.e.name}, expected ${nextTypical.e.typicalMonth} (dates not announced yet). ${src(nextTypical.s.last!.sources[0].url)}\n` : ''}
 [Full sale calendar →](${url('/sales-calendar')})
 
@@ -89,7 +101,7 @@ ${fair.map(line).join('\n')}
 
 ## 🚗 Doona check (the full lineup)
 
-${doona.map(shortLine).join('\n')}
+${brandBlock('Doona', doona, '/car-seats', 'car seat')}
 
 Heads up: Doona+ is ${fmtMoney(doona.find((p) => p.slug === 'doona-plus')!.best!.price)} today, which is the same price it hit at Black Friday 2025 (it was on sale for $550, down from $650, at Albee Baby ${src(bw('Doona', 'Black Friday 2025')!.source.url)}). So $550 is the everyday price now. If Black Friday brings it lower, I'll tell you.
 
@@ -111,9 +123,9 @@ Past sales don't guarantee this year's, but they're the best guide we have.
 
 ## 🍼 Baby Brezza & feeding gear
 
-${brezza.map(shortLine).join('\n')}
+${brandBlock('Baby Brezza', brezza, '/feeding', 'feeding')}
 
-Baby Brezza runs a rotating weekly sale on its own site ${src(bw('Baby Brezza', 'Weekly')!.source.url)}, and the Bottle Washer Pro was $239.99 on Amazon during Prime Big Deal Days (Oct 6–7) ${src(bw('Baby Brezza', 'Prime Big Deal Days')!.source.url)}.
+One thing worth knowing: Baby Brezza runs a rotating weekly sale on its own site, so it's worth a peek before you buy ${src(bw('Baby Brezza', 'Weekly')!.source.url)}.
 
 ## 🗓️ Not sure what to buy when? Try the due-date planner
 

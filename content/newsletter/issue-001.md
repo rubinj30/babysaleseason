@@ -14,11 +14,9 @@ Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and e
 
 That's [BabySaleSeason](https://babysaleseason.com/), and this is the first email. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."
 
-One honest note up front: we started tracking prices this week, so today's calls compare against MSRP and past sale prices we could source. Every price below was read from a public retailer page on Oct 16–Oct 17, 2026 (59 of 62 products have a verified price today). Prices change, so check the link before you buy.
-
 ## 📅 Coming up in the next few weeks
 
-- **Black Friday & Cyber Monday: Black Friday Nov 27, 2026 · Cyber Monday Nov 30, 2026** (41 days away). The dates are fixed by the calendar (the day after Thanksgiving, Nov 26). Retailer start dates for 2026 haven't been announced yet. In 2025, brand sales started around Nov 20 and many ran into December. Sources: [Yahoo Shopping](https://shopping.yahoo.com/deals/articles/target-black-friday-predictions-2026-203424957.html); 2025 timing: [The Bump](https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals), [Owlet](https://owletcare.com/pages/black-friday-2025-promo-terms).
+- **Black Friday Nov 27 · Cyber Monday Nov 30.** Last year, brand sales started about a week early (around Nov 20). [source](https://owletcare.com/pages/black-friday-2025-promo-terms)
 - **After that:** Amazon Big Spring Sale, expected late March (dates not announced yet). [source](https://www.aboutamazon.com/news/retail/amazon-big-spring-sale-faq)
 
 [Full sale calendar →](https://babysaleseason.com/sales-calendar)
@@ -36,12 +34,7 @@ One honest note up front: we started tracking prices this week, so today's calls
 
 ## 🚗 Doona check (the full lineup)
 
-- **[Doona+ Car Seat & Stroller](https://babysaleseason.com/car-seats/doona-plus)**: $550 at Doona (brand site). *Wait.* Full price.
-- **[Doona X Car Seat & Stroller](https://babysaleseason.com/car-seats/doona-x)**: $850 at Doona (brand site). *Wait.* Full price.
-- **[Doona LATCH Base](https://babysaleseason.com/car-seats/doona-latch-base)**: $170 at Doona (brand site). *Wait.* Full price.
-- **[Doona X LATCH Base](https://babysaleseason.com/car-seats/doona-x-latch-base)**: $230 at Doona (brand site). *Wait.* Full price.
-- **[Doona Liki Trike S5](https://babysaleseason.com/strollers/doona-liki-trike-s5)**: $330 at Albee Baby. *Too early to call.* We have no verified MSRP and not enough price history yet. Check back after 30 days of tracking.
-- **[Doona Liki Trike S3](https://babysaleseason.com/strollers/doona-liki-trike-s3)**: $280 at Albee Baby. *Too early to call.* We have no verified MSRP and not enough price history yet. Check back after 30 days of tracking.
+No Doona deals right now. 4 of the 6 items we track are at full price, and the other 2 are too new to call. Wait for Black Friday. [See all car seat prices →](https://babysaleseason.com/car-seats)
 
 Heads up: Doona+ is $550 today, which is the same price it hit at Black Friday 2025 (it was on sale for $550, down from $650, at Albee Baby [source](https://smartersavings.net/2025/11/doona-infant-car-seat-stroller-for-only-550-shipped-was-650.html)). So $550 is the everyday price now. If Black Friday brings it lower, I'll tell you.
 
@@ -70,15 +63,9 @@ Past sales don't guarantee this year's, but they're the best guide we have.
 
 ## 🍼 Baby Brezza & feeding gear
 
-- **[Baby Brezza Formula Pro Advanced](https://babysaleseason.com/feeding/baby-brezza-formula-pro-advanced)**: $229.99 at Baby Brezza (brand site). *Wait.* Full price.
-- **[Baby Brezza Formula Pro Mini](https://babysaleseason.com/feeding/baby-brezza-formula-pro-mini)**: $199.99 at Baby Brezza (brand site). *Wait.* Full price.
-- **[Baby Brezza Bottle Washer Pro](https://babysaleseason.com/feeding/baby-brezza-bottle-washer-pro)**: $299.99 at Baby Brezza (brand site). *Wait.* Today's best price is 25% above the best verified past sale price.
-- **[Baby Brezza Sterilizer Dryer Advanced](https://babysaleseason.com/feeding/baby-brezza-sterilizer-dryer-advanced)**: $149.99 at Baby Brezza (brand site). *Wait.* Full price.
-- **[Baby Brezza Superfast Sterilizer Dryer](https://babysaleseason.com/feeding/baby-brezza-superfast-sterilizer-dryer)**: $179.99 at MacroBaby. *Too early to call.* We have no verified MSRP and not enough price history yet. Check back after 30 days of tracking.
-- **[Baby Brezza Bottle & Breastmilk Warmer](https://babysaleseason.com/feeding/baby-brezza-bottle-breastmilk-warmer)**: $69.99 at Baby Brezza (brand site). *Wait.* Full price.
-- **[Baby Brezza One Step Food Maker Deluxe](https://babysaleseason.com/feeding/baby-brezza-food-maker-deluxe)**: $149.99 at Baby Brezza (brand site). *Wait.* Full price.
+No Baby Brezza deals right now. 6 of the 7 items we track are at or near full price, and the other one is too new to call. Wait for Black Friday. [See all feeding prices →](https://babysaleseason.com/feeding)
 
-Baby Brezza runs a rotating weekly sale on its own site [source](https://babybrezza.com/collections/sale-all-products), and the Bottle Washer Pro was $239.99 on Amazon during Prime Big Deal Days (Oct 6–7) [source](https://www.thebump.com/a/amazon-prime-day-deals).
+One thing worth knowing: Baby Brezza runs a rotating weekly sale on its own site, so it's worth a peek before you buy [source](https://babybrezza.com/collections/sale-all-products).
 
 ## 🗓️ Not sure what to buy when? Try the due-date planner
 
