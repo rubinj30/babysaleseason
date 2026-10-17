@@ -18,7 +18,7 @@ const today = fmtDate(TODAY, { month: 'long', day: 'numeric', year: 'numeric' })
 const priced = productViews.filter((p) => p.best);
 const lastCheck = priced.map((p) => p.best!.ts).sort().pop()!;
 const firstBestDate = priced.map((p) => p.best!.date).sort()[0];
-const where = (p: ProductView) => p.rows.find((r) => r.latest === p.best)?.retailerName ?? '';
+const where = (p: ProductView) => p.rows.find((r) => r.latest === p.best)?.retailerName.replace(/ \(brand site\)$/, '') ?? '';
 const good = productViews.filter((p) => p.verdict.tone === 'good').sort((a, b) => (b.pctBelowMsrp ?? 0) - (a.pctBelowMsrp ?? 0));
 const fair = productViews.filter((p) => p.verdict.tone === 'fair');
 const doona = productViews.filter((p) => p.brand === 'Doona');
@@ -43,9 +43,11 @@ const src = (u: string, label = 'source') => `[${label}](${u})`;
 
 // Black Friday distance is said once in the section header, so drop it from each line.
 const why = (p: ProductView) => p.verdict.reason.replace(/, and Black Friday is \d+ days away\./, '.').replace(/ Black Friday is \d+ days away\./, '');
+// A bare "Full price." only repeats the section's premise (Worth waiting for), so it's dropped; anything more informative stays.
+const whyExtra = (p: ProductView) => { const w = why(p).trim(); return w === 'Full price.' ? '' : w; };
 const line = (p: ProductView) => {
   const off = p.msrp && p.best && p.msrp.amount > p.best.price ? ` (MSRP ${fmtMoney(p.msrp.amount)})` : '';
-  return `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best!.price)} at ${where(p)}${off}. ${p.slug === 'stokke-nomi' ? '50% below list price, but read the fine print.' : why(p)}${QUALIFY[p.slug] ? ' ' + QUALIFY[p.slug] : ''}`;
+  return `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best!.price)} at ${where(p)}${off}.${p.slug === 'stokke-nomi' ? ' 50% below list price, but read the fine print.' : whyExtra(p) ? ' ' + whyExtra(p) : ''}${QUALIFY[p.slug] ? ' ' + QUALIFY[p.slug] : ''}`;
 };
 const shortLine = (p: ProductView) => p.best
   ? `- **[${p.name}](${url(p.path)})**: ${fmtMoney(p.best.price)} at ${where(p)}. *${p.verdict.label}.* ${why(p)}`

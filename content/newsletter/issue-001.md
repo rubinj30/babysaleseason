@@ -23,11 +23,11 @@ That's [BabySaleSeason](https://babysaleseason.com/), and this is the first emai
 
 ## ✅ Good prices right now (the real deals)
 
-- **[Stokke Nomi](https://babysaleseason.com/high-chairs/stokke-nomi)**: $214.50 at Stokke (brand site) (MSRP $429). 50% below list price, but read the fine print. Only in select colors: it's a Stokke outlet promo ("50% off select colors, limited quantities, final sale"). Other colors are $429.
-- **[Stokke Clikk](https://babysaleseason.com/high-chairs/stokke-clikk)**: $151.20 at Stokke (brand site) (MSRP $189). 20% below MSRP.
-- **[Stokke Sleepi Mini Bundle](https://babysaleseason.com/sleep/stokke-sleepi-mini)**: $1,299 at Stokke (brand site) (MSRP $1,585). 18% below MSRP.
-- **[Stokke Tripp Trapp](https://babysaleseason.com/high-chairs/stokke-tripp-trapp)**: $295.90 at Stokke (brand site) (MSRP $349). 15% below MSRP. This is the US version with the Baby Set and harness included.
-- **[Stokke YOYO³](https://babysaleseason.com/strollers/stokke-yoyo3)**: $399 at Stokke (brand site). Today's best price is at or below the best verified past sale price.
+- **[Stokke Nomi](https://babysaleseason.com/high-chairs/stokke-nomi)**: $214.50 at Stokke (MSRP $429). 50% below list price, but read the fine print. Only in select colors: it's a Stokke outlet promo ("50% off select colors, limited quantities, final sale"). Other colors are $429.
+- **[Stokke Clikk](https://babysaleseason.com/high-chairs/stokke-clikk)**: $151.20 at Stokke (MSRP $189). 20% below MSRP.
+- **[Stokke Sleepi Mini Bundle](https://babysaleseason.com/sleep/stokke-sleepi-mini)**: $1,299 at Stokke (MSRP $1,585). 18% below MSRP.
+- **[Stokke Tripp Trapp](https://babysaleseason.com/high-chairs/stokke-tripp-trapp)**: $295.90 at Stokke (MSRP $349). 15% below MSRP. This is the US version with the Baby Set and harness included.
+- **[Stokke YOYO³](https://babysaleseason.com/strollers/stokke-yoyo3)**: $399 at Stokke. Today's best price is at or below the best verified past sale price.
 - **[Clek Foonf](https://babysaleseason.com/car-seats/clek-foonf)**: $559.99 at Albee Baby (MSRP $649.99). 14% below MSRP. Decent, but not a standout.
 
 **My take:** Stokke's own site is running "up to 20% off" right now, and the banner says it ends **Oct 23** [sale page](https://www.stokke.com/USA/en-us/category/sale). If a Tripp Trapp has been on your list, $295.90 for the US version (which comes with the Baby Set and harness) is a real discount off Stokke's $349 list price, not a fake "sale." The Nomi deal is the outlet kind: half off, but only in select colors and final sale, so be sure about it before you buy.
@@ -42,14 +42,14 @@ Heads up: Doona+ is $550 today, which is the same price it hit at Black Friday 2
 
 These are at or near full price today. With Black Friday 6 weeks away, I'd hold off:
 
-- **[Bugaboo Fox 5 Renew](https://babysaleseason.com/strollers/bugaboo-fox-5-renew)**: $1,499 at Bugaboo (brand site). Full price.
-- **[UPPAbaby Cruz V3](https://babysaleseason.com/strollers/uppababy-cruz-v3)**: $899.99 at UPPAbaby (brand site). Full price.
-- **[UPPAbaby Kona](https://babysaleseason.com/strollers/uppababy-kona)**: $649.99 at UPPAbaby (brand site). Full price.
-- **[Cybex Cloud T SensorSafe](https://babysaleseason.com/car-seats/cybex-cloud-t)**: $649.95 at Cybex (brand site). Full price.
-- **[Clek Liing](https://babysaleseason.com/car-seats/clek-liing)**: $599.99 at Clek (brand site). Full price.
-- **[UPPAbaby Minu V3](https://babysaleseason.com/strollers/uppababy-minu-v3)**: $499.99 at UPPAbaby (brand site). Full price.
-- **[UPPAbaby Rove](https://babysaleseason.com/car-seats/uppababy-rove)**: $499.99 at UPPAbaby (brand site). Full price.
-- **[Cybex Eos](https://babysaleseason.com/strollers/cybex-eos)**: $499.95 at Cybex (brand site). Full price.
+- **[Bugaboo Fox 5 Renew](https://babysaleseason.com/strollers/bugaboo-fox-5-renew)**: $1,499 at Bugaboo.
+- **[UPPAbaby Cruz V3](https://babysaleseason.com/strollers/uppababy-cruz-v3)**: $899.99 at UPPAbaby.
+- **[UPPAbaby Kona](https://babysaleseason.com/strollers/uppababy-kona)**: $649.99 at UPPAbaby.
+- **[Cybex Cloud T SensorSafe](https://babysaleseason.com/car-seats/cybex-cloud-t)**: $649.95 at Cybex.
+- **[Clek Liing](https://babysaleseason.com/car-seats/clek-liing)**: $599.99 at Clek.
+- **[UPPAbaby Minu V3](https://babysaleseason.com/strollers/uppababy-minu-v3)**: $499.99 at UPPAbaby.
+- **[UPPAbaby Rove](https://babysaleseason.com/car-seats/uppababy-rove)**: $499.99 at UPPAbaby.
+- **[Cybex Eos](https://babysaleseason.com/strollers/cybex-eos)**: $499.95 at Cybex.
 
 **What last Black Friday looked like** (so you know what "good" is):
 
