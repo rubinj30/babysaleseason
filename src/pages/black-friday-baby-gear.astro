@@ -1,0 +1,114 @@
+---
+// Black Friday hub. Evergreen URL; the year in the title comes from the next (or last) occurrence in data/sale-events.json.
+import Base from '../layouts/Base.astro';
+import VerdictBadge from '../components/VerdictBadge.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import RegistryCTA from '../components/RegistryCTA.astro';
+import { CATEGORIES } from '../config/site';
+import { blackFriday, productViews, fmtMoney, fmtDate, TODAY } from '../lib/data';
+import { RULE } from '../lib/verdict';
+import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
+
+const { event: e, status } = blackFriday();
+const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
+const next = status.occurrence; // null once this year's has passed
+const prev = occ.filter((o) => o.end < TODAY).pop() ?? null;
+const year = (next ?? prev ?? { start: TODAY }).start.slice(0, 4);
+const prevYear = prev?.start.slice(0, 4);
+const bfBrands = brandPages.map((b) => ({ ...b, w: b.info.windows.filter((w) => /black friday|cyber/i.test(w.when)) })).filter((b) => b.w.length);
+const rows = CATEGORIES.map((c) => ({ c, items: productViews.filter((p) => p.category === c.slug).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.items.length);
+const waitCount = productViews.filter((p) => p.verdict.tone === 'wait').length;
+const goodCount = productViews.filter((p) => p.verdict.tone === 'good').length;
+const bestKnown = (p: (typeof productViews)[number]) => p.knownSales.length ? p.knownSales.reduce((m, k) => (k.price < m.price ? k : m)) : null;
+
+const faqs = [
+  next ? { q: `When is Black Friday ${year}?`, a: `${next.label}. ${next.note ?? ''}`.trim() } : null,
+  prev ? { q: 'When do Black Friday baby gear sales start?', a: `Last year's deals ran ${fmtDate(prev.start)} to ${fmtDate(prev.end)} (${prev.label}). ${next?.note ?? ''}`.trim() } : null,
+  bfBrands.length ? { q: 'Which premium baby brands go on sale for Black Friday?', a: bfBrands.map((b) => `${brandQuestionName(b.brand)}: ${b.w.map((w) => w.detail).join(' ')}`).join(' ') } : null,
+  { q: 'Should I wait for Black Friday to buy baby gear?', a: `If you don't need it before then, often yes. Our rule rates an item "Wait" when it's at or near full price and Black Friday is less than ${RULE.bigSaleWindowDays} days away. Today ${waitCount} of the ${productViews.length} products we track are rated Wait and ${goodCount} are rated Good price. Car seats and anything you need for the birth shouldn't wait on a sale that might not include your model.` },
+].filter((x): x is { q: string; a: string } => !!x);
+
+const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: `Black Friday baby gear ${year}`, path: '/black-friday-baby-gear' }]), faqLd(faqs));
+---
+<Base title={`Black Friday baby gear ${year}: dates, past deals & prices to beat`} description={`Black Friday ${year} baby gear: the dates, what UPPAbaby, SNOO, Stokke and Owlet discounted${prevYear ? ` in ${prevYear}` : ''} (with sources), and today's prices on ${productViews.length} products.`} jsonLd={jsonLd} ogType="article">
+  <article class="mx-auto max-w-4xl px-5 pt-8">
+    <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Black Friday</span></nav>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
+    <h1 class="font-display text-4xl leading-tight mt-4">Black Friday baby gear {year}: dates, last year's deals and the prices to beat</h1>
+    <p class="text-lg text-muted mt-3">Black Friday is the most reliable sale of the year for premium baby gear. Brands that almost never discount have marked down here. This page shows what really went on sale last time, with sources, and today's price on everything we track, so you'll know a real deal when you see one. Updated {fmtDate(TODAY)}.</p>
+
+    <section class="card p-6 mt-6">
+      <p class="text-xs uppercase tracking-wide text-muted">Black Friday {year}</p>
+      {next ? (
+        <>
+          <p class="font-display text-2xl mt-1">{next.label}</p>
+          {status.state === 'upcoming' && <p class="mt-1"><span class="text-4xl font-semibold text-clay-dark">{status.daysAway}</span> <span class="text-muted">days away</span></p>}
+          {next.note && <p class="text-sm text-muted mt-2">{next.note}</p>}
+        </>
+      ) : prev && <p class="font-display text-2xl mt-1">Last time: {prev.label}</p>}
+      <p class="text-xs text-muted mt-3">Sources: {occ.flatMap((o) => o.sources).map((s, i) => <>{i > 0 && ' · '}<a class="underline" href={s.url} rel="noopener" target="_blank">{s.title}</a></>)}</p>
+    </section>
+
+    {e.babyGear && (
+      <section class="mt-10">
+        <h2 class="font-display text-2xl">What went on sale{prevYear ? ` for Black Friday ${prevYear}` : ''}</h2>
+        <p class="text-sm text-muted mt-1">Deals we verified{prev ? ` (${fmtDate(prev.start, { month: 'short', day: 'numeric' })} – ${fmtDate(prev.end)})` : ''}. A repeat isn't guaranteed, but it's the best guide we have.</p>
+        <ul class="card mt-4 divide-y divide-line">{e.babyGear.map((g) => <li class="p-4 text-sm">{g}</li>)}</ul>
+        {e.tips && <p class="text-sm mt-3 bg-paper rounded-lg px-3 py-2 border border-line"><strong>Tip:</strong> {e.tips}</p>}
+      </section>
+    )}
+
+    {bfBrands.length > 0 && (
+      <section class="mt-10">
+        <h2 class="font-display text-2xl">Black Friday, brand by brand</h2>
+        <div class="mt-4 grid md:grid-cols-2 gap-4">
+          {bfBrands.map((b) => (
+            <div class="card p-5 text-sm">
+              <h3 class="font-display text-lg"><a class="hover:text-clay-dark" href={b.path}>{b.brand}</a></h3>
+              <p class="text-muted mt-1">{b.info.pattern}</p>
+              <ul class="mt-2 space-y-1">{b.w.map((w) => <li><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={w.source.url} rel="noopener" target="_blank">Source</a></li>)}</ul>
+              <a class="inline-block mt-2 underline text-clay-dark" href={b.path}>When does {brandQuestionName(b.brand)} go on sale? →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="mt-10" id="prices-to-beat">
+      <h2 class="font-display text-2xl">Prices to beat</h2>
+      <p class="text-sm text-muted mt-1">Today's best price we found for each product, the lowest we've seen since tracking started, and any verified past sale price. If a "deal" in November isn't below these, it isn't much of a deal.</p>
+      {rows.map((g) => (
+        <div class="mt-6">
+          <h3 class="font-display text-xl"><a class="hover:text-clay-dark" href={`/${g.c.slug}`}>{g.c.name}</a></h3>
+          <div class="card mt-2 overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Today</th><th class="p-3 font-medium hidden sm:table-cell">Lowest seen</th><th class="p-3 font-medium hidden md:table-cell">Verified past sale</th><th class="p-3 font-medium">Verdict</th></tr></thead>
+              <tbody>
+                {g.items.map((p) => { const k = bestKnown(p); return (
+                  <tr class="border-b border-line last:border-0">
+                    <td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td>
+                    <td class="p-3">{p.best ? fmtMoney(p.best.price) : <span class="text-muted">—</span>}</td>
+                    <td class="p-3 hidden sm:table-cell">{p.lowestSeen ? fmtMoney(p.lowestSeen.price) : '—'}</td>
+                    <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={k.source.url} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
+                    <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
+                  </tr>
+                ); })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="mt-10">
+      <h2 class="font-display text-2xl">Black Friday FAQ</h2>
+      <div class="mt-4 space-y-3">{faqs.map((f) => <details class="card p-4" open><summary class="font-medium cursor-pointer">{f.q}</summary><p class="text-sm text-muted mt-2">{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="mt-10 grid gap-6">
+      <RegistryCTA />
+      <NewsletterForm source="black-friday" />
+    </section>
+    <p class="mt-8 text-sm"><a class="underline text-clay-dark" href="/sales-calendar">Every other baby gear sale this year →</a> · <a class="underline text-clay-dark" href="/plan">Plan by due date →</a></p>
+  </article>
+</Base>

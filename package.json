@@ -14,7 +14,8 @@
     "refresh:all": "npm run refresh && node scripts/derive-msrp.mjs",
     "deploy": "npm run build && wrangler pages deploy --project-name babysaleseason --branch main",
     "check": "astro check && tsc -p worker/tsconfig.json",
-    "test": "tsx scripts/tests/subscribe-core.test.ts && tsx scripts/tests/worker.test.ts && tsx scripts/tests/links.test.ts && TODAY=2026-10-16 tsx scripts/tests/plan-core.test.ts"
+    "test": "tsx scripts/tests/subscribe-core.test.ts && tsx scripts/tests/worker.test.ts && tsx scripts/tests/links.test.ts && TODAY=2026-10-16 tsx scripts/tests/plan-core.test.ts",
+    "seo:check": "node scripts/check-seo.mjs"
   },
   "keywords": [],
   "author": "",

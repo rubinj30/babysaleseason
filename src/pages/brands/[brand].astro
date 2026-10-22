@@ -1,0 +1,136 @@
+---
+// "When does <brand> go on sale?" pages. Built only from data/brands.json (sourced sale windows),
+// data/known-sale-prices.json (sourced past sale prices) and our own dated price snapshots.
+import Base from '../../layouts/Base.astro';
+import VerdictBadge from '../../components/VerdictBadge.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { CATEGORIES } from '../../config/site';
+import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
+import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
+
+export function getStaticPaths() { return brandPages.map((b) => ({ params: { brand: b.slug }, props: { b } })); }
+const { b } = Astro.props as { b: (typeof brandPages)[number] };
+const B = b.brand;
+const Q = brandQuestionName(B);
+const bf = blackFriday();
+const bfOcc = bf.status.occurrence;
+const year = (bfOcc?.start ?? TODAY).slice(0, 4);
+const products = [...b.products].sort((x, y) => x.category.localeCompare(y.category) || x.name.localeCompare(y.name));
+const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
+const known = products.flatMap((p) => p.knownSales.map((k) => ({ p, k }))).sort((x, y) => y.k.date.localeCompare(x.k.date));
+const bfWindows = b.info.windows.filter((w) => /black friday|cyber/i.test(w.when));
+const registryWindow = b.info.windows.find((w) => /registry/i.test(w.when));
+const tally = { good: products.filter((p) => p.verdict.tone === 'good').length, fair: products.filter((p) => p.verdict.tone === 'fair').length, wait: products.filter((p) => p.verdict.tone === 'wait').length, neutral: products.filter((p) => p.verdict.tone === 'neutral').length };
+const withLow = products.filter((p) => p.lowestSeen);
+const trackingSince = products.map((p) => p.trackingSince).filter(Boolean).sort()[0] as string | undefined;
+const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
+
+const bfDates = bfOcc ? `${bf.event.name} ${year}: ${bfOcc.label}.` : '';
+const faqs: { q: string; a: string }[] = [
+  { q: `When does ${Q} go on sale?`, a: `${b.info.pattern} The sale windows we've verified: ${b.info.windows.map((w) => `${w.when}: ${w.detail}`).join(' ')}` },
+];
+if (bfWindows.length) faqs.push({ q: `Does ${Q} have a Black Friday sale?`, a: `It has in the past. ${bfWindows.map((w) => w.detail).join(' ')} ${bfDates} ${bfOcc?.note ?? ''}`.trim() });
+if (withLow.length) faqs.push({ q: `What's the lowest ${B} price you've seen?`, a: `Since we started tracking${trackingSince ? ` on ${fmtDate(trackingSince)}` : ''}: ${withLow.map((p) => `${p.name} ${fmtMoney(p.lowestSeen!.price)} (${p.lowestSeen!.retailer === 'brand' ? `${B} site` : p.rows.find((r) => r.retailer === p.lowestSeen!.retailer)?.retailerName ?? p.lowestSeen!.retailer}, ${fmtDate(p.lowestSeen!.date)})`).join('; ')}.` });
+if (registryWindow) faqs.push({ q: `Can I use a registry completion discount on ${Q}?`, a: `${registryWindow.detail} Amazon, Target and Babylist each give about 15% off what's left on your registry, with different rules and caps.` });
+
+const title = `When does ${Q} go on sale? Sale history & ${year} dates`;
+const firstSentence = b.info.pattern.split(/(?<=\.)\s/)[0];
+const tail = `${B} sale history with sources, today's prices on ${products.length} model${products.length > 1 ? 's' : ''}, the lowest we've seen, and Black Friday ${year} dates.`;
+const description = (firstSentence + ' ' + tail).length <= 165 ? `${firstSentence} ${tail}` : tail;
+const jsonLd = graph(
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }, { name: `${B} sales`, path: b.path }]),
+  itemListLd(`${B} products we track`, products.map((p) => ({ name: p.name, path: p.path }))),
+  faqLd(faqs),
+);
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-4xl px-5 pt-8">
+    <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/brands" class="hover:text-ink">Brands</a> / <span class="text-ink">{B}</span></nav>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
+
+    <header class="mt-5">
+      <p class="text-sm uppercase tracking-wide text-muted">{B} sale history</p>
+      <h1 class="font-display text-4xl leading-tight">When does {Q} go on sale?</h1>
+      <p class="text-lg mt-3"><strong>Short answer:</strong> {b.info.pattern}</p>
+      <p class="text-sm text-muted mt-2">Every sale below links to its source. Prices are from {B} and specialty retailers' public pages, checked daily and dated. Updated {fmtDate(TODAY)}.</p>
+    </header>
+
+    {bf.status.state === 'upcoming' && bfOcc && (
+      <a href="/black-friday-baby-gear" class="card p-5 mt-6 flex flex-col sm:flex-row sm:items-center gap-3 hover:border-clay/50 focus-ring">
+        <span class="text-4xl font-semibold text-clay-dark">{bf.status.daysAway}</span>
+        <span class="flex-1"><span class="block font-medium">days until Black Friday {year}</span><span class="block text-sm text-muted">{bfOcc.label}. {bfWindows.length ? `${B} has had Black Friday or Cyber Week deals before (see below).` : `We haven't verified a ${B} Black Friday deal yet.`}</span></span>
+        <span class="text-sm underline text-clay-dark whitespace-nowrap">Black Friday guide →</span>
+      </a>
+    )}
+
+    <section class="mt-10">
+      <h2 class="font-display text-2xl">{B} sale history</h2>
+      <ul class="card mt-4 divide-y divide-line">
+        {b.info.windows.map((w) => (
+          <li class="p-4 text-sm"><p class="font-medium">{w.when}</p><p class="text-muted mt-1">{w.detail} <a class="underline" href={w.source.url} rel="noopener" target="_blank">{w.source.title}</a></p></li>
+        ))}
+      </ul>
+    </section>
+
+    {known.length > 0 && (
+      <section class="mt-10">
+        <h2 class="font-display text-2xl">Verified past sale prices</h2>
+        <div class="card mt-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Sale price</th><th class="p-3 font-medium">Event</th><th class="p-3 font-medium hidden sm:table-cell">Source</th></tr></thead>
+            <tbody>
+              {known.map(({ p, k }) => (
+                <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3 font-medium">{fmtMoney(k.price)}</td><td class="p-3 text-muted">{k.event}, {fmtDate(k.date)}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={k.source.url} rel="noopener" target="_blank">{k.source.title}</a></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <section class="mt-10">
+      <h2 class="font-display text-2xl">{B} prices today</h2>
+      <p class="text-sm text-muted mt-1">{products.length} {B} product{products.length > 1 ? 's' : ''} tracked. Click through for the full price history chart.</p>
+      <div class="card mt-4 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Best price today</th><th class="p-3 font-medium hidden md:table-cell">Lowest we've seen</th><th class="p-3 font-medium">Verdict</th></tr></thead>
+          <tbody>
+            {products.map((p) => (
+              <tr class="border-b border-line last:border-0">
+                <td class="p-3"><a class="font-medium underline" href={p.path}>{p.name}</a><span class="block text-xs text-muted">{catName(p.category)} · {p.tagline}</span></td>
+                <td class="p-3">{p.best ? <span>{fmtMoney(p.best.price)}<span class="block text-xs text-muted">{p.rows.find((r) => r.retailer === p.best!.retailer)?.retailerName}, {fmtDate(p.best.date, { month: 'short', day: 'numeric' })}</span></span> : <span class="text-muted">Couldn't verify</span>}</td>
+                <td class="p-3 hidden md:table-cell">{p.lowestSeen ? <span>{fmtMoney(p.lowestSeen.price)}<span class="block text-xs text-muted">{fmtDate(p.lowestSeen.date)}</span></span> : '—'}</td>
+                <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="font-display text-2xl">Should you buy {Q} now or wait?</h2>
+      <p class="mt-2">Of the {products.length} {B} products we track, today {tally.good} {tally.good === 1 ? 'is' : 'are'} rated <strong>Good price</strong>, {tally.fair} <strong>Fair</strong> and {tally.wait} <strong>Wait</strong>{tally.neutral ? `, and ${tally.neutral} ${tally.neutral === 1 ? 'is' : 'are'} too early to call` : ''}. {bf.status.state === 'upcoming' ? `Black Friday is ${bf.status.daysAway} days away.` : ''} <a class="underline" href="/about#verdicts">How we decide</a>.</p>
+      <ul class="mt-4 text-sm space-y-2">
+        {registryWindow && <li>→ {registryWindow.detail} <a class="underline" href="/registry-completion-discounts">Registry completion discounts compared</a></li>}
+        {otherEvents.length > 0 && <li>→ Other sales on our calendar that mention {B}: {otherEvents.map((e, i) => <>{i > 0 && ', '}<a class="underline" href={`/sales-calendar#${e.id}`}>{e.name}</a></>)}.</li>}
+        <li>→ Not sure when you need it? <a class="underline" href="/plan">Plan your baby gear by due date</a> to see which sales fall before you need each item.</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="font-display text-2xl">{Q} sale FAQ</h2>
+      <div class="mt-4 space-y-3">
+        {faqs.map((f) => (
+          <details class="card p-4" open>
+            <summary class="font-medium cursor-pointer">{f.q}</summary>
+            <p class="text-sm text-muted mt-2">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <p class="mt-10 text-sm"><a class="underline text-clay-dark" href="/brands">← When other brands go on sale</a> · <a class="underline text-clay-dark" href="/sales-calendar">Baby gear sale calendar</a></p>
+    <section class="mt-10"><NewsletterForm source={`brand:${b.slug}`} /></section>
+  </article>
+</Base>

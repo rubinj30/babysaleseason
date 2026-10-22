@@ -6,18 +6,18 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
 import { SITE, CATEGORIES } from '../config/site';
 import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY } from '../lib/data';
+import { brandPages, brandQuestionName } from '../lib/seo';
 
 const good = productViews.filter((p) => p.verdict.tone === 'good').sort((a, b) => (b.pctBelowMsrp ?? 0) - (a.pctBelowMsrp ?? 0));
 const wait = productViews.filter((p) => p.verdict.tone === 'wait').sort((a, b) => (b.best?.price ?? 0) - (a.best?.price ?? 0)).slice(0, 6);
 const upcoming = calendarOrder().slice(0, 4);
 const bf = blackFriday();
 const verified = productViews.filter((p) => p.best).length;
-const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.description };
 ---
-<Base title={`${SITE.name}: when premium baby gear actually goes on sale`} jsonLd={jsonLd}>
+<Base title={`${SITE.name}: premium baby gear price tracker & sale calendar`}>
   <section class="mx-auto max-w-6xl px-5 pt-12 pb-10 md:pt-16 grid md:grid-cols-5 gap-10 items-center">
     <div class="md:col-span-3">
-      <p class="text-sm text-clay-dark font-medium">For new and expecting parents</p>
+      <p class="text-sm text-clay-dark font-medium">Baby gear price tracker and sale calendar for new and expecting parents</p>
       <h1 class="font-display text-4xl md:text-5xl leading-tight mt-2">Know when to buy.<br />Know when to wait.</h1>
       <p class="text-lg text-muted mt-4 max-w-xl">We track prices on {productViews.length} premium strollers, car seats, bassinets, monitors, high chairs, carriers and feeding gadgets, and tell you plainly whether today's price is a good one.</p>
       <div class="mt-6 flex flex-wrap gap-3">
@@ -33,7 +33,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
         {bf.status.state === 'upcoming' && <p class="mt-1"><span class="text-4xl font-semibold text-clay-dark">{bf.status.daysAway}</span> <span class="text-muted">days away</span></p>}
         <p class="text-sm text-muted mt-2">{bf.status.occurrence?.label}</p>
         <p class="text-sm mt-3">Last year, SNOO was 30% off and UPPAbaby had a rare sale. If something on your list is full price today, it's probably worth waiting.</p>
-        <a href="/sales-calendar#black-friday-cyber-monday" class="text-sm underline text-clay-dark mt-3 inline-block">What went on sale last year →</a>
+        <a href="/black-friday-baby-gear" class="text-sm underline text-clay-dark mt-3 inline-block">Black Friday baby gear guide: what went on sale last year →</a>
       </div>
     </div>
   </section>
@@ -83,6 +83,12 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SIT
         </a>
       ))}
     </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-8">
+    <div class="flex items-end justify-between"><h2 class="font-display text-3xl">When do brands go on sale?</h2><a href="/brands" class="text-sm underline text-clay-dark">All brands →</a></div>
+    <p class="text-muted mt-1 text-sm">Sourced sale history and today's prices, brand by brand.</p>
+    <ul class="flex flex-wrap gap-2 mt-4 text-sm">{brandPages.map((b) => <li><a class="rounded-full bg-paper border border-line px-3 py-1.5 inline-block hover:border-clay/50" href={b.path}>{brandQuestionName(b.brand)}</a></li>)}</ul>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 py-8 grid lg:grid-cols-2 gap-6">

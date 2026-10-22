@@ -2,19 +2,45 @@
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { CATEGORIES } from '../../config/site';
-import { byCategory } from '../../lib/data';
+import { byCategory, blackFriday, fmtDate, TODAY } from '../../lib/data';
+import { graph, breadcrumbLd, itemListLd, brandPath, brandQuestionName } from '../../lib/seo';
 export function getStaticPaths() { return CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { cat: c } })); }
 const { cat } = Astro.props;
 const order = { good: 0, fair: 1, wait: 2, neutral: 3 } as const;
 const items = byCategory(cat.slug).sort((a, b) => order[a.verdict.tone] - order[b.verdict.tone] || a.name.localeCompare(b.name));
 const brandList = [...new Set(items.map((i) => i.brand))];
-const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site?.toString() }, { '@type': 'ListItem', position: 2, name: cat.name, item: new URL(`/${cat.slug}`, Astro.site).toString() }] };
+const brandLinks = brandList.map((b) => ({ b, href: brandPath(b) })).filter((x) => x.href);
+const counts = { good: items.filter((i) => i.verdict.tone === 'good').length, wait: items.filter((i) => i.verdict.tone === 'wait').length };
+const bf = blackFriday();
+// Keyword-first title with as many brands as fit in ~65 chars
+let title: string = cat.seoTitle;
+for (let n = Math.min(3, brandList.length); n > 0; n--) { const t = `${cat.seoTitle}: ${brandList.slice(0, n).join(', ')}`; if (t.length <= 65) { title = t; break; } }
+const jsonLd = graph(
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: cat.name, path: `/${cat.slug}` }]),
+  itemListLd(`${cat.name} we track`, items.map((p) => ({ name: p.name, path: p.path }))),
+);
 ---
-<Base title={`${cat.name}: prices, sale dates and price verdicts`} description={`When do premium ${cat.name.toLowerCase()} go on sale? Current prices, price verdicts and sale windows for ${brandList.slice(0, 5).join(', ')} and more.`} jsonLd={jsonLd}>
+<Base title={title} description={`When do premium ${cat.name.toLowerCase()} go on sale? Today's prices, price history and buy-or-wait verdicts for ${items.length} models from ${brandList.slice(0, 3).join(', ')}${brandList.length > 3 ? ' and more' : ''}.`} jsonLd={jsonLd}>
   <section class="mx-auto max-w-6xl px-5 pt-10">
-    <nav class="text-sm text-muted"><a href="/" class="hover:text-ink">Home</a> / <span>{cat.name}</span></nav>
-    <h1 class="font-display text-4xl mt-2">{cat.name}</h1>
-    <p class="text-muted mt-2">{cat.blurb}. {items.length} products tracked, best deals first.</p>
+    <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <span>{cat.name}</span></nav>
+    <h1 class="font-display text-4xl mt-2">{cat.name}: prices, price history and sale dates</h1>
+    <p class="text-muted mt-2">{cat.blurb}. {items.length} products tracked, best deals first. Today ({fmtDate(TODAY)}) {counts.good} {counts.good === 1 ? 'is' : 'are'} rated "Good price" and {counts.wait} {counts.wait === 1 ? 'is' : 'are'} rated "Wait".</p>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">{items.map((p) => <ProductCard p={p} />)}</div>
+
+    <section class="mt-12 grid md:grid-cols-2 gap-4">
+      {bf.status.state === 'upcoming' && (
+        <a href="/black-friday-baby-gear" class="card p-5 hover:border-clay/50 focus-ring block">
+          <p class="text-xs uppercase tracking-wide text-muted">Next big sale</p>
+          <h2 class="font-display text-xl mt-1">Black Friday is {bf.status.daysAway} days away</h2>
+          <p class="text-sm text-muted mt-1">{bf.status.occurrence?.label}. See what went on sale last year and the prices to beat →</p>
+        </a>
+      )}
+      {brandLinks.length > 0 && (
+        <div class="card p-5">
+          <h2 class="font-display text-xl">When do these brands go on sale?</h2>
+          <ul class="mt-2 text-sm flex flex-wrap gap-2">{brandLinks.map((x) => <li><a class="rounded-full bg-paper border border-line px-3 py-1 inline-block hover:border-clay/50" href={x.href!}>When does {brandQuestionName(x.b)} go on sale?</a></li>)}</ul>
+        </div>
+      )}
+    </section>
   </section>
 </Base>

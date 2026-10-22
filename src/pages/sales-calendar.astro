@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { events, calendarOrder, eventStatus, fmtDate, TODAY } from '../lib/data';
+import { graph, breadcrumbLd, itemListLd } from '../lib/seo';
 const ordered = calendarOrder();
 const upcoming = ordered.filter((e) => ['live', 'upcoming'].includes(eventStatus(e).state));
 const later = ordered.filter((e) => eventStatus(e).state === 'typical');
@@ -10,9 +11,14 @@ const registry = events.find((e) => e.id === 'registry-completion-discounts')!;
 const models = events.find((e) => e.id === 'model-year-changeovers')!;
 const bbb = events.find((e) => e.id === 'buy-buy-baby')!;
 // Fixed-date tips that are still relevant today
+// ItemList (not Event): Google's event guidelines exclude sales/promotions from Event markup.
+const jsonLd = graph(
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }]),
+  itemListLd('Baby gear sale calendar', [...ordered, registry, models].map((e) => ({ name: e.name, path: `/sales-calendar#${e.id}` }))),
+);
 const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && o.end < TODAY && o.redeemUntil >= TODAY);
 ---
-<Base title="Baby gear sale calendar: when strollers, car seats and monitors go on sale" description="Every recurring baby-gear sale in one place: Black Friday, Prime Day and Prime Big Deal Days, Target Car Seat Trade-In, Nordstrom Anniversary Sale, Walmart Deals, registry completion discounts and model-year changeovers. With sources.">
+<Base title="Baby gear sale calendar: when strollers & car seats go on sale" description="Every recurring baby gear sale in one place: Black Friday, Prime Day, Target Car Seat Trade-In, Nordstrom Anniversary Sale, registry discounts and more. With sources." jsonLd={jsonLd}>
   <section class="mx-auto max-w-4xl px-5 pt-10">
     <h1 class="font-display text-4xl">Baby-gear sale calendar</h1>
     <p class="text-muted mt-3 max-w-2xl">The recurring sales that matter for strollers, car seats, bassinets and monitors. Every date links to its source. If next year's date isn't announced yet, we say "typically" and show when it happened last time. Updated {fmtDate(TODAY)}.</p>
@@ -21,6 +27,8 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
       <a href="#later" class="rounded-full bg-paper border border-line px-3 py-1">Later in the year</a>
       <a href="#registry-completion-discounts" class="rounded-full bg-paper border border-line px-3 py-1">Registry discounts</a>
       <a href="#model-year-changeovers" class="rounded-full bg-paper border border-line px-3 py-1">Model changeovers</a>
+      <a href="/black-friday-baby-gear" class="rounded-full bg-clay text-white px-3 py-1">Black Friday guide →</a>
+      <a href="/brands" class="rounded-full bg-paper border border-line px-3 py-1">By brand →</a>
     </nav>
 
     {fallTradeIn && (
@@ -44,6 +52,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
           ))}
         </div>
         {e.tips && <p class="text-sm mt-3 bg-paper rounded-lg px-3 py-2 border border-line"><strong>Tip:</strong> {e.tips}</p>}
+        {e.id === 'registry-completion-discounts' && <p class="text-sm mt-3"><a class="underline text-clay-dark" href="/registry-completion-discounts">Amazon vs Target vs Babylist, compared →</a></p>}
       </section>
     ))}
 

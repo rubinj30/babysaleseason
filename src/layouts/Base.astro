@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
 import { SITE, CATEGORIES } from '../config/site';
-interface Props { title: string; description?: string; canonical?: string; jsonLd?: object | object[]; noindex?: boolean }
-const { title, description = SITE.description, jsonLd, noindex } = Astro.props;
+import { graph, organizationLd, websiteLd } from '../lib/seo';
+interface Props { title: string; description?: string; canonical?: string; jsonLd?: object | object[]; noindex?: boolean; ogType?: 'website' | 'article' }
+const { title, description = SITE.description, jsonLd, noindex, ogType = 'website' } = Astro.props;
+const siteLd = graph(organizationLd(), websiteLd()); // entity markup on every page, so the name and description stay consistent
 const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/'; // build.format 'file' gives /about.html; the public URL is /about
 const canonical = Astro.props.canonical ?? new URL(cleanPath, Astro.site).toString();
-const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
+// Brand suffix only when it fits in what Google shows (~65 chars); long, keyword-first titles go without it.
+const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 65 ? title : `${title} · ${SITE.name}`;
 const path = Astro.url.pathname;
 ---
 <!doctype html>
@@ -18,14 +21,18 @@ const path = Astro.url.pathname;
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
     <meta name="theme-color" content="#fbf7f1" />
     {noindex && <meta name="robots" content="noindex" />}
+    <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="min-h-screen flex flex-col">
@@ -36,22 +43,26 @@ const path = Astro.url.pathname;
           <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2754f"/><path d="M9 18c2 3 4.5 4.5 7 4.5S21 21 23 18" stroke="#fffdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="12.5" r="1.8" fill="#fffdf9"/><circle cx="20.5" cy="12.5" r="1.8" fill="#fffdf9"/></svg>
           BabySaleSeason
         </a>
-        <nav class="hidden md:flex items-center gap-5 text-sm text-muted" aria-label="Main">
+        <nav class="hidden md:flex items-center gap-5 text-sm text-muted whitespace-nowrap" aria-label="Main">
           <a href="/plan" class:list={['hover:text-ink', path.startsWith('/plan') && 'text-ink font-medium']}>Plan</a>
           <a href="/sales-calendar" class:list={['hover:text-ink', path.startsWith('/sales-calendar') && 'text-ink font-medium']}>Sale calendar</a>
-          {CATEGORIES.map((c) => <a href={`/${c.slug}`} class:list={['hover:text-ink', path.startsWith(`/${c.slug}`) && 'text-ink font-medium']}>{c.name}</a>)}
+          <a href="/black-friday-baby-gear" class:list={['hover:text-ink', path.startsWith('/black-friday') && 'text-ink font-medium']}>Black Friday</a>
+          <a href="/brands" class:list={['hover:text-ink', path.startsWith('/brands') && 'text-ink font-medium']}>Brands</a>
+          <!-- Categories live in the footer, the home page and the mobile nav; all 7 don't fit next to the guides. -->
         </nav>
         <a href="/newsletter" class="ml-auto text-sm rounded-full bg-ink text-cream px-4 py-1.5 hover:bg-clay-dark focus-ring">Weekly email</a>
       </div>
       <nav class="md:hidden flex gap-4 overflow-x-auto px-5 pb-2 text-sm text-muted" aria-label="Main mobile">
         <a href="/plan" class="whitespace-nowrap">Plan</a>
         <a href="/sales-calendar" class="whitespace-nowrap">Calendar</a>
+        <a href="/black-friday-baby-gear" class="whitespace-nowrap">Black Friday</a>
+        <a href="/brands" class="whitespace-nowrap">Brands</a>
         {CATEGORIES.map((c) => <a href={`/${c.slug}`} class="whitespace-nowrap">{c.name}</a>)}
       </nav>
     </header>
     <main id="main" class="flex-1"><slot /></main>
     <footer class="border-t border-line mt-20 bg-paper">
-      <div class="mx-auto max-w-6xl px-5 py-10 grid gap-8 md:grid-cols-4 text-sm text-muted">
+      <div class="mx-auto max-w-6xl px-5 py-10 grid gap-8 md:grid-cols-5 text-sm text-muted">
         <div class="md:col-span-2">
           <p class="font-display text-lg text-ink">BabySaleSeason</p>
           <p class="mt-2 max-w-md">{SITE.tagline} Made by a parent, with every price we show read from a public retailer page and dated.</p>
@@ -60,6 +71,17 @@ const path = Astro.url.pathname;
         <div>
           <p class="text-ink font-medium mb-2">Browse</p>
           <ul class="space-y-1">{CATEGORIES.map((c) => <li><a class="hover:text-ink" href={`/${c.slug}`}>{c.name}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="text-ink font-medium mb-2">Sale guides</p>
+          <ul class="space-y-1">
+            <li><a class="hover:text-ink" href="/black-friday-baby-gear">Black Friday baby gear</a></li>
+            <li><a class="hover:text-ink" href="/registry-completion-discounts">Registry completion discounts</a></li>
+            <li><a class="hover:text-ink" href="/brands">When brands go on sale</a></li>
+            <li><a class="hover:text-ink" href="/brands/uppababy">UPPAbaby sales</a></li>
+            <li><a class="hover:text-ink" href="/brands/happiest-baby">SNOO sales</a></li>
+            <li><a class="hover:text-ink" href="/brands/doona">Doona sales</a></li>
+          </ul>
         </div>
         <div>
           <p class="text-ink font-medium mb-2">About</p>

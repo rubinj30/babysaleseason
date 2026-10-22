@@ -10,13 +10,13 @@ export const SITE = {
 };
 
 export const CATEGORIES = [
-  { slug: 'strollers', name: 'Strollers', blurb: 'Full-size, compact and travel strollers', emoji: '🛞' },
-  { slug: 'car-seats', name: 'Car seats', blurb: 'Infant, convertible and car-seat strollers', emoji: '🚗' },
-  { slug: 'sleep', name: 'Bassinets & sleep', blurb: 'Smart bassinets, bedside sleepers, playards', emoji: '🌙' },
-  { slug: 'monitors', name: 'Monitors', blurb: 'Video and wearable baby monitors', emoji: '📡' },
-  { slug: 'high-chairs', name: 'High chairs', blurb: 'Grow-with-me and compact high chairs', emoji: '🥄' },
-  { slug: 'feeding', name: 'Feeding', blurb: 'Formula makers, bottle washers, sterilizers', emoji: '🍼' },
-  { slug: 'carriers', name: 'Carriers', blurb: 'Soft structured and newborn carriers', emoji: '🤱' },
+  { slug: 'strollers', name: 'Strollers', blurb: 'Full-size, compact and travel strollers', emoji: '🛞', seoTitle: 'Stroller sales & price tracker' },
+  { slug: 'car-seats', name: 'Car seats', blurb: 'Infant, convertible and car-seat strollers', emoji: '🚗', seoTitle: 'Car seat sales & price tracker' },
+  { slug: 'sleep', name: 'Bassinets & sleep', blurb: 'Smart bassinets, bedside sleepers, playards', emoji: '🌙', seoTitle: 'Bassinet & SNOO sales, price tracker' },
+  { slug: 'monitors', name: 'Monitors', blurb: 'Video and wearable baby monitors', emoji: '📡', seoTitle: 'Baby monitor sales & price tracker' },
+  { slug: 'high-chairs', name: 'High chairs', blurb: 'Grow-with-me and compact high chairs', emoji: '🥄', seoTitle: 'High chair sales & price tracker' },
+  { slug: 'feeding', name: 'Feeding', blurb: 'Formula makers, bottle washers, sterilizers', emoji: '🍼', seoTitle: 'Formula maker & bottle washer sales' },
+  { slug: 'carriers', name: 'Carriers', blurb: 'Soft structured and newborn carriers', emoji: '🤱', seoTitle: 'Baby carrier sales & price tracker' },
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]['slug'];

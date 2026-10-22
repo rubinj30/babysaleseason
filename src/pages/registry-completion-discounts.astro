@@ -1,0 +1,64 @@
+---
+// Registry completion discount guide, from the "registry-completion-discounts" entry in data/sale-events.json.
+import Base from '../layouts/Base.astro';
+import RegistryCTA from '../components/RegistryCTA.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { events, fmtMoney, fmtDate, TODAY } from '../lib/data';
+import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
+
+const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
+const details = reg.details ?? [];
+// Brands our sourced data describes as rarely discounting, or where the registry discount is called out as the best route.
+const rare = brandPages.filter((b) => /rarely/i.test(b.info.pattern) || b.info.windows.some((w) => /registry/i.test(w.when)));
+const picks = rare.flatMap((b) => b.products.filter((p) => p.best)).sort((a, b) => b.best!.price - a.best!.price);
+const faqs = [
+  { q: 'How do the Amazon, Target and Babylist registry completion discounts compare?', a: details.map((d) => `${d.who}: ${d.what}`).join(' ') },
+  { q: 'When can I use a registry completion discount?', a: `${reg.summary} ${details.map((d) => `${d.who}: ${d.what.split('. ').filter((s) => /window|before|after|active/i.test(s)).join('. ')}`).join(' ')}`.replace(/\s+/g, ' ').trim() },
+  ...(rare.length ? [{ q: 'Which baby gear is the completion discount best for?', a: `Brands that rarely go on sale, where 15% may be the biggest discount you'll get. ${rare.map((b) => `${brandQuestionName(b.brand)}: ${b.info.pattern}`).join(' ')}` }] : []),
+];
+const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: 'Registry completion discounts', path: '/registry-completion-discounts' }]), faqLd(faqs));
+---
+<Base title="Registry completion discounts: Amazon vs Target vs Babylist" description="How the 15% baby registry completion discount works at Amazon, Target and Babylist: caps, timing, how long your registry must be active, and where it helps most." jsonLd={jsonLd} ogType="article">
+  <article class="mx-auto max-w-4xl px-5 pt-8">
+    <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Registry completion discounts</span></nav>
+    <h1 class="font-display text-4xl leading-tight mt-4">Registry completion discounts compared: Amazon vs Target vs Babylist</h1>
+    <p class="text-lg text-muted mt-3">{reg.summary}</p>
+    <p class="text-sm text-muted mt-2">Rules checked against each retailer's own help page (linked). Updated {fmtDate(TODAY)}. Rules change, so confirm before you rely on one.</p>
+
+    <section class="mt-8 grid md:grid-cols-3 gap-4">
+      {details.map((d) => (
+        <div class="card p-5 text-sm">
+          <h2 class="font-display text-xl">{d.who}</h2>
+          <p class="mt-2">{d.what}</p>
+          <a class="inline-block mt-3 underline text-muted" href={d.source.url} rel="noopener" target="_blank">{d.source.title}</a>
+        </div>
+      ))}
+    </section>
+
+    {picks.length > 0 && (
+      <section class="mt-10">
+        <h2 class="font-display text-2xl">Where 15% matters most: brands that rarely discount</h2>
+        <p class="text-sm text-muted mt-1">{rare.map((b, i) => <>{i > 0 && ' '}<a class="underline" href={b.path}>{b.brand}</a>: {b.info.pattern.split(/(?<=\.)\s/)[0]}</>)}</p>
+        <div class="card mt-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Best price today</th><th class="p-3 font-medium">15% of that</th></tr></thead>
+            <tbody>
+              {picks.map((p) => (
+                <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3">{fmtMoney(p.best!.price)}</td><td class="p-3 font-medium">{fmtMoney(Math.round(p.best!.price * 0.15))}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-muted mt-2">Math on today's best price we found (brand site or specialty retailer). The registry retailer's own price can differ, items must be eligible, and the caps above apply.</p>
+      </section>
+    )}
+
+    <section class="mt-10">
+      <h2 class="font-display text-2xl">FAQ</h2>
+      <div class="mt-4 space-y-3">{faqs.map((f) => <details class="card p-4" open><summary class="font-medium cursor-pointer">{f.q}</summary><p class="text-sm text-muted mt-2">{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="mt-10 grid gap-6"><RegistryCTA /><NewsletterForm source="registry-guide" /></section>
+    <p class="mt-8 text-sm"><a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide →</a> · <a class="underline text-clay-dark" href="/sales-calendar">Full sale calendar →</a></p>
+  </article>
+</Base>
