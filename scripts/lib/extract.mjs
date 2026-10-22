@@ -114,6 +114,12 @@ function shopifyAvailability(html, price) {
   return m ? (m[1] === 'true' ? 'InStock' : 'OutOfStock') : null;
 }
 
+// SFCC product pages flag a product the brand no longer sells on the main PDP element. The page still shows
+// the last price, so we record it but mark it Discontinued (never counted as an in-stock/best price).
+function sfccDeactivated(html) {
+  return /<main[^>]*\bdata-deactivated-product="true"/i.test(html);
+}
+
 export function extractPrice(html) {
   const out = { price: null, currency: null, availability: null, method: null, name: null };
   // 1) JSON-LD
@@ -137,7 +143,7 @@ export function extractPrice(html) {
         const pool = inStock.length ? inStock : prices;
         const best = pool.reduce((a, b) => (b.p < a.p ? b : a));
         const high = Math.max(...pool.map((x) => x.p), ...highs);
-        return { ...out, price: best.p, priceHigh: high > best.p ? high : null, listPrice: extractListPrice(html, best.p), currency: best.c || 'USD', availability: (best.a || '').replace(/^https?:\/\/schema.org\//, '') || null, method: 'json-ld' };
+        return { ...out, price: best.p, priceHigh: high > best.p ? high : null, listPrice: extractListPrice(html, best.p), currency: best.c || 'USD', availability: sfccDeactivated(html) ? 'Discontinued' : (best.a || '').replace(/^https?:\/\/schema.org\//, '') || null, method: 'json-ld' };
       }
     }
   }
@@ -147,9 +153,11 @@ export function extractPrice(html) {
     const m = html.match(re);
     return m ? m[1] || m[2] : null;
   };
-  const p = toNumber(meta('product:price:amount') || meta('og:price:amount'));
-  const c = meta('product:price:currency') || meta('og:price:currency');
-  if (p && (!c || c === 'USD')) return { ...out, price: p, listPrice: extractListPrice(html, p), currency: c || 'USD', availability: shopifyAvailability(html, p), method: 'meta' };
+  // Salesforce Commerce Cloud stores (cybex-online.com) use "og:product:price:*" and drop JSON-LD entirely
+  // once a product is deactivated, e.g. Cybex Sirona S on Oct 2026 ("No longer available").
+  const p = toNumber(meta('product:price:amount') || meta('og:price:amount') || meta('og:product:price:amount'));
+  const c = meta('product:price:currency') || meta('og:price:currency') || meta('og:product:price:currency');
+  if (p && (!c || c === 'USD')) return { ...out, price: p, listPrice: extractListPrice(html, p), currency: c || 'USD', availability: sfccDeactivated(html) ? 'Discontinued' : shopifyAvailability(html, p), method: 'meta' };
   // 3) schema.org Offer embedded (escaped) inside framework payloads, e.g. Next.js RSC data
   const un = html.replace(/\\+"/g, '"');
   const offers = [...un.matchAll(/"@type"\s*:\s*"Offer"[^{}]*?"price"\s*:\s*"?([0-9.]+)"?[^{}]*?"priceCurrency"\s*:\s*"USD"/g)].map((m) => toNumber(m[1])).filter(Boolean);

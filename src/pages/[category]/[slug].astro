@@ -16,7 +16,7 @@ const cat = CATEGORIES.find((c) => c.slug === p.category)!;
 const brand = brands[p.brand];
 const bf = blackFriday();
 const names: Record<string, string> = Object.fromEntries(p.rows.map((r) => [r.retailer, r.retailerName]));
-const availability = (a: string | null) => (!a ? 'Listed' : /InStock/i.test(a) ? 'In stock' : /LowStock|Limited/i.test(a) ? 'Low stock' : /OutOfStock|SoldOut/i.test(a) ? 'Out of stock' : /PreOrder|BackOrder/i.test(a) ? 'Pre-order' : a);
+const availability = (a: string | null) => (!a ? 'Listed' : /InStock/i.test(a) ? 'In stock' : /LowStock|Limited/i.test(a) ? 'Low stock' : /OutOfStock|SoldOut/i.test(a) ? 'Out of stock' : /PreOrder|BackOrder/i.test(a) ? 'Pre-order' : /Discontinued/i.test(a) ? 'No longer sold' : a);
 const title = `${p.name} price history & sale tracker`;
 const desc = p.best
   ? `${p.name}: ${fmtMoney(p.best.price)} today (${p.verdict.label}). See current prices by retailer, the lowest price we've seen, and when ${p.brand} usually goes on sale.`

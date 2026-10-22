@@ -156,10 +156,10 @@
     "lastSuccess": "2026-10-22T05:06:29.217Z"
   },
   "cybex-sirona-s|brand": {
-    "lastAttempt": "2026-10-22T05:06:29.217Z",
-    "ok": false,
-    "error": "no-structured-price",
-    "lastSuccess": null
+    "lastAttempt": "2026-10-22T23:54:21.337Z",
+    "ok": true,
+    "error": null,
+    "lastSuccess": "2026-10-22T23:54:21.337Z"
   },
   "nuna-swiv|albee": {
     "lastAttempt": "2026-10-22T05:06:29.217Z",
@@ -610,5 +610,11 @@
     "ok": true,
     "error": null,
     "lastSuccess": "2026-10-22T05:06:29.217Z"
+  },
+  "cybex-sirona-s|albee": {
+    "lastAttempt": "2026-10-22T23:54:21.337Z",
+    "ok": true,
+    "error": null,
+    "lastSuccess": "2026-10-22T23:54:21.337Z"
   }
 }
