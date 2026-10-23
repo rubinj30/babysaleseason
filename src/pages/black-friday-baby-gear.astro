@@ -8,6 +8,7 @@ import { CATEGORIES } from '../config/site';
 import { blackFriday, productViews, fmtMoney, fmtDate, TODAY } from '../lib/data';
 import { RULE } from '../lib/verdict';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
+import { BRAND_COPY } from '../config/seo-copy';
 
 const { event: e, status } = blackFriday();
 const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
@@ -16,6 +17,7 @@ const prev = occ.filter((o) => o.end < TODAY).pop() ?? null;
 const year = (next ?? prev ?? { start: TODAY }).start.slice(0, 4);
 const prevYear = prev?.start.slice(0, 4);
 const bfBrands = brandPages.map((b) => ({ ...b, w: b.info.windows.filter((w) => /black friday|cyber/i.test(w.when)) })).filter((b) => b.w.length);
+const guideBrands = brandPages.filter((b) => BRAND_COPY[b.brand]);
 const rows = CATEGORIES.map((c) => ({ c, items: productViews.filter((p) => p.category === c.slug).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.items.length);
 const waitCount = productViews.filter((p) => p.verdict.tone === 'wait').length;
 const goodCount = productViews.filter((p) => p.verdict.tone === 'good').length;
@@ -73,6 +75,14 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
         </div>
       </section>
     )}
+
+    <section class="mt-10" id="brand-guides">
+      <h2 class="font-display text-2xl">Brand Black Friday guides</h2>
+      <ul class="mt-3 text-sm space-y-1">
+        {guideBrands.map((b) => <li>→ <a class="underline" href={b.path}>{BRAND_COPY[b.brand].title}</a></li>)}
+      </ul>
+      <p class="text-sm text-muted mt-3">Need a car seat? Target's Car Seat Trade-In (20% off baby gear for an old seat) isn't a Black Friday deal. It runs in spring and fall. <a class="underline" href="/target-car-seat-trade-in">Target car seat trade-in dates and rules</a></p>
+    </section>
 
     <section class="mt-10" id="prices-to-beat">
       <h2 class="font-display text-2xl">Prices to beat</h2>

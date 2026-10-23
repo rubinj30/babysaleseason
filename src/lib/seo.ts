@@ -101,3 +101,20 @@ export const brandPages = Object.keys(brands)
   .filter((b) => productViews.some((p) => p.brand === b))
   .map((b) => ({ brand: b, slug: brandSlug(b), path: `/brands/${brandSlug(b)}`, info: brands[b], products: productViews.filter((p) => p.brand === b) }));
 export const brandPath = (b: string) => brandPages.find((x) => x.brand === b)?.path ?? null;
+
+// Article markup for hand-written guides. dateModified is the editorial "Last updated" date shown on the page.
+export function articleLd(a: { headline: string; description: string; path: string; datePublished: string; dateModified: string }) {
+  return {
+    '@type': 'Article',
+    '@id': abs(a.path) + '#article',
+    headline: a.headline,
+    description: a.description,
+    url: abs(a.path),
+    mainEntityOfPage: abs(a.path),
+    datePublished: a.datePublished,
+    dateModified: a.dateModified,
+    inLanguage: 'en-US',
+    author: { '@id': ORG_ID() },
+    publisher: { '@id': ORG_ID() },
+  };
+}

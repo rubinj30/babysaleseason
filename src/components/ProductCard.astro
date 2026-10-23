@@ -1,6 +1,6 @@
 ---
 import type { ProductView } from '../lib/data';
-import { fmtMoney, fmtDate } from '../lib/data';
+import { fmtMoney, fmtDate, TODAY } from '../lib/data';
 import VerdictBadge from './VerdictBadge.astro';
 interface Props { p: ProductView }
 const { p } = Astro.props;
@@ -26,5 +26,5 @@ const off = p.pctBelowMsrp != null && p.pctBelowMsrp > 0.02 ? Math.round(p.pctBe
       <span class="text-sm text-muted">Tracking started {p.trackingSince ? fmtDate(p.trackingSince) : 'recently'}</span>
     )}
   </div>
-  {p.best && <p class="text-xs text-muted mt-1">Best price we found today · checked {fmtDate(p.best.date, { month: 'short', day: 'numeric' })}</p>}
+  {p.best && <p class="text-xs text-muted mt-1">{p.best.date === TODAY ? 'Best price we found today' : `Best price we found · last checked ${fmtDate(p.best.date, { month: 'short', day: 'numeric' })}`}</p>}
 </a>

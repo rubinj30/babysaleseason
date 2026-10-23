@@ -175,7 +175,7 @@
       },
       {
         "when": "Now",
-        "detail": "doona.com lists Doona+ at $550 and Doona X at $850 (checked Oct 16, 2026).",
+        "detail": "doona.com lists Doona+ at $550 and Doona X at $850 (checked Oct 23, 2026).",
         "source": {
           "title": "Doona US: Doona+ Nitro Black",
           "url": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black"
@@ -221,6 +221,35 @@
         "source": {
           "title": "Baby Brezza: Sale",
           "url": "https://babybrezza.com/collections/sale-all-products"
+        }
+      }
+    ]
+  },
+  "Cybex": {
+    "pattern": "Cybex runs a Black Friday sale on its own US site, with the biggest cuts on select car seats. Retailers discount some seats and colors at other times.",
+    "windows": [
+      {
+        "when": "Black Friday 2025 (seen Nov 7 – Dec 1)",
+        "detail": "Cybex's US site advertised up to 40% off select car seats, plus stroller discounts and gifts.",
+        "source": {
+          "title": "Shomp: Cybex Black Friday sale history (2025)",
+          "url": "https://shomp.com/cybex/sales-history/black-friday"
+        }
+      },
+      {
+        "when": "Black Friday 2026",
+        "detail": "Cybex's US Black Friday page says the 2025 sale is over and points ahead to Black Friday 2026. No 2026 details yet (checked Oct 23, 2026).",
+        "source": {
+          "title": "Cybex US: Black Friday deals",
+          "url": "https://www.cybex-online.com/en/us/black-friday-deals-sales.html"
+        }
+      },
+      {
+        "when": "Right now (Oct 2026)",
+        "detail": "Albee Baby lists the Aton G Swivel at $299.97 for the color we track, vs $499.95 at MacroBaby (checked Oct 22, 2026).",
+        "source": {
+          "title": "Albee Baby: Cybex Aton G Swivel",
+          "url": "https://www.albeebaby.com/products/cybex-aton-g-swivel-sensorsafe-infant-car-seat-beach-blue-1"
         }
       }
     ]

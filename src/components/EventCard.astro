@@ -28,6 +28,7 @@ const range = (o: { start: string; end: string }) => o.start === o.end ? fmtDate
       <ul class="mt-1 text-sm list-disc pl-5 space-y-0.5">{e.babyGear.map((b) => <li>{b}</li>)}</ul>
     </div>
   )}
+  {e.id === 'target-car-seat-trade-in' && <p class="text-sm mt-2"><a class="underline text-clay-dark" href="/target-car-seat-trade-in">Target Car Seat Trade-In: rules, past dates and the next event →</a></p>}
   {e.id === 'black-friday-cyber-monday' && <p class="text-sm mt-2"><a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide and prices to beat →</a></p>}
   {!compact && e.tips && <p class="text-sm mt-3 bg-cream rounded-lg px-3 py-2"><strong>Tip:</strong> {e.tips}</p>}
   {!compact && (

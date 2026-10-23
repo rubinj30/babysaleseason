@@ -53,12 +53,14 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
       </section>
     )}
 
+    <p class="mt-10 text-sm card p-4"><strong>Have an old car seat?</strong> Target's Car Seat Trade-In is a separate deal: drop off any old seat and get a 20% Target Circle bonus on new baby gear. It runs in spring and fall. <a class="underline text-clay-dark" href="/target-car-seat-trade-in">Target car seat trade-in: dates and rules →</a></p>
+
     <section class="mt-10">
       <h2 class="font-display text-2xl">FAQ</h2>
       <div class="mt-4 space-y-3">{faqs.map((f) => <details class="card p-4" open><summary class="font-medium cursor-pointer">{f.q}</summary><p class="text-sm text-muted mt-2">{f.a}</p></details>)}</div>
     </section>
 
     <section class="mt-10 grid gap-6"><RegistryCTA /><NewsletterForm source="registry-guide" /></section>
-    <p class="mt-8 text-sm"><a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide →</a> · <a class="underline text-clay-dark" href="/sales-calendar">Full sale calendar →</a></p>
+    <p class="mt-8 text-sm"><a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide →</a> · <a class="underline text-clay-dark" href="/sales-calendar">Full sale calendar →</a> · <a class="underline text-clay-dark" href="/target-car-seat-trade-in">Target Car Seat Trade-In →</a></p>
   </article>
 </Base>

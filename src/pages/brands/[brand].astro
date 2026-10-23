@@ -7,6 +7,7 @@ import NewsletterForm from '../../components/NewsletterForm.astro';
 import { CATEGORIES } from '../../config/site';
 import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
+import { BRAND_COPY, EDITORIAL_UPDATED } from '../../config/seo-copy';
 
 export function getStaticPaths() { return brandPages.map((b) => ({ params: { brand: b.slug }, props: { b } })); }
 const { b } = Astro.props as { b: (typeof brandPages)[number] };
@@ -33,10 +34,23 @@ if (bfWindows.length) faqs.push({ q: `Does ${Q} have a Black Friday sale?`, a: `
 if (withLow.length) faqs.push({ q: `What's the lowest ${B} price you've seen?`, a: `Since we started tracking${trackingSince ? ` on ${fmtDate(trackingSince)}` : ''}: ${withLow.map((p) => `${p.name} ${fmtMoney(p.lowestSeen!.price)} (${p.lowestSeen!.retailer === 'brand' ? `${B} site` : p.rows.find((r) => r.retailer === p.lowestSeen!.retailer)?.retailerName ?? p.lowestSeen!.retailer}, ${fmtDate(p.lowestSeen!.date)})`).join('; ')}.` });
 if (registryWindow) faqs.push({ q: `Can I use a registry completion discount on ${Q}?`, a: `${registryWindow.detail} Amazon, Target and Babylist each give about 15% off what's left on your registry, with different rules and caps.` });
 
-const title = `When does ${Q} go on sale? Sale history & ${year} dates`;
+const copy = BRAND_COPY[B];
+const defaultTitle = `When does ${Q} go on sale? Sale history & ${year} dates`;
 const firstSentence = b.info.pattern.split(/(?<=\.)\s/)[0];
 const tail = `${B} sale history with sources, today's prices on ${products.length} model${products.length > 1 ? 's' : ''}, the lowest we've seen, and Black Friday ${year} dates.`;
-const description = (firstSentence + ' ' + tail).length <= 165 ? `${firstSentence} ${tail}` : tail;
+const defaultDescription = (firstSentence + ' ' + tail).length <= 165 ? `${firstSentence} ${tail}` : tail;
+const title = copy?.title ?? defaultTitle;
+const description = copy?.description ?? defaultDescription;
+if (copy?.answer.heading.endsWith('?')) faqs.splice(1, 0, { q: copy.answer.heading, a: copy.answer.points.map((pt) => pt.text).join(' ') });
+const h1 = copy?.h1 ?? `When does ${Q} go on sale?`;
+// Price changes we've recorded ourselves since tracking started (first vs latest reading per retailer).
+const moves = products.flatMap((p) => p.rows.filter((r) => r.latest).map((r) => {
+  const mine = p.history.filter((s) => s.retailer === r.retailer);
+  const lastDiff = mine.map((s) => s.price !== r.latest!.price).lastIndexOf(true);
+  return { p, r, first: mine[0], last: r.latest!, changedOn: mine[lastDiff + 1]?.date ?? r.latest!.date };
+})).filter((m) => m.first.price !== m.last.price);
+const allSameAcrossRetailers = products.filter((p) => p.rows.filter((r) => r.latest).length > 1).every((p) => new Set(p.rows.filter((r) => r.latest).map((r) => r.latest!.price)).size === 1);
+const multiRetailer = products.filter((p) => p.rows.filter((r) => r.latest).length > 1).length;
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }, { name: `${B} sales`, path: b.path }]),
   itemListLd(`${B} products we track`, products.map((p) => ({ name: p.name, path: p.path }))),
@@ -50,7 +64,7 @@ const jsonLd = graph(
 
     <header class="mt-5">
       <p class="text-sm uppercase tracking-wide text-muted">{B} sale history</p>
-      <h1 class="font-display text-4xl leading-tight">When does {Q} go on sale?</h1>
+      <h1 class="font-display text-4xl leading-tight">{h1}</h1>
       <p class="text-lg mt-3"><strong>Short answer:</strong> {b.info.pattern}</p>
       <p class="text-sm text-muted mt-2">Every sale below links to its source. Prices are from {B} and specialty retailers' public pages, checked daily and dated. Updated {fmtDate(TODAY)}.</p>
     </header>
@@ -61,6 +75,25 @@ const jsonLd = graph(
         <span class="flex-1"><span class="block font-medium">days until Black Friday {year}</span><span class="block text-sm text-muted">{bfOcc.label}. {bfWindows.length ? `${B} has had Black Friday or Cyber Week deals before (see below).` : `We haven't verified a ${B} Black Friday deal yet.`}</span></span>
         <span class="text-sm underline text-clay-dark whitespace-nowrap">Black Friday guide →</span>
       </a>
+    )}
+
+    {copy && (
+      <section class="mt-10" id="answer">
+        <h2 class="font-display text-2xl">{copy.answer.heading}</h2>
+        <ul class="card mt-4 divide-y divide-line">
+          {copy.answer.points.map((pt) => (
+            <li class="p-4 text-sm">{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={src.url} rel="noopener" target="_blank">{src.title}</a></>)}</li>
+          ))}
+          <li class="p-4 text-sm">
+            <span class="font-medium">What our tracking shows{trackingSince ? ` (since ${fmtDate(trackingSince)})` : ''}:</span>{' '}
+            {moves.length > 0
+              ? <>{moves.map((m, i) => <>{i > 0 && '; '}<a class="underline" href={m.p.path}>{m.p.name}</a> went from {fmtMoney(m.first.price)} to {fmtMoney(m.last.price)} at {m.r.retailerName} (on {fmtDate(m.changedOn, { month: 'short', day: 'numeric' })})</>)}. Every other {Q} price we track hasn't moved.</>
+              : <>no {Q} price we track has moved.</>}
+            {multiRetailer > 0 && allSameAcrossRetailers && <> Where we track more than one retailer, they charge the same price.</>}
+          </li>
+        </ul>
+        <p class="text-xs text-muted mt-2">Last updated {fmtDate(EDITORIAL_UPDATED)}.</p>
+      </section>
     )}
 
     <section class="mt-10">
