@@ -150,10 +150,10 @@ const cfBeacon = import.meta.env.PROD
           // Enter/Space fire 'click' natively on a <button>.
         });
         menu.addEventListener('keydown', (e) => {
-          if (e.target === button) return; // handled above
+          if (e.key === 'Escape' && isOpen()) { e.preventDefault(); setOpen(false); button.focus(); return; }
+          if (e.target === button) return; // arrows on the button are handled above
           const i = links.indexOf(document.activeElement as HTMLAnchorElement);
-          if (e.key === 'Escape' && isOpen()) { e.preventDefault(); setOpen(false); button.focus(); }
-          else if (i >= 0 && e.key === 'ArrowDown') { e.preventDefault(); focusLink(i + 1); }
+          if (i >= 0 && e.key === 'ArrowDown') { e.preventDefault(); focusLink(i + 1); }
           else if (i >= 0 && e.key === 'ArrowUp') { e.preventDefault(); focusLink(i - 1); }
           else if (i >= 0 && e.key === 'Home') { e.preventDefault(); focusLink(0); }
           else if (i >= 0 && e.key === 'End') { e.preventDefault(); focusLink(-1); }
