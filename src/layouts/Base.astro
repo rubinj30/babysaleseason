@@ -10,6 +10,13 @@ const canonical = Astro.props.canonical ?? new URL(cleanPath, Astro.site).toStri
 // Brand suffix only when it fits in what Google shows (~65 chars); long, keyword-first titles go without it.
 const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 65 ? title : `${title} · ${SITE.name}`;
 const path = Astro.url.pathname;
+// Cloudflare Web Analytics (cookieless RUM). Site tag b90bb0e19264490bb8d075e25c54d248; the token is public by design.
+// Production builds only, and loaded only on the production host so preview deployments
+// (*.babysaleseason.pages.dev) and local previews never send beacons. See docs/analytics.md.
+const CF_BEACON_TOKEN = '9ae68dcae2d04ab9b8c91cad0ee550ca';
+const cfBeacon = import.meta.env.PROD
+  ? `if(location.hostname==='babysaleseason.com'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "${CF_BEACON_TOKEN}"}');document.head.appendChild(s)}`
+  : '';
 ---
 <!doctype html>
 <html lang="en">
@@ -34,6 +41,7 @@ const path = Astro.url.pathname;
     {noindex && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {cfBeacon && <script is:inline set:html={cfBeacon} />}
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-paper">Skip to content</a>
