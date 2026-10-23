@@ -10,6 +10,7 @@ const canonical = Astro.props.canonical ?? new URL(cleanPath, Astro.site).toStri
 // Brand suffix only when it fits in what Google shows (~65 chars); long, keyword-first titles go without it.
 const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 65 ? title : `${title} · ${SITE.name}`;
 const path = Astro.url.pathname;
+const currentCategory = CATEGORIES.find((c) => path.split('/')[1]?.replace(/\.html$/, '') === c.slug)?.slug; // category index or product page
 // Cloudflare Web Analytics (cookieless RUM). Site tag b90bb0e19264490bb8d075e25c54d248; the token is public by design.
 // Production builds only, and loaded only on the production host so preview deployments
 // (*.babysaleseason.pages.dev) and local previews never send beacons. See docs/analytics.md.
@@ -56,7 +57,29 @@ const cfBeacon = import.meta.env.PROD
           <a href="/sales-calendar" class:list={['hover:text-ink', path.startsWith('/sales-calendar') && 'text-ink font-medium']}>Sale calendar</a>
           <a href="/black-friday-baby-gear" class:list={['hover:text-ink', path.startsWith('/black-friday') && 'text-ink font-medium']}>Black Friday</a>
           <a href="/brands" class:list={['hover:text-ink', path.startsWith('/brands') && 'text-ink font-medium']}>Brands</a>
-          <!-- Categories live in the footer, the home page and the mobile nav; all 7 don't fit next to the guides. -->
+          <!-- Desktop-only "Shop by category" disclosure. Links are plain <a>s in the HTML, so they crawl and work without JS
+               (CSS :hover/:focus-within opens the panel until the script below enhances it). Shown from lg up: between md and lg it would wrap the row.
+               Mobile lists categories inline below. -->
+          <div class="cat-menu relative hidden lg:block" data-cat-menu>
+            <button id="cat-menu-button" type="button" aria-expanded="false" aria-controls="cat-menu-panel"
+              class:list={['inline-flex items-center gap-1 hover:text-ink focus-ring rounded cursor-pointer', currentCategory && 'text-ink font-medium']}>
+              Shop by category
+              <svg class="cat-chevron size-3.5 transition-transform" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.75 10 12.25l4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div id="cat-menu-panel" class="cat-panel absolute left-0 top-full pt-2 z-30">
+              <ul class="card shadow-lg shadow-ink/5 p-1.5 min-w-52">
+                {CATEGORIES.map((c) => {
+                  const active = currentCategory === c.slug;
+                  return (
+                    <li>
+                      <a href={`/${c.slug}`} aria-current={active ? (path.replace(/(\.html)?\/?$/, '') === `/${c.slug}` ? 'page' : 'true') : undefined}
+                        class:list={['block rounded-lg px-3 py-1.5 hover:bg-cream hover:text-ink focus:bg-cream focus:text-ink focus:outline-none', active ? 'text-ink font-medium bg-cream' : 'text-muted']}>{c.name}</a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
         </nav>
         <a href="/newsletter" class="ml-auto text-sm rounded-full bg-ink text-cream px-4 py-1.5 hover:bg-clay-dark focus-ring">Weekly email</a>
       </div>
@@ -105,5 +128,39 @@ const cfBeacon = import.meta.env.PROD
       </div>
       <p class="text-center text-xs text-muted pb-8">Prices change often. Always confirm on the retailer's site before you buy.</p>
     </footer>
+    <style is:global>
+      .cat-panel { display: none; }
+      /* No-JS fallback: open on hover / keyboard focus. Once enhanced, the button's aria-expanded drives it. */
+      .cat-menu:not([data-enhanced]):is(:hover, :focus-within) .cat-panel,
+      .cat-menu[data-enhanced]:has(> button[aria-expanded='true']) .cat-panel { display: block; }
+      .cat-menu:has(> button[aria-expanded='true']) .cat-chevron { transform: rotate(180deg); }
+    </style>
+    <script>
+      for (const menu of document.querySelectorAll<HTMLElement>('[data-cat-menu]')) {
+        const button = menu.querySelector('button')!;
+        const links = [...menu.querySelectorAll<HTMLAnchorElement>('.cat-panel a')];
+        const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+        const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+        const focusLink = (i: number) => links[(i + links.length) % links.length]?.focus();
+        menu.dataset.enhanced = '';
+        button.addEventListener('click', () => setOpen(!isOpen()));
+        button.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); focusLink(0); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); setOpen(true); focusLink(-1); }
+          // Enter/Space fire 'click' natively on a <button>.
+        });
+        menu.addEventListener('keydown', (e) => {
+          if (e.target === button) return; // handled above
+          const i = links.indexOf(document.activeElement as HTMLAnchorElement);
+          if (e.key === 'Escape' && isOpen()) { e.preventDefault(); setOpen(false); button.focus(); }
+          else if (i >= 0 && e.key === 'ArrowDown') { e.preventDefault(); focusLink(i + 1); }
+          else if (i >= 0 && e.key === 'ArrowUp') { e.preventDefault(); focusLink(i - 1); }
+          else if (i >= 0 && e.key === 'Home') { e.preventDefault(); focusLink(0); }
+          else if (i >= 0 && e.key === 'End') { e.preventDefault(); focusLink(-1); }
+        });
+        menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget as Node | null)) setOpen(false); });
+        document.addEventListener('click', (e) => { if (isOpen() && !menu.contains(e.target as Node)) setOpen(false); });
+      }
+    </script>
   </body>
 </html>
