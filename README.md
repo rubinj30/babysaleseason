@@ -7,7 +7,7 @@ Live: https://babysaleseason.com (also https://babysaleseason.pages.dev; www red
 
 ## Run it
 ```bash
-npm install                # Node 22+ (wrangler requires it; see .nvmrc)
+npm install                # Node 24+ (LTS; see .nvmrc)
 npm run build              # astro build -> dist/, plus dist/_worker.js + dist/_routes.json for /api/*
 npm run preview            # wrangler pages dev on http://127.0.0.1:8788 (same runtime as production)
 npm run dev                # Astro dev server (pages only; /api/subscribe needs `npm run preview`)
