@@ -1,0 +1,43 @@
+# BabySaleSeason
+
+> BabySaleSeason (https://babysaleseason.com) tracks prices on premium baby gear (strollers, car seats, bassinets and sleep, baby monitors, high chairs, carriers and feeding gear from brands like UPPAbaby, Nuna, Stokke, Bugaboo, Cybex, Doona, Owlet, Nanit, Happiest Baby and Baby Brezza) and tells parents when it actually goes on sale. Each product page shows today's prices from public retailer pages, price history, and a Good price / Fair / Wait verdict. Guides cover the yearly baby gear sale calendar, Black Friday, brand-by-brand discount history, registry completion discounts and the Target Car Seat Trade-In. Some links are affiliate links (see the disclosure page).
+
+## Key guides
+
+- [Baby gear sale calendar](https://babysaleseason.com/sales-calendar): the best time to buy a stroller, car seat or bassinet: Black Friday, Prime Day, Target Car Seat Trade-In, Nordstrom and registry discounts, with sources.
+- [Black Friday baby gear](https://babysaleseason.com/black-friday-baby-gear): Black Friday dates, what major brands discounted last year (with sources), and current prices to beat.
+- [Brand sale history](https://babysaleseason.com/brands): how often each brand discounts, sourced past sale prices, and today's prices.
+- [Registry completion discounts](https://babysaleseason.com/registry-completion-discounts): how the registry completion discount works at Amazon, Target and Babylist: caps, timing and eligibility.
+- [Target Car Seat Trade-In](https://babysaleseason.com/target-car-seat-trade-in): when the next event is expected, how the Target Circle bonus works, exclusions, and past event dates.
+- [Baby gear planner](https://babysaleseason.com/plan): enter a due date or baby's birthday for a buy-by timeline and the sales in each window.
+
+## Brand guides
+
+- [UPPAbaby](https://babysaleseason.com/brands/uppababy)
+- [Nuna](https://babysaleseason.com/brands/nuna)
+- [Stokke](https://babysaleseason.com/brands/stokke)
+- [Bugaboo](https://babysaleseason.com/brands/bugaboo)
+- [Cybex](https://babysaleseason.com/brands/cybex)
+- [Doona](https://babysaleseason.com/brands/doona)
+- [Happiest Baby (SNOO)](https://babysaleseason.com/brands/happiest-baby)
+- [Owlet](https://babysaleseason.com/brands/owlet)
+- [Nanit](https://babysaleseason.com/brands/nanit)
+- [Ergobaby](https://babysaleseason.com/brands/ergobaby)
+- [Baby Brezza](https://babysaleseason.com/brands/baby-brezza)
+
+## Categories (price trackers)
+
+- [Strollers](https://babysaleseason.com/strollers)
+- [Car seats](https://babysaleseason.com/car-seats)
+- [Sleep (bassinets and smart cribs)](https://babysaleseason.com/sleep)
+- [Baby monitors](https://babysaleseason.com/monitors)
+- [High chairs](https://babysaleseason.com/high-chairs)
+- [Carriers](https://babysaleseason.com/carriers)
+- [Feeding](https://babysaleseason.com/feeding)
+
+## About
+
+- [About and methodology](https://babysaleseason.com/about): who runs the site, how prices are collected, and the rule behind the verdicts.
+- [Affiliate disclosure](https://babysaleseason.com/disclosure)
+- [Weekly deals newsletter](https://babysaleseason.com/newsletter)
+- [Sitemap](https://babysaleseason.com/sitemap-index.xml)
