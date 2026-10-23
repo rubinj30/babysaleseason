@@ -15,6 +15,8 @@ const currentCategory = CATEGORIES.find((c) => path.split('/')[1]?.replace(/\.ht
 // Production builds only, and loaded only on the production host so preview deployments
 // (*.babysaleseason.pages.dev) and local previews never send beacons. See docs/analytics.md.
 const CF_BEACON_TOKEN = '9ae68dcae2d04ab9b8c91cad0ee550ca';
+// Impact (Target Partners) site verification: uses `value`, not `content`, exactly as Impact specifies.
+const impactVerification = '<meta name="impact-site-verification" value="fec28a8e-cf38-4260-9504-2d561ebf979b">';
 const cfBeacon = import.meta.env.PROD
   ? `if(location.hostname==='babysaleseason.com'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "${CF_BEACON_TOKEN}"}');document.head.appendChild(s)}`
   : '';
@@ -39,6 +41,8 @@ const cfBeacon = import.meta.env.PROD
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="theme-color" content="#fbf7f1" />
+    {/* Impact (Target Partners) site verification: uses `value`, not `content`; raw HTML since astro types reject `value` on <meta> */}
+    <Fragment set:html={impactVerification} />
     {noindex && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
