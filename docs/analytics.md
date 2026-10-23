@@ -1,0 +1,86 @@
+# Analytics (Cloudflare Web Analytics)
+
+Cookieless real-user monitoring (RUM) from Cloudflare. No cookies, no local storage, no fingerprinting,
+no other analytics vendor. The privacy policy (`src/pages/privacy.astro`, `#analytics`) describes it.
+
+| | |
+|---|---|
+| Account | `43bb1fa24b0724245b187b21603e8fc0` |
+| Zone | `babysaleseason.com` (`5cc1b4783e9d8e59fa3a648770495f75`) |
+| Web Analytics site_tag | `b90bb0e19264490bb8d075e25c54d248` (use this in queries) |
+| Beacon token | `9ae68dcae2d04ab9b8c91cad0ee550ca` (public by design) |
+| Data available since | 2026-10-16 (earlier data came from edge auto-injection) |
+
+## Where the beacon lives
+
+`src/layouts/Base.astro` (the shared layout, so every page). A small inline script adds
+`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "..."}'>`
+only when:
+
+- it's a production build (`import.meta.env.PROD`), and
+- the page is served from `babysaleseason.com`, so `*.babysaleseason.pages.dev` previews and local previews don't send beacons.
+
+The beacon posts to `https://cloudflareinsights.com/cdn-cgi/rum`. There is no CSP header
+(see `scripts/make-embedded-worker.mjs`, `SEC`). If you add one, allow `script-src https://static.cloudflareinsights.com`
+and `connect-src https://cloudflareinsights.com`.
+
+Edge auto-injection is turned **off** on purpose (site `auto_install: false`, zone setting `rum: off`), because
+Cloudflare allows only one snippet per page. If you turn it back on, remove the snippet from `Base.astro` or every pageview counts twice.
+
+## Querying it as an agent
+
+Use the Cloudflare MCP connector's `execute` tool (`account_id` `43bb1fa24b0724245b187b21603e8fc0`) to POST to the
+GraphQL Analytics API at `/graphql`. Dataset: `rumPageloadEventsAdaptiveGroups` (pageloads; `count` = pageviews,
+`sum.visits` = visits, meaning pageloads whose referrer is another site or empty). Other datasets:
+`rumPerformanceEventsAdaptiveGroups` (load timings) and `rumWebVitalsEventsAdaptiveGroups` (Core Web Vitals).
+
+Tested 2026-10-22. Change `since`/`until` (UTC, ISO 8601). The range can't go back more than about 6 months.
+
+```js
+async () => {
+  const siteTag = 'b90bb0e19264490bb8d075e25c54d248';
+  const since = '2026-10-16T00:00:00Z', until = '2026-10-23T00:00:00Z';
+  const f = `filter:{siteTag:$t, datetime_geq:$s, datetime_lt:$e, bot:0}`;
+  const g = (alias, dims, limit=15) => `${alias}: rumPageloadEventsAdaptiveGroups(limit:${limit}, ${f}, orderBy:[count_DESC]){ count sum{visits} dimensions{${dims}} }`;
+  const query = `query($a:String!,$t:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a}){
+    totals: rumPageloadEventsAdaptiveGroups(limit:1, ${f}){ count sum{visits} }
+    ${g('byPage','requestPath')}
+    ${g('byReferrer','refererHost')}
+    ${g('byCountry','countryName')}
+    ${g('byDevice','deviceType')}
+    ${g('byDay','date',31)}
+  }}}`;
+  const r = await cloudflare.request({ method:'POST', path:'/graphql', body:{ query, variables:{ a: accountId, t: siteTag, s: since, e: until } } });
+  const acc = r.result?.viewer?.accounts?.[0];
+  if (!acc) return r; // GraphQL errors come back in r.result.errors / r.errors
+  const flat = (rows) => rows.map(x => ({ ...x.dimensions, pageviews: x.count, visits: x.sum?.visits }));
+  return { totals: { pageviews: acc.totals[0]?.count ?? 0, visits: acc.totals[0]?.sum.visits ?? 0 },
+    byPage: flat(acc.byPage), byReferrer: flat(acc.byReferrer), byCountry: flat(acc.byCountry),
+    byDevice: flat(acc.byDevice), byDay: flat(acc.byDay) };
+}
+```
+
+Result for 2026-10-16 to 2026-10-23 (excluding bots): 86 pageviews and 68 visits. Top page `/` (68). Referrers: mostly direct, 1 from www.google.com. Devices: 47 desktop, 39 mobile. Countries: 72 US.
+
+Other useful dimensions: `requestHost`, `refererPath`, `userAgentBrowser`, `userAgentOS`, `datetimeHour`,
+`datetimeMinute` (for "is data arriving right now?", use `orderBy:[datetimeMinute_DESC]`). Filters accept
+`requestPath_like: "/strollers/%"`, `countryName: "US"` and similar. Drop `bot:0` to include detected bots.
+The dashboard is under Analytics & Logs › Web Analytics › babysaleseason.com.
+
+## Limits / gaps
+
+- **No custom events.** Web Analytics only records pageloads and performance. It can't count outbound affiliate
+  clicks or newsletter signups. Proxies: Mailchimp has signup counts (and `/newsletter/thanks` pageviews
+  are a signup proxy); affiliate network dashboards have clicks and orders. We chose not to add a second vendor.
+- **Retention:** about 6 months of queryable history.
+- **Sampling:** about 7 days of unsampled data, then it's aggregated down to about 10%. The `Adaptive` datasets may
+  sample, so treat older numbers as estimates.
+- **Lag:** new pageloads show up in GraphQL after a few minutes.
+- Ad blockers and privacy extensions often block `static.cloudflareinsights.com`, so counts run low.
+- EU visitors are now measured. From 2026-10-16 to 2026-10-22 the auto-injected setup ran in "lite" mode, which skipped EU visitors.
+- Headless browsers are flagged `bot: 1`. Filter with `bot: 0` for human traffic.
+
+## Verification (2026-10-22, 8:09 PM EDT)
+
+After the deploy, four headless Chrome loads of /privacy, /strollers, /brands and /sales-calendar sent beacons that got HTTP 204.
+All four appeared in `rumPageloadEventsAdaptiveGroups` (bot 0) about 6 to 10 minutes later.
