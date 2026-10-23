@@ -616,5 +616,23 @@
     "ok": true,
     "error": null,
     "lastSuccess": "2026-10-22T23:54:21.337Z"
+  },
+  "cybex-callisto-g-360|macrobaby": {
+    "lastAttempt": "2026-10-23T00:03:27.625Z",
+    "ok": true,
+    "error": null,
+    "lastSuccess": "2026-10-23T00:03:27.625Z"
+  },
+  "cybex-callisto-g-360|albee": {
+    "lastAttempt": "2026-10-23T00:03:27.625Z",
+    "ok": true,
+    "error": null,
+    "lastSuccess": "2026-10-23T00:03:27.625Z"
+  },
+  "cybex-callisto-g-360|brand": {
+    "lastAttempt": "2026-10-23T00:03:27.625Z",
+    "ok": true,
+    "error": null,
+    "lastSuccess": "2026-10-23T00:03:27.625Z"
   }
 }

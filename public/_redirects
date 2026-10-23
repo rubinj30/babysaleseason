@@ -1,0 +1,2 @@
+# Retired products -> their replacement (301). Used by Cloudflare Pages and by the embedded worker (scripts/make-embedded-worker.mjs).
+/car-seats/cybex-sirona-s /car-seats/cybex-callisto-g-360 301

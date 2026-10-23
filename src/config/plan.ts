@@ -85,7 +85,7 @@ export const PLAN_STEPS: PlanStepDef[] = [
       text: 'The AAP says to switch once your baby reaches the infant seat\'s height or weight limit (often 22–35 lb), then keep riding rear-facing in a convertible seat for as long as its limits allow, often 2 years or more.',
       sources: [AAP_CAR],
     },
-    products: [{ slugs: ['nuna-rava-next', 'clek-foonf', 'uppababy-rove', 'nuna-exec-next', 'cybex-sirona-s'], take: 3 }],
+    products: [{ slugs: ['nuna-rava-next', 'clek-foonf', 'uppababy-rove', 'nuna-exec-next', 'cybex-callisto-g-360'], take: 3 }],
     category: 'car-seats',
   },
 ];

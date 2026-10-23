@@ -12,12 +12,20 @@ for (const f of walk('dist')) {
   const ext = path.extname(f).slice(1); if (!mime[ext]) throw new Error('binary/unknown file type, use wrangler: ' + rel);
   files['/' + rel] = [mime[ext], fs.readFileSync(f, 'utf8')];
 }
+// Exact-path rules from dist/_redirects ("/from /to [status]"), e.g. retired products -> replacement.
+const redirects = {};
+if (fs.existsSync('dist/_redirects')) for (const line of fs.readFileSync('dist/_redirects', 'utf8').split('\n')) {
+  const t = line.replace(/#.*/, '').trim().split(/\s+/); if (t.length < 2 || !t[0].startsWith('/')) continue;
+  if (/[*:]/.test(t[0])) throw new Error('only exact-path _redirects rules are supported here: ' + line);
+  redirects[t[0]] = [t[1], Number(t[2] || 301)];
+}
 fs.mkdirSync('.deploy', { recursive: true });
 fs.writeFileSync('.deploy/files.json', JSON.stringify(files));
 fs.writeFileSync('.deploy/entry.ts', `
 import { handleSubscribe, type Env } from '../worker/index';
 import FILES from './files.json';
 const F = FILES as unknown as Record<string, [string, string]>;
+const R: Record<string, [string, number]> = ${JSON.stringify(redirects)};
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'DENY' };
 function serve(key: string, status: number, head: boolean, noindex = false) {
   const [ct, body] = F[key];
@@ -37,6 +45,7 @@ export default {
     if (p.endsWith('/index.html')) return redirect(p.slice(0, -10) || '/');
     if (p.endsWith('.html')) return redirect(p.slice(0, -5));
     if (p.length > 1 && p.endsWith('/')) return redirect(p.replace(/\\/+$/, ''));
+    if (R[p]) return Response.redirect(url.origin + R[p][0] + url.search, R[p][1]);
     if (p === '/') return serve('/index.html', 200, head, ni);
     if (F[p]) return serve(p, 200, head, ni);
     if (F[p + '.html']) return serve(p + '.html', 200, head, ni);
