@@ -1,14 +1,18 @@
 ---
 import { SITE } from '../config/site';
+import { pagePath } from '../lib/links';
 interface Props { source?: string; compact?: boolean }
 const { source = 'unknown', compact = false } = Astro.props;
 const id = source.replace(/[^a-z0-9]/gi, '-');
+// Signup funnel tracking (worker/signup-events.ts): page path + form placement, no personal data.
+const page = pagePath(Astro.url.pathname);
+const formId = id.toLowerCase().replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 // Year options are filled in client-side from the visitor's clock (so they never go stale); these are the build-time defaults.
 const y = new Date().getUTCFullYear();
 const YEARS = [y - 2, y - 1, y, y + 1];
 ---
-<form action="/api/subscribe" method="post" class:list={['newsletter-form', compact ? '' : 'card p-6 md:p-8']} data-source={source}>
+<form action="/api/subscribe" method="post" class:list={['newsletter-form', compact ? '' : 'card p-6 md:p-8']} data-source={source} data-page={page} data-form-id={formId}>
   {!compact && (
     <>
       <p class="text-xs uppercase tracking-wide text-clay-dark font-medium">Free weekly email</p>
@@ -20,6 +24,8 @@ const YEARS = [y - 2, y - 1, y, y + 1];
     <label class="sr-only" for={`email-${id}`}>Email address</label>
     <input id={`email-${id}`} name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-ink focus-ring" />
     <input type="hidden" name="source" value={source} />
+    <input type="hidden" name="page" value={page} />
+    <input type="hidden" name="form_id" value={formId} />
     <div class="hidden" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></div>
     <button type="submit" class="rounded-full bg-clay text-white px-6 py-2.5 font-medium hover:bg-clay-dark focus-ring">Get the weekly email</button>
   </div>
@@ -65,7 +71,20 @@ const YEARS = [y - 2, y - 1, y, y + 1];
     if (q.get('due')) { const [y, m] = q.get('due')!.split('-'); return { stage: q.get('stage') || 'expecting', year: y, month: String(Number(m)), date: q.get('date') || '' }; }
     try { return JSON.parse(localStorage.getItem('bss-plan') || 'null'); } catch { return null; }
   }
+  // Anonymous funnel beacon (POST /e): event + page path + form placement only. Never blocks the form.
+  const beacon = (form: HTMLFormElement, e: 'view' | 'focus' | 'submit') => {
+    try {
+      const body = JSON.stringify({ e, p: form.dataset.page || location.pathname, f: form.dataset.formId || '' });
+      if (!navigator.sendBeacon?.('/e', body)) fetch('/e', { method: 'POST', body, keepalive: true }).catch(() => {});
+    } catch { /* ignore */ }
+  };
+  const seen = new WeakSet<Element>();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    for (const en of entries) if (en.isIntersecting && !seen.has(en.target)) { seen.add(en.target); io!.unobserve(en.target); beacon(en.target as HTMLFormElement, 'view'); }
+  }, { threshold: 0.25 }) : null;
   document.querySelectorAll<HTMLFormElement>('form.newsletter-form').forEach((form) => {
+    io?.observe(form);
+    form.addEventListener('focusin', () => beacon(form, 'focus'), { once: true });
     const msg = form.querySelector('.form-msg')!;
     const years = form.querySelector<HTMLSelectElement>('.year-select')!;
     const now = new Date().getFullYear();
@@ -90,6 +109,7 @@ const YEARS = [y - 2, y - 1, y, y + 1];
     }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      beacon(form, 'submit');
       const data = Object.fromEntries(new FormData(form));
       // Only send the baby fields if a month or date was actually picked
       if (!data.due_month && !data.due_date) { delete data.baby_stage; delete data.due_month; delete data.due_year; delete data.due_date; }

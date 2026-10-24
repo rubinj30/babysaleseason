@@ -119,3 +119,73 @@ Amazon needs none (the tag stays). For other programs, set `template` (or `param
 `{subid}` is filled with the product slug and/or page (`subId: 'product' | 'page' | 'product-page'`) at build time,
 so network reports show which product/page earned the sale. Add the network's click host to
 `NETWORK_HOSTS` in `src/config/outbound.ts` if it isn't there yet.
+
+# Newsletter signup funnel (`signup_events`)
+
+Same D1 database (`babysaleseason-clicks`, binding `CLICKS_DB`), table **`signup_events`**, one row per event.
+Code: `worker/signup-events.ts`, `worker/index.ts` (`/api/subscribe`), `src/components/NewsletterForm.astro`.
+Schema: `migrations/0002_signup_events.sql` (the API deploy path doesn't run migrations; it was applied once through
+the Cloudflare connector's D1 query endpoint on 2026-10-24).
+
+| Column | Meaning |
+|---|---|
+| `ts` | UTC ISO timestamp |
+| `day` | UTC date `YYYY-MM-DD` |
+| `event` | `view` (form scrolled into view, once per form per page load), `focus` (first focus in the form, once per form per page load), `submit` (submit pressed, JS form), `success` / `error` (server-side, after the Mailchimp result) |
+| `error_code` | `error` rows only: `invalid` (bad email, rejected before Mailchimp), `unavailable` (Mailchimp not configured), `blocked` (unsubscribed/compliance), `error` (Mailchimp/network failure) |
+| `page` | path of the page the form is on: `/`, `/sales-calendar`, `/newsletter`, `/car-seats/nuna-pipa`, ... (`/_test` = our tests) |
+| `form_id` | form placement (the form's `source`, slugified): `home`, `calendar`, `newsletter-page`, `black-friday`, `product-<slug>`, `brand-<slug>`, ... |
+| `referrer_host` | host of the referring page only (usually our own host, since the form is on our pages) |
+| `device` | `desktop` / `mobile` / `tablet` / `bot` / `unknown`, same `deviceClass()` as `clicks` |
+| `country` | 2-letter code from `request.cf.country` |
+
+**Never stored:** email, name, IP address, full user agent, cookies, full referrer URL, due date.
+
+How events arrive:
+
+- `view`, `focus`, `submit`: `navigator.sendBeacon('/e', '{"e":"view","p":"/sales-calendar","f":"calendar"}')`.
+  `POST /e` accepts only `e` ∈ {view, focus, submit} (unknown or server-only events → **400**), a path-shaped `p`
+  (≤120 chars, else 400), body ≤512 bytes (else 400/413), no cross-site `Origin` (403), and at most 20 events per
+  client per minute per worker isolate (429; counted in memory only, the IP is never written). Returns **204**.
+- `success`, `error`: written by `/api/subscribe` itself after `subscribe()` returns, with `page` and `form_id` from
+  hidden form fields (falls back to the referer path / `source`). The honeypot (bot) path isn't logged.
+- Without JS the form still posts normally: no view/focus/submit rows, but success/error are still recorded.
+- A failed or missing D1 write never affects the beacon response or the signup.
+
+## Signup funnel queries
+
+Same connector call as above (`/d1/database/bfae9cf0-c5e1-42e9-9a2e-2cb878b891b9/query`).
+
+```sql
+-- Daily funnel by page, last 30 days: views → focus → submit → success, with conversion rates (%)
+SELECT day, page,
+  SUM(event = 'view')    AS views,
+  SUM(event = 'focus')   AS focuses,
+  SUM(event = 'submit')  AS submits,
+  SUM(event = 'success') AS successes,
+  SUM(event = 'error')   AS errors,
+  ROUND(100.0 * SUM(event = 'focus')   / NULLIF(SUM(event = 'view'), 0), 1)   AS focus_per_view_pct,
+  ROUND(100.0 * SUM(event = 'submit')  / NULLIF(SUM(event = 'focus'), 0), 1)  AS submit_per_focus_pct,
+  ROUND(100.0 * SUM(event = 'success') / NULLIF(SUM(event = 'submit'), 0), 1) AS success_per_submit_pct,
+  ROUND(100.0 * SUM(event = 'success') / NULLIF(SUM(event = 'view'), 0), 2)   AS success_per_view_pct
+FROM signup_events
+WHERE day >= date('now', '-29 days') AND device != 'bot' AND page != '/_test'
+GROUP BY day, page
+ORDER BY day DESC, views DESC;
+
+-- Same funnel by form placement (all days)
+SELECT form_id, SUM(event='view') AS views, SUM(event='focus') AS focuses, SUM(event='submit') AS submits,
+  SUM(event='success') AS successes,
+  ROUND(100.0 * SUM(event='success') / NULLIF(SUM(event='view'), 0), 2) AS success_per_view_pct
+FROM signup_events WHERE device != 'bot' AND page != '/_test' GROUP BY form_id ORDER BY views DESC;
+
+-- Errors by day, code and page, last 30 days
+SELECT day, error_code, page, COUNT(*) AS errors
+FROM signup_events
+WHERE event = 'error' AND day >= date('now', '-29 days') AND page != '/_test'
+GROUP BY day, error_code, page
+ORDER BY day DESC, errors DESC;
+```
+
+Housekeeping: test rows use `page = '/_test'` (`DELETE FROM signup_events WHERE page = '/_test'` to clear them).
+Prune: `DELETE FROM signup_events WHERE day < date('now','-400 days')`.
