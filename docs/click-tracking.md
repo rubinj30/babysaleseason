@@ -32,9 +32,17 @@ Bindings on the Pages project `babysaleseason` (account `43bb1fa24b0724245b187b2
 | Binding | Type | Name / id | Used for |
 |---|---|---|---|
 | `CLICKS_DB` | D1 | `babysaleseason-clicks` (`bfae9cf0-c5e1-42e9-9a2e-2cb878b891b9`), production only | **Primary for reporting**: one row per click in table `clicks`. Queryable through the Cloudflare connector. |
-| `CLICKS` | Workers Analytics Engine | dataset `babysaleseason_clicks` (preview: `babysaleseason_clicks_preview`) | Same data point, for long-term/cheap analytics. |
+| `CLICKS` | Workers Analytics Engine | dataset `babysaleseason_clicks` | **Not active yet.** Optional second copy for long-term analytics. |
 
-Why both: the Analytics Engine SQL API (`/accounts/<id>/analytics_engine/sql`) returned **HTTP 403** for the
+**Analytics Engine status (2026-10-23):** the code supports it, but Analytics Engine isn't enabled on this Cloudflare
+account. Deploying with the `CLICKS` binding failed ("You need to enable Analytics Engine"), so the binding was removed
+and clicks currently go to D1 only. To turn it on: open
+https://dash.cloudflare.com/43bb1fa24b0724245b187b21603e8fc0/workers/analytics-engine and enable it, add the binding
+back (Pages project → Settings → Bindings → Analytics Engine, `CLICKS` → `babysaleseason_clicks`, or PATCH
+`deployment_configs.production.analytics_engine_datasets`), uncomment it in `wrangler.toml`, and redeploy. No code
+change is needed.
+
+D1 is the store you should report from anyway: the Analytics Engine SQL API (`/accounts/<id>/analytics_engine/sql`) returned **HTTP 403** for the
 Cloudflare connector even though it holds Account Analytics Read (tested 2026-10-23), so the connector can't read AE.
 D1 is readable through the connector. To query AE yourself, create an API token with *Account Analytics: Read* in the
 dashboard and use the SQL API (example below).

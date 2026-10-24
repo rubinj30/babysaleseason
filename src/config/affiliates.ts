@@ -39,11 +39,11 @@ export const AFFILIATES = {
     registryUrl: 'https://www.babylist.com/',
   },
   albee: {
-    // TODO(owner): Albee Baby affiliate program (see docs/affiliate-programs.md).
+    // TODO(owner): Albee Baby affiliate program (see docs/affiliate-signups.md).
     param: null, template: null, subId: 'product-page',
   } as Wrap,
   macrobaby: {
-    // TODO(owner): MacroBaby affiliate program (see docs/affiliate-programs.md).
+    // TODO(owner): MacroBaby affiliate program (see docs/affiliate-signups.md).
     param: null, template: null, subId: 'product-page',
   } as Wrap,
   brand: {
