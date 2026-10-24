@@ -1,15 +1,59 @@
-import { AFFILIATES, isPlaceholder } from '../config/affiliates';
+import { AFFILIATES, BRANDS, isPlaceholder, type Wrap } from '../config/affiliates';
 
-// Not used for rendered links any more (buy links go to Amazon; other retailers' prices show as plain text).
-// All outbound commerce links go through here. Returns { href, sponsored } so templates can add rel="sponsored".
-export function retailerLink(retailer: string, url: string) {
-  const u = new URL(url);
-  const conf = (AFFILIATES as any)[retailer];
-  if (conf?.param && !isPlaceholder(conf.param)) {
-    const [k, v] = String(conf.param).split('=');
-    u.searchParams.set(k, v);
+// All outbound commerce links go through here.
+//   retailerLink()  the store's own URL, with that store's affiliate param or deep-link template applied
+//                   (only when it's configured, i.e. not a placeholder).
+//   goLink()        wraps any commerce URL in our /go click counter (worker/go.ts), which logs a count and 302s.
+// Citation/source links use sourceHref() and stay direct (no /go, no rel=sponsored).
+
+export type LinkMeta = { page?: string; id?: string; store?: string };
+
+function wrapFor(retailer: string, brand?: string): Wrap | undefined {
+  if (retailer === 'brand' && brand && BRANDS[brand]) return BRANDS[brand];
+  const c = (AFFILIATES as Record<string, unknown>)[retailer] as Wrap | undefined;
+  return c && 'param' in c ? c : undefined;
+}
+
+export function subIdFor(w: Pick<Wrap, 'subId'>, meta: LinkMeta = {}) {
+  const page = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '').replace(/\//g, '_') || 'home';
+  const id = (meta.id || '').replace(/[^a-z0-9-]/gi, '');
+  const v = w.subId === 'page' ? page : w.subId === 'product' ? id || page : [id, page].filter(Boolean).join('.');
+  return v.slice(0, 64);
+}
+
+// Apply a per-retailer wrap (param or deep-link template) to a URL. Placeholders leave the URL untouched.
+export function applyWrap(url: string, w: Wrap | undefined, meta: LinkMeta = {}) {
+  if (!w) return url;
+  if (w.template && !isPlaceholder(w.template)) {
+    return w.template.replace(/\{url\}/g, encodeURIComponent(url)).replace(/\{subid\}/g, encodeURIComponent(subIdFor(w, meta)));
   }
-  return { href: u.toString(), sponsored: true };
+  if (w.param && !isPlaceholder(w.param)) {
+    const u = new URL(url);
+    const i = w.param.indexOf('=');
+    u.searchParams.set(i < 0 ? w.param : w.param.slice(0, i), i < 0 ? '' : w.param.slice(i + 1));
+    return u.toString();
+  }
+  return url;
+}
+
+// The store's own product URL, affiliate-wrapped if configured. Returns { href, sponsored } so templates add rel="sponsored".
+export function retailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
+  new URL(url); // throws on a malformed URL at build time
+  return { href: applyWrap(url, wrapFor(retailer, meta.brand), meta), sponsored: true };
+}
+
+// Click counter. Same-origin path, so it works on babysaleseason.com, pages.dev previews and local previews.
+export function goLink(to: string, meta: LinkMeta & { store: string }) {
+  const q = new URLSearchParams({ to });
+  if (meta.store) q.set('s', meta.store);
+  if (meta.id) q.set('id', meta.id);
+  if (meta.page) q.set('p', meta.page);
+  return '/go?' + q.toString();
+}
+
+// Retailer row / best-store CTA: affiliate-wrapped store URL, routed through /go.
+export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
+  return goLink(retailerLink(retailer, url, meta).href, { ...meta, store: meta.store ?? retailer });
 }
 
 export function amazonSearch(query: string) {
@@ -36,13 +80,13 @@ export function amazonTagged(url: string) {
   return u.toString();
 }
 
-// For citation/source links: tags Amazon URLs, leaves everything else alone (no sponsored rel, not a buy link).
+// For citation/source links: tags Amazon URLs, leaves everything else alone (no sponsored rel, not a buy link, not /go).
 export function sourceHref(url: string) {
   return isAmazonUrl(url) ? amazonTagged(url) : url;
 }
 
-// The one buy link for a product: its Amazon product page if we have one, otherwise a tagged Amazon search
-// for "<brand> <product name>". All buy/shop buttons on the site go to Amazon.
+// Secondary Amazon option for a product: its Amazon product page if products.json has one, otherwise a tagged
+// Amazon search for "<brand> <product name>".
 export function amazonQuery(p: { brand: string; name: string }) {
   return p.name.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.name : `${p.brand} ${p.name}`;
 }
@@ -51,7 +95,10 @@ export function amazonProductLink(p: { brand: string; name: string; retailers?: 
   return az ? { href: amazonTagged(az.url), kind: 'product' as const } : { href: amazonSearch(amazonQuery(p)), kind: 'search' as const };
 }
 
-// Not used for any rendered link: buy links go to Amazon only. Kept for a possible future Target Partners setup.
+// Tracked (/go) versions of the Amazon links. The Amazon tag is already in the destination; /go never changes it.
+export const trackedAmazon = (href: string, meta: LinkMeta = {}) => goLink(href, { ...meta, store: 'amazon' });
+
+// Not used for any rendered link: Target isn't an approved program. Kept for a possible future Target Partners setup.
 export function targetSearch(query: string) {
   const u = new URL(AFFILIATES.target.searchUrl);
   u.searchParams.set('searchTerm', query);
@@ -59,3 +106,6 @@ export function targetSearch(query: string) {
   // https://goto.target.com/c/<publisherId>/<adId>/2092?u=<encodeURIComponent(u)>
   return u.toString();
 }
+
+// Normalised source-page path for /go's p= (Astro.url.pathname can carry .html or a trailing slash in builds).
+export const pagePath = (pathname: string) => pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';

@@ -43,9 +43,21 @@
       "Ergobaby: up to 40% off select carriers through Dec 31, 2025"
     ],
     "tips": "Set your shortlist now. Many 2025 deals started a week early and some (Stokke, Ergobaby) ran well past Cyber Monday.",
+    "shopLinks": [
+      {
+        "store": "macrobaby",
+        "url": "https://www.macrobaby.com/collections/sale",
+        "label": "MacroBaby sale"
+      },
+      {
+        "store": "albee",
+        "url": "https://www.albeebaby.com/collections/sale",
+        "label": "Albee Baby sale"
+      }
+    ],
     "amazonLink": {
       "query": "premium baby gear",
-      "label": "Search baby gear deals on Amazon"
+      "label": "Or search baby gear deals on Amazon"
     }
   },
   {
@@ -220,9 +232,16 @@
         "url": "https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu"
       }
     ],
+    "shopLinks": [
+      {
+        "store": "target",
+        "url": "https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu",
+        "label": "Target's Car Seat Trade-In page"
+      }
+    ],
     "amazonLink": {
       "query": "infant car seat",
-      "label": "Compare car seats on Amazon (not part of Target’s trade-in)"
+      "label": "Or compare car seats on Amazon (not part of Target’s trade-in)"
     }
   },
   {
@@ -246,9 +265,16 @@
       }
     ],
     "typicalMonth": "October (alongside Prime Big Deal Days)",
+    "shopLinks": [
+      {
+        "store": "target",
+        "url": "https://www.target.com/c/baby/-/N-5xtly",
+        "label": "Baby gear at Target"
+      }
+    ],
     "amazonLink": {
       "query": "baby gear deals",
-      "label": "Compare baby gear on Amazon (not a Target link)"
+      "label": "Or compare baby gear on Amazon"
     }
   },
   {
@@ -284,9 +310,16 @@
       }
     ],
     "typicalMonth": "June and October",
+    "shopLinks": [
+      {
+        "store": "walmart",
+        "url": "https://www.walmart.com/shop/deals",
+        "label": "Walmart Deals"
+      }
+    ],
     "amazonLink": {
       "query": "baby gear deals",
-      "label": "Compare baby gear on Amazon (not a Walmart link)"
+      "label": "Or compare baby gear on Amazon"
     }
   },
   {
@@ -311,9 +344,16 @@
     ],
     "typicalMonth": "mid-July to early August",
     "tips": "We haven't verified which baby products were in the 2026 sale yet. We'll check the 2027 catalog when it's out.",
+    "shopLinks": [
+      {
+        "store": "nordstrom",
+        "url": "https://www.nordstrom.com/browse/anniversary-sale",
+        "label": "Nordstrom Anniversary Sale"
+      }
+    ],
     "amazonLink": {
       "query": "baby stroller",
-      "label": "Compare strollers on Amazon (not a Nordstrom link)"
+      "label": "Or compare strollers on Amazon"
     }
   },
   {
@@ -434,9 +474,16 @@
       }
     ],
     "occurrences": [],
+    "shopLinks": [
+      {
+        "store": "buybuybaby",
+        "url": "https://buybuybaby.bedbathandbeyond.com/",
+        "label": "buybuy BABY online"
+      }
+    ],
     "amazonLink": {
       "query": "baby gear",
-      "label": "Shop baby gear on Amazon instead"
+      "label": "Or compare baby gear on Amazon"
     }
   }
 ]

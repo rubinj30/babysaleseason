@@ -12,3 +12,13 @@ compatibility_date = "2026-10-01"
 
 [vars]
 MAILCHIMP_LIST_ID = "1d93ecc0ac" # audience "Baby Sale Season" (not secret)
+
+# Outbound click counts for /go (worker/go.ts, docs/click-tracking.md). Also set on the Pages project via the API.
+[[analytics_engine_datasets]]
+binding = "CLICKS"
+dataset = "babysaleseason_clicks"
+
+[[d1_databases]]
+binding = "CLICKS_DB"
+database_name = "babysaleseason-clicks"
+database_id = "bfae9cf0-c5e1-42e9-9a2e-2cb878b891b9"

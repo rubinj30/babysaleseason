@@ -3,16 +3,33 @@
 //
 // Amazon Associates is live (owner's tracking ID below). Everything else is still a PLACEHOLDER;
 // placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
+//
+// Per-retailer wrapping (albee, macrobaby, brand sites). Set ONE of:
+//   param:    'key=value' appended to the product URL, e.g. 'utm_source=babysaleseason' or 'ref=XYZ'
+//   template: a network deep link. Placeholders: {url} = encoded product URL, {subid} = encoded sub-ID.
+//     AvantLink:          'https://classic.avantlink.com/click.php?tt=cl&mi=<MERCHANT_ID>&pw=<WEBSITE_ID>&ctc={subid}&url={url}'
+//     ShareASale:         'https://shareasale.com/r.cfm?b=<BANNER>&u=<USER_ID>&m=<MERCHANT_ID>&afftrack={subid}&urllink={url}'
+//     Awin:               'https://www.awin1.com/cread.php?awinmid=<MID>&awinaffid=<AFFID>&clickref={subid}&ued={url}'
+//     Impact (goto-style): 'https://<brand>.sjv.io/c/<PUB_ID>/<AD_ID>/<CAMPAIGN_ID>?subId1={subid}&u={url}'
+//     CJ:                 'https://www.anrdoezrs.net/click-<PID>-<AID>?sid={subid}&url={url}'
+//     Rakuten:            'https://click.linksynergy.com/deeplink?id=<ID>&mid=<MID>&u1={subid}&murl={url}'
+// Anything null or starting with 'TODO' is a placeholder and is ignored (the plain product URL is used).
+// subId: what to send as {subid}: 'product' (product slug), 'page' (source page path) or 'product-page'.
+// If the network host isn't in src/config/outbound.ts NETWORK_HOSTS, /go will refuse to redirect to it: add it there.
+
+export type Wrap = { param: string | null; template: string | null; subId?: 'product' | 'page' | 'product-page' };
 
 export const AFFILIATES = {
   amazon: {
     // Owner's Amazon Associates tracking ID (spelled exactly like this, no 'n'). Every Amazon link gets ?tag=<this>.
+    // Amazon needs no sub-ID: clicks are counted by /go (docs/click-tracking.md).
     tag: 'babysaleseaso-20',
     registryUrl: 'https://www.amazon.com/baby-reg/homepage', // Amazon's baby registry landing page
     searchUrl: 'https://www.amazon.com/s',
   },
   target: {
     // TODO(owner): Target Partners (via Impact). Real links look like https://goto.target.com/c/<pub>/<ad>/2092?u=<encoded url>
+    // Not approved: no Target search/buy links are rendered. Only the Target sale-event cards link to target.com.
     impactPublisherId: 'TODO_TARGET_IMPACT_PUBLISHER_ID',
     searchUrl: 'https://www.target.com/s',
   },
@@ -22,17 +39,21 @@ export const AFFILIATES = {
     registryUrl: 'https://www.babylist.com/',
   },
   albee: {
-    // TODO(owner): check whether Albee Baby runs an affiliate program and which network.
-    param: null as string | null,
-  },
+    // TODO(owner): Albee Baby affiliate program (see docs/affiliate-programs.md).
+    param: null, template: null, subId: 'product-page',
+  } as Wrap,
   macrobaby: {
-    // TODO(owner): check whether MacroBaby runs an affiliate program and which network.
-    param: null as string | null,
-  },
+    // TODO(owner): MacroBaby affiliate program (see docs/affiliate-programs.md).
+    param: null, template: null, subId: 'product-page',
+  } as Wrap,
   brand: {
-    // Brand sites: many (Nanit, Owlet, Ergobaby, Stokke...) run their own programs. Not joined.
-    param: null as string | null,
-  },
+    // Default for brand sites with no entry in BRANDS below. Not joined.
+    param: null, template: null, subId: 'product-page',
+  } as Wrap,
 };
 
-export const isPlaceholder = (v: string | null | undefined) => !v || v.startsWith('TODO');
+// Brand-site programs, keyed by the brand name as written in data/products.json ("UPPAbaby", "Baby Brezza", ...).
+// Example once approved: 'Nanit': { param: null, template: 'https://nanit.sjv.io/c/<PUB>/<AD>/<CAMP>?subId1={subid}&u={url}', subId: 'product-page' }
+export const BRANDS: Record<string, Wrap> = {};
+
+export const isPlaceholder = (v: string | null | undefined) => !v || v.startsWith('TODO') || /<[A-Z_]+>/.test(v);

@@ -22,7 +22,7 @@ if (fs.existsSync('dist/_redirects')) for (const line of fs.readFileSync('dist/_
 fs.mkdirSync('.deploy', { recursive: true });
 fs.writeFileSync('.deploy/files.json', JSON.stringify(files));
 fs.writeFileSync('.deploy/entry.ts', `
-import { handleSubscribe, type Env } from '../worker/index';
+import { handleSubscribe, handleGo, type Env } from '../worker/index';
 import FILES from './files.json';
 const F = FILES as unknown as Record<string, [string, string]>;
 const R: Record<string, [string, number]> = ${JSON.stringify(redirects)};
@@ -33,9 +33,10 @@ function serve(key: string, status: number, head: boolean, noindex = false) {
   return new Response(head ? null : body, { status, headers: { 'content-type': ct, 'cache-control': cache, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) } });
 }
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/subscribe') return handleSubscribe(request, env);
+    if (url.pathname === '/go') return handleGo(request, env, ctx);
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
     const head = request.method === 'HEAD';
     // Preview deployments (<hash>.babysaleseason.pages.dev, <branch>.babysaleseason.pages.dev) stay out of search engines

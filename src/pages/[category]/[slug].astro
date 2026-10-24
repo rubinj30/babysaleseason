@@ -7,7 +7,7 @@ import { CATEGORIES } from '../../config/site';
 import { productViews, brands, fmtMoney, fmtDate, blackFriday, TODAY, type ProductView } from '../../lib/data';
 import { productTitle, SEASONAL_DESC_PHRASE, PRODUCT_COPY, EDITORIAL_UPDATED } from '../../config/seo-copy';
 import { VERDICT_RULES } from '../../lib/verdict';
-import { amazonProductLink, sourceHref } from '../../lib/links';
+import { amazonProductLink, sourceHref, trackedRetailerLink, trackedAmazon } from '../../lib/links';
 import ProductCard from '../../components/ProductCard.astro';
 import { graph, breadcrumbLd, productLd, brandPath, brandQuestionName } from '../../lib/seo';
 
@@ -35,13 +35,22 @@ const sameCat = productViews.filter((x) => x.category === p.category);
 const idx = sameCat.findIndex((x) => x.slug === p.slug);
 const rotated = [...sameCat.slice(idx + 1), ...sameCat.slice(0, idx)];
 const related = [...rotated.filter((x) => x.brand !== p.brand), ...rotated.filter((x) => x.brand === p.brand)].slice(0, 3);
-// The only buy link on this page: Amazon (product page if we have one, else a tagged search). Other retailers' prices are plain text.
+// Store links: each retailer row links to that store's product page (affiliate-wrapped when configured, see
+// src/config/affiliates.ts). The primary CTA goes to the best-price store; Amazon is a secondary, honestly labelled option.
+// Every commerce link goes through /go (click counts, worker/go.ts).
+const page = p.path;
 const amazon = amazonProductLink(p);
+const bestRow = p.best ? p.rows.find((r) => r.latest === p.best) : undefined;
+const amazonHref = trackedAmazon(amazon.href, { page, id: p.slug });
+const amazonRowLabel = amazon.kind === 'search' ? 'Search Amazon →' : 'Check →';
+const amazonCtaClass = (bestRow ? 'underline text-clay-dark' : 'inline-block rounded-full bg-ink text-cream px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring') + ' whitespace-nowrap';
+const amazonCtaLabel = amazon.kind === 'search' ? 'Check Amazon (search) →' : 'Check Amazon →';
+const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.retailer, r.url, { page, id: p.slug, brand: p.brand });
 ---
 <Base title={title} description={desc} jsonLd={jsonLd}>
   <article class="mx-auto max-w-6xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href={`/${cat.slug}`} class="hover:text-ink">{cat.name}</a> / <span class="text-ink">{p.name}</span></nav>
-    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from Amazon links on this page. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links on this page. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
 
     <header class="mt-5 grid lg:grid-cols-3 gap-6">
       <div class="lg:col-span-2">
@@ -55,7 +64,11 @@ const amazon = amazonProductLink(p);
             {p.best && <span class="text-sm text-muted">{bestIsToday ? `best price today at ${names[p.best.retailer]}` : `best price we found, at ${names[p.best.retailer]} (last checked ${fmtDate(p.best.date, { month: 'short', day: 'numeric' })})`}</span>}
           </div>
           <p class="mt-3 text-ink">{p.verdict.reason}</p>
-          <p class="mt-4"><a href={amazon.href} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring whitespace-nowrap">Check price on Amazon →</a>{amazon.kind === 'search' && <span class="block text-xs text-muted mt-1">Opens an Amazon search for {p.name}. Amazon may not carry every color or version.</span>}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {bestRow && <a href={rowHref(bestRow)} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring whitespace-nowrap">See it at {bestRow.retailerName.replace(' (brand site)', '')} →</a>}
+            <a href={amazonHref} rel="sponsored nofollow noopener" target="_blank" class={amazonCtaClass}>{amazonCtaLabel}</a>
+          </div>
+          <p class="text-xs text-muted mt-1">{bestRow && <>{bestRow.retailerName} had the lowest in-stock price when we last checked. </>}{amazon.kind === 'search' && <>The Amazon link is a search for {p.name}; Amazon may not carry this exact model, color or version, and we don&rsquo;t track Amazon prices yet.</>}</p>
           <details class="mt-3 text-sm text-muted" id="rule">
             <summary class="cursor-pointer text-clay-dark">How we decide</summary>
             <ul class="list-disc pl-5 mt-2 space-y-1">{VERDICT_RULES.map((r) => <li>{r}</li>)}</ul>
@@ -93,15 +106,17 @@ const amazon = amazonProductLink(p);
                   <td class="p-3">{r.latest ? <span>{fmtMoney(r.latest.price)}{r.latest.priceHigh && <span class="text-muted"> – {fmtMoney(r.latest.priceHigh)}</span>}</span> : <span class="text-muted">Couldn't verify</span>}</td>
                   <td class="p-3 hidden sm:table-cell text-muted">{r.latest ? availability(r.latest.availability) : ''}</td>
                   <td class="p-3 hidden md:table-cell text-muted">{r.latest ? fmtDate(r.latest.date) : '—'}</td>
-                  <td class="p-3"></td>
+                  <td class="p-3 text-right"><a href={rowHref(r)} rel="sponsored nofollow noopener" target="_blank" class={`inline-block rounded-full px-3 py-1 whitespace-nowrap ${isBest ? 'bg-ink text-cream hover:bg-clay-dark' : 'border border-ink/15 hover:bg-cream'}`}>View →</a></td>
                 </tr>
               );
             })}
-            <tr><td class="p-3 font-medium">Amazon</td><td class="p-3 text-muted" colspan="3">Price not collected yet (needs Amazon's API access)</td><td class="p-3 text-right"><a href={amazon.href} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-3 py-1 hover:bg-clay-dark whitespace-nowrap">Check price on Amazon →</a></td></tr>
+            {/* Rendered inside an expression on purpose: as a literal <tr> after the map, the Astro compiler re-opened this <a> after </table>. */}
+            {[amazonHref].map((h) => <tr><td class="p-3 font-medium">Amazon</td><td class="p-3 text-muted" colspan="3">Price not collected yet (needs Amazon API access)</td><td class="p-3 text-right"><a href={h} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">{amazonRowLabel}</a></td></tr>)}
+            
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-muted mt-2">Prices come from each retailer's public product page for one color or version (we link only to Amazon). Other colors can be priced differently, and a range means the page lists several prices. {p.note}</p>
+      <p class="text-xs text-muted mt-2">Prices come from each retailer's public product page for the color or version linked. Other colors can be priced differently, and a range means the page lists several prices. {p.note}</p>
     </section>
 
     <section class="mt-10 grid lg:grid-cols-5 gap-6">

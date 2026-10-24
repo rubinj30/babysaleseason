@@ -1,11 +1,14 @@
 // Cloudflare Worker (Workers + static assets).
 // - Every page is a static file in ./dist, served by the ASSETS binding.
-// - POST /api/subscribe is the only dynamic route (newsletter signup -> Mailchimp).
+// - POST /api/subscribe: newsletter signup -> Mailchimp.
+// - GET /go: outbound click counter + redirect (worker/go.ts, docs/click-tracking.md).
 // Env: MAILCHIMP_API_KEY (secret) + MAILCHIMP_LIST_ID (variable). Without both, signups fail gracefully
 // with a "signups open soon" message. Optional MAILCHIMP_TAG (default "website").
 import { subscribe, MESSAGES } from '../src/lib/subscribe-core';
+import { handleGo, type ClicksEnv } from './go';
+export { handleGo };
 
-export interface Env { ASSETS: Fetcher; MAILCHIMP_API_KEY?: string; MAILCHIMP_LIST_ID?: string; MAILCHIMP_TAG?: string }
+export interface Env extends ClicksEnv { ASSETS: Fetcher; MAILCHIMP_API_KEY?: string; MAILCHIMP_LIST_ID?: string; MAILCHIMP_TAG?: string }
 
 export async function handleSubscribe(request: Request, env: Env): Promise<Response> {
   const origin = new URL(request.url).origin;
@@ -46,9 +49,10 @@ export async function handleSubscribe(request: Request, env: Env): Promise<Respo
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/subscribe') return handleSubscribe(request, env);
+    if (url.pathname === '/go') return handleGo(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

@@ -21,3 +21,39 @@ assert.equal(new URL(sourceHref('https://www.amazon.com/gp/help/customer/display
 assert.equal(sourceHref('https://corporate.target.com/x'), 'https://corporate.target.com/x');
 assert.equal(new URL(amazonTagged('https://www.amazon.com/dp/B1')).searchParams.get('tag'), 'babysaleseaso-20');
 console.log('links: all tests passed');
+
+// --- Store links + per-retailer affiliate wrapping ---
+import { retailerLink, applyWrap, goLink, trackedRetailerLink, trackedAmazon, subIdFor, pagePath } from '../../src/lib/links';
+import type { Wrap } from '../../src/config/affiliates';
+const PURL = 'https://www.macrobaby.com/products/uppababy-vista-v3?variant=1';
+// Placeholders (null / TODO / <ANGLE_IDS>) leave the store URL exactly as is.
+assert.equal(retailerLink('macrobaby', PURL).href, PURL);
+assert.equal(retailerLink('albee', 'https://www.albeebaby.com/products/x').href, 'https://www.albeebaby.com/products/x');
+assert.equal(retailerLink('brand', 'https://uppababy.com/strollers/full-size/vista-v3/', { brand: 'UPPAbaby' }).href, 'https://uppababy.com/strollers/full-size/vista-v3/');
+assert.equal(applyWrap(PURL, { param: 'TODO_ref=1', template: null }), PURL);
+assert.equal(applyWrap(PURL, { param: null, template: 'https://classic.avantlink.com/click.php?tt=cl&mi=<MERCHANT_ID>&pw=<WEBSITE_ID>&url={url}' }), PURL);
+// Query param mode
+const pw = new URL(applyWrap(PURL, { param: 'ref=bss123', template: null }));
+assert.equal(pw.searchParams.get('ref'), 'bss123'); assert.equal(pw.searchParams.get('variant'), '1'); assert.equal(pw.hostname, 'www.macrobaby.com');
+// Deep-link template mode (AvantLink-style) with a sub-ID
+const meta = { page: '/strollers/uppababy-vista-v3', id: 'uppababy-vista-v3' };
+const W: Wrap = { param: null, template: 'https://classic.avantlink.com/click.php?tt=cl&mi=111&pw=222&ctc={subid}&url={url}', subId: 'product-page' };
+const t = new URL(applyWrap(PURL, W, meta));
+assert.equal(t.hostname, 'classic.avantlink.com'); assert.equal(t.searchParams.get('url'), PURL); assert.equal(t.searchParams.get('ctc'), 'uppababy-vista-v3.strollers_uppababy-vista-v3');
+// Impact goto-style template and Awin
+const imp = new URL(applyWrap(PURL, { param: null, template: 'https://brand.sjv.io/c/1/2/3?subId1={subid}&u={url}', subId: 'product' }, meta));
+assert.equal(imp.searchParams.get('u'), PURL); assert.equal(imp.searchParams.get('subId1'), 'uppababy-vista-v3');
+const aw = new URL(applyWrap(PURL, { param: null, template: 'https://www.awin1.com/cread.php?awinmid=9&awinaffid=8&clickref={subid}&ued={url}', subId: 'page' }, meta));
+assert.equal(aw.searchParams.get('ued'), PURL); assert.equal(aw.searchParams.get('clickref'), 'strollers_uppababy-vista-v3');
+assert.equal(subIdFor({ subId: 'page' }, { page: '/' }), 'home');
+// Template wins over param when both are set
+assert.equal(new URL(applyWrap(PURL, { ...W, param: 'ref=x' }, meta)).hostname, 'classic.avantlink.com');
+// /go links: same-origin, destination round-trips exactly, Amazon tag untouched
+const g = new URL(goLink(amazonSearch('Nuna PIPA'), { store: 'amazon', id: 'nuna-pipa', page: '/car-seats/nuna-pipa' }), 'https://babysaleseason.com');
+assert.equal(g.pathname, '/go'); assert.equal(g.searchParams.get('s'), 'amazon'); assert.equal(g.searchParams.get('id'), 'nuna-pipa'); assert.equal(g.searchParams.get('p'), '/car-seats/nuna-pipa');
+assert.equal(new URL(g.searchParams.get('to')!).searchParams.get('tag'), 'babysaleseaso-20');
+const tr = new URL(trackedRetailerLink('macrobaby', PURL, meta), 'https://x.test');
+assert.equal(tr.searchParams.get('to'), PURL); assert.equal(tr.searchParams.get('s'), 'macrobaby');
+assert.equal(new URL(new URL(trackedAmazon(amazonRegistry()), 'https://x.test').searchParams.get('to')!).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy-vista-v3'); assert.equal(pagePath('/'), '/'); assert.equal(pagePath('/brands/nuna/'), '/brands/nuna');
+console.log('links (store links + wrapping): all tests passed');
