@@ -25,6 +25,8 @@ export type SaleEvent = {
   id: string; name: string; retailer: string; kind: string; summary: string; occurrences: Occurrence[];
   typicalMonth?: string; babyGear?: string[]; tips?: string; extraSources?: Source[];
   details?: { who: string; what: string; source: Source }[];
+  // The card's shop link. Always Amazon (a tagged search, or the registry page); the label says so when the sale itself is elsewhere.
+  amazonLink?: { query?: string; registry?: boolean; label: string };
 };
 
 export const TODAY = process.env.TODAY || new Date().toISOString().slice(0, 10);

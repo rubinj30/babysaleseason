@@ -7,7 +7,7 @@ import { CATEGORIES } from '../../config/site';
 import { productViews, brands, fmtMoney, fmtDate, blackFriday, TODAY, type ProductView } from '../../lib/data';
 import { productTitle, SEASONAL_DESC_PHRASE, PRODUCT_COPY, EDITORIAL_UPDATED } from '../../config/seo-copy';
 import { VERDICT_RULES } from '../../lib/verdict';
-import { retailerLink, amazonSearch, targetSearch } from '../../lib/links';
+import { amazonProductLink, sourceHref } from '../../lib/links';
 import ProductCard from '../../components/ProductCard.astro';
 import { graph, breadcrumbLd, productLd, brandPath, brandQuestionName } from '../../lib/seo';
 
@@ -35,12 +35,13 @@ const sameCat = productViews.filter((x) => x.category === p.category);
 const idx = sameCat.findIndex((x) => x.slug === p.slug);
 const rotated = [...sameCat.slice(idx + 1), ...sameCat.slice(0, idx)];
 const related = [...rotated.filter((x) => x.brand !== p.brand), ...rotated.filter((x) => x.brand === p.brand)].slice(0, 3);
-const q = p.name;
+// The only buy link on this page: Amazon (product page if we have one, else a tagged search). Other retailers' prices are plain text.
+const amazon = amazonProductLink(p);
 ---
 <Base title={title} description={desc} jsonLd={jsonLd}>
   <article class="mx-auto max-w-6xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href={`/${cat.slug}`} class="hover:text-ink">{cat.name}</a> / <span class="text-ink">{p.name}</span></nav>
-    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links on this page. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from Amazon links on this page. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
 
     <header class="mt-5 grid lg:grid-cols-3 gap-6">
       <div class="lg:col-span-2">
@@ -54,6 +55,7 @@ const q = p.name;
             {p.best && <span class="text-sm text-muted">{bestIsToday ? `best price today at ${names[p.best.retailer]}` : `best price we found, at ${names[p.best.retailer]} (last checked ${fmtDate(p.best.date, { month: 'short', day: 'numeric' })})`}</span>}
           </div>
           <p class="mt-3 text-ink">{p.verdict.reason}</p>
+          <p class="mt-4"><a href={amazon.href} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring whitespace-nowrap">Check price on Amazon →</a>{amazon.kind === 'search' && <span class="block text-xs text-muted mt-1">Opens an Amazon search for {p.name}. Amazon may not carry every color or version.</span>}</p>
           <details class="mt-3 text-sm text-muted" id="rule">
             <summary class="cursor-pointer text-clay-dark">How we decide</summary>
             <ul class="list-disc pl-5 mt-2 space-y-1">{VERDICT_RULES.map((r) => <li>{r}</li>)}</ul>
@@ -63,15 +65,15 @@ const q = p.name;
       <aside class="card p-5 text-sm space-y-3 self-start">
         <div class="flex justify-between gap-4"><span class="text-muted">MSRP</span>
           <span class="text-right">{p.msrp ? fmtMoney(p.msrp.amount) : p.brandPriceRange ? `${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)}` : 'Not verified yet'}</span></div>
-        {p.msrp && <p class="text-xs text-muted -mt-2">{p.msrp.basis}, <a class="underline" href={p.msrp.source} rel="noopener" target="_blank">checked {fmtDate(p.msrp.verifiedOn)}</a></p>}
-        {!p.msrp && p.brandPriceRange && <p class="text-xs text-muted -mt-2">{p.brandPriceRange.note} (<a class="underline" href={p.brandPriceRange.source} rel="noopener" target="_blank">brand site, {fmtDate(p.brandPriceRange.verifiedOn)}</a>)</p>}
+        {p.msrp && <p class="text-xs text-muted -mt-2">{p.msrp.basis}, <a class="underline" href={sourceHref(p.msrp.source)} rel="noopener" target="_blank">checked {fmtDate(p.msrp.verifiedOn)}</a></p>}
+        {!p.msrp && p.brandPriceRange && <p class="text-xs text-muted -mt-2">{p.brandPriceRange.note} (<a class="underline" href={sourceHref(p.brandPriceRange.source)} rel="noopener" target="_blank">brand site, {fmtDate(p.brandPriceRange.verifiedOn)}</a>)</p>}
         <div class="flex justify-between gap-4"><span class="text-muted">Lowest we've seen</span><span class="text-right">{p.lowestSeen ? `${fmtMoney(p.lowestSeen.price)}` : '—'}</span></div>
         {p.lowestSeen && <p class="text-xs text-muted -mt-2">{names[p.lowestSeen.retailer]}, {fmtDate(p.lowestSeen.date)}</p>}
         <div class="flex justify-between gap-4"><span class="text-muted">Tracking since</span><span>{p.trackingSince ? fmtDate(p.trackingSince) : 'Not started'}</span></div>
         {p.knownSales.length > 0 && (
           <div class="border-t border-line pt-3">
             <p class="text-muted">Verified past sale prices</p>
-            <ul class="mt-1 space-y-1">{p.knownSales.map((k) => <li><span class="font-medium">{fmtMoney(k.price)}</span>, {k.event}. <a class="underline text-xs text-muted" href={k.source.url} rel="noopener" target="_blank">source</a></li>)}</ul>
+            <ul class="mt-1 space-y-1">{p.knownSales.map((k) => <li><span class="font-medium">{fmtMoney(k.price)}</span>, {k.event}. <a class="underline text-xs text-muted" href={sourceHref(k.source.url)} rel="noopener" target="_blank">source</a></li>)}</ul>
           </div>
         )}
       </aside>
@@ -84,7 +86,6 @@ const q = p.name;
           <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Retailer</th><th class="p-3 font-medium">Price</th><th class="p-3 font-medium hidden sm:table-cell">Status</th><th class="p-3 font-medium hidden md:table-cell">Checked</th><th class="p-3"></th></tr></thead>
           <tbody>
             {p.rows.map((r) => {
-              const link = retailerLink(r.retailer, r.url);
               const isBest = p.best && r.latest && r.latest === p.best;
               return (
                 <tr class:list={['border-b border-line last:border-0', isBest && 'bg-sage-soft/50']}>
@@ -92,16 +93,15 @@ const q = p.name;
                   <td class="p-3">{r.latest ? <span>{fmtMoney(r.latest.price)}{r.latest.priceHigh && <span class="text-muted"> – {fmtMoney(r.latest.priceHigh)}</span>}</span> : <span class="text-muted">Couldn't verify</span>}</td>
                   <td class="p-3 hidden sm:table-cell text-muted">{r.latest ? availability(r.latest.availability) : ''}</td>
                   <td class="p-3 hidden md:table-cell text-muted">{r.latest ? fmtDate(r.latest.date) : '—'}</td>
-                  <td class="p-3 text-right"><a href={link.href} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">View →</a></td>
+                  <td class="p-3"></td>
                 </tr>
               );
             })}
-            <tr class="border-b border-line"><td class="p-3 font-medium">Amazon</td><td class="p-3 text-muted" colspan="3">Price not collected yet (needs Amazon's API access)</td><td class="p-3 text-right"><a href={amazonSearch(q)} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">Check →</a></td></tr>
-            <tr><td class="p-3 font-medium">Target</td><td class="p-3 text-muted" colspan="3">Price not collected yet</td><td class="p-3 text-right"><a href={targetSearch(q)} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">Check →</a></td></tr>
+            <tr><td class="p-3 font-medium">Amazon</td><td class="p-3 text-muted" colspan="3">Price not collected yet (needs Amazon's API access)</td><td class="p-3 text-right"><a href={amazon.href} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-3 py-1 hover:bg-clay-dark whitespace-nowrap">Check price on Amazon →</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-muted mt-2">Prices come from each retailer's public product page for the color or version linked. Other colors can be priced differently, and a range means the page lists several prices. {p.note}</p>
+      <p class="text-xs text-muted mt-2">Prices come from each retailer's public product page for one color or version (we link only to Amazon). Other colors can be priced differently, and a range means the page lists several prices. {p.note}</p>
     </section>
 
     <section class="mt-10 grid lg:grid-cols-5 gap-6">
@@ -116,7 +116,7 @@ const q = p.name;
             <>
               <p>{brand.pattern}</p>
               <ul class="mt-3 space-y-3">
-                {brand.windows.map((w) => <li><p class="font-medium">{w.when}</p><p class="text-muted">{w.detail} <a class="underline" href={w.source.url} rel="noopener" target="_blank">Source</a></p></li>)}
+                {brand.windows.map((w) => <li><p class="font-medium">{w.when}</p><p class="text-muted">{w.detail} <a class="underline" href={sourceHref(w.source.url)} rel="noopener" target="_blank">Source</a></p></li>)}
               </ul>
             </>
           ) : (
@@ -133,7 +133,7 @@ const q = p.name;
         <h2 class="font-display text-2xl">{editorial.heading}</h2>
         <ul class="card p-5 mt-4 text-sm space-y-3">
           {p.best && <li><span class="font-medium">Today:</span> {fmtMoney(p.best.price)} at {names[p.best.retailer]}{p.brandPriceRange ? `; ${p.brand}'s site ranges ${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)} by color` : ''}. Lowest we've seen since {fmtDate(p.trackingSince!)}: {fmtMoney(p.lowestSeen?.price)}.</li>}
-          {editorial.points.map((pt) => <li>{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={src.url} rel="noopener" target="_blank">{src.title}</a></>)}</li>)}
+          {editorial.points.map((pt) => <li>{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url)} rel="noopener" target="_blank">{src.title}</a></>)}</li>)}
         </ul>
         <p class="text-xs text-muted mt-2">Last updated {fmtDate(EDITORIAL_UPDATED)}.</p>
       </section>

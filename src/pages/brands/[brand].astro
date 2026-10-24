@@ -1,4 +1,5 @@
 ---
+import { sourceHref, amazonSearch, amazonProductLink } from '../../lib/links';
 // "When does <brand> go on sale?" pages. Built only from data/brands.json (sourced sale windows),
 // data/known-sale-prices.json (sourced past sale prices) and our own dated price snapshots.
 import Base from '../../layouts/Base.astro';
@@ -60,13 +61,14 @@ const jsonLd = graph(
 <Base title={title} description={description} jsonLd={jsonLd}>
   <article class="mx-auto max-w-4xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/brands" class="hover:text-ink">Brands</a> / <span class="text-ink">{B}</span></nav>
-    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from Amazon links. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
 
     <header class="mt-5">
       <p class="text-sm uppercase tracking-wide text-muted">{B} sale history</p>
       <h1 class="font-display text-4xl leading-tight">{h1}</h1>
       <p class="text-lg mt-3"><strong>Short answer:</strong> {b.info.pattern}</p>
       <p class="text-sm text-muted mt-2">Every sale below links to its source. Prices are from {B} and specialty retailers' public pages, checked daily and dated. Updated {fmtDate(TODAY)}.</p>
+      <p class="mt-4"><a href={amazonSearch(B)} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring">Search {B} on Amazon →</a><span class="block text-xs text-muted mt-1">Opens an Amazon search. Amazon may not carry every {B} model or color.</span></p>
     </header>
 
     {bf.status.state === 'upcoming' && bfOcc && (
@@ -82,7 +84,7 @@ const jsonLd = graph(
         <h2 class="font-display text-2xl">{copy.answer.heading}</h2>
         <ul class="card mt-4 divide-y divide-line">
           {copy.answer.points.map((pt) => (
-            <li class="p-4 text-sm">{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={src.url} rel="noopener" target="_blank">{src.title}</a></>)}</li>
+            <li class="p-4 text-sm">{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url)} rel="noopener" target="_blank">{src.title}</a></>)}</li>
           ))}
           <li class="p-4 text-sm">
             <span class="font-medium">What our tracking shows{trackingSince ? ` (since ${fmtDate(trackingSince)})` : ''}:</span>{' '}
@@ -100,7 +102,7 @@ const jsonLd = graph(
       <h2 class="font-display text-2xl">{B} sale history</h2>
       <ul class="card mt-4 divide-y divide-line">
         {b.info.windows.map((w) => (
-          <li class="p-4 text-sm"><p class="font-medium">{w.when}</p><p class="text-muted mt-1">{w.detail} <a class="underline" href={w.source.url} rel="noopener" target="_blank">{w.source.title}</a></p></li>
+          <li class="p-4 text-sm"><p class="font-medium">{w.when}</p><p class="text-muted mt-1">{w.detail} <a class="underline" href={sourceHref(w.source.url)} rel="noopener" target="_blank">{w.source.title}</a></p></li>
         ))}
       </ul>
     </section>
@@ -113,7 +115,7 @@ const jsonLd = graph(
             <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Sale price</th><th class="p-3 font-medium">Event</th><th class="p-3 font-medium hidden sm:table-cell">Source</th></tr></thead>
             <tbody>
               {known.map(({ p, k }) => (
-                <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3 font-medium">{fmtMoney(k.price)}</td><td class="p-3 text-muted">{k.event}, {fmtDate(k.date)}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={k.source.url} rel="noopener" target="_blank">{k.source.title}</a></td></tr>
+                <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3 font-medium">{fmtMoney(k.price)}</td><td class="p-3 text-muted">{k.event}, {fmtDate(k.date)}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={sourceHref(k.source.url)} rel="noopener" target="_blank">{k.source.title}</a></td></tr>
               ))}
             </tbody>
           </table>
@@ -126,7 +128,7 @@ const jsonLd = graph(
       <p class="text-sm text-muted mt-1">{products.length} {B} product{products.length > 1 ? 's' : ''} tracked. Click through for the full price history chart.</p>
       <div class="card mt-4 overflow-x-auto">
         <table class="w-full text-sm">
-          <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Best price today</th><th class="p-3 font-medium hidden md:table-cell">Lowest we've seen</th><th class="p-3 font-medium">Verdict</th></tr></thead>
+          <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Best price today</th><th class="p-3 font-medium hidden md:table-cell">Lowest we've seen</th><th class="p-3 font-medium">Verdict</th><th class="p-3"></th></tr></thead>
           <tbody>
             {products.map((p) => (
               <tr class="border-b border-line last:border-0">
@@ -134,6 +136,7 @@ const jsonLd = graph(
                 <td class="p-3">{p.best ? <span>{fmtMoney(p.best.price)}<span class="block text-xs text-muted">{p.rows.find((r) => r.retailer === p.best!.retailer)?.retailerName}, {fmtDate(p.best.date, { month: 'short', day: 'numeric' })}</span></span> : <span class="text-muted">Couldn't verify</span>}</td>
                 <td class="p-3 hidden md:table-cell">{p.lowestSeen ? <span>{fmtMoney(p.lowestSeen.price)}<span class="block text-xs text-muted">{fmtDate(p.lowestSeen.date)}</span></span> : '—'}</td>
                 <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
+                <td class="p-3 text-right"><a href={amazonProductLink(p).href} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">Check on Amazon →</a></td>
               </tr>
             ))}
           </tbody>

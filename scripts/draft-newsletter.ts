@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import { productViews, calendarOrder, eventStatus, fmtMoney, fmtDate, TODAY, blackFriday, events, brands, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
-import { amazonRegistry } from '../src/lib/links';
+import { amazonRegistry, amazonProductLink, sourceHref } from '../src/lib/links';
 
 const issue = Number((process.argv.find((a) => a.startsWith('--issue=')) || '--issue=1').split('=')[1]);
 const url = (path: string) => `${SITE.url}${path}`;
@@ -41,7 +41,8 @@ const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
 const order = calendarOrder();
 const nextTypical = order.map((e) => ({ e, s: eventStatus(e) })).find(({ s }) => s.state === 'typical');
 const bw = (brand: string, starts: string) => brands[brand]?.windows.find((w) => w.when.startsWith(starts));
-const src = (u: string, label = 'source') => `[${label}](${u})`;
+// Citations only (never a buy link); Amazon URLs get our tag. Buy links in the email go to Amazon via amazonProductLink.
+const src = (u: string, label = 'source') => `[${label}](${sourceHref(u)})`;
 
 // Black Friday distance is said once in the section header, so drop it from each line.
 const why = (p: ProductView) => p.verdict.reason.replace(/, and Black Friday is \d+ days away\./, '.').replace(/ Black Friday is \d+ days away\./, '');
@@ -79,7 +80,7 @@ const preview = topDeals.length
 const doonaPlus = doona.find((p) => p.slug === 'doona-plus')!;
 const snooBrand = snoo.rows.find((r) => r.retailer === 'brand')!;
 const yard = [
-  ['SNOO', `30% off, $1,186 ${src(brands['Happiest Baby'].windows[0].source.url)}. List price is now ${fmtMoney(snooBrand.latest!.price)} ${src(snooBrand.url, 'Happiest Baby')}`],
+  ['SNOO', `30% off, $1,186 ${src(brands['Happiest Baby'].windows[0].source.url)}. List price at Happiest Baby is now ${fmtMoney(snooBrand.latest!.price)}. [Check SNOO on Amazon](${amazonProductLink(snoo).href})`],
   ['UPPAbaby', `about 20% off Vista V3 and select Cruz V3 colors ${src(bw('UPPAbaby', 'Black Friday')!.source.url)}`],
   ['Nuna', `30% off PIPA urbn + MIXX next at Nordstrom ${src(bw('Nuna', 'Cyber Week')!.source.url)}`],
   ['Owlet', `$100 off Dream Sock, $110 off Dream Duo 3 ${src(bw('Owlet', 'Black Friday 2025')!.source.url)}`],
@@ -107,7 +108,7 @@ else B.push({ t: 'p', text: 'Nothing clears our bar this week. That happens, and
 const stokkeNow = bw('Stokke', 'Right now');
 const stokkeEnds = stokkeNow?.detail.match(/ends (\d{1,2})\/(\d{1,2})/);
 const stokkeEndIso = stokkeEnds ? `${TODAY.slice(0, 4)}-${stokkeEnds[1].padStart(2, '0')}-${stokkeEnds[2].padStart(2, '0')}` : null;
-if (topDeals.some((p) => p.brand === 'Stokke') && stokkeEndIso && TODAY <= stokkeEndIso) B.push({ t: 'p', small: true, text: `Stokke's "up to 20% off" sale ends **${fmtDate(stokkeEndIso, { month: 'short', day: 'numeric' })}** ${src(stokkeNow!.source.url, 'sale page')}. Prices checked ${fmtDate(lastCheck.slice(0, 10))}; they change, so check the link before you buy.` });
+if (topDeals.some((p) => p.brand === 'Stokke') && stokkeEndIso && TODAY <= stokkeEndIso) B.push({ t: 'p', small: true, text: `Stokke's "up to 20% off" sale ends **${fmtDate(stokkeEndIso, { month: 'short', day: 'numeric' })}** ${src(stokkeNow!.source.url)}. Prices checked ${fmtDate(lastCheck.slice(0, 10))}; they change, so check the link before you buy.` });
 else B.push({ t: 'p', small: true, text: `Prices checked ${fmtDate(lastCheck.slice(0, 10))}; they change, so check the link before you buy.` });
 B.push({ t: 'button', text: 'See all deals on BabySaleSeason →', href: DEALS_URL });
 

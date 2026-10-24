@@ -1,4 +1,5 @@
 ---
+import { sourceHref } from '../lib/links';
 // Black Friday hub. Evergreen URL; the year in the title comes from the next (or last) occurrence in data/sale-events.json.
 import Base from '../layouts/Base.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
@@ -48,7 +49,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
           {next.note && <p class="text-sm text-muted mt-2">{next.note}</p>}
         </>
       ) : prev && <p class="font-display text-2xl mt-1">Last time: {prev.label}</p>}
-      <p class="text-xs text-muted mt-3">Sources: {occ.flatMap((o) => o.sources).map((s, i) => <>{i > 0 && ' · '}<a class="underline" href={s.url} rel="noopener" target="_blank">{s.title}</a></>)}</p>
+      <p class="text-xs text-muted mt-3">Sources: {occ.flatMap((o) => o.sources).map((s, i) => <>{i > 0 && ' · '}<a class="underline" href={sourceHref(s.url)} rel="noopener" target="_blank">{s.title}</a></>)}</p>
     </section>
 
     {e.babyGear && (
@@ -68,7 +69,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
             <div class="card p-5 text-sm">
               <h3 class="font-display text-lg"><a class="hover:text-clay-dark" href={b.path}>{b.brand}</a></h3>
               <p class="text-muted mt-1">{b.info.pattern}</p>
-              <ul class="mt-2 space-y-1">{b.w.map((w) => <li><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={w.source.url} rel="noopener" target="_blank">Source</a></li>)}</ul>
+              <ul class="mt-2 space-y-1">{b.w.map((w) => <li><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={sourceHref(w.source.url)} rel="noopener" target="_blank">Source</a></li>)}</ul>
               <a class="inline-block mt-2 underline text-clay-dark" href={b.path}>When does {brandQuestionName(b.brand)} go on sale? →</a>
             </div>
           ))}
@@ -99,7 +100,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
                     <td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td>
                     <td class="p-3">{p.best ? fmtMoney(p.best.price) : <span class="text-muted">—</span>}</td>
                     <td class="p-3 hidden sm:table-cell">{p.lowestSeen ? fmtMoney(p.lowestSeen.price) : '—'}</td>
-                    <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={k.source.url} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
+                    <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url)} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
                     <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
                   </tr>
                 ); })}

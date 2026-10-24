@@ -1,4 +1,5 @@
 ---
+import { sourceHref, amazonSearch } from '../lib/links';
 // Target Car Seat Trade-In guide. Dates come from data/sale-events.json (each one sourced); the rules
 // below are from Target's own event page and fact sheet, plus dated press coverage where Target's page is gone.
 import Base from '../layouts/Base.astro';
@@ -53,15 +54,15 @@ const jsonLd = graph(
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Target Car Seat Trade-In</span></nav>
     <h1 class="font-display text-4xl leading-tight mt-4">Target car seat trade-in {TODAY.slice(0, 4)}: dates, rules &amp; next event</h1>
     <p class="text-lg text-muted mt-3">Drop off any old car seat at a Target store and get 20% off new baby gear. It runs twice a year, spring and fall. Here's when, how it works, and what it doesn't cover.</p>
-    <p class="text-xs text-muted mt-2">Last updated {fmtDate(EDITORIAL_UPDATED)}. Rules from <a class="underline" href={S.target.url} rel="noopener" target="_blank">Target's event page</a>.</p>
+    <p class="text-xs text-muted mt-2">Last updated {fmtDate(EDITORIAL_UPDATED)}. Rules from <a class="underline" href={sourceHref(S.target.url)} rel="noopener" target="_blank">Target's event page</a>.</p>
 
     <section class="card p-6 mt-6">
       <p class="text-xs uppercase tracking-wide text-muted">Next event</p>
       {live && <p class="font-display text-2xl mt-1">On now: {live.label}</p>}
       {!live && next && <p class="font-display text-2xl mt-1">{next.label}</p>}
       {!live && !next && <p class="font-display text-2xl mt-1">Expected spring {nextYear}. Not announced yet.</p>}
-      {!live && !next && <p class="text-sm text-muted mt-2">{pattern} <a class="underline" href={S.sits.url} rel="noopener" target="_blank">{S.sits.title}</a></p>}
-      {last && !live && <p class="text-sm mt-3"><span class="font-medium">Last event:</span> {last.label}. <a class="underline text-muted" href={last.sources[0].url} rel="noopener" target="_blank">{last.sources[0].title}</a></p>}
+      {!live && !next && <p class="text-sm text-muted mt-2">{pattern} <a class="underline" href={sourceHref(S.sits.url)} rel="noopener" target="_blank">{S.sits.title}</a></p>}
+      {last && !live && <p class="text-sm mt-3"><span class="font-medium">Last event:</span> {last.label}. <a class="underline text-muted" href={sourceHref(last.sources[0].url)} rel="noopener" target="_blank">{last.sources[0].title}</a></p>}
     </section>
 
     <section class="mt-10">
@@ -72,17 +73,17 @@ const jsonLd = graph(
         <li class="p-4"><span class="font-medium">3. Find it in your Wallet.</span> The 20% off bonus sits in the Target app Wallet until you've used it twice or it expires.</li>
         <li class="p-4"><span class="font-medium">4. Use it.</span> Apply it in store or on Target.com on qualifying baby gear. It stacks with other item offers.</li>
       </ol>
-      <p class="text-xs text-muted mt-2">Sources: <a class="underline" href={S.target.url} rel="noopener" target="_blank">{S.target.title}</a> · <a class="underline" href={S.help.url} rel="noopener" target="_blank">{S.help.title}</a></p>
+      <p class="text-xs text-muted mt-2">Sources: <a class="underline" href={sourceHref(S.target.url)} rel="noopener" target="_blank">{S.target.title}</a> · <a class="underline" href={sourceHref(S.help.url)} rel="noopener" target="_blank">{S.help.title}</a></p>
     </section>
 
     <section class="mt-10">
       <h2 class="font-display text-2xl">The rules</h2>
       <ul class="card mt-4 divide-y divide-line text-sm">
-        <li class="p-4"><span class="font-medium">Any car seat counts.</span> Infant, convertible, booster, harness seats and bases, including expired or damaged ones. <a class="underline text-muted" href={S.usat.url} rel="noopener" target="_blank">{S.usat.title}</a></li>
-        <li class="p-4"><span class="font-medium">One bonus per Target Circle account, usable twice.</span> Trading in more seats doesn't get you more bonuses. Circle is free. <a class="underline text-muted" href={S.help.url} rel="noopener" target="_blank">Target Help</a></li>
-        <li class="p-4"><span class="font-medium">About two weeks to spend it.</span> The fall 2026 bonus was good through Oct 17, two weeks after drop-off closed Oct 3. In spring 2025 it ran through May 24. <a class="underline text-muted" href={S.target.url} rel="noopener" target="_blank">Target</a></li>
-        <li class="p-4"><span class="font-medium">What it covers.</span> New car seats, bases, travel systems, strollers, and select baby home gear: playards, high chairs, swings, rockers, bouncers, walkers, entertainers and jumpers. <a class="underline text-muted" href={S.usat.url} rel="noopener" target="_blank">USA Today</a></li>
-        <li class="p-4"><span class="font-medium">Exclusions change each event.</span> Always excluded: clearance and items sold by Target Plus partners. Spring 2025 also excluded Doona and Wonderfold. Fall 2026 excluded UPPAbaby. Check the terms in the app before planning a big purchase around it. <a class="underline text-muted" href={S.usat.url} rel="noopener" target="_blank">Spring 2025</a> · <a class="underline text-muted" href={S.mom411.url} rel="noopener" target="_blank">Fall 2026</a></li>
+        <li class="p-4"><span class="font-medium">Any car seat counts.</span> Infant, convertible, booster, harness seats and bases, including expired or damaged ones. <a class="underline text-muted" href={sourceHref(S.usat.url)} rel="noopener" target="_blank">{S.usat.title}</a></li>
+        <li class="p-4"><span class="font-medium">One bonus per Target Circle account, usable twice.</span> Trading in more seats doesn't get you more bonuses. Circle is free. <a class="underline text-muted" href={sourceHref(S.help.url)} rel="noopener" target="_blank">Target Help</a></li>
+        <li class="p-4"><span class="font-medium">About two weeks to spend it.</span> The fall 2026 bonus was good through Oct 17, two weeks after drop-off closed Oct 3. In spring 2025 it ran through May 24. <a class="underline text-muted" href={sourceHref(S.target.url)} rel="noopener" target="_blank">Target</a></li>
+        <li class="p-4"><span class="font-medium">What it covers.</span> New car seats, bases, travel systems, strollers, and select baby home gear: playards, high chairs, swings, rockers, bouncers, walkers, entertainers and jumpers. <a class="underline text-muted" href={sourceHref(S.usat.url)} rel="noopener" target="_blank">USA Today</a></li>
+        <li class="p-4"><span class="font-medium">Exclusions change each event.</span> Always excluded: clearance and items sold by Target Plus partners. Spring 2025 also excluded Doona and Wonderfold. Fall 2026 excluded UPPAbaby. Check the terms in the app before planning a big purchase around it. <a class="underline text-muted" href={sourceHref(S.usat.url)} rel="noopener" target="_blank">Spring 2025</a> · <a class="underline text-muted" href={sourceHref(S.mom411.url)} rel="noopener" target="_blank">Fall 2026</a></li>
       </ul>
     </section>
 
@@ -93,17 +94,18 @@ const jsonLd = graph(
           <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Event</th><th class="p-3 font-medium">Drop-off dates</th><th class="p-3 font-medium hidden sm:table-cell">Source</th></tr></thead>
           <tbody>
             {[...occ].reverse().map((o) => (
-              <tr class="border-b border-line last:border-0"><td class="p-3 font-medium">{o.label.split(':')[0]} {o.start.slice(0, 4)}</td><td class="p-3">{range(o)}{o.redeemUntil && <span class="block text-xs text-muted">Bonus usable through {fmtDate(o.redeemUntil)}</span>}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={o.sources[0].url} rel="noopener" target="_blank">{o.sources[0].title}</a></td></tr>
+              <tr class="border-b border-line last:border-0"><td class="p-3 font-medium">{o.label.split(':')[0]} {o.start.slice(0, 4)}</td><td class="p-3">{range(o)}{o.redeemUntil && <span class="block text-xs text-muted">Bonus usable through {fmtDate(o.redeemUntil)}</span>}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={sourceHref(o.sources[0].url)} rel="noopener" target="_blank">{o.sources[0].title}</a></td></tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-muted mt-2">Target started the event in April 2016 (<a class="underline" href={S.usat.url} rel="noopener" target="_blank">USA Today</a>) and says it has recycled more than 3.8 million car seats (<a class="underline" href={S.fact.url} rel="noopener" target="_blank">Target</a>).</p>
+      <p class="text-xs text-muted mt-2">Target started the event in April 2016 (<a class="underline" href={sourceHref(S.usat.url)} rel="noopener" target="_blank">USA Today</a>) and says it has recycled more than 3.8 million car seats (<a class="underline" href={sourceHref(S.fact.url)} rel="noopener" target="_blank">Target</a>).</p>
     </section>
 
     <section class="mt-10">
       <h2 class="font-display text-2xl">Is it worth waiting for?</h2>
       <p class="mt-2">If you have an old seat and need a car seat or stroller Target sells, 20% off matches what UPPAbaby took off at Black Friday 2025 (SNOO was 30%). Two catches: the brand you want may be excluded (UPPAbaby was in fall 2026), and the next one is months away. If you need gear before spring, compare it with <a class="underline" href="/black-friday-baby-gear">Black Friday prices</a> and the 15% <a class="underline" href="/registry-completion-discounts">registry completion discounts</a>.</p>
+      <p class="mt-3"><a href={amazonSearch('infant car seat')} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-4 py-1.5 hover:bg-cream">Compare car seat prices on Amazon →</a><span class="block text-xs text-muted mt-1">An Amazon search, not part of Target's trade-in. Affiliate link.</span></p>
     </section>
 
     <section class="mt-10">

@@ -1,4 +1,5 @@
 ---
+import { sourceHref } from '../lib/links';
 // Registry completion discount guide, from the "registry-completion-discounts" entry in data/sale-events.json.
 import Base from '../layouts/Base.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
@@ -30,7 +31,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
         <div class="card p-5 text-sm">
           <h2 class="font-display text-xl">{d.who}</h2>
           <p class="mt-2">{d.what}</p>
-          <a class="inline-block mt-3 underline text-muted" href={d.source.url} rel="noopener" target="_blank">{d.source.title}</a>
+          <a class="inline-block mt-3 underline text-muted" href={sourceHref(d.source.url)} rel="noopener" target="_blank">{d.source.title}</a>
         </div>
       ))}
     </section>

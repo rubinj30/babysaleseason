@@ -42,7 +42,11 @@
       "Stokke: up to 30% off sitewide through Dec 8, 2025",
       "Ergobaby: up to 40% off select carriers through Dec 31, 2025"
     ],
-    "tips": "Set your shortlist now. Many 2025 deals started a week early and some (Stokke, Ergobaby) ran well past Cyber Monday."
+    "tips": "Set your shortlist now. Many 2025 deals started a week early and some (Stokke, Ergobaby) ran well past Cyber Monday.",
+    "amazonLink": {
+      "query": "premium baby gear",
+      "label": "Search baby gear deals on Amazon"
+    }
   },
   {
     "id": "prime-big-deal-days",
@@ -79,7 +83,11 @@
         "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
         "url": "https://www.thebump.com/a/amazon-prime-day-deals"
       }
-    ]
+    ],
+    "amazonLink": {
+      "query": "baby gear deals",
+      "label": "Search baby gear deals on Amazon"
+    }
   },
   {
     "id": "amazon-prime-day",
@@ -110,7 +118,11 @@
         "title": "Nanit: Prime Day sale page",
         "url": "https://www.nanit.com/pages/prime-day-sale"
       }
-    ]
+    ],
+    "amazonLink": {
+      "query": "baby gear deals",
+      "label": "Search baby gear deals on Amazon"
+    }
   },
   {
     "id": "amazon-big-spring-sale",
@@ -132,7 +144,11 @@
         ]
       }
     ],
-    "typicalMonth": "late March"
+    "typicalMonth": "late March",
+    "amazonLink": {
+      "query": "baby gear deals",
+      "label": "Search baby gear deals on Amazon"
+    }
   },
   {
     "id": "target-car-seat-trade-in",
@@ -203,7 +219,11 @@
         "title": "Target: Car Seat Trade-In Event (official page)",
         "url": "https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu"
       }
-    ]
+    ],
+    "amazonLink": {
+      "query": "infant car seat",
+      "label": "Compare car seats on Amazon (not part of Target’s trade-in)"
+    }
   },
   {
     "id": "target-circle-deal-days",
@@ -225,7 +245,11 @@
         ]
       }
     ],
-    "typicalMonth": "October (alongside Prime Big Deal Days)"
+    "typicalMonth": "October (alongside Prime Big Deal Days)",
+    "amazonLink": {
+      "query": "baby gear deals",
+      "label": "Compare baby gear on Amazon (not a Target link)"
+    }
   },
   {
     "id": "walmart-deals",
@@ -259,7 +283,11 @@
         ]
       }
     ],
-    "typicalMonth": "June and October"
+    "typicalMonth": "June and October",
+    "amazonLink": {
+      "query": "baby gear deals",
+      "label": "Compare baby gear on Amazon (not a Walmart link)"
+    }
   },
   {
     "id": "nordstrom-anniversary-sale",
@@ -282,7 +310,11 @@
       }
     ],
     "typicalMonth": "mid-July to early August",
-    "tips": "We haven't verified which baby products were in the 2026 sale yet. We'll check the 2027 catalog when it's out."
+    "tips": "We haven't verified which baby products were in the 2026 sale yet. We'll check the 2027 catalog when it's out.",
+    "amazonLink": {
+      "query": "baby stroller",
+      "label": "Compare strollers on Amazon (not a Nordstrom link)"
+    }
   },
   {
     "id": "registry-completion-discounts",
@@ -316,7 +348,11 @@
         }
       }
     ],
-    "occurrences": []
+    "occurrences": [],
+    "amazonLink": {
+      "registry": true,
+      "label": "Start an Amazon baby registry"
+    }
   },
   {
     "id": "model-year-changeovers",
@@ -359,7 +395,11 @@
       }
     ],
     "occurrences": [],
-    "tips": "If you don't need the newest version, look for the previous generation in the weeks after a launch. (That's our advice, not a guaranteed pattern.)"
+    "tips": "If you don't need the newest version, look for the previous generation in the weeks after a launch. (That's our advice, not a guaranteed pattern.)",
+    "amazonLink": {
+      "query": "stroller",
+      "label": "Search strollers on Amazon"
+    }
   },
   {
     "id": "buy-buy-baby",
@@ -393,6 +433,10 @@
         }
       }
     ],
-    "occurrences": []
+    "occurrences": [],
+    "amazonLink": {
+      "query": "baby gear",
+      "label": "Shop baby gear on Amazon instead"
+    }
   }
 ]
