@@ -95,4 +95,8 @@ const verified = productViews.filter((p) => p.best).length;
     <NewsletterForm source="home" />
     <RegistryCTA />
   </section>
+  {/* AvantLink website ownership verification (application 1672041). Keep until Jonathan confirms approval.
+      The executing tag uses https to avoid mixed-content blocking; the exact tag AvantLink issued (http) is kept in an HTML comment so their verifier's string match finds it. */}
+  <Fragment set:html={'<!-- AvantLink verification: <script type="text/javascript" src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=09bd2f86dc4706a7a0ddb466d03ec9acd6d92e8f"></script> -->'} />
+  <script is:inline type="text/javascript" src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=09bd2f86dc4706a7a0ddb466d03ec9acd6d92e8f"></script>
 </Base>
