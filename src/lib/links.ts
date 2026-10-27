@@ -3,7 +3,7 @@ import { AFFILIATES, BRANDS, isPlaceholder, type Wrap } from '../config/affiliat
 // All outbound commerce links go through here.
 //   retailerLink()  the store's own URL, with that store's affiliate param or deep-link template applied
 //                   (only when it's configured, i.e. not a placeholder).
-//   goLink()        wraps any commerce URL in our /go click counter (worker/go.ts), which logs a count and 302s.
+//   goLink()        goes directly to Amazon with the Associates tag; other stores use /go for anonymous click counting.
 // Citation/source links use sourceHref() and stay direct (no /go, no rel=sponsored).
 
 export type LinkMeta = { page?: string; id?: string; store?: string };
@@ -39,11 +39,17 @@ export function applyWrap(url: string, w: Wrap | undefined, meta: LinkMeta = {})
 // The store's own product URL, affiliate-wrapped if configured. Returns { href, sponsored } so templates add rel="sponsored".
 export function retailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
   new URL(url); // throws on a malformed URL at build time
-  return { href: applyWrap(url, wrapFor(retailer, meta.brand), meta), sponsored: true };
+  return { href: isAmazonUrl(url) ? amazonTagged(url) : applyWrap(url, wrapFor(retailer, meta.brand), meta), sponsored: true };
 }
 
-// Click counter. Same-origin path, so it works on babysaleseason.com, pages.dev previews and local previews.
+// Direct Amazon links avoid obscuring the referral site with an intermediary redirect.
+// Other shops use our same-origin /go click counter (worker/go.ts).
 export function goLink(to: string, meta: LinkMeta & { store: string }) {
+  if (isAmazonUrl(to)) {
+    const u = new URL(to);
+    if (u.protocol === 'https:' && !u.username && !u.password && (!u.port || u.port === '443'))
+      return amazonTagged(to);
+  }
   const q = new URLSearchParams({ to });
   if (meta.store) q.set('s', meta.store);
   if (meta.id) q.set('id', meta.id);
@@ -51,7 +57,7 @@ export function goLink(to: string, meta: LinkMeta & { store: string }) {
   return '/go?' + q.toString();
 }
 
-// Retailer row / best-store CTA: affiliate-wrapped store URL, routed through /go.
+// Retailer row / best-store CTA: tagged and direct for Amazon, /go for other stores.
 export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
   return goLink(retailerLink(retailer, url, meta).href, { ...meta, store: meta.store ?? retailer });
 }
@@ -95,7 +101,7 @@ export function amazonProductLink(p: { brand: string; name: string; retailers?: 
   return az ? { href: amazonTagged(az.url), kind: 'product' as const } : { href: amazonSearch(amazonQuery(p)), kind: 'search' as const };
 }
 
-// Tracked (/go) versions of the Amazon links. The Amazon tag is already in the destination; /go never changes it.
+// Existing helper for Amazon CTAs, now returns a direct tagged Amazon URL (never /go).
 export const trackedAmazon = (href: string, meta: LinkMeta = {}) => goLink(href, { ...meta, store: 'amazon' });
 
 // Not used for any rendered link: Target isn't an approved program. Kept for a possible future Target Partners setup.
