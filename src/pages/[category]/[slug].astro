@@ -37,7 +37,7 @@ const rotated = [...sameCat.slice(idx + 1), ...sameCat.slice(0, idx)];
 const related = [...rotated.filter((x) => x.brand !== p.brand), ...rotated.filter((x) => x.brand === p.brand)].slice(0, 3);
 // Store links: each retailer row links to that store's product page (affiliate-wrapped when configured, see
 // src/config/affiliates.ts). The primary CTA goes to the best-price store; Amazon is a secondary, honestly labelled option.
-// Every commerce link goes through /go (click counts, worker/go.ts).
+// Amazon links go directly to Amazon with the Associates tag; other shop links use /go (worker/go.ts).
 const page = p.path;
 const amazon = amazonProductLink(p);
 const bestRow = p.best ? p.rows.find((r) => r.latest === p.best) : undefined;
