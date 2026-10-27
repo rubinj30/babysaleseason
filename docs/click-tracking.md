@@ -1,9 +1,11 @@
 # Outbound click tracking (/go)
 
-Cloudflare Web Analytics counts page views but not clicks on links that leave the site. Every commerce link on
-BabySaleSeason (retailer rows, the best-price button, "Check Amazon" links, Amazon registry buttons, sale-event shop
-links) therefore points at our own redirect:
+Cloudflare Web Analytics counts page views but not outbound link clicks. **Amazon links now go directly to Amazon**
+with the `babysaleseaso-20` Associates tag (product pages, searches, and baby registry signups). They bypass
+our redirect to avoid obscuring the referring website. Amazon click activity therefore does **not** appear in
+our Cloudflare D1 click totals; consult Amazon Associates Central reports instead.
 
+**Non-Amazon** commerce links (store buttons, retailer rows, sale-event links) still use our own redirect:
 ```
 /go?to=<encoded destination URL>&s=<store>&id=<product slug or event id>&p=<source page>
 ```
@@ -17,7 +19,7 @@ links) therefore points at our own redirect:
    Cloudflare's `cf.country`), referrer **host only**, and device class (`desktop` / `mobile` / `tablet` / `bot` /
    `unknown`, derived in memory from the user agent). **Not stored:** IP address, full user agent, cookies, full referrer
    URL, query strings of the referrer. No cookies are set.
-3. **302** to the destination unchanged (the Amazon `tag=babysaleseaso-20` stays exactly as built). Response headers:
+3. **302** to the non-Amazon destination unchanged. Response headers:
    `cache-control: no-store`, `x-robots-tag: noindex, nofollow`.
 
 Logging never blocks or breaks the redirect: with no bindings, or if a write fails, the visitor is still redirected.
@@ -59,8 +61,9 @@ CREATE INDEX clicks_day ON clicks(day);
 `ts` and `day` are **UTC** (`day` = `YYYY-MM-DD`). Analytics Engine blobs: `blob1` store, `blob2` product, `blob3` page,
 `blob4` destination host, `blob5` country, `blob6` referrer host, `blob7` device; `double1` = 1; `index1` = store.
 
-`store` values: `brand` (the brand's own site; see `host` for which brand), `albee`, `macrobaby`, `amazon`, `target`,
-`walmart`, `nordstrom`, `buybuybaby`. `id` is the product slug, `registry` for Amazon registry buttons, or the sale-event id.
+`store` values in new /go visits include `brand` (brand website; see `host`), `albee`, `macrobaby`, `target`,
+`walmart`, `nordstrom`, and `buybuybaby`. Historical entries may contain `amazon` and an id of `registry`.
+`id` in new visits is the product slug or sale-event id.
 
 ## How to see click counts
 
@@ -115,7 +118,7 @@ curl -s "https://api.cloudflare.com/client/v4/accounts/43bb1fa24b0724245b187b216
 
 ## Affiliate sub-IDs
 
-Amazon needs none (the tag stays). For other programs, set `template` (or `param`) in `src/config/affiliates.ts`;
+Amazon needs none (direct links retain the tag). For other programs, set `template` (or `param`) in `src/config/affiliates.ts`;
 `{subid}` is filled with the product slug and/or page (`subId: 'product' | 'page' | 'product-page'`) at build time,
 so network reports show which product/page earned the sale. Add the network's click host to
 `NETWORK_HOSTS` in `src/config/outbound.ts` if it isn't there yet.
