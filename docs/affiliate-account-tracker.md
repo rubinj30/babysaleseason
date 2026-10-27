@@ -40,7 +40,7 @@ The name of the umbrella brand does **not** itself establish a legal business en
 - Awin — invite a user / account-owner transfer: https://success.awin.com/articles/en_US/Knowledge/how-to-invite-a-new-user-to-access-my-account
 - Amazon — add websites: https://affiliate-program.amazon.com/help/node/topic/G9KDEPG2WF47VQY4
 - Amazon — multiple tracking IDs: https://affiliate-program.amazon.com/help/node/topic/GJDYPQZK6E37RLPU
-- CJ's supplied 2024 Publisher Welcome Kit: https://image.hi.cj.com/lib/fe2d11747364047f7c1272/m/1/Pub+Dev+Welcome+Kit+2024.pdf (link provided by owner; the exact PDF could not be retrieved during this audit).
+- CJ's supplied Publisher Welcome Kit: https://image.hi.cj.com/lib/fe2d11747364047f7c1272/m/1/Pub+Dev+Welcome+Kit+2024.pdf (the URL contains 2024 but the currently served PDF is titled **New Publisher Welcome Kit 2026**; its account-setup and promotional-property guidance was reviewed via indexed text, though page screenshots could not be loaded).
 
 ## 2. Merchant / advertiser relationships
 
@@ -58,7 +58,7 @@ The distinction matters: **a network-account approval does not necessarily mean 
 | BabySaleSeason | **Target Partners, Happiest Baby/SNOO** | impact.com | Blocked by declined network application | No brand-level approval | Follow up on impact account first |
 | BabySaleSeason | **Bugaboo US** | Partnerize | Not evidenced | No network registration found | Later priority |
 | BabySaleSeason | **MacroBaby** | Direct | Not evidenced | Planned direct programme | Confirm affiliate links are accepted for editorial websites, then apply |
-| BabySaleSeason | **Amazon** | Amazon Associates | Network account active; affiliate tag implemented | bab y sale season tracking tag confirmed in repo (actual: babysaleseaso-20); invited to Creator Connections 2026-10-25 | Verify referrals, get qualifying sales, consider relevant Creator Connections campaigns |
+| BabySaleSeason | **Amazon** | Amazon Associates | Network account active; affiliate tag implemented | baby-gear tracking tag confirmed in repo (actual: babysaleseaso-20); invited to Creator Connections 2026-10-25 | Verify referrals, get qualifying sales, consider relevant Creator Connections campaigns |
 
 Additional Amazon detail: owner received a **Creator Connections** invitation on 2026-10-25, but accepting a specific brand campaign is not evidenced.
 
