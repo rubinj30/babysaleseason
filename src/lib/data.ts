@@ -25,10 +25,9 @@ export type SaleEvent = {
   id: string; name: string; retailer: string; kind: string; summary: string; occurrences: Occurrence[];
   typicalMonth?: string; babyGear?: string[]; tips?: string; extraSources?: Source[];
   details?: { who: string; what: string; source: Source }[];
-  // The card's shop link. Always Amazon (a tagged search, or the registry page); the label says so when the sale itself is elsewhere.
-  // Where the sale actually happens (the retailer's or brand's own page). Rendered first, through /go.
+  // Store's own shop link, rendered first; non-Amazon destinations pass through /go.
   shopLinks?: { store: string; url: string; label: string }[];
-  // Optional secondary Amazon option (tagged search or the registry), through /go.
+  // Optional secondary Amazon option (tagged search or registry), linked directly to Amazon.
   amazonLink?: { query?: string; registry?: boolean; label: string };
 };
 
