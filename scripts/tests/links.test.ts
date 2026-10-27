@@ -48,12 +48,22 @@ assert.equal(aw.searchParams.get('ued'), PURL); assert.equal(aw.searchParams.get
 assert.equal(subIdFor({ subId: 'page' }, { page: '/' }), 'home');
 // Template wins over param when both are set
 assert.equal(new URL(applyWrap(PURL, { ...W, param: 'ref=x' }, meta)).hostname, 'classic.avantlink.com');
-// /go links: same-origin, destination round-trips exactly, Amazon tag untouched
-const g = new URL(goLink(amazonSearch('Nuna PIPA'), { store: 'amazon', id: 'nuna-pipa', page: '/car-seats/nuna-pipa' }), 'https://babysaleseason.com');
-assert.equal(g.pathname, '/go'); assert.equal(g.searchParams.get('s'), 'amazon'); assert.equal(g.searchParams.get('id'), 'nuna-pipa'); assert.equal(g.searchParams.get('p'), '/car-seats/nuna-pipa');
-assert.equal(new URL(g.searchParams.get('to')!).searchParams.get('tag'), 'babysaleseaso-20');
+// Amazon links go directly to Amazon and keep our Associates tracking ID.
+const direct = goLink(amazonSearch('Nuna PIPA'), { store: 'amazon', id: 'nuna-pipa', page: '/car-seats/nuna-pipa' });
+assert.equal(new URL(direct).hostname, 'www.amazon.com');
+assert.equal(new URL(direct).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(new URL(direct).searchParams.get('k'), 'Nuna PIPA');
+assert.ok(!direct.includes('/go?'), 'Amazon links should not go through the redirect');
+assert.equal(trackedAmazon(amazonRegistry()), amazonRegistry());
+const product = trackedRetailerLink('amazon', 'https://www.amazon.com/dp/B000TEST?tag=wrong-20', meta);
+assert.equal(new URL(product).pathname, '/dp/B000TEST');
+assert.equal(new URL(product).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(new URL(retailerLink('amazon', 'https://www.amazon.com/dp/B000TEST').href).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(new URL(goLink('https://www.amazon.com/s?k=baby', { store: 'other' })).searchParams.get('tag'), 'babysaleseaso-20');
+// Non-HTTPS Amazon links remain subject to the /go redirect allowlist.
+assert.ok(goLink('http://www.amazon.com/s', { store: 'amazon' }).startsWith('/go?'));
+// Other retailers still pass through /go for anonymous counting.
 const tr = new URL(trackedRetailerLink('macrobaby', PURL, meta), 'https://x.test');
-assert.equal(tr.searchParams.get('to'), PURL); assert.equal(tr.searchParams.get('s'), 'macrobaby');
-assert.equal(new URL(new URL(trackedAmazon(amazonRegistry()), 'https://x.test').searchParams.get('to')!).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(tr.pathname, '/go'); assert.equal(tr.searchParams.get('to'), PURL); assert.equal(tr.searchParams.get('s'), 'macrobaby');
 assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy-vista-v3'); assert.equal(pagePath('/'), '/'); assert.equal(pagePath('/brands/nuna/'), '/brands/nuna');
 console.log('links (store links + wrapping): all tests passed');
