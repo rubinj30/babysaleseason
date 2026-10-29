@@ -64,11 +64,41 @@ const freshBest = (p: ProductView) => {
   return r ? { row: r, price: r.latest!.price, store: storeName(p, r) } : null;
 };
 
+// Audience: expecting parents (mostly first-time) building a registry and buying the big gear before baby arrives.
+// Each deal line says what the thing is, and lists are ordered by what you need first (car seat to get home, then
+// stroller, a place to sleep, monitor, carrier; a high chair isn't needed until about 6 months).
+const NEED_ORDER: Record<string, number> = { 'car-seats': 1, strollers: 2, sleep: 3, monitors: 4, carriers: 5, 'high-chairs': 6, feeding: 7 };
+const need = (p: ProductView) => NEED_ORDER[p.category] ?? 9;
+const KIND: Record<string, string> = {
+  'uppababy-aria-v2': 'Infant car seat',
+  'doona-plus': 'Infant car seat with built-in wheels',
+  'uppababy-cruz-v3': 'Full-size stroller',
+  'uppababy-kona': 'Full-size stroller',
+  'stokke-sleepi-mini': 'Convertible crib, mattresses included',
+  'happiest-baby-snoo': 'Smart bassinet',
+  'owlet-dream-sock': 'Sock baby monitor',
+  'stokke-nomi': 'High chair, from about 6 months',
+  'stokke-tripp-trapp': 'High chair, from about 6 months',
+};
+const CATEGORY_KIND: Record<string, string> = { 'car-seats': 'Car seat', strollers: 'Stroller', sleep: 'Sleep', monitors: 'Baby monitor', carriers: 'Baby carrier', 'high-chairs': 'High chair', feeding: 'Feeding' };
+// The store page a link now lands on, when the store has moved the product (named as the page names it).
+// stokke.com redirects the Sleepi Mini Bundle URL to the Sleepi 3-in-1 Convertible Crib bundle, same $1,299 (was $1,585), checked 2026-10-29.
+const RENAMED: Record<string, { name: string; url: string }> = {
+  'stokke-sleepi-mini': { name: 'Stokke Sleepi 3-in-1 Convertible Crib Bundle', url: 'https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/sleepi-complete-bundle-us.html' },
+};
+// Tracked prices that look like a deal in our data but aren't one on the store page.
+// stokke-yoyo3: the tracked Stokke URL is the YOYO³ frame alone (seat/newborn pack sold separately), now on Stokke's
+// "last chance" page at $399, which is the frame's regular price (Stokke, Nordstrom), checked 2026-10-29.
+const NOT_A_DEAL = new Set(['stokke-yoyo3']);
+
 type Deal = { slug: string; name: string; price: number; store: string; pageHref: string; storeHref: string; note: string };
 const toDeal = (p: ProductView, note: string, slot: string): Deal | null => {
   const b = freshBest(p);
   if (!b) return null;
-  return { slug: p.slug, name: p.name, price: b.price, store: b.store, pageHref: site(p.path, slot), storeHref: storeLink(p, b.row), note };
+  const rn = RENAMED[p.slug];
+  const row = rn ? { ...b.row, url: rn.url } : b.row;
+  const kind = KIND[p.slug] ?? CATEGORY_KIND[p.category] ?? '';
+  return { slug: p.slug, name: rn?.name ?? p.name, price: b.price, store: b.store, pageHref: site(p.path, slot), storeHref: storeLink(p, row), note: [kind, note].filter(Boolean).join(' · ') };
 };
 const pct = (p: ProductView, price: number) => (p.msrp ? Math.round(((p.msrp.amount - price) / p.msrp.amount) * 100) : 0);
 
@@ -76,7 +106,6 @@ const pct = (p: ProductView, price: number) => (p.msrp ? Math.round(((p.msrp.amo
 // generic one would mislead (e.g. a discount that only applies to some colors).
 const DEAL_NOTE: Record<string, string> = {
   'stokke-nomi': '50% off select colors · final sale', // stokke.com Nomi page, "Outlet 50% discount", checked 2026-10-28
-  'stokke-yoyo3': 'matches its October Prime Day sale price', // known-sale-prices.json: $399.20 Prime Big Deal Days 2026
 };
 
 // ---------- top deals: only fresh prices that are a real deal today ----------
@@ -88,6 +117,7 @@ const dealNote = (p: ProductView, price: number) => {
   return '';
 };
 const isDealToday = (p: ProductView) => {
+  if (NOT_A_DEAL.has(p.slug)) return false;
   const b = freshBest(p);
   if (!b || (p.verdict.tone !== 'good' && p.verdict.tone !== 'fair')) return false;
   // the verdict must be about the fresh price, not a stale cheaper one
@@ -95,8 +125,9 @@ const isDealToday = (p: ProductView) => {
 };
 const rank = (p: ProductView) => (p.verdict.tone === 'good' ? 1 : 0) * 1000 + pct(p, freshBest(p)!.price);
 const topDeals = productViews.filter(isDealToday).sort((a, b) => rank(b) - rank(a)).slice(0, 5)
+  .sort((a, b) => need(a) - need(b) || rank(b) - rank(a))
   .map((p, i) => toDeal(p, dealNote(p, freshBest(p)!.price), `deal-${i + 1}-${p.slug}`)!);
-const skippedStale = productViews.filter((p) => (p.verdict.tone === 'good' || p.verdict.tone === 'fair') && !isDealToday(p));
+const skippedStale = productViews.filter((p) => (p.verdict.tone === 'good' || p.verdict.tone === 'fair') && !isDealToday(p) && !NOT_A_DEAL.has(p.slug));
 
 // ---------- worth waiting for: full price today, with last year's Black Friday price as the yardstick ----------
 const bw = (brand: string, starts: string) => brands[brand]?.windows.find((w) => w.when.startsWith(starts));
@@ -106,13 +137,13 @@ const WAIT_PICKS: { slug: string; note: string }[] = [
   { slug: 'uppababy-kona', note: '' },
   { slug: 'stokke-tripp-trapp', note: 'last Cyber Week: up to 30% off sitewide at Stokke' },
   { slug: 'owlet-dream-sock', note: 'last Black Friday: $100 off' },
-  { slug: 'doona-plus', note: "$550 is now its everyday price (it was last Black Friday's sale price)" },
+  // doona-plus left out: $550 is now its everyday price (it was last Black Friday's sale price), so it isn't one to wait for.
 ];
 const waitDeals = WAIT_PICKS.map(({ slug, note }) => {
   const p = productViews.find((x) => x.slug === slug);
   if (!p || p.verdict.tone !== 'wait') return null; // if it went on sale, it belongs in top deals, not here
-  return toDeal(p, note, `wait-${slug}`);
-}).filter((d): d is Deal => !!d);
+  return { p, d: toDeal(p, note, `wait-${slug}`) };
+}).filter((x): x is { p: ProductView; d: Deal } => !!x?.d).sort((a, b) => need(a.p) - need(b.p)).map((x) => x.d);
 
 const bf = blackFriday();
 const bfOcc = bf.status.occurrence!;
@@ -120,13 +151,15 @@ const bfLast = bf.event.occurrences.filter((o) => o.end < TODAY).pop();
 const daysToBf = daysBetween(SEND_DATE, bfOcc.start);
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
 
-const subject = issue === 1 ? 'Baby gear that\'s actually on sale right now (and what to wait for)' : `Baby gear on sale now, ${daysToBf} days to Black Friday`;
-// Preview: up to 3 deals, one per brand first so it isn't three of the same brand. Qualifiers stay attached.
+const subject = issue === 1 ? 'Expecting? Baby gear that\'s actually on sale now (and what to wait for)' : `Baby gear on sale now, ${daysToBf} days to Black Friday`;
+// Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached.
+const PREVIEW_NAME: Record<string, string> = { 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
-const previewDeals = [...topDeals.filter((d, i) => topDeals.findIndex((x) => x.name.split(' ')[0] === d.name.split(' ')[0]) === i), ...topDeals].filter((d, i, a) => a.indexOf(d) === i).slice(0, 3);
+const previewDeals = topDeals.slice(0, 3);
 const preview = topDeals.length
-  ? `${previewDeals.map((d) => `${d.name.replace(/ Bundle$/, '')} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ')}. Plus what to hold off on until Black Friday.`
+  ? `On sale now: ${previewDeals.map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ')}. Plus what to wait for.`
   : `Nothing clears our bar this week. Here's what to wait for.`;
+if (preview.length > 150) throw new Error(`preview text is ${preview.length} chars; Mailchimp cuts it at 150`);
 
 // ---------- blocks (each renders to markdown and to email HTML) ----------
 type Block =
@@ -135,9 +168,9 @@ type Block =
 const B: Block[] = [];
 // Intro: the longer personal intro for the first two issues, then the short 2-sentence version.
 if (issue <= 2) {
-  B.push({ t: 'p', text: `Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on premium baby gear and tells you plainly whether to **buy now or wait**.` });
+  B.push({ t: 'p', text: `Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on the big gear you need before baby arrives (stroller, car seat, crib and the rest) and tells you plainly whether to **buy now or wait**.` });
   B.push({ t: 'p', text: issue === 1
-    ? `That's [BabySaleSeason](${site('/', 'intro')}), and this is the first email. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."`
+    ? `That's [BabySaleSeason](${site('/', 'intro')}), and this is the first email. If you're expecting and building a registry, once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."`
     : `That's [BabySaleSeason](${site('/', 'intro')}), and this is the second email. Thanks for sticking around! Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."` });
 } else {
   B.push({ t: 'p', text: `Hi, I'm Jonathan, a dad of two (our youngest arrived in July). I built [BabySaleSeason](${site('/', 'intro')}) to answer one question about premium baby gear: buy now, or wait for a sale? Here's this week's answer.` });
@@ -149,24 +182,27 @@ else B.push({ t: 'p', text: 'Nothing clears our bar this week. That happens, and
 B.push({ t: 'p', small: true, text: `Prices checked ${fmtDate(lastCheckDay, { month: 'short', day: 'numeric' })}. They change, so check the store before you buy.` });
 B.push({ t: 'button', text: 'See every deal on BabySaleSeason →', href: site('/#good-deals', 'button-all-deals') });
 
-B.push({ t: 'h2', text: '📅 Coming up' });
-B.push({ t: 'p', text: `**Black Friday ${fmtDate(bfOcc.start, { month: 'short', day: 'numeric' })} · Cyber Monday ${fmtDate(bfOcc.end, { month: 'short', day: 'numeric' })}.** Last year, brand sales started about a week early (around ${fmtDate(bfLast!.start, { month: 'short', day: 'numeric' })}) ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
-
-B.push({ t: 'h2', text: '⏳ Worth waiting for' });
-B.push({ t: 'p', text: `Full price today, ${daysToBf} days before Black Friday:` });
+B.push({ t: 'h2', text: '⏳ Buy now or wait for Black Friday?' });
+B.push({ t: 'p', text: `**Black Friday ${fmtDate(bfOcc.start, { month: 'short', day: 'numeric' })} · Cyber Monday ${fmtDate(bfOcc.end, { month: 'short', day: 'numeric' })}.** Last year, brand sales started about a week early (around ${fmtDate(bfLast!.start, { month: 'short', day: 'numeric' })}) ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. If baby is due before then, get the car seat now: you need it to bring baby home. Otherwise, these are full price today, ${daysToBf} days out, and worth holding off on:` });
 B.push({ t: 'deals', items: waitDeals });
-B.push({ t: 'p', small: true, text: `[Last year's Black Friday prices, with sources →](${site('/black-friday-baby-gear', 'bf-guide')})` });
+B.push({ t: 'p', small: true, text: `[Last year's Black Friday prices, with sources →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
 
-B.push({ t: 'h2', text: '🗓️ Due soon? Plan it' });
-B.push({ t: 'p', text: `Enter your due date (or baby's birthday) at **[babysaleseason.com/plan](${site('/plan', 'plan')})** and get a 6-step timeline: what to buy when, and which sales land in each window. No account needed.` });
+B.push({ t: 'h2', text: '🗓️ Plan it by your due date' });
+B.push({ t: 'p', text: `Enter your due date at **[babysaleseason.com/plan](${site('/plan', 'plan')})** and get a 6-step timeline: what to buy when, and which sales land in each window. No account needed.` });
 
 B.push({ t: 'h2', text: '💡 Registry completion discounts' });
-B.push({ t: 'p', text: 'Often the best deal on brands that rarely discount (hi, UPPAbaby):' });
-B.push({ t: 'ul', items: reg.details!.map((d) => `**${d.who}:** ${d.what.split(/(?<=\.) /)[0]}`) });
-B.push({ t: 'p', text: `[Rules, windows and how to start a registry →](${site('/registry-completion-discounts', 'registry')})` });
+B.push({ t: 'p', text: 'Once your registry is set up, most stores give you a discount on whatever is left before baby arrives. It\'s often the best deal on brands that rarely discount (hi, UPPAbaby):' });
+// From data/sale-events.json "registry-completion-discounts" (Amazon/Target/Babylist help pages), reworded for due dates.
+const REG_LINE: Record<string, string> = {
+  Amazon: '15% off eligible items left on your registry for Prime members (up to $300 off), from 60 days before your due date.',
+  Target: '15% Target Circle offer, from 8 weeks before your due date.',
+  Babylist: '15% off items bought in the Babylist Shop (up to $600 off), from 60 days before your due date.',
+};
+B.push({ t: 'ul', items: reg.details!.map((d) => `**${d.who}:** ${REG_LINE[d.who] ?? d.what.split(/(?<=\.) /)[0]}`) });
+B.push({ t: 'p', text: `Each needs the registry open 14 to 30 days first, so it pays to start early. [Rules, windows and how to start a registry →](${site('/registry-completion-discounts', 'registry')})` });
 
 B.push({ t: 'hr' });
-B.push({ t: 'p', text: 'Got a question about a specific stroller, car seat or bottle gadget? Just hit reply. It comes straight to me, and I read every one. And if this was useful, forward it to a friend who\'s expecting.' });
+B.push({ t: 'p', text: 'Not sure which stroller, car seat or crib to get, or when to buy it? Just hit reply. It comes straight to me, and I read every one. And if this was useful, forward it to a friend who\'s expecting.' });
 B.push({ t: 'p', text: 'Jonathan · BabySaleSeason' });
 B.push({ t: 'hr' });
 B.push({ t: 'p', small: true, text: `Some links on BabySaleSeason are affiliate links (as an Amazon Associate I earn from qualifying purchases), so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](${site('/about#verdicts', 'footer-verdicts')}) · [Disclosure](${site('/disclosure', 'footer-disclosure')})` });
