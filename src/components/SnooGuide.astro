@@ -1,0 +1,47 @@
+---
+// "SNOO Black Friday sale" + "How much does SNOO cost?" sections for the SNOO product page.
+// Facts: Happiest Baby (product page, rental page, early-access sale page), Forbes and SheKnows. Math is labelled as ours.
+import { fmtMoney, fmtDate, type ProductView } from '../lib/data';
+import { sourceHref } from '../lib/links';
+import { SRC, SNOO_RENTAL as R } from '../config/seo-copy';
+import { snooFacts } from '../lib/snoo';
+interface Props { p: ProductView }
+const { p } = Astro.props;
+const f = snooFacts(p);
+const s = (x: { title: string; url: string }) => ({ href: sourceHref(x.url), title: x.title });
+const bfOcc = f.bf.status.state === 'upcoming' ? f.bf.status.occurrence : null;
+const avail = (a: string | null) => (a && /OutOfStock|SoldOut/i.test(a) ? 'out of stock' : 'listed');
+const be = (n: number) => Math.round(f.breakEven(n) * 10) / 10;
+---
+<section class="mt-10" id="black-friday">
+  <h2 class="font-display text-2xl">SNOO Black Friday sale: what to expect in 2026</h2>
+  <ul class="card p-5 mt-4 text-sm space-y-3">
+    <li><span class="font-medium">2024 and 2025: 30% off.</span> For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned. Forbes saw it live by Nov 18, running through Dec 1, and says it matched the 2024 Black Friday offer. <a class="underline text-muted" href={s(SRC.forbesSnoo).href} rel="noopener" target="_blank">{SRC.forbesSnoo.title}</a></li>
+    <li>That took SNOO from about $1,695 to about {f.bf2025 ? fmtMoney(f.bf2025.price) : '$1,186'}, and the same discount showed up on Amazon. <a class="underline text-muted" href={s(SRC.sheknowsSnoo).href} rel="noopener" target="_blank">{SRC.sheknowsSnoo.title}</a></li>
+    {f.buy && <li><span class="font-medium">What's different now:</span> Happiest Baby lists SNOO at {fmtMoney(f.buy)} today{p.trackingSince ? ` (we've checked daily since ${fmtDate(p.trackingSince)})` : ''}, up from about $1,695 last year. If 30% off came back on {fmtMoney(f.buy)}, that would be {fmtMoney(f.ifRepeat)}. That's our math, not an announced price.</li>}
+    <li><span class="font-medium">No 2026 SNOO deal yet.</span> Happiest Baby's "Black Friday Early Access Sale" page is up, but on {fmtDate(R.checked)} it listed SNOO at full price ($1,995); the markdowns there were on accessories (for example, the SNOObie at $52.46, was $69.95, about 25% off). <a class="underline text-muted" href={s(SRC.hbEarly).href} rel="noopener" target="_blank">{SRC.hbEarly.title}</a></li>
+    {bfOcc && <li><span class="font-medium">When to look:</span> {bfOcc.label} ({f.bf.status.daysAway} days away). Last year's SNOO deal started more than a week before Black Friday, so check from mid-November. We'll update this page when a 2026 deal is live.</li>}
+    <li><span class="font-medium">Our take:</span> 2024 and 2025 make 30% off a reasonable price to beat, not a promise. If you'll only use SNOO for a few months, renting (below) can cost less than even a Black Friday price.</li>
+  </ul>
+</section>
+
+<section class="mt-10" id="cost">
+  <h2 class="font-display text-2xl">How much does SNOO cost? Buy vs rent</h2>
+  <p class="text-sm text-muted mt-1">Prices and fees from Happiest Baby's product and rental pages, checked {fmtDate(R.checked)}. Six-month totals are our arithmetic and leave out tax and resale value.</p>
+  <div class="card mt-4 overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Option</th><th class="p-3 font-medium">Price</th><th class="p-3 font-medium">6 months, all-in (our math)</th><th class="p-3 font-medium hidden md:table-cell">Notes</th></tr></thead>
+      <tbody>
+        <tr class="border-b border-line"><td class="p-3 font-medium">Buy new (Happiest Baby)</td><td class="p-3">{f.buy ? fmtMoney(f.buy) : '—'}</td><td class="p-3">{f.buy ? fmtMoney(f.buy) : '—'}</td><td class="p-3 hidden md:table-cell text-muted">Happiest Baby says SNOO purchases include 9 months of the SNOO Premium app. <a class="underline" href={s(SRC.hbSnoo).href} rel="noopener" target="_blank">Source</a></td></tr>
+        <tr class="border-b border-line"><td class="p-3 font-medium">Rent: monthly (Basic)</td><td class="p-3">${R.basicMonthly}/month + {fmtMoney(R.reconditioning)} reconditioning + ${R.returnShipping} return shipping</td><td class="p-3">{fmtMoney(f.basic6)}</td><td class="p-3 hidden md:table-cell text-muted">1-month minimum. Fees are due at checkout and non-refundable once processing starts. <a class="underline" href={s(SRC.hbRental).href} rel="noopener" target="_blank">Source</a></td></tr>
+        <tr class="border-b border-line"><td class="p-3 font-medium">Rent: 6-Month Special</td><td class="p-3">${R.specialNow} up front (list ${R.specialList}, marked "Limited Time Offer") + the same fees</td><td class="p-3">{fmtMoney(f.special6)} <span class="text-muted">({fmtMoney(f.special6List)} at ${R.specialList})</span></td><td class="p-3 hidden md:table-cell text-muted">Monthly fees start after month 6. Renters get SNOO Premium for the rental plus one month. <a class="underline" href={s(SRC.hbRental).href} rel="noopener" target="_blank">Source</a></td></tr>
+        {f.bf2025 && <tr><td class="p-3 font-medium">For reference: Black Friday 2025</td><td class="p-3">{fmtMoney(f.bf2025.price)}</td><td class="p-3">{fmtMoney(f.bf2025.price)}</td><td class="p-3 hidden md:table-cell text-muted">30% off; past price, not available now. <a class="underline" href={sourceHref(f.bf2025.source.url)} rel="noopener" target="_blank">Source</a></td></tr>}
+      </tbody>
+    </table>
+  </div>
+  <ul class="mt-4 text-sm space-y-2">
+    {f.buy && <li>→ On the monthly plan, renting costs the same as buying at {fmtMoney(f.buy)} after about {be(f.buy)} months{f.bf2025 ? `, or about ${be(f.bf2025.price)} months against last year's Black Friday price of ${fmtMoney(f.bf2025.price)}` : ''}. Our math.</li>}
+    <li>→ HSA/FSA: Happiest Baby says the rental fee and return shipping are eligible for reimbursement, but the reconditioning fee isn't. <a class="underline text-muted" href={s(SRC.hbRental).href} rel="noopener" target="_blank">Source</a></li>
+    {f.others.length > 0 && <li>→ Other stores we track: {f.others.map((r) => `${r.retailerName} ${fmtMoney(r.latest!.price)} (${avail(r.latest!.availability)}, ${fmtDate(r.latest!.date, { month: 'short', day: 'numeric' })})`).join('; ')}.</li>}
+  </ul>
+</section>

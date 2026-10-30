@@ -1,26 +1,31 @@
 // Seasonal SEO copy in one place. After Cyber Monday (Nov 30, 2026), switch SEASONAL_TITLE_SUFFIX to
-// 'sale price' and SEASONAL_DESC_PHRASE to 'the next sale'. Every product title and description follows.
+// 'next sale date' and SEASONAL_DESC_PHRASE to 'the next sale'. Every product title and description follows.
 import type { Source } from '../lib/data';
 
-export const SEASONAL_TITLE_SUFFIX = 'Black Friday 2026 price';
+export const SEASONAL_TITLE_SUFFIX = 'Black Friday 2026';
 export const SEASONAL_DESC_PHRASE = 'Black Friday 2026';
 
-// "[Product] price history & Black Friday 2026 price", trimmed gracefully for long names (~65 chars max).
+// "[Product] sale: price history & Black Friday 2026". People search "<product> sale", so it leads.
+// Trimmed gracefully for long names (~60 chars preferred, 65 max).
 export function productTitle(name: string, max = 65) {
   const options = [
-    `${name} price history & ${SEASONAL_TITLE_SUFFIX}`,
-    `${name} ${SEASONAL_TITLE_SUFFIX} & history`,
-    `${name} ${SEASONAL_TITLE_SUFFIX}`,
+    `${name} sale: price history & ${SEASONAL_TITLE_SUFFIX}`,
+    `${name} sale: ${SEASONAL_TITLE_SUFFIX} & price history`,
+    `${name} sale & ${SEASONAL_TITLE_SUFFIX} price`,
+    `${name} sale & price history`,
   ];
-  return options.find((t) => t.length <= max) ?? options[options.length - 1];
+  return options.find((t) => t.length <= 60) ?? options.find((t) => t.length <= max) ?? options[options.length - 1];
 }
 
 // Date shown as "Last updated" on hand-written editorial sections below. Bump it when you edit the copy.
 export const EDITORIAL_UPDATED = '2026-10-23';
 
+// Date for the sale-timing guides and the SNOO / RAVA next / registry sections added Oct 30, 2026.
+export const GUIDES_UPDATED = '2026-10-30';
+
 export type Editorial = { heading: string; points: { text: string; sources?: Source[] }[] };
 
-const SRC = {
+export const SRC = {
   parentsUppa: { title: 'Parents: UPPAbaby\'s rare Black Friday sale (2025)', url: 'https://www.parents.com/uppababy-black-friday-cyber-monday-sale-2025-11845707' },
   uppaJake: { title: 'UPPAbaby Canada: Jake Sale (20% off select Jake products)', url: 'https://uppababy.ca/jake-sale/' },
   uppaPriceCut: { title: 'UPPAbaby: Our same premium baby gear, now at lower prices (Sept 12, 2025)', url: 'https://uppababy.com/blog/our-same-premium-baby-gear-now-at-lower-prices/' },
@@ -29,6 +34,13 @@ const SRC = {
   sheknowsSnoo: { title: 'SheKnows: SNOO Black Friday 2025', url: 'https://www.sheknows.com/parenting/articles/2895257/snoo-sale/' },
   shompCybex: { title: 'Shomp: Cybex Black Friday sale history (2025)', url: 'https://shomp.com/cybex/sales-history/black-friday' },
   cybexBf: { title: 'Cybex US: Black Friday deals', url: 'https://www.cybex-online.com/en/us/black-friday-deals-sales.html' },
+  forbesSnoo: { title: 'Forbes: SNOO Black Friday sale, 30% off (Nov 18, 2025)', url: 'https://www.forbes.com/sites/forbes-personal-shopper/2025/11/18/snoo-black-friday-sale/' },
+  hbSnoo: { title: 'Happiest Baby: SNOO Smart Sleeper (price and FAQ)', url: 'https://www.happiestbaby.com/products/snoo-smart-bassinet' },
+  hbRental: { title: 'Happiest Baby: SNOO rental plans and fees', url: 'https://www.happiestbaby.com/products/snoo-rental' },
+  hbEarly: { title: 'Happiest Baby: Black Friday Early Access Sale', url: 'https://www.happiestbaby.com/collections/black-friday-early-access-sale' },
+  ravaLaunch: { title: 'PR Newswire: Nuna launches the RAVA next (Jan 7, 2026)', url: 'https://www.prnewswire.com/news-releases/nuna-expands-its-premium-car-seat-portfolio-with-the-launch-of-the-rava-next-convertible-car-seat-302655408.html' },
+  babylistReg: { title: 'Babylist: Registry Completion Discount (brand exclusions)', url: 'https://www.babylist.com/registry-discount' },
+  aapCar: { title: 'AAP (HealthyChildren.org): Car seats, information for families', url: 'https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx' },
 } satisfies Record<string, Source>;
 
 // Brand-page overrides (keyed by brand name in data/brands.json). Everything here is sourced or comes
@@ -96,4 +108,33 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
       { text: 'Our take: around $800 (20% off) is a good price, and it\'s where the last two real sales landed. Near $999.99 is full price. If you can wait, Black Friday is the likeliest time for 20% off again (not guaranteed), or use a 15% registry completion discount.' },
     ],
   },
+  'nuna-rava-next': {
+    heading: 'When does the Nuna RAVA next go on sale?',
+    points: [
+      { text: 'It\'s new: Nuna launched the RAVA next on Jan 7, 2026, replacing the RAVA, so there\'s no Black Friday history for this model yet.', sources: [SRC.ravaLaunch] },
+      { text: 'Nuna discounts we\'ve verified came through retailers around Black Friday and Cyber Week. The biggest: 30% off the PIPA urbn + MIXX next travel system at Nordstrom in Cyber Week 2025. We haven\'t verified a RAVA next discount yet.', sources: [SRC.bumpCyber] },
+      { text: 'Registry heads-up: Babylist\'s 15% completion discount excludes Nuna (checked Oct 30, 2026). Amazon and Target apply their own eligibility rules, so check the RAVA next qualifies before you count on 15% there.', sources: [SRC.babylistReg] },
+      { text: 'Our take: a convertible seat is usually the second seat, needed around 9 to 12 months or when your baby nears the infant seat\'s limits (the AAP says to switch at those limits). If that\'s you, you have time to wait for Black Friday or a registry discount. If you plan to use it from birth, buy it in time to install before your due date.', sources: [SRC.aapCar] },
+    ],
+  },
 };
+
+// Product-page title/description overrides, keyed by product slug. Descriptions get today's best price at build time.
+export const PRODUCT_META: Record<string, { title: string; description: (best: number | null) => string }> = {
+  'happiest-baby-snoo': {
+    title: 'SNOO Black Friday 2026 sale & cost: buy vs rent, price history',
+    description: (best) => `SNOO costs ${best ? `$${best.toLocaleString('en-US')}` : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). It was 30% off for Black Friday 2025. What to expect in 2026.`,
+  },
+};
+
+// SNOO buy-vs-rent terms, read on happiestbaby.com on Oct 30, 2026 (rental page and SNOO product FAQ).
+export const SNOO_RENTAL = {
+  checked: '2026-10-30',
+  basicMonthly: 159,
+  specialList: 599,
+  specialNow: 399, // shown as a "Limited Time Offer" on Oct 30, 2026
+  reconditioning: 99.5,
+  returnShipping: 79, // contiguous 48 states
+  bf2025Pct: 30,
+};
+

@@ -6,34 +6,70 @@ import RegistryCTA from '../components/RegistryCTA.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { events, fmtMoney, fmtDate, TODAY } from '../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
+import { GUIDES_UPDATED } from '../config/seo-copy';
 
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
 const details = reg.details ?? [];
 // Brands our sourced data describes as rarely discounting, or where the registry discount is called out as the best route.
 const rare = brandPages.filter((b) => /rarely/i.test(b.info.pattern) || b.info.windows.some((w) => /registry/i.test(w.when)));
 const picks = rare.flatMap((b) => b.products.filter((p) => p.best)).sort((a, b) => b.best!.price - a.best!.price);
+const src = Object.fromEntries(details.map((d) => [d.who, d.source]));
+const walmart = { title: 'Walmart: Baby Registry (perks and welcome box)', url: 'https://www.walmart.com/cp/baby-registry/1229485' };
+// Per-store terms, read on each store's own page on GUIDES_UPDATED. A store is listed only if we could verify it there.
+const stores = [
+  { who: 'Amazon', discount: '15% off eligible items left on your registry', cap: 'Applies to up to $2,000 of orders, so at most $300 off; up to 50 items', when: '60 days before to 90 days after your arrival date', active: '14 days', who2: 'Registry owner (primary registrant) only', rules: 'Can\'t be combined with other offers like Lightning Deals. The discount isn\'t refunded if you return items. Once used or expired, no new one for 8 months.', source: src.Amazon },
+  { who: 'Target', discount: '15% off storewide, as a Target Circle offer', cap: 'No cap listed', when: 'From 8 weeks before your expected arrival; expires 6 months later', active: '14 days', who2: 'One offer per Target Circle member in a 12-month period', rules: 'Usable twice, online or in store. Exclusions apply.', source: src.Target },
+  { who: 'Babylist', discount: '15% off in the Babylist Shop, applied automatically', cap: 'Up to $600 off (a $4,000 order)', when: '60 days before to 90 days after your arrival date', active: '30 days', who2: 'Registry owner and partner', rules: 'Can\'t be combined with other offers. Excludes Cradlewise, Guava Family, Lovevery play kits, Million Dollar Baby/daVinci, Nuna and Nurture&.', source: src.Babylist },
+];
 const faqs = [
   { q: 'How do the Amazon, Target and Babylist registry completion discounts compare?', a: details.map((d) => `${d.who}: ${d.what}`).join(' ') },
   { q: 'When can I use a registry completion discount?', a: `${reg.summary} ${details.map((d) => `${d.who}: ${d.what.split('. ').filter((s) => /window|before|after|active/i.test(s)).join('. ')}`).join(' ')}`.replace(/\s+/g, ' ').trim() },
+  { q: 'How does the Target registry completion discount work?', a: 'Target gives a 15% off storewide Target Circle offer starting 8 weeks before your expected arrival, once your registry has been active at least 14 days. Circle is free. Save the offer, then use it twice, online or in store (scan your Target app Wallet, give your phone number or use the offers barcode). It expires 6 months after it arrives, and you can get one in a 12-month period. Exclusions apply.' },
+  { q: 'Does Walmart have a registry completion discount?', a: `Walmart's baby registry page doesn't list one (checked ${fmtDate(GUIDES_UPDATED)}). It lists a free welcome box once your registry has been active 7 days, has at least 20 items and over $25 of purchases, plus free 1-year returns and free shipping on orders over $35.` },
+  { q: 'What is the most I can save with a registry completion discount?', a: 'Amazon caps it at $300 (15% of up to $2,000 of orders). Babylist caps it at $600 (15% of a $4,000 order). Target\'s help page doesn\'t list a cap, but exclusions apply.' },
+  { q: 'Can I use a registry completion discount on Nuna?', a: 'Not at Babylist: its completion discount excludes Nuna (and Cradlewise, Guava Family, Lovevery play kits, Million Dollar Baby/daVinci and Nurture&). Amazon and Target have their own eligibility rules, so check the item qualifies.' },
   ...(rare.length ? [{ q: 'Which baby gear is the completion discount best for?', a: `Brands that rarely go on sale, where 15% may be the biggest discount you'll get. ${rare.map((b) => `${brandQuestionName(b.brand)}: ${b.info.pattern}`).join(' ')}` }] : []),
 ];
 const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: 'Registry completion discounts', path: '/registry-completion-discounts' }]), faqLd(faqs));
 ---
-<Base title="Registry completion discounts: Amazon vs Target vs Babylist" description="How the 15% baby registry completion discount works at Amazon, Target and Babylist: caps, timing, how long your registry must be active, and where it helps most." jsonLd={jsonLd} ogType="article">
+<Base title="Baby registry completion discount 2026: Amazon, Target & more" description="2026 baby registry completion discounts compared: 15% at Amazon (up to $300 off), Target (from 8 weeks before your due date) and Babylist (up to $600 off). Rules." jsonLd={jsonLd} ogType="article">
   <article class="mx-auto max-w-4xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Registry completion discounts</span></nav>
-    <h1 class="font-display text-4xl leading-tight mt-4">Registry completion discounts compared: Amazon vs Target vs Babylist</h1>
+    <h1 class="font-display text-4xl leading-tight mt-4">Baby registry completion discounts 2026: Amazon vs Target vs Babylist</h1>
     <p class="text-lg text-muted mt-3">{reg.summary}</p>
     <p class="text-sm text-muted mt-2">Rules checked against each retailer's own help page (linked). Updated {fmtDate(TODAY)}. Rules change, so confirm before you rely on one.</p>
 
-    <section class="mt-8 grid md:grid-cols-3 gap-4">
-      {details.map((d) => (
-        <div class="card p-5 text-sm">
-          <h2 class="font-display text-xl">{d.who}</h2>
-          <p class="mt-2">{d.what}</p>
-          <a class="inline-block mt-3 underline text-muted" href={sourceHref(d.source.url)} rel="noopener" target="_blank">{d.source.title}</a>
-        </div>
-      ))}
+    <section class="mt-8" id="compare">
+      <h2 class="font-display text-2xl">Completion discounts by store</h2>
+      <p class="text-sm text-muted mt-1">Every term below is from the store's own page, checked {fmtDate(GUIDES_UPDATED)}.</p>
+      <div class="card mt-4 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Store</th><th class="p-3 font-medium">Discount</th><th class="p-3 font-medium">Cap</th><th class="p-3 font-medium">When</th><th class="p-3 font-medium hidden md:table-cell">Registry active</th><th class="p-3 font-medium hidden lg:table-cell">Who can use it</th><th class="p-3 font-medium hidden md:table-cell">Rules</th></tr></thead>
+          <tbody>
+            {stores.map((r) => (
+              <tr class="border-b border-line last:border-0 align-top">
+                <td class="p-3 font-medium">{r.who}<a class="block text-xs underline text-muted font-normal mt-1" href={sourceHref(r.source.url)} rel="noopener" target="_blank">Source</a></td>
+                <td class="p-3">{r.discount}</td><td class="p-3">{r.cap}</td><td class="p-3">{r.when}</td>
+                <td class="p-3 hidden md:table-cell">{r.active}</td><td class="p-3 hidden lg:table-cell">{r.who2}</td><td class="p-3 hidden md:table-cell text-muted">{r.rules}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm mt-3"><strong>Walmart:</strong> its baby registry page doesn't list a completion discount (checked {fmtDate(GUIDES_UPDATED)}). It offers a free welcome box once your registry has been active 7 days, has 20+ items and over $25 of purchases, plus free 1-year returns and free shipping over $35. <a class="underline text-muted" href={sourceHref(walmart.url)} rel="noopener" target="_blank">{walmart.title}</a></p>
+      <p class="text-xs text-muted mt-2">We left out stores whose current completion-discount terms we couldn't verify on their own site (including buybuy BABY).</p>
+    </section>
+
+    <section class="mt-10" id="target">
+      <h2 class="font-display text-2xl">Target registry completion discount</h2>
+      <ul class="card p-5 mt-4 text-sm space-y-2">
+        <li><span class="font-medium">What you get:</span> a 15% off storewide Target Circle offer. Exclusions apply.</li>
+        <li><span class="font-medium">When:</span> starting 8 weeks before your baby's expected arrival, once your registry has been active at least 14 days. The offer expires 6 months after you get it.</li>
+        <li><span class="font-medium">How often:</span> you can use it twice, online or in store. One offer per Target Circle member, once in a 12-month period.</li>
+        <li><span class="font-medium">How to use it:</span> join Target Circle (free), save the offer, then check out online, or in store with your Target app Wallet, your phone number or the offers barcode.</li>
+        <li><span class="font-medium">Have an old car seat?</span> Target's Car Seat Trade-In is a separate 20% Target Circle bonus on car seats, strollers and select gear, in spring and fall. <a class="underline" href="/target-car-seat-trade-in">Dates and rules</a></li>
+      </ul>
+      <p class="text-xs text-muted mt-2">From <a class="underline" href={sourceHref(src.Target.url)} rel="noopener" target="_blank">Target's help page</a>, checked {fmtDate(GUIDES_UPDATED)}.</p>
     </section>
 
     {picks.length > 0 && (
@@ -54,7 +90,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
       </section>
     )}
 
-    <p class="mt-10 text-sm card p-4"><strong>Have an old car seat?</strong> Target's Car Seat Trade-In is a separate deal: drop off any old seat and get a 20% Target Circle bonus on new baby gear. It runs in spring and fall. <a class="underline text-clay-dark" href="/target-car-seat-trade-in">Target car seat trade-in: dates and rules →</a></p>
+    <p class="mt-10 text-sm card p-4"><strong>Is 15% the best you'll get?</strong> For brands that rarely discount, often yes. Black Friday has gone deeper on some gear (30% on SNOO and on a Nuna travel system at Nordstrom in 2025). See when each goes on sale: <a class="underline text-clay-dark" href="/when-do-car-seats-go-on-sale">car seats</a> · <a class="underline text-clay-dark" href="/when-do-strollers-go-on-sale">strollers</a> · <a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby deals</a>.</p>
 
     <section class="mt-10">
       <h2 class="font-display text-2xl">FAQ</h2>

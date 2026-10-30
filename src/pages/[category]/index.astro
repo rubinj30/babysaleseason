@@ -35,6 +35,13 @@ const jsonLd = graph(
           <p class="text-sm text-muted mt-1">{bf.status.occurrence?.label}. See what went on sale last year and the prices to beat →</p>
         </a>
       )}
+      {(cat.slug === 'car-seats' || cat.slug === 'strollers') && (
+        <a href={`/when-do-${cat.slug}-go-on-sale`} class="card p-5 hover:border-clay/50 focus-ring block">
+          <p class="text-xs uppercase tracking-wide text-muted">Sale timing</p>
+          <h2 class="font-display text-xl mt-1">When do {cat.name.toLowerCase()} go on sale?</h2>
+          <p class="text-sm text-muted mt-1">Month by month, how big the discounts get, and whether to buy now or wait for your due date →</p>
+        </a>
+      )}
       {brandLinks.length > 0 && (
         <div class="card p-5">
           <h2 class="font-display text-xl">When do these brands go on sale?</h2>

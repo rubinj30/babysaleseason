@@ -1,0 +1,141 @@
+---
+// Body of the "When do car seats / strollers go on sale?" guides. Page-specific copy comes in as props;
+// dates, brand history and prices come from src/lib/sale-timing.ts (data files + daily snapshots).
+import VerdictBadge from './VerdictBadge.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import RegistryCTA from './RegistryCTA.astro';
+import { fmtMoney, fmtDate, TODAY, type Source } from '../lib/data';
+import { sourceHref } from '../lib/links';
+import { brandPath } from '../lib/seo';
+import { timeline, productRows, belowMsrp, brandRows, shortDate, type GuideCat } from '../lib/sale-timing';
+import { GUIDES_UPDATED } from '../config/seo-copy';
+
+type Note = { text: string; sources?: Source[] };
+interface Props {
+  cat: GuideCat; noun: string; h1: string; intro: string; short: string[];
+  discounts: { deal: string; size: string; notes: string; sources: Source[] }[];
+  dueRows: { due: string; advice: string; sources?: Source[] }[]; dueIntro: string;
+  brandNotes: Record<string, Note>; faqs: { q: string; a: string }[];
+  related: { href: string; label: string }[];
+}
+const { cat, noun, h1, intro, short, discounts, dueRows, dueIntro, brandNotes, faqs, related } = Astro.props;
+const rows = timeline(cat);
+const prices = productRows(cat);
+const deals = belowMsrp(cat);
+const brandList = brandRows(cat);
+const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) => a.findIndex((x) => x.url === s.url) === i);
+---
+<article class="mx-auto max-w-4xl px-5 pt-8">
+  <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">When do {noun} go on sale?</span></nav>
+  <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
+  <h1 class="font-display text-4xl leading-tight mt-4">{h1}</h1>
+  <p class="text-lg text-muted mt-3">{intro}</p>
+  <div class="card p-5 mt-5 text-sm">
+    <p class="font-medium">Short answer</p>
+    <ul class="mt-2 space-y-1 list-disc pl-5">{short.map((s) => <li>{s}</li>)}</ul>
+  </div>
+  <p class="text-xs text-muted mt-2">Dates and deals link to their sources. Prices are from our daily checks of brand and specialty retailer pages, updated {fmtDate(TODAY)}. Guide written {fmtDate(GUIDES_UPDATED)}.</p>
+  <nav class="flex flex-wrap gap-2 mt-4 text-sm">
+    <a href="#month-by-month" class="rounded-full bg-paper border border-line px-3 py-1">Month by month</a>
+    <a href="#discounts" class="rounded-full bg-paper border border-line px-3 py-1">How big the discounts are</a>
+    <a href="#due-date" class="rounded-full bg-paper border border-line px-3 py-1">Buy now or wait?</a>
+    <a href="#brands" class="rounded-full bg-paper border border-line px-3 py-1">By brand</a>
+    <a href="#prices" class="rounded-full bg-paper border border-line px-3 py-1">Today's prices</a>
+    <a href="#faq" class="rounded-full bg-paper border border-line px-3 py-1">FAQ</a>
+  </nav>
+
+  <section class="mt-10" id="month-by-month">
+    <h2 class="font-display text-2xl scroll-mt-24">When {noun} go on sale, month by month</h2>
+    <ol class="card mt-4 divide-y divide-line">
+      {rows.map((r) => (
+        <li class="p-4 text-sm grid sm:grid-cols-4 gap-2">
+          <p class="font-medium text-clay-dark">{r.when}</p>
+          <div class="sm:col-span-3">
+            <p class="font-medium">{r.title}{r.dates && <span class="text-muted font-normal"> · {r.dates}</span>}</p>
+            <p class="mt-1">{r.text} {S(r.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url)} rel="noopener" target="_blank">{s.title}</a></>)}</p>
+            {r.href && <a class="inline-block mt-1 underline text-clay-dark" href={r.href.url}>{r.href.label} →</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="text-xs text-muted mt-2">Dates for next year aren't announced yet unless they're shown above. Recurring events have landed in the same months so far, but that isn't a promise.</p>
+  </section>
+
+  <section class="mt-10" id="discounts">
+    <h2 class="font-display text-2xl scroll-mt-24">How big do {noun.replace(/s$/, '')} discounts get?</h2>
+    <p class="text-sm text-muted mt-1">Real, sourced discounts on the {noun} and brands we track. "Up to" means the best item in the sale, not every item.</p>
+    <div class="card mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Deal</th><th class="p-3 font-medium">Discount</th><th class="p-3 font-medium hidden md:table-cell">Details</th></tr></thead>
+        <tbody>
+          {discounts.map((d) => (
+            <tr class="border-b border-line last:border-0 align-top">
+              <td class="p-3 font-medium">{d.deal}</td>
+              <td class="p-3">{d.size}</td>
+              <td class="p-3 hidden md:table-cell text-muted">{d.notes} {S(d.sources).map((s) => <> <a class="underline" href={sourceHref(s.url)} rel="noopener" target="_blank">Source</a></>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-10" id="due-date">
+    <h2 class="font-display text-2xl scroll-mt-24">Buy now or wait? It depends on your due date</h2>
+    <p class="text-sm text-muted mt-1">{dueIntro}</p>
+    <div class="card mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">If you're due…</th><th class="p-3 font-medium">Our advice</th></tr></thead>
+        <tbody>{dueRows.map((r) => <tr class="border-b border-line last:border-0 align-top"><td class="p-3 font-medium whitespace-nowrap">{r.due}</td><td class="p-3">{r.advice} {S(r.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url)} rel="noopener" target="_blank">{s.title}</a></>)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="text-sm mt-3"><a class="underline text-clay-dark" href="/plan">Get a buy-by date for every item from your due date →</a></p>
+  </section>
+
+  <section class="mt-10" id="brands">
+    <h2 class="font-display text-2xl scroll-mt-24">When each {noun.replace(/s$/, '')} brand goes on sale</h2>
+    <div class="mt-4 grid md:grid-cols-2 gap-4">
+      {brandList.map((b) => { const href = brandPath(b.brand); const note = brandNotes[b.brand]; return (
+        <div class="card p-5 text-sm">
+          <h3 class="font-display text-lg">{href ? <a class="hover:text-clay-dark" href={href}>{b.brand}</a> : b.brand}</h3>
+          {b.info ? <p class="text-muted mt-1">{b.info.pattern}</p> : <p class="text-muted mt-1">We haven't verified a {b.brand} sale pattern yet. We only publish windows we can source.</p>}
+          {b.info && <ul class="mt-2 space-y-1">{b.info.windows.map((w) => <li><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={sourceHref(w.source.url)} rel="noopener" target="_blank">Source</a></li>)}</ul>}
+          {note && <p class="mt-2">{note.text} {S(note.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url)} rel="noopener" target="_blank">Source</a></>)}</p>}
+          <p class="mt-2 text-muted">Today: {b.products.map((p, i) => <>{i > 0 && ' · '}<a class="underline text-ink" href={p.path}>{p.name.replace(`${b.brand} `, '')}</a> {p.best ? fmtMoney(p.best.price) : '(no price yet)'}</>)}</p>
+        </div>
+      ); })}
+    </div>
+  </section>
+
+  <section class="mt-10" id="prices">
+    <h2 class="font-display text-2xl scroll-mt-24">{noun[0].toUpperCase() + noun.slice(1)} prices today</h2>
+    {deals.length > 0
+      ? <p class="text-sm mt-2 bg-sage-soft/50 border border-line rounded-lg px-3 py-2"><strong>At least 10% under list price today:</strong> {deals.map((p, i) => <>{i > 0 && '; '}<a class="underline" href={p.path}>{p.name}</a> {fmtMoney(p.best!.price)} ({Math.round(p.pctBelowMsrp! * 100)}% under {fmtMoney(p.msrp!.amount)})</>)}.</p>
+      : <p class="text-sm text-muted mt-2">Nothing we track in this category is 10% or more under its list price today.</p>}
+    <div class="card mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Model</th><th class="p-3 font-medium">Best price today</th><th class="p-3 font-medium hidden sm:table-cell">Lowest seen</th><th class="p-3 font-medium hidden md:table-cell">Verified past sale</th><th class="p-3 font-medium">Verdict</th></tr></thead>
+        <tbody>
+          {prices.map(({ p, k }) => (
+            <tr class="border-b border-line last:border-0">
+              <td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td>
+              <td class="p-3">{p.best ? <>{fmtMoney(p.best.price)}<span class="block text-xs text-muted">{p.rows.find((r) => r.latest === p.best)?.retailerName.replace(' (brand site)', '')}{p.best.date !== TODAY ? `, ${shortDate(p.best.date)}` : ''}</span></> : <span class="text-muted">—</span>}</td>
+              <td class="p-3 hidden sm:table-cell">{p.lowestSeen ? fmtMoney(p.lowestSeen.price) : '—'}</td>
+              <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url)} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
+              <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-muted mt-2">Each model page has the full price history, every retailer's price and links to buy.</p>
+  </section>
+
+  <section class="mt-10" id="faq">
+    <h2 class="font-display text-2xl scroll-mt-24">FAQ</h2>
+    <div class="mt-4 space-y-3">{faqs.map((f) => <details class="card p-4" open><summary class="font-medium cursor-pointer">{f.q}</summary><p class="text-sm text-muted mt-2">{f.a}</p></details>)}</div>
+  </section>
+
+  <section class="mt-10 grid gap-6"><RegistryCTA /><NewsletterForm source={`guide:${cat}`} /></section>
+  <p class="mt-8 text-sm">{related.map((r, i) => <>{i > 0 && ' · '}<a class="underline text-clay-dark" href={r.href}>{r.label} →</a></>)}</p>
+</article>

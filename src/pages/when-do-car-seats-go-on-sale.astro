@@ -1,0 +1,90 @@
+---
+// "When do car seats go on sale?" guide. Month-by-month timing, discount sizes and due-date advice.
+// Sources: data/sale-events.json, data/brands.json, SRC in src/config/seo-copy.ts, our daily price snapshots.
+import Base from '../layouts/Base.astro';
+import SaleTimingGuide from '../components/SaleTimingGuide.astro';
+import { blackFriday, events, fmtDate, TODAY } from '../lib/data';
+import { graph, breadcrumbLd, faqLd, articleLd } from '../lib/seo';
+import { SRC, GUIDES_UPDATED } from '../config/seo-copy';
+import { TRADE_IN_SRC, addDays, shortDate } from '../lib/sale-timing';
+
+const path = '/when-do-car-seats-go-on-sale';
+const year = TODAY.slice(0, 4);
+const bf = blackFriday();
+const bfOcc = bf.status.state === 'upcoming' ? bf.status.occurrence : null;
+const bfLabel = bfOcc ? `Black Friday (${fmtDate(bfOcc.start)})` : 'Black Friday';
+const trade = events.find((e) => e.id === 'target-car-seat-trade-in')!;
+const tradeOcc = [...trade.occurrences].sort((a, b) => a.start.localeCompare(b.start));
+const springs = tradeOcc.filter((o) => o.start.slice(5, 7) <= '06');
+const nextTrade = tradeOcc.find((o) => o.start > TODAY) ?? null;
+const reg = events.find((e) => e.id === 'registry-completion-discounts')!.details!;
+const regSrc = reg.map((d) => d.source);
+const tradeSrc = { title: 'Target: Car Seat Trade-In (official page)', url: trade.extraSources?.[0]?.url ?? 'https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu' };
+const springPattern = springs.length ? `the last ${springs.length} spring events started ${springs.map((o) => shortDate(o.start)).join(' and ')}` : '';
+
+const title = `When do car seats go on sale? ${year} month-by-month guide`;
+const description = `Car seats go on sale for Black Friday, Target's Car Seat Trade-In (April & Sept, 20%) and registry discounts (15%). Dates, discount sizes and today's prices.`;
+
+const short = [
+  `Black Friday and Cyber Week (late November) bring the biggest brand discounts. In 2025 Cybex had up to 40% off select car seats on its US site.`,
+  `Target's Car Seat Trade-In, every spring (April) and fall (September), gives a 20% Target Circle bonus on new car seats for any old seat.${nextTrade ? ` Next: ${nextTrade.label}.` : ' The next one isn\'t announced yet.'}`,
+  `Near your due date, a registry completion discount takes 15% off what's left on your registry at Amazon, Target or Babylist.`,
+  `Don't wait past your due date for a sale: we suggest having the infant seat installed about a month before.`,
+];
+
+let dueRows: { due: string; advice: string; sources?: { title: string; url: string }[] }[];
+if (bfOcc) {
+  const a = addDays(bfOcc.start, 28), b = addDays(bfOcc.start, 60);
+  dueRows = [
+    { due: `Before ${shortDate(a)}`, advice: `Buy your infant seat now. ${bfLabel} may land less than a month before your due date. If you're within 60 days of your due date, Amazon's and Babylist's 15% completion discounts are already open (Target's opens at 8 weeks).`, sources: [...regSrc, SRC.aapCar] },
+    { due: `${shortDate(a)} – ${fmtDate(b)}`, advice: `${bfLabel} falls in your buying window, and your completion discount opens around then too. Shortlist now, then buy Black Friday week if your seat is discounted; if it isn't, use the 15%.`, sources: [SRC.shompCybex] },
+    { due: `After ${fmtDate(b)}`, advice: `Black Friday is still your best-documented sale. If you're due in late May or later, Target's spring trade-in could also work: ${springPattern}. Dates for ${Number(year) + 1} aren't announced yet, and you need an old car seat to trade in (Target takes any seat, even expired or damaged).`, sources: [tradeSrc, ...springs.flatMap((o) => o.sources)] },
+    { due: 'Convertible seat (second seat)', advice: 'No rush: many families switch around 9 to 12 months, when the baby nears the infant seat\'s limits. Time it for a Black Friday or a trade-in, and check our Nuna RAVA next and Clek Foonf price histories first.', sources: [SRC.aapCar] },
+  ];
+} else {
+  dueRows = [
+    { due: 'Within ~2 months', advice: 'Buy now and use your registry completion discount if its window is open.', sources: regSrc },
+    { due: 'Later', advice: `Watch for Target's next trade-in (${springPattern}) and next Black Friday.`, sources: [tradeSrc] },
+  ];
+}
+
+const discounts = [
+  { deal: 'Target Car Seat Trade-In', size: '20%', notes: 'Target Circle bonus on new car seats, bases, travel systems, strollers and select gear. One bonus per Circle account, usable twice. Some brands are excluded (Doona in spring 2025, UPPAbaby in fall 2026).', sources: [tradeSrc, TRADE_IN_SRC.usat, TRADE_IN_SRC.mom411] },
+  { deal: 'Registry completion discount', size: '15%', notes: 'Amazon: up to $300 off ($2,000 of orders). Babylist: up to $600 off, Babylist Shop only, excludes Nuna. Target: storewide Circle offer, exclusions apply.', sources: regSrc },
+  { deal: 'Cybex, Black Friday 2025', size: 'Up to 40%', notes: 'On select car seats, Cybex US site, seen Nov 7 – Dec 1, 2025.', sources: [SRC.shompCybex] },
+  { deal: 'Nuna, Cyber Week 2025', size: '30%', notes: 'PIPA urbn + MIXX next travel system at Nordstrom.', sources: [SRC.bumpCyber] },
+  { deal: 'UPPAbaby Jake colors, May 2026', size: '20%', notes: 'Select retired-color products including the Mesa V3 and Aria V2, while supplies lasted (UPPAbaby Canada). A one-off.', sources: [SRC.uppaJake] },
+  { deal: 'Doona+, Black Friday 2025', size: '$100 off (about 15%)', notes: '$550, was $650, at Albee Baby. doona.com now lists $550 as the regular price.', sources: [{ title: 'Smarter Savings: Doona+ $550 (Nov 2025)', url: 'https://smartersavings.net/2025/11/doona-infant-car-seat-stroller-for-only-550-shipped-was-650.html' }, { title: 'Doona US', url: 'https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black' }] },
+];
+
+const brandNotes = {
+  UPPAbaby: { text: 'Car seats: UPPAbaby cut list prices on Sept 12, 2025 (Aria V2 $499.99 to $449.99, Rove $549.99 to $499.99). UPPAbaby was excluded from Target\'s fall 2026 trade-in.', sources: [SRC.uppaPriceCut, TRADE_IN_SRC.mom411] },
+  Nuna: { text: 'The RAVA next launched in January 2026, so it has no Black Friday history yet. Babylist\'s completion discount excludes Nuna.', sources: [SRC.ravaLaunch, SRC.babylistReg] },
+  Doona: { text: 'Doona was excluded from Target\'s spring 2025 trade-in.', sources: [TRADE_IN_SRC.usat] },
+};
+
+const faqs = [
+  { q: 'When do car seats go on sale?', a: `Three times you can count on: Black Friday and Cyber Week in late November${bfOcc ? ` (${bfOcc.label})` : ''}, Target's Car Seat Trade-In in April and September (20% off for an old seat), and your registry completion discount (15%) in the weeks before your due date. Amazon's Prime events and Nordstrom's July sale happen too, but we haven't verified premium car seat deals in them.` },
+  { q: 'What is the best month to buy a car seat?', a: 'November, for brand discounts: Cybex had up to 40% off select car seats for Black Friday 2025. April and September are next best if you have an old seat to trade in at Target. But buy in time to install it about a month before your due date, sale or not.' },
+  { q: 'How much do car seats go on sale for?', a: 'In what we\'ve verified: 15% with a registry completion discount, 20% with Target\'s trade-in bonus or UPPAbaby\'s May 2026 retired-color sale, 30% on a Nuna travel system at Nordstrom in Cyber Week 2025, and up to 40% on select Cybex seats for Black Friday 2025. "Up to" means the best item, not all of them.' },
+  { q: 'Should I wait for Black Friday to buy a car seat?', a: bfOcc ? `Only if you're due after about ${fmtDate(addDays(bfOcc.start, 28))}. That leaves time to install the seat a month ahead. If you're due sooner, buy now and use your registry completion discount if it's open.` : 'Only if your due date is more than a month after Black Friday. Otherwise buy now and use your registry completion discount if it\'s open.' },
+  { q: 'Does Target have a car seat sale?', a: `Yes: the Car Seat Trade-In, twice a year. Drop any old car seat in the box at a participating store, scan the barcode in the Target app and get a 20% Target Circle bonus on new car seats, strollers and select gear. ${nextTrade ? `Next: ${nextTrade.label}.` : `The fall ${year} event has ended; ${springPattern}.`}` },
+  { q: 'When does the Nuna RAVA next go on sale?', a: 'There\'s no sale history yet: Nuna launched it in January 2026. Nuna discounts we\'ve verified came through retailers at Black Friday and Cyber Week. Babylist\'s completion discount excludes Nuna, so use Amazon\'s or Target\'s if the seat qualifies.' },
+];
+
+const jsonLd = graph(
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: 'When do car seats go on sale?', path }]),
+  articleLd({ headline: title, description, path, datePublished: GUIDES_UPDATED, dateModified: TODAY }),
+  faqLd(faqs),
+);
+---
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article">
+  <SaleTimingGuide
+    cat="car-seats" noun="car seats"
+    h1={`When do car seats go on sale? The ${year} month-by-month guide`}
+    intro="Premium car seats from Nuna, UPPAbaby, Cybex, Clek and Doona don't go on sale often, and you can't wait forever: the seat has to be in the car before the baby comes home. Here's when the real discounts have happened, how big they were, and when to buy based on your due date."
+    short={short} discounts={discounts} dueRows={dueRows} brandNotes={brandNotes} faqs={faqs}
+    dueIntro="The AAP says every baby should ride rear-facing from the very first ride home, and suggests having a certified technician check the install before baby arrives. We suggest having the infant seat installed about a month before your due date, so the dates below build that in."
+    related={[{ href: '/car-seats', label: 'All car seat prices' }, { href: '/target-car-seat-trade-in', label: 'Target Car Seat Trade-In' }, { href: '/when-do-strollers-go-on-sale', label: 'When do strollers go on sale?' }, { href: '/black-friday-baby-gear', label: 'Black Friday baby deals' }, { href: '/plan', label: 'Plan by due date' }]}
+  />
+</Base>

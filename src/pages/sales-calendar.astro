@@ -4,26 +4,51 @@ import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { events, calendarOrder, eventStatus, fmtDate, TODAY } from '../lib/data';
-import { graph, breadcrumbLd, itemListLd } from '../lib/seo';
+import { graph, breadcrumbLd, itemListLd, faqLd, brandPages } from '../lib/seo';
 const ordered = calendarOrder();
 const upcoming = ordered.filter((e) => ['live', 'upcoming'].includes(eventStatus(e).state));
 const later = ordered.filter((e) => eventStatus(e).state === 'typical');
 const registry = events.find((e) => e.id === 'registry-completion-discounts')!;
 const models = events.find((e) => e.id === 'model-year-changeovers')!;
 const bbb = events.find((e) => e.id === 'buy-buy-baby')!;
+// "Best time to buy baby stuff on sale": one row per recurring window, in calendar order. Dates come from the
+// latest occurrence in data/sale-events.json; the "good for" notes restate sourced deals shown elsewhere on the site.
+const ev = (id: string) => events.find((e) => e.id === id)!;
+const occOf = (id: string, spring?: boolean) => {
+  const os = [...ev(id).occurrences].sort((a, b) => a.start.localeCompare(b.start)).filter((o) => spring === undefined || (o.start.slice(5, 7) <= '06') === spring);
+  return os.find((o) => o.end >= TODAY) ?? os[os.length - 1] ?? null;
+};
+const months = [
+  { when: 'Late March', id: 'amazon-big-spring-sale', o: occOf('amazon-big-spring-sale'), good: 'Open to everyone, not just Prime. We haven\'t verified premium baby gear deals in it.' },
+  { when: 'Mid/late April', id: 'target-car-seat-trade-in', o: occOf('target-car-seat-trade-in', true), good: 'Car seats, strollers and travel systems: a 20% Target Circle bonus when you trade in any old car seat.', href: '/target-car-seat-trade-in' },
+  { when: 'June', id: 'amazon-prime-day', o: occOf('amazon-prime-day'), good: 'Prime members only. Nanit ran a Prime Day sale on its own site. Walmart runs a rival sale the same week.' },
+  { when: 'Mid-July to early August', id: 'nordstrom-anniversary-sale', o: occOf('nordstrom-anniversary-sale'), good: 'Nordstrom carries Nuna, UPPAbaby and Stokke. We haven\'t verified which baby items were in the 2026 sale.' },
+  { when: 'Late September', id: 'target-car-seat-trade-in', o: occOf('target-car-seat-trade-in', false), good: 'The fall round of Target\'s trade-in: 20% off car seats, strollers and select gear.', href: '/target-car-seat-trade-in' },
+  { when: 'Early October', id: 'prime-big-deal-days', o: occOf('prime-big-deal-days'), good: 'Monitors and carriers (Owlet, Nanit, Ergobaby). In 2026 also the Stokke YOYO³ at $399.20 and Bugaboo Donkey 6. Target and Walmart run rival sales.' },
+  { when: 'Late November', id: 'black-friday-cyber-monday', o: occOf('black-friday-cyber-monday'), good: 'The big one for big-ticket gear. In 2025: SNOO 30% off, UPPAbaby about 20% off at retailers, up to 40% off select Cybex car seats, up to 30% off Stokke.', href: '/black-friday-baby-gear' },
+  { when: 'Your last 2 months', id: 'registry-completion-discounts', o: null, good: '15% off what\'s left on your registry at Amazon, Target or Babylist. Often the best deal on brands that rarely discount.', href: '/registry-completion-discounts' },
+];
+const faqs = [
+  { q: 'When is the best time to buy baby stuff on sale?', a: 'For big-ticket gear like strollers, car seats and SNOO: Black Friday and Cyber Week in late November. For monitors and carriers: Amazon\'s October Prime Big Deal Days. For car seats and strollers with an old seat to trade: Target\'s Car Seat Trade-In in April and September (20%). And in the last two months before your due date, a 15% registry completion discount at Amazon, Target or Babylist.' },
+  { q: 'When do car seats go on sale?', a: 'Black Friday and Cyber Week (Cybex had up to 40% off select car seats in 2025), Target\'s Car Seat Trade-In in April and September, and your registry completion discount. Our car seat guide has month-by-month details and due-date advice.' },
+  { q: 'When do strollers go on sale?', a: 'Mostly at Black Friday and Cyber Week (about 20% off UPPAbaby Vista V3 and Cruz V3 at retailers in 2025, up to 30% off Stokke), plus Amazon\'s October Prime Big Deal Days and Target\'s trade-in. Our stroller guide has the full timeline.' },
+];
 // Fixed-date tips that are still relevant today
 // ItemList (not Event): Google's event guidelines exclude sales/promotions from Event markup.
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }]),
   itemListLd('Baby gear sale calendar', [...ordered, registry, models].map((e) => ({ name: e.name, path: `/sales-calendar#${e.id}` }))),
+  faqLd(faqs),
 );
 const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && o.end < TODAY && o.redeemUntil >= TODAY);
 ---
-<Base title="Baby gear sale calendar 2026: best time to buy a stroller, car seat & more" description="The best time to buy a stroller, car seat or bassinet in 2026: Black Friday, Prime Day, Target Car Seat Trade-In, Nordstrom and registry discounts, with sources." jsonLd={jsonLd}>
+<Base title="Baby gear sale calendar 2026: when every brand goes on sale" description="When baby gear goes on sale in 2026, month by month and brand by brand: Black Friday, Prime Day, Target's car seat trade-in, Nordstrom and registry discounts." jsonLd={jsonLd}>
   <section class="mx-auto max-w-4xl px-5 pt-10">
-    <h1 class="font-display text-4xl">Baby gear sale calendar 2026: the best time to buy a stroller, car seat &amp; more</h1>
+    <h1 class="font-display text-4xl">Baby gear sale calendar 2026: when every brand goes on sale</h1>
     <p class="text-muted mt-3 max-w-2xl">The recurring sales that matter for strollers, car seats, bassinets and monitors. Every date links to its source. If next year's date isn't announced yet, we say "typically" and show when it happened last time. Updated {fmtDate(TODAY)}.</p>
     <nav class="flex flex-wrap gap-2 mt-5 text-sm">
+      <a href="#best-time" class="rounded-full bg-paper border border-line px-3 py-1">Best time to buy</a>
+      <a href="#by-brand" class="rounded-full bg-paper border border-line px-3 py-1">Brand by brand</a>
       <a href="#coming-up" class="rounded-full bg-paper border border-line px-3 py-1">Coming up</a>
       <a href="#later" class="rounded-full bg-paper border border-line px-3 py-1">Later in the year</a>
       <a href="#registry-completion-discounts" class="rounded-full bg-paper border border-line px-3 py-1">Registry discounts</a>
@@ -31,13 +56,45 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
       <a href="/black-friday-baby-gear" class="rounded-full bg-clay text-white px-3 py-1">Black Friday guide →</a>
       <a href="/brands" class="rounded-full bg-paper border border-line px-3 py-1">By brand →</a>
       <a href="/target-car-seat-trade-in" class="rounded-full bg-paper border border-line px-3 py-1">Target Car Seat Trade-In →</a>
+      <a href="/when-do-car-seats-go-on-sale" class="rounded-full bg-paper border border-line px-3 py-1">Car seats →</a>
+      <a href="/when-do-strollers-go-on-sale" class="rounded-full bg-paper border border-line px-3 py-1">Strollers →</a>
     </nav>
 
     {fallTradeIn && (
       <p class="mt-6 rounded-xl bg-honey-soft border border-honey/30 px-4 py-3 text-sm"><strong>Ends soon:</strong> If you traded in a car seat at Target this fall, your 20% Target Circle bonus is usable through {fmtDate(fallTradeIn.redeemUntil!)}. <a class="underline" href={sourceHref(fallTradeIn.sources[fallTradeIn.sources.length - 1].url)} target="_blank" rel="noopener">Source</a></p>
     )}
 
-    <h2 id="coming-up" class="font-display text-2xl mt-10 scroll-mt-24">Coming up</h2>
+    <h2 id="best-time" class="font-display text-2xl mt-10 scroll-mt-24">The best time to buy baby stuff on sale, month by month</h2>
+    <div class="card mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">When</th><th class="p-3 font-medium">Sale</th><th class="p-3 font-medium">Good for</th></tr></thead>
+        <tbody>
+          {months.map((m) => (
+            <tr class="border-b border-line last:border-0 align-top">
+              <td class="p-3 font-medium whitespace-nowrap">{m.when}</td>
+              <td class="p-3"><a class="underline" href={m.href ?? `#${m.id}`}>{ev(m.id).name}</a>{m.o && <span class="block text-xs text-muted">{m.o.label}{m.o.end < TODAY ? ' (last time)' : ''}</span>}</td>
+              <td class="p-3">{m.good}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm mt-3">By category: <a class="underline text-clay-dark" href="/when-do-car-seats-go-on-sale">When do car seats go on sale?</a> · <a class="underline text-clay-dark" href="/when-do-strollers-go-on-sale">When do strollers go on sale?</a> · <a class="underline text-clay-dark" href="/sleep/happiest-baby-snoo#black-friday">SNOO Black Friday sale</a></p>
+
+    <h2 id="by-brand" class="font-display text-2xl mt-12 scroll-mt-24">When each brand goes on sale</h2>
+    <div class="card mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Brand</th><th class="p-3 font-medium">Pattern we've verified</th></tr></thead>
+        <tbody>
+          {brandPages.map((b) => (
+            <tr class="border-b border-line last:border-0 align-top"><td class="p-3 font-medium whitespace-nowrap"><a class="underline" href={b.path}>{b.brand}</a></td><td class="p-3">{b.info.pattern} <span class="text-muted">({b.info.windows.map((w) => w.when).join(' · ')})</span></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-muted mt-2">Each brand page lists every sale with its source.</p>
+
+    <h2 id="coming-up" class="font-display text-2xl mt-12 scroll-mt-24">Coming up</h2>
     <div class="mt-4 space-y-4">{upcoming.map((e) => <EventCard e={e} />)}</div>
 
     <h2 id="later" class="font-display text-2xl mt-12 scroll-mt-24">Later in the year (based on 2026 dates)</h2>
@@ -63,6 +120,11 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
         {e.id === 'registry-completion-discounts' && <p class="text-sm mt-3"><a class="underline text-clay-dark" href="/registry-completion-discounts">Amazon vs Target vs Babylist, compared →</a></p>}
       </section>
     ))}
+
+    <section class="mt-12" id="faq">
+      <h2 class="font-display text-2xl">FAQ</h2>
+      <div class="mt-4 space-y-3">{faqs.map((f) => <details class="card p-4" open><summary class="font-medium cursor-pointer">{f.q}</summary><p class="text-sm text-muted mt-2">{f.a}</p></details>)}</div>
+    </section>
 
     <section class="mt-14"><NewsletterForm source="calendar" /></section>
   </section>

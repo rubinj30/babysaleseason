@@ -365,7 +365,7 @@
     "details": [
       {
         "who": "Amazon",
-        "what": "15% off eligible remaining registry items for Prime members (savings capped at $300). The registry must be active 14 days. Window: 60 days before to 90 days after the arrival date.",
+        "what": "15% off eligible remaining registry items for the registry owner (orders up to $2,000 combined, so the discount tops out at $300). The registry must be active 14 days. Window: 60 days before to 90 days after the arrival date.",
         "source": {
           "title": "Amazon Help: Baby Registry Completion Discount",
           "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GV4FFW94JAGFL4RH"
@@ -373,7 +373,7 @@
       },
       {
         "who": "Target",
-        "what": "15% Target Circle offer, available 8 weeks before arrival. The registry must be active 14 days. Usable twice (online and in store) and expires after 6 months.",
+        "what": "15% off storewide as a Target Circle offer, available 8 weeks before the expected arrival. The registry must be active 14 days. Usable twice (online or in store) and expires after 6 months. Exclusions apply.",
         "source": {
           "title": "Target Help: registry completion offer",
           "url": "https://www.target.com/help/article/000062273"
@@ -381,7 +381,7 @@
       },
       {
         "who": "Babylist",
-        "what": "15% off items bought in the Babylist Shop ($600 max discount). The registry must be active 30 days. Window: 60 days before to 90 days after arrival.",
+        "what": "15% off items bought in the Babylist Shop (up to $600 off a $4,000 order). The registry must be active 30 days. Window: 60 days before to 90 days after arrival. Some brands, including Nuna, are excluded.",
         "source": {
           "title": "Babylist: Registry Completion Discount",
           "url": "https://www.babylist.com/registry-discount"
