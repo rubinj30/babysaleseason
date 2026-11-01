@@ -56,3 +56,24 @@ ambiguous. The email keeps Amazon links out until the owner decides.
 
 Same page, §6(y): "Unless otherwise agreed by Amazon, your Site must not have price tracking and/or price alerting
 functionality." Worth an owner review for the site itself.
+
+## Black Friday / Cyber Monday issues (2026)
+
+| Issue | Edition | Send | Mailchimp draft |
+|---|---|---|---|
+| #2 | `black-friday` | Mon Nov 23, 2026, 8:30 AM ET | `612be711d8` |
+| #3 | `cyber-monday` | Mon Nov 30, 2026, 8:30 AM ET | `bf32efea65` |
+
+Campaign IDs are in `content/newsletter/campaigns.json`. Refresh the day before (Nov 22 / Nov 29):
+
+```
+npm run refresh:all
+npm run newsletter -- --issue=2 --send-date=2026-11-23
+npm run newsletter:push -- --issue=2 --test=jonathan.a.rubin@gmail.com
+```
+
+(`--issue=3 --send-date=2026-11-30` for Cyber Monday.) Anything on sale by then moves into the top deals on its own;
+the watch / still-full-price list only shows items still at full price. Store-wide or code-only sales the price
+tracker can't see go in `ANNOUNCED` in `scripts/draft-newsletter.ts` (store page + date verified; they only show while
+live on the send date). `newsletter:push` only updates the draft and sends tests; it can't send or schedule to the list
+(the free Mailchimp plan can't schedule either, so the send is manual).

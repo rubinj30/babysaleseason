@@ -11,6 +11,7 @@
     "refresh": "node --max-http-header-size=131072 scripts/refresh-prices.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "newsletter": "tsx scripts/draft-newsletter.ts",
+    "newsletter:push": "tsx scripts/mailchimp-draft.ts",
     "refresh:all": "npm run refresh && node scripts/derive-msrp.mjs",
     "deploy": "npm run build && wrangler pages deploy --project-name babysaleseason --branch main",
     "check": "astro check && tsc -p worker/tsconfig.json",

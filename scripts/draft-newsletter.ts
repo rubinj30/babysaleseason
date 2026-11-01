@@ -1,5 +1,9 @@
 // Drafts a newsletter issue from the real data in /data.
-// Usage: npm run newsletter -- --issue=1 [--send-date=2026-11-02]
+// Usage: npm run newsletter -- --issue=1 [--send-date=2026-11-02] [--edition=weekly|black-friday|cyber-monday]
+//   Editions: issue 2 defaults to black-friday, issue 3 to cyber-monday, everything else to weekly.
+//   Black Friday / Cyber Monday issues are built the same way from the same data, so re-running the day before the
+//   send (after `npm run refresh`) picks up whatever has gone on sale by then. Push the result to its Mailchimp draft
+//   with `npm run newsletter:push -- --issue=N` (scripts/mailchimp-draft.ts).
 //   -> content/newsletter/issue-001.md   (readable draft, edit the voice here)
 //   -> content/newsletter/issue-001.html (Mailchimp-ready "code your own" HTML, inline styles, merge tags)
 //      Subject + preview text are printed below and stored in the .md front matter (set them in the campaign).
@@ -15,13 +19,17 @@
 //     (CJ/Awin/Impact templates) automatically: approve a program -> set its template -> re-run this script.
 //   - No Amazon links (direct or via /go) in the email. Amazon buy links live on the site pages the email links to.
 import fs from 'node:fs';
-import { productViews, eventStatus, fmtMoney, fmtDate, TODAY, blackFriday, events, brands, daysBetween, type ProductView } from '../src/lib/data';
+import { productViews, fmtMoney, fmtDate, TODAY, blackFriday, events, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
 import { trackedRetailerLink, isAmazonUrl } from '../src/lib/links';
 
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const issue = Number(arg('issue') || 1);
 const SEND_DATE = arg('send-date') || TODAY; // the day the email goes out (display + "days to Black Friday")
+type Edition = 'weekly' | 'black-friday' | 'cyber-monday';
+const EDITION = (arg('edition') || ({ 2: 'black-friday', 3: 'cyber-monday' } as Record<number, string>)[issue] || 'weekly') as Edition;
+if (!['weekly', 'black-friday', 'cyber-monday'].includes(EDITION)) throw new Error(`unknown --edition=${EDITION}`);
+const EDITION_LABEL: Record<Edition, string> = { weekly: '', 'black-friday': 'Black Friday', 'cyber-monday': 'Cyber Monday' };
 const sendDateLong = fmtDate(SEND_DATE, { month: 'long', day: 'numeric', year: 'numeric' });
 const FRESH_DAYS = 2;
 const CAMPAIGN = `issue-${issue}`;
@@ -73,6 +81,9 @@ const KIND: Record<string, string> = {
   'uppababy-aria-v2': 'Infant car seat',
   'doona-plus': 'Infant car seat with built-in wheels',
   'uppababy-cruz-v3': 'Full-size stroller',
+  'uppababy-vista-v3': 'Full-size stroller',
+  'cybex-cloud-t': 'Infant car seat',
+  'owlet-dream-duo-3': 'Sock monitor + video camera',
   'uppababy-kona': 'Full-size stroller',
   'stokke-sleepi-mini': 'Convertible crib, mattresses included',
   'happiest-baby-snoo': 'Smart bassinet',
@@ -124,13 +135,13 @@ const isDealToday = (p: ProductView) => {
   return b.price <= p.best!.price + 0.005;
 };
 const rank = (p: ProductView) => (p.verdict.tone === 'good' ? 1 : 0) * 1000 + pct(p, freshBest(p)!.price);
-const topDeals = productViews.filter(isDealToday).sort((a, b) => rank(b) - rank(a)).slice(0, 5)
+const TOP_N = EDITION === 'weekly' ? 5 : 6;
+const topDeals = productViews.filter(isDealToday).sort((a, b) => rank(b) - rank(a)).slice(0, TOP_N)
   .sort((a, b) => need(a) - need(b) || rank(b) - rank(a))
   .map((p, i) => toDeal(p, dealNote(p, freshBest(p)!.price), `deal-${i + 1}-${p.slug}`)!);
 const skippedStale = productViews.filter((p) => (p.verdict.tone === 'good' || p.verdict.tone === 'fair') && !isDealToday(p) && !NOT_A_DEAL.has(p.slug));
 
 // ---------- worth waiting for: full price today, with last year's Black Friday price as the yardstick ----------
-const bw = (brand: string, starts: string) => brands[brand]?.windows.find((w) => w.when.startsWith(starts));
 const WAIT_PICKS: { slug: string; note: string }[] = [
   { slug: 'happiest-baby-snoo', note: 'last Black Friday: 30% off (about $1,186)' },
   { slug: 'uppababy-cruz-v3', note: 'last Black Friday: about 20% off select colors' },
@@ -139,26 +150,80 @@ const WAIT_PICKS: { slug: string; note: string }[] = [
   { slug: 'owlet-dream-sock', note: 'last Black Friday: $100 off' },
   // doona-plus left out: $550 is now its everyday price (it was last Black Friday's sale price), so it isn't one to wait for.
 ];
-const waitDeals = WAIT_PICKS.map(({ slug, note }) => {
+// Black Friday / Cyber Monday watch list: big registry gear that had a verified Black Friday / Cyber Week 2025 deal
+// (data/brands.json windows, data/known-sale-prices.json; sources on /black-friday-baby-gear). Notes say what happened
+// LAST year; nothing here claims a 2026 price. Anything that's on sale when the generator runs moves to the top deals
+// instead (isDealToday), and anything without a fresh price (scraper failing) is left out.
+const BF_WATCH: { slug: string; note: string }[] = [
+  { slug: 'cybex-cloud-t', note: 'last Black Friday: up to 40% off select Cybex car seats' },
+  { slug: 'uppababy-vista-v3', note: 'price varies by color · last Black Friday: about 20% off at retailers' },
+  { slug: 'uppababy-cruz-v3', note: 'last Black Friday: about 20% off select colors' },
+  // SNOO now lists at $1,995 (it was about $1,695 last year), so say the % rather than last year's dollar price.
+  { slug: 'happiest-baby-snoo', note: 'last Black Friday: 30% off, two years running' },
+  { slug: 'owlet-dream-sock', note: 'last Black Friday: $100 off' },
+  { slug: 'owlet-dream-duo-3', note: 'last Black Friday: $110 off' },
+  { slug: 'stokke-tripp-trapp', note: 'last Cyber Week: up to 30% off sitewide at Stokke' },
+  { slug: 'ergobaby-omni-classic', note: 'last Black Friday: up to 40% off select Ergobaby carriers' },
+];
+const onTop = new Set(topDeals.map((d) => d.slug));
+const pickList = (picks: { slug: string; note: string }[], slotPrefix: string) => picks.map(({ slug, note }) => {
   const p = productViews.find((x) => x.slug === slug);
-  if (!p || p.verdict.tone !== 'wait') return null; // if it went on sale, it belongs in top deals, not here
-  return { p, d: toDeal(p, note, `wait-${slug}`) };
+  // if it went on sale, it belongs in top deals, not here
+  if (!p || onTop.has(slug) || p.verdict.tone === 'good' || p.verdict.tone === 'fair') return null;
+  return { p, d: toDeal(p, note, `${slotPrefix}-${slug}`) };
 }).filter((x): x is { p: ProductView; d: Deal } => !!x?.d).sort((a, b) => need(a.p) - need(b.p)).map((x) => x.d);
+const waitDeals = EDITION === 'weekly'
+  ? WAIT_PICKS.map(({ slug, note }) => {
+    const p = productViews.find((x) => x.slug === slug);
+    if (!p || p.verdict.tone !== 'wait') return null; // if it went on sale, it belongs in top deals, not here
+    return { p, d: toDeal(p, note, `wait-${slug}`) };
+  }).filter((x): x is { p: ProductView; d: Deal } => !!x?.d).sort((a, b) => need(a.p) - need(b.p)).map((x) => x.d)
+  : pickList(BF_WATCH, EDITION === 'black-friday' ? 'watch' : 'still-full');
+
+// Sales a store has announced or that are live on its own page, verified by hand (store page + date checked).
+// Use this for sitewide or code-based sales the price tracker can't see (e.g. "30% off sitewide with code X").
+// Shown in the Black Friday / Cyber Monday issues only while live on the send date (start <= send date <= end), so
+// an ended sale never goes out. Leave empty rather than guess. Example:
+//   { store: 'Stokke', what: 'up to 30% off sitewide', start: '2026-11-20', end: '2026-12-08',
+//     url: 'https://www.stokke.com/USA/en-us/category/sale', verifiedOn: '2026-11-22' },
+type Announced = { store: string; what: string; start: string; end: string; url: string; verifiedOn: string; id?: string };
+const ANNOUNCED: Announced[] = [];
+const liveAnnounced = EDITION === 'weekly' ? [] : ANNOUNCED.filter((a) => a.start <= SEND_DATE && a.end >= SEND_DATE);
+const announcedLink = (a: Announced) => {
+  if (isAmazonUrl(a.url)) throw new Error('Amazon links are kept out of the email');
+  const href = trackedRetailerLink('brand', a.url, { page: NL_PAGE, id: a.id ?? a.store.toLowerCase().replace(/[^a-z0-9]+/g, '-'), brand: a.store });
+  if (!href.startsWith('/go?')) throw new Error(`expected a /go link for ${a.store}, got ${href}`);
+  return SITE.url + href;
+};
 
 const bf = blackFriday();
-const bfOcc = bf.status.occurrence!;
-const bfLast = bf.event.occurrences.filter((o) => o.end < TODAY).pop();
+// This year's Black Friday occurrence is the one that hasn't ended by the send date (works before, during and after TODAY).
+const bfOcc = [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.end >= SEND_DATE) ?? bf.status.occurrence!;
+const bfLast = bf.event.occurrences.filter((o) => o.end < bfOcc.start).pop();
 const daysToBf = daysBetween(SEND_DATE, bfOcc.start);
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
+const md_ = (iso: string) => fmtDate(iso, { month: 'short', day: 'numeric' });
+const weekday = (iso: string) => fmtDate(iso, { weekday: 'long' });
 
-const subject = issue === 1 ? 'Expecting? Baby gear that\'s actually on sale now (and what to wait for)' : `Baby gear on sale now, ${daysToBf} days to Black Friday`;
-// Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached.
-const PREVIEW_NAME: Record<string, string> = { 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair' };
+const SUBJECT: Record<Edition, string> = {
+  weekly: issue === 1 ? 'Expecting? Baby gear that\'s actually on sale now (and what to wait for)' : `Baby gear on sale now, ${daysToBf} days to Black Friday`,
+  'black-friday': topDeals.length ? 'Black Friday baby gear: what\'s on sale now, and what to watch for' : 'Black Friday baby gear: what to watch for this week',
+  'cyber-monday': topDeals.length ? 'Cyber Monday baby gear deals worth it (and what\'s still full price)' : 'Cyber Monday: what\'s actually on sale in baby gear',
+};
+const subject = SUBJECT[EDITION];
+// Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached. Fewer deals if it won't fit in 150.
+const PREVIEW_NAME: Record<string, string> = { 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
-const previewDeals = topDeals.slice(0, 3);
-const preview = topDeals.length
-  ? `On sale now: ${previewDeals.map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ')}. Plus what to wait for.`
-  : `Nothing clears our bar this week. Here's what to wait for.`;
+const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ' };
+const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.' };
+const PREVIEW_NONE: Record<Edition, string> = {
+  weekly: 'Nothing clears our bar this week. Here\'s what to wait for.',
+  'black-friday': `Black Friday is ${weekday(bfOcc.start)}. What went on sale last year, and the prices to beat this week.`,
+  'cyber-monday': 'Nothing clears our bar yet. What\'s still full price, and the registry discount that beats most deals.',
+};
+const previewFor = (n: number) => `${PREVIEW_LEAD[EDITION]}${topDeals.slice(0, n).map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ')}.${PREVIEW_TAIL[EDITION]}`;
+let preview = PREVIEW_NONE[EDITION];
+for (let n = Math.min(3, topDeals.length); n >= 1; n--) { const t = previewFor(n); if (t.length <= 150) { preview = t; break; } }
 if (preview.length > 150) throw new Error(`preview text is ${preview.length} chars; Mailchimp cuts it at 150`);
 
 // ---------- blocks (each renders to markdown and to email HTML) ----------
@@ -172,34 +237,59 @@ if (issue <= 2) {
   B.push({ t: 'p', text: issue === 1
     ? `That's [BabySaleSeason](${site('/', 'intro')}), and this is the first email. If you're expecting and building a registry, once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."`
     : `That's [BabySaleSeason](${site('/', 'intro')}), and this is the second email. Thanks for sticking around! Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."` });
+} else if (EDITION === 'cyber-monday') {
+  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). It's Cyber Monday, so here's the short version: what's actually on sale in big baby gear today, and what still hasn't budged.` });
 } else {
   B.push({ t: 'p', text: `Hi, I'm Jonathan, a dad of two (our youngest arrived in July). I built [BabySaleSeason](${site('/', 'intro')}) to answer one question about premium baby gear: buy now, or wait for a sale? Here's this week's answer.` });
 }
+if (EDITION === 'black-friday') {
+  B.push({ t: 'p', text: `**Black Friday is ${weekday(bfOcc.start)}, ${md_(bfOcc.start)}, and Cyber Monday is ${md_(bfOcc.end)}.** Last year, brand sales started about a week early (around ${md_(bfLast!.start)}) and some ran into December ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. Here's what's on sale already and what to watch for.` });
+}
 
-B.push({ t: 'h2', text: '🔥 On sale right now' });
+const pricesChecked = { t: 'p' as const, small: true, text: `Prices checked ${md_(lastCheckDay)}. They change, so check the store before you buy.` };
+B.push({ t: 'h2', text: EDITION === 'cyber-monday' ? '🔥 Cyber Monday deals' : '🔥 On sale right now' });
 if (topDeals.length) B.push({ t: 'deals', items: topDeals });
 else B.push({ t: 'p', text: 'Nothing clears our bar this week. That happens, and it\'s useful to know.' });
-B.push({ t: 'p', small: true, text: `Prices checked ${fmtDate(lastCheckDay, { month: 'short', day: 'numeric' })}. They change, so check the store before you buy.` });
+if (liveAnnounced.length) B.push({ t: 'ul', items: liveAnnounced.map((a) => `**[${a.store}](${announcedLink(a)}):** ${a.what}, through ${md_(a.end)}`) });
+B.push(pricesChecked);
 B.push({ t: 'button', text: 'See every deal on BabySaleSeason →', href: site('/#good-deals', 'button-all-deals') });
 
-B.push({ t: 'h2', text: '⏳ Buy now or wait for Black Friday?' });
-B.push({ t: 'p', text: `**Black Friday ${fmtDate(bfOcc.start, { month: 'short', day: 'numeric' })} · Cyber Monday ${fmtDate(bfOcc.end, { month: 'short', day: 'numeric' })}.** Last year, brand sales started about a week early (around ${fmtDate(bfLast!.start, { month: 'short', day: 'numeric' })}) ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. If baby is due before then, get the car seat now: you need it to bring baby home. Otherwise, these are full price today, ${daysToBf} days out, and worth holding off on:` });
-B.push({ t: 'deals', items: waitDeals });
-B.push({ t: 'p', small: true, text: `[Last year's Black Friday prices, with sources →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
+if (EDITION === 'weekly') {
+  B.push({ t: 'h2', text: '⏳ Buy now or wait for Black Friday?' });
+  B.push({ t: 'p', text: `**Black Friday ${md_(bfOcc.start)} · Cyber Monday ${md_(bfOcc.end)}.** Last year, brand sales started about a week early (around ${md_(bfLast!.start)}) ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. If baby is due before then, get the car seat now: you need it to bring baby home. Otherwise, these are full price today, ${daysToBf} days out, and worth holding off on:` });
+  B.push({ t: 'deals', items: waitDeals });
+  B.push({ t: 'p', small: true, text: `[Last year's Black Friday prices, with sources →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
+} else if (EDITION === 'black-friday' && waitDeals.length) {
+  B.push({ t: 'h2', text: '👀 Watch for these this week' });
+  B.push({ t: 'p', text: `Still full price as of ${md_(lastCheckDay)}, but each had a real deal last Black Friday. If one's on your registry, hold off a few days. (Due before then? Get the car seat now. You need it to bring baby home.)` });
+  B.push({ t: 'deals', items: waitDeals });
+  B.push({ t: 'p', small: true, text: `[Last year's Black Friday deals and today's prices to beat →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
+} else if (EDITION === 'cyber-monday' && waitDeals.length) {
+  B.push({ t: 'h2', text: '🤷 Still full price' });
+  B.push({ t: 'p', text: `These had deals last Black Friday but were still full price when I checked on ${md_(lastCheckDay)}. If one's on your registry, the completion discount below may be your best way to get money off.` });
+  B.push({ t: 'deals', items: waitDeals });
+  B.push({ t: 'p', small: true, text: `[Every product's price today, and what it went for last year →](${site('/black-friday-baby-gear', 'bf-guide')})` });
+}
 
-B.push({ t: 'h2', text: '🗓️ Plan it by your due date' });
-B.push({ t: 'p', text: `Enter your due date at **[babysaleseason.com/plan](${site('/plan', 'plan')})** and get a 6-step timeline: what to buy when, and which sales land in each window. No account needed.` });
-
-B.push({ t: 'h2', text: '💡 Registry completion discounts' });
-B.push({ t: 'p', text: 'Once your registry is set up, most stores give you a discount on whatever is left before baby arrives. It\'s often the best deal on brands that rarely discount (hi, UPPAbaby):' });
-// From data/sale-events.json "registry-completion-discounts" (Amazon/Target/Babylist help pages), reworded for due dates.
-const REG_LINE: Record<string, string> = {
-  Amazon: '15% off eligible items left on your registry for Prime members (up to $300 off), from 60 days before your due date.',
-  Target: '15% Target Circle offer, from 8 weeks before your due date.',
-  Babylist: '15% off items bought in the Babylist Shop (up to $600 off), from 60 days before your due date.',
+const pushPlan = () => {
+  B.push({ t: 'h2', text: '🗓️ Plan it by your due date' });
+  B.push({ t: 'p', text: `Enter your due date at **[babysaleseason.com/plan](${site('/plan', 'plan')})** and get a 6-step timeline: what to buy when, and which sales land in each window. No account needed.` });
 };
-B.push({ t: 'ul', items: reg.details!.map((d) => `**${d.who}:** ${REG_LINE[d.who] ?? d.what.split(/(?<=\.) /)[0]}`) });
-B.push({ t: 'p', text: `Each needs the registry open 14 to 30 days first, so it pays to start early. [Rules, windows and how to start a registry →](${site('/registry-completion-discounts', 'registry')})` });
+const pushRegistry = () => {
+  B.push({ t: 'h2', text: '💡 Registry completion discounts' });
+  B.push({ t: 'p', text: EDITION === 'cyber-monday'
+    ? 'Missed a deal, or your stroller never went on sale? Once your registry is set up, most stores give you a discount on whatever is left before baby arrives, and it works on brands that rarely discount (hi, UPPAbaby):'
+    : 'Once your registry is set up, most stores give you a discount on whatever is left before baby arrives. It\'s often the best deal on brands that rarely discount (hi, UPPAbaby):' });
+  // From data/sale-events.json "registry-completion-discounts" (Amazon/Target/Babylist help pages), reworded for due dates.
+  const REG_LINE: Record<string, string> = {
+    Amazon: '15% off eligible items left on your registry for Prime members (up to $300 off), from 60 days before your due date.',
+    Target: '15% Target Circle offer, from 8 weeks before your due date.',
+    Babylist: '15% off items bought in the Babylist Shop (up to $600 off), from 60 days before your due date.',
+  };
+  B.push({ t: 'ul', items: reg.details!.map((d) => `**${d.who}:** ${REG_LINE[d.who] ?? d.what.split(/(?<=\.) /)[0]}`) });
+  B.push({ t: 'p', text: `Each needs the registry open 14 to 30 days first, so it pays to start early. [Rules, windows and how to start a registry →](${site('/registry-completion-discounts', 'registry')})` });
+};
+if (EDITION === 'cyber-monday') { pushRegistry(); pushPlan(); } else { pushPlan(); pushRegistry(); }
 
 B.push({ t: 'hr' });
 B.push({ t: 'p', text: 'Not sure which stroller, car seat or crib to get, or when to buy it? Just hit reply. It comes straight to me, and I read every one. And if this was useful, forward it to a friend who\'s expecting.' });
@@ -207,6 +297,8 @@ B.push({ t: 'p', text: 'Jonathan · BabySaleSeason' });
 B.push({ t: 'hr' });
 B.push({ t: 'p', small: true, text: `Some links on BabySaleSeason are affiliate links (as an Amazon Associate I earn from qualifying purchases), so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](${site('/about#verdicts', 'footer-verdicts')}) · [Disclosure](${site('/disclosure', 'footer-disclosure')})` });
 B.push({ t: 'raw', md: `*You're getting this because you signed up at babysaleseason.com. [Unsubscribe](*|UNSUB|*) · [Update your preferences](*|UPDATE_PROFILE|*)*\n*|LIST:ADDRESSLINE|*`, html: '' });
+
+const issueLine = [`Issue #${issue}`, EDITION_LABEL[EDITION], sendDateLong].filter(Boolean).join(' · ');
 
 // ---------- markdown ----------
 const dealMd = (d: Deal) => `- **[${d.name}](${d.pageHref})**: **${fmtMoney(d.price)}** at [${d.store}](${d.storeHref})${d.note ? ` · ${d.note}` : ''}`;
@@ -226,12 +318,12 @@ title: "${SITE.newsletterName}: Issue #${issue}"
 subject: "${subject}"
 preview: "${preview}"
 send_date: ${SEND_DATE}
-prices_checked: ${lastCheck}
+${EDITION === 'weekly' ? '' : `edition: ${EDITION}\n`}prices_checked: ${lastCheck}
 status: draft
 ---
 
 # ${SITE.newsletterName}
-*Issue #${issue} · ${sendDateLong}*
+*${issueLine}*
 
 ${mdBody}
 `;
@@ -295,7 +387,7 @@ const doc = `<!DOCTYPE html>
 <td align="right" style="padding:0 8px 12px;${FONT}font-size:12px;"><a class="lnk" href="*|ARCHIVE|*" style="color:${C.muted};">View in browser</a></td></tr>
 <tr><td colspan="2" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;padding:26px 26px 18px;">
 <h1 class="ink" style="margin:0 0 4px;${FONT}font-size:24px;line-height:1.25;color:${C.ink};">${esc(SITE.newsletterName)}</h1>
-<p class="muted" style="margin:0 0 18px;${FONT}font-size:13px;color:${C.muted};">Issue #${issue} · ${sendDateLong}</p>
+<p class="muted" style="margin:0 0 18px;${FONT}font-size:13px;color:${C.muted};">${esc(issueLine)}</p>
 ${html}
 </td></tr>
 </table>
