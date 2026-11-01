@@ -168,10 +168,45 @@ export function extractPrice(html) {
   return out;
 }
 
+// Shopify's public Ajax Product API (/products/<handle>.js): the same JSON a storefront's own quick-add /
+// variant picker loads in every visitor's browser. Prices are in cents. Used only as a fallback when the
+// HTML product page answers 403: since ~Oct 23, 2026 Albee Baby and Ergobaby put their product HTML behind a
+// Cloudflare "Just a moment..." JS challenge for non-browser clients, while the .js endpoint stays public and
+// allowed by their robots.txt. We still identify as BabySaleSeasonBot and still honor robots.txt.
+export function shopifyJsonUrl(url) {
+  const u = new URL(url);
+  const m = u.pathname.match(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?\/products\/[^/.]+)\/?$/i);
+  return m ? `${u.origin}${m[1]}.js` : null;
+}
+
+export function extractShopifyJson(data) {
+  const vs = Array.isArray(data?.variants) ? data.variants : [];
+  const priced = vs.map((v) => ({ p: Number(v.price) / 100, c: v.compare_at_price ? Number(v.compare_at_price) / 100 : null, a: v.available !== false })).filter((v) => v.p > 0);
+  if (!priced.length) return null;
+  const inStock = priced.filter((v) => v.a);
+  const pool = inStock.length ? inStock : priced;
+  const best = pool.reduce((a, b) => (b.p < a.p ? b : a));
+  const high = Math.max(...pool.map((v) => v.p));
+  const list = best.c && best.c > best.p * 1.005 && best.c < best.p * 3 ? best.c : null;
+  return { price: best.p, priceHigh: high > best.p ? high : null, listPrice: list, currency: 'USD', availability: inStock.length ? 'InStock' : 'OutOfStock', method: 'shopify-ajax', name: data.title ?? null };
+}
+
+async function fetchShopifyJson(url) {
+  const jsUrl = shopifyJsonUrl(url);
+  if (!jsUrl || !(await robotsAllowed(jsUrl))) return null;
+  try {
+    const r = await fetch(jsUrl, { headers: { 'user-agent': USER_AGENT, accept: 'application/json', 'accept-language': 'en-US' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
+    if (!r.ok || !/json|javascript/i.test(r.headers.get('content-type') || '')) return null;
+    const res = extractShopifyJson(await r.json());
+    return res ? { ok: true, ...res, finalUrl: r.url } : null;
+  } catch { return null; }
+}
+
 export async function fetchPrice(url) {
   if (!(await robotsAllowed(url))) return { ok: false, error: 'disallowed-by-robots.txt' };
   try {
     const r = await fetch(url, { headers: { 'user-agent': USER_AGENT, accept: 'text/html', 'accept-language': 'en-US' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
+    if (r.status === 403) return (await fetchShopifyJson(url)) ?? { ok: false, error: 'http-403', finalUrl: r.url };
     if (!r.ok) return { ok: false, error: `http-${r.status}`, finalUrl: r.url };
     const html = await r.text();
     const res = extractPrice(html);

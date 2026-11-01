@@ -19,8 +19,9 @@ const jsonLd = graph(
 
     <h2 id="how-we-collect-prices" class="font-display text-2xl mt-10">How we collect prices</h2>
     <ul class="list-disc pl-5 space-y-2">
-      <li>We read the price from each retailer's <strong>public product page</strong>, using the structured data (schema.org) that the page publishes for search engines. We don't log in, use private APIs or get around bot protection, and we respect each site's robots.txt.</li>
+      <li>We read the price from each retailer's <strong>public product page</strong>, using the structured data (schema.org) that the page publishes for search engines. If a Shopify store's product page isn't available to us, we read the same price from the store's public product data feed (<code>/products/&lt;name&gt;.js</code>) that its own pages load in your browser. We don't log in, use private APIs or get around bot protection, and we respect each site's robots.txt.</li>
       <li>Every price we collect is saved as a <strong>dated snapshot</strong>. History only grows. We never backfill, estimate or invent past prices.</li>
+      <li>A price we haven't been able to re-check in the last 3 days is never shown as today's or the best price. It stays in the retailer table with its date, marked as not re-verified.</li>
       <li>If we can't verify a price, we say so rather than guess. Today {verified} of {productViews.length} products have a verified price. Tracking started {fmtDate(firstTrackedDate)}.</li>
       <li>We don't collect Amazon or Target prices yet. Amazon prices require its Product Advertising API, which we'll use once our Associates account is approved. Until then we link to a search.</li>
       <li>Prices are for the specific color or version we link. Others can differ.</li>

@@ -22,6 +22,8 @@ const off = p.pctBelowMsrp != null && p.pctBelowMsrp > 0.02 ? Math.round(p.pctBe
         {p.msrp && p.msrp.amount > p.best.price && <span class="text-sm text-muted line-through">{fmtMoney(p.msrp.amount)}</span>}
         {off && <span class="text-sm text-sage font-medium">{off}% off</span>}
       </>
+    ) : p.staleBest ? (
+      <span class="text-sm text-muted">Price not re-verified since {fmtDate(p.staleBest.date, { month: 'short', day: 'numeric' })}</span>
     ) : (
       <span class="text-sm text-muted">Tracking started {p.trackingSince ? fmtDate(p.trackingSince) : 'recently'}</span>
     )}

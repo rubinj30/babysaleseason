@@ -59,15 +59,23 @@ export function daysBetween(a: string, b: string) {
   return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
 }
 
+// A retailer's latest reading older than this is "stale": still listed (with its date) but never used as the
+// current/best price, the price in the Product structured data, or a deal. Added after Albee Baby and Ergobaby
+// blocked the refresher (Oct 23-Nov 1, 2026) and Oct 24 prices kept showing as "best price".
+export const STALE_AFTER_DAYS = 3;
+export const isStale = (s: Pick<Snapshot, 'date'>, today = TODAY) => daysBetween(s.date, today) > STALE_AFTER_DAYS;
+
 export type RetailerRow = {
   retailer: string; retailerName: string; url: string; latest: Snapshot | null; collectable: boolean;
+  stale: boolean; // latest reading is older than STALE_AFTER_DAYS
 };
 
 export type ProductView = Product & {
   path: string;
   rows: RetailerRow[];
   history: Snapshot[];
-  best: Snapshot | null; // lowest in-stock current price across retailers (latest snapshot per retailer)
+  best: Snapshot | null; // lowest in-stock current price across retailers (latest non-stale snapshot per retailer)
+  staleBest: Snapshot | null; // only when best is null: lowest in-stock price among stale readings (shown as "last verified", never as current)
   lowestSeen: Snapshot | null;
   trackingSince: string | null;
   daysTracked: number;
@@ -82,18 +90,20 @@ export function productView(p: Product): ProductView {
   const history = snapshots.filter((s) => s.product === p.slug).sort((a, b) => a.ts.localeCompare(b.ts));
   const rows: RetailerRow[] = p.retailers.map((r) => {
     const latest = [...history].reverse().find((s) => s.retailer === r.retailer) ?? null;
-    return { retailer: r.retailer, retailerName: r.retailer === 'brand' ? `${p.brand} (brand site)` : retailers[r.retailer]?.name ?? r.retailer, url: r.url, latest, collectable: true };
+    return { retailer: r.retailer, retailerName: r.retailer === 'brand' ? `${p.brand} (brand site)` : retailers[r.retailer]?.name ?? r.retailer, url: r.url, latest, collectable: true, stale: !!latest && isStale(latest) };
   });
-  // Latest snapshot day per retailer, only count prices from the most recent check of each retailer
-  const current = rows.map((r) => r.latest).filter((s): s is Snapshot => !!s && IN_STOCK(s));
-  const best = current.reduce<Snapshot | null>((m, s) => (!m || s.price < m.price ? s : m), null);
+  // Latest snapshot per retailer; only fresh readings (checked in the last STALE_AFTER_DAYS) count as current prices
+  const minPrice = (xs: Snapshot[]) => xs.reduce<Snapshot | null>((m, s) => (!m || s.price < m.price ? s : m), null);
+  const inStockLatest = rows.filter((r) => r.latest && IN_STOCK(r.latest));
+  const best = minPrice(inStockLatest.filter((r) => !r.stale).map((r) => r.latest!));
+  const staleBest = best ? null : minPrice(inStockLatest.map((r) => r.latest!));
   const lowestSeen = history.filter(IN_STOCK).reduce<Snapshot | null>((m, s) => (!m || s.price < m.price ? s : m), null); // in-stock prices only
   const trackingSince = history[0]?.date ?? null;
   const daysTracked = trackingSince ? daysBetween(trackingSince, TODAY) + 1 : 0;
   const knownSales = known[p.slug] ?? [];
   const pctBelowMsrp = best && p.msrp ? (p.msrp.amount - best.price) / p.msrp.amount : null;
   const verdict = computeVerdict({ best: best?.price ?? null, lowestSeen: lowestSeen?.price ?? null, knownSale: knownSales.length ? Math.min(...knownSales.map((k) => k.price)) : null, msrp: p.msrp?.amount ?? null, daysTracked, nextBigSale: nextBigSaleDays(), brandRange: p.brandPriceRange ? [p.brandPriceRange.low, p.brandPriceRange.high] : null });
-  return { ...p, path: `/${p.category}/${p.slug}`, rows, history, best, lowestSeen, trackingSince, daysTracked, knownSales, verdict, pctBelowMsrp };
+  return { ...p, path: `/${p.category}/${p.slug}`, rows, history, best, staleBest, lowestSeen, trackingSince, daysTracked, knownSales, verdict, pctBelowMsrp };
 }
 
 export const productViews = products.map(productView);

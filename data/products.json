@@ -96,6 +96,10 @@
       {
         "retailer": "albee",
         "url": "https://www.albeebaby.com/products/nuna-mixx-next-stroller-with-magnetic-buckle-granite"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/nuna-mixx-next-stroller-with-magnetic-buckle-caviar-chocolate"
       }
     ]
   },
@@ -128,6 +132,10 @@
       {
         "retailer": "albee",
         "url": "https://www.albeebaby.com/products/nuna-swiv-lightweight-stroller-granite"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/nuna-swiv-stroller-granite"
       }
     ]
   },
@@ -166,6 +174,10 @@
     "tagline": "Ultra-compact travel stroller",
     "msrp": null,
     "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.bugaboo.com/us-en/strollers/bugaboo-butterfly-2/bugaboo-butterfly-2-complete-black-heritage-black-heritage-black-100338028.html"
+      },
       {
         "retailer": "albee",
         "url": "https://www.albeebaby.com/products/bugaboo-butterfly-2-complete-stroller-black-heritage-black-heritage-black"
@@ -230,8 +242,16 @@
     "msrp": null,
     "retailers": [
       {
+        "retailer": "brand",
+        "url": "https://www.thule.com/en-us/strollers/jogging-strollers/thule-urban-glide-3-_-10101711"
+      },
+      {
         "retailer": "albee",
         "url": "https://www.albeebaby.com/products/thule-urban-glide-3-single-jogging-stroller-with-magnetic-buckle-black"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/thule-urban-glide-3-single-child-all-terrain-stroller-black-1"
       }
     ]
   },
@@ -861,6 +881,10 @@
       {
         "retailer": "albee",
         "url": "https://www.albeebaby.com/products/nuna-bryn-high-chair-heritage"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/nuna-bryn-high-chair-heritage"
       }
     ]
   },
@@ -928,6 +952,10 @@
       {
         "retailer": "brand",
         "url": "https://ergobaby.com/products/omni-classic-baby-carrier"
+      },
+      {
+        "retailer": "macrobaby",
+        "url": "https://www.macrobaby.com/products/ergobaby-omni-classic-baby-carrier-for-newborn-to-toddlers"
       }
     ]
   },
