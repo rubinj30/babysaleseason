@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchPrice } from './lib/extract.mjs';
+import { medianPrice, isSuspiciouslyLow, OUTLIER_RULE } from '../src/lib/outliers.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const products = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8'));
@@ -60,10 +61,23 @@ const snaps = results.filter((r) => r.res.ok).map((r) => ({
   url: r.url,
 }));
 
+// Flag suspicious new readings: far below the product's median so far (same rule the site uses to ignore
+// one-off mis-reads, see src/lib/outliers.ts). Still appended (history is never rewritten); the site ignores it
+// unless a later refresh sees the same price again. Re-check the page by hand when this fires.
+const past = fs.existsSync(snapFile) ? fs.readFileSync(snapFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+const suspects = new Map();
+for (const s of snaps) {
+  const listed = new Set(products.find((p) => p.slug === s.product)?.retailers.map((r) => r.retailer) ?? []);
+  const prior = past.filter((x) => x.product === s.product && listed.has(x.retailer));
+  const median = prior.length >= OUTLIER_RULE.minReadings ? medianPrice(prior) : null;
+  if (isSuspiciouslyLow(s.price, median)) suspects.set(`${s.product}|${s.retailer}`, { price: s.price, median });
+}
+for (const [key, v] of suspects) console.warn(`SUSPICIOUS ${key}: $${v.price} is under ${OUTLIER_RULE.belowMedian * 100}% of its median $${v.median}. Likely a mis-read (wrong variant/bundle on the page); the site ignores it unless the next refresh confirms it.`);
+
 const status = JSON.parse(fs.existsSync(statusFile) ? fs.readFileSync(statusFile, 'utf8') : '{}');
 for (const r of results) {
   const key = `${r.product}|${r.retailer}`;
-  status[key] = { lastAttempt: now.toISOString(), ok: r.res.ok, error: r.res.ok ? null : r.res.error, lastSuccess: r.res.ok ? now.toISOString() : status[key]?.lastSuccess ?? null };
+  status[key] = { lastAttempt: now.toISOString(), ok: r.res.ok, error: r.res.ok ? null : r.res.error, lastSuccess: r.res.ok ? now.toISOString() : status[key]?.lastSuccess ?? null, ...(suspects.has(key) ? { suspectLow: suspects.get(key) } : {}) };
 }
 
 if (!DRY) {
@@ -71,4 +85,4 @@ if (!DRY) {
   fs.writeFileSync(statusFile, JSON.stringify(status, null, 2));
 }
 const okProducts = new Set(snaps.map((s) => s.product));
-console.log(`\n${snaps.length}/${results.length} retailer prices collected; ${okProducts.size} products with at least one verified price. ${DRY ? '(dry run, nothing written)' : 'Appended to data/price-snapshots.jsonl'}`);
+console.log(`\n${snaps.length}/${results.length} retailer prices collected; ${okProducts.size} products with at least one verified price; ${suspects.size} suspicious low reading(s). ${DRY ? '(dry run, nothing written)' : 'Appended to data/price-snapshots.jsonl'}`);

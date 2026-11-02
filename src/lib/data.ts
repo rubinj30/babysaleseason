@@ -6,6 +6,7 @@ import eventsJson from '../../data/sale-events.json';
 import brandsJson from '../../data/brands.json';
 import knownJson from '../../data/known-sale-prices.json';
 import { computeVerdict, type Verdict } from './verdict';
+import { findOutliers } from './outliers';
 
 export type Source = { title: string; url: string };
 export type Snapshot = {
@@ -73,7 +74,8 @@ export type RetailerRow = {
 export type ProductView = Product & {
   path: string;
   rows: RetailerRow[];
-  history: Snapshot[];
+  history: Snapshot[]; // every reading EXCEPT outliers (see src/lib/outliers.ts); all prices below are computed from this
+  ignored: Snapshot[]; // readings dropped by the outlier filter (kept in data/price-snapshots.jsonl, just not used)
   best: Snapshot | null; // lowest in-stock current price across retailers (latest non-stale snapshot per retailer)
   staleBest: Snapshot | null; // only when best is null: lowest in-stock price among stale readings (shown as "last verified", never as current)
   lowestSeen: Snapshot | null;
@@ -87,7 +89,15 @@ export type ProductView = Product & {
 const IN_STOCK = (s: Snapshot) => !s.availability || /InStock|LowStock|LimitedAvailability|PreOrder|BackOrder|OnlineOnly/i.test(s.availability);
 
 export function productView(p: Product): ProductView {
-  const history = snapshots.filter((s) => s.product === p.slug).sort((a, b) => a.ts.localeCompare(b.ts));
+  // Only readings from retailer listings we still track: a dropped listing was dropped because it was a different
+  // product (e.g. Albee's chair-only Tripp Trapp at $199.20, dropped Oct 17, 2026; see the product note).
+  const listed = new Set(p.retailers.map((r) => r.retailer));
+  const all = snapshots.filter((s) => s.product === p.slug && listed.has(s.retailer)).sort((a, b) => a.ts.localeCompare(b.ts));
+  // Obvious mis-reads (e.g. Nov 2, 2026: $105 Tripp Trapp Baby Set price read for the $349 Tripp Trapp) never
+  // count toward current, lowest or historical prices or the verdict. The snapshot file itself is untouched.
+  const outliers = findOutliers(all);
+  const history = all.filter((s) => !outliers.has(s));
+  const ignored = all.filter((s) => outliers.has(s));
   const rows: RetailerRow[] = p.retailers.map((r) => {
     const latest = [...history].reverse().find((s) => s.retailer === r.retailer) ?? null;
     return { retailer: r.retailer, retailerName: r.retailer === 'brand' ? `${p.brand} (brand site)` : retailers[r.retailer]?.name ?? r.retailer, url: r.url, latest, collectable: true, stale: !!latest && isStale(latest) };
@@ -103,10 +113,12 @@ export function productView(p: Product): ProductView {
   const knownSales = known[p.slug] ?? [];
   const pctBelowMsrp = best && p.msrp ? (p.msrp.amount - best.price) / p.msrp.amount : null;
   const verdict = computeVerdict({ best: best?.price ?? null, lowestSeen: lowestSeen?.price ?? null, knownSale: knownSales.length ? Math.min(...knownSales.map((k) => k.price)) : null, msrp: p.msrp?.amount ?? null, daysTracked, nextBigSale: nextBigSaleDays(), brandRange: p.brandPriceRange ? [p.brandPriceRange.low, p.brandPriceRange.high] : null });
-  return { ...p, path: `/${p.category}/${p.slug}`, rows, history, best, staleBest, lowestSeen, trackingSince, daysTracked, knownSales, verdict, pctBelowMsrp };
+  return { ...p, path: `/${p.category}/${p.slug}`, rows, history, ignored, best, staleBest, lowestSeen, trackingSince, daysTracked, knownSales, verdict, pctBelowMsrp };
 }
 
 export const productViews = products.map(productView);
+// Every reading the outlier filter ignores, across all products (printed by scripts/list-outliers.ts).
+export const ignoredReadings = productViews.flatMap((p) => p.ignored);
 export const byCategory = (cat: string) => productViews.filter((p) => p.category === cat);
 
 // ---------- Sale calendar ----------
