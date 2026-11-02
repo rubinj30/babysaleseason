@@ -1,9 +1,9 @@
 ---
 title: "Real baby-gear deals this week (and what to wait for): Issue #1"
 subject: "Expecting? Baby gear that's actually on sale now (and what to wait for)"
-preview: "On sale now: UPPAbaby Aria V2 car seat $399.99, Stokke Sleepi crib $1,299, Stokke Nomi high chair $184.50 (select colors). Plus what to wait for."
+preview: "On sale now: UPPAbaby Aria V2 car seat $399.99, Stokke Sleepi crib $1,299, Miku Pro Smart Baby Monitor $100. Plus what to wait for."
 send_date: 2026-11-02
-prices_checked: 2026-10-29T04:37:20.796Z
+prices_checked: 2026-11-02T05:38:25.631Z
 status: draft
 ---
 
@@ -18,9 +18,11 @@ That's [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_me
 
 - **[UPPAbaby Aria V2](https://babysaleseason.com/car-seats/uppababy-aria-v2?utm_source=newsletter&utm_medium=email&utm_campaign=issue-1&utm_content=deal-1-uppababy-aria-v2)**: **$399.99** at [UPPAbaby](https://babysaleseason.com/go?to=https%3A%2F%2Fuppababy.com%2Fcar-seats%2Finfant%2Faria-v2%2F&s=brand&id=uppababy-aria-v2&p=%2Fnewsletter%2Fissue-1) · Infant car seat · 11% off $449.99
 - **[Stokke Sleepi 3-in-1 Convertible Crib Bundle](https://babysaleseason.com/sleep/stokke-sleepi-mini?utm_source=newsletter&utm_medium=email&utm_campaign=issue-1&utm_content=deal-2-stokke-sleepi-mini)**: **$1,299** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fnursery%2Fstokke-sleepi%2Fsleepi-complete-bundle-us.html&s=brand&id=stokke-sleepi-mini&p=%2Fnewsletter%2Fissue-1) · Convertible crib, mattresses included · 18% off $1,585
-- **[Stokke Nomi](https://babysaleseason.com/high-chairs/stokke-nomi?utm_source=newsletter&utm_medium=email&utm_campaign=issue-1&utm_content=deal-3-stokke-nomi)**: **$184.50** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fhigh-chairs%2Fnomi-highchairs%2FNM01.html&s=brand&id=stokke-nomi&p=%2Fnewsletter%2Fissue-1) · High chair, from about 6 months · 50% off select colors · final sale
+- **[Miku Pro Smart Baby Monitor](https://babysaleseason.com/monitors/miku-pro?utm_source=newsletter&utm_medium=email&utm_campaign=issue-1&utm_content=deal-3-miku-pro)**: **$100** at [Miku](https://babysaleseason.com/go?to=https%3A%2F%2Fmikucare.com%2Fproducts%2Fmiku-pro-smart-baby-monitor&s=brand&id=miku-pro&p=%2Fnewsletter%2Fissue-1) · Baby monitor · 23% off $130
+- **[Stokke Nomi](https://babysaleseason.com/high-chairs/stokke-nomi?utm_source=newsletter&utm_medium=email&utm_campaign=issue-1&utm_content=deal-4-stokke-nomi)**: **$184.50** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fhigh-chairs%2Fnomi-highchairs%2FNM01.html&s=brand&id=stokke-nomi&p=%2Fnewsletter%2Fissue-1) · High chair, from about 6 months · 50% off select colors · final sale
+- **[Stokke Clikk](https://babysaleseason.com/high-chairs/stokke-clikk?utm_source=newsletter&utm_medium=email&utm_campaign=issue-1&utm_content=deal-5-stokke-clikk)**: **$151.20** at [Albee Baby](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.albeebaby.com%2Fproducts%2Fstokke-clikk-high-chair-cloud-grey&s=albee&id=stokke-clikk&p=%2Fnewsletter%2Fissue-1) · High chair · 20% off $189
 
-*Prices checked Oct 29. They change, so check the store before you buy.*
+*Prices checked Nov 2. They change, so check the store before you buy.*
 
 **[See every deal on BabySaleSeason →](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-1&utm_content=button-all-deals#good-deals)**
 
