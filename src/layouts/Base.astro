@@ -43,6 +43,8 @@ const cfBeacon = import.meta.env.PROD
     <meta name="theme-color" content="#fbf7f1" />
     {/* Impact (Target Partners) site verification: uses `value`, not `content`; raw HTML since astro types reject `value` on <meta> */}
     <Fragment set:html={impactVerification} />
+    {/* Pinterest domain verification (claims babysaleseason.com for the Pinterest business account) */}
+    <meta name="p:domain_verify" content="a7663a1ba5321796f42f6d19ea76c609"/>
     {noindex && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -129,6 +131,7 @@ const cfBeacon = import.meta.env.PROD
             <li><a class="hover:text-ink" href="/disclosure">Affiliate disclosure</a></li>
             <li><a class="hover:text-ink" href="/privacy">Privacy</a></li>
             <li><a class="hover:text-ink" href="/newsletter">Newsletter</a></li>
+            <li><a class="hover:text-ink" href="https://www.pinterest.com/babysaleseason/" target="_blank" rel="noopener">Pinterest</a></li>
           </ul>
         </div>
       </div>
