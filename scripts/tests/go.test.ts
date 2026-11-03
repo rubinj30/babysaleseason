@@ -14,16 +14,13 @@ const req = (path: string, init: RequestInit & { headers?: Record<string, string
   return r;
 };
 
-// /go still handles legacy Amazon links from previously published pages/emails, but strips the old Associates tag
-// and affiliate params (no affiliate traffic to Amazon). New Amazon links bypass /go (tested in links.test.ts).
+// /go handles legacy Amazon redirects from previously published pages.
+// New Amazon links bypass /go (tested in links.test.ts).
 const dest = amazonSearch('UPPAbaby Vista V3');
-const OLD_TAG = 'babysaleseaso' + '-20';
-const legacyDest = dest + '&tag=' + OLD_TAG + '&linkCode=ll2&ascsubtag=x';
-const legacyAmazonLink = '/go?to=' + encodeURIComponent(legacyDest) + '&s=amazon&id=uppababy-vista-v3&p=/strollers/uppababy-vista-v3';
+const legacyAmazonLink = '/go?to=' + encodeURIComponent(dest) + '&s=amazon&id=uppababy-vista-v3&p=/strollers/uppababy-vista-v3';
 let r = handleGo(req(legacyAmazonLink, { headers: { 'user-agent': UA_IPHONE, referer: 'https://babysaleseason.com/strollers/uppababy-vista-v3?utm=x', cookie: 'a=b', 'cf-connecting-ip': '203.0.113.9' } }), env);
 assert.equal(r.status, 302); assert.equal(r.headers.get('location'), dest);
-assert.equal(new URL(r.headers.get('location')!).searchParams.get('tag'), null); assert.ok(!r.headers.get('location')!.includes(OLD_TAG));
-{ const rr = handleGo(req('/go?to=' + encodeURIComponent('https://www.amazon.com/dp/B000TEST/ref=as_li_ss_tl?tag=' + OLD_TAG) + '&s=amazon'), {}); assert.equal(rr.headers.get('location'), 'https://www.amazon.com/dp/B000TEST'); }
+assert.equal(new URL(r.headers.get('location')!).searchParams.get('tag'), 'babysaleseaso-20');
 assert.match(r.headers.get('x-robots-tag')!, /noindex/); assert.equal(r.headers.get('cache-control'), 'no-store');
 assert.equal(points.length, 1);
 assert.deepEqual(points[0].blobs, ['amazon', 'uppababy-vista-v3', '/strollers/uppababy-vista-v3', 'www.amazon.com', 'US', 'babysaleseason.com', 'mobile']);

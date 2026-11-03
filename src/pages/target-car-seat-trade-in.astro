@@ -1,5 +1,5 @@
 ---
-import { sourceHref } from '../lib/links';
+import { sourceHref, amazonSearch, trackedAmazon } from '../lib/links';
 // Target Car Seat Trade-In guide. Dates come from data/sale-events.json (each one sourced); the rules
 // below are from Target's own event page and fact sheet, plus dated press coverage where Target's page is gone.
 import Base from '../layouts/Base.astro';
@@ -105,7 +105,7 @@ const jsonLd = graph(
     <section class="mt-10">
       <h2 class="font-display text-2xl">Is it worth waiting for?</h2>
       <p class="mt-2">If you have an old seat and need a car seat or stroller Target sells, 20% off matches what UPPAbaby took off at Black Friday 2025 (SNOO was 30%). Two catches: the brand you want may be excluded (UPPAbaby was in fall 2026), and the next one is months away. If you need gear before spring, compare it with <a class="underline" href="/black-friday-baby-gear">Black Friday prices</a> and the 15% <a class="underline" href="/registry-completion-discounts">registry completion discounts</a>.</p>
-      <p class="mt-3"><a href="/car-seats" class="inline-block rounded-full border border-ink/15 px-4 py-1.5 hover:bg-cream">Compare the car seat prices we track →</a><span class="block text-xs text-muted mt-1">Today's prices at brand sites and specialty baby stores, checked daily. Not part of Target's trade-in.</span></p>
+      <p class="mt-3"><a href={trackedAmazon(amazonSearch('infant car seat'), { page: '/target-car-seat-trade-in' })} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-4 py-1.5 hover:bg-cream">Compare car seat prices on Amazon →</a><span class="block text-xs text-muted mt-1">An Amazon search, not part of Target's trade-in. Affiliate link.</span></p>
     </section>
 
     <section class="mt-10">

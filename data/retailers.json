@@ -13,7 +13,7 @@
   },
   "amazon": {
     "name": "Amazon",
-    "note": "Prices not collected. We don't link to Amazon with an affiliate tag."
+    "note": "Prices not collected yet. Requires Amazon Product Advertising API access (needs an Associates account)."
   },
   "target": {
     "name": "Target",

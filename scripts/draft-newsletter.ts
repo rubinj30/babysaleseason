@@ -17,7 +17,7 @@
 //   - Store names ("at Stokke") go through our /go click counter with p=/newsletter/issue-N, built by
 //     trackedRetailerLink(), so they pick up any affiliate wrap configured in src/config/affiliates.ts
 //     (CJ/Awin/Impact templates) automatically: approve a program -> set its template -> re-run this script.
-//   - No Amazon links (direct or via /go) in the email, and no Amazon affiliate links anywhere (src/lib/links.ts).
+//   - No Amazon links (direct or via /go) in the email. Amazon buy links live on the site pages the email links to.
 import fs from 'node:fs';
 import { productViews, fmtMoney, fmtDate, TODAY, blackFriday, events, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
@@ -304,7 +304,7 @@ B.push({ t: 'hr' });
 B.push({ t: 'p', text: 'Not sure which stroller, car seat or crib to get, or when to buy it? Just hit reply. It comes straight to me, and I read every one. And if this was useful, forward it to a friend who\'s expecting.' });
 B.push({ t: 'p', text: 'Jonathan · BabySaleSeason' });
 B.push({ t: 'hr' });
-B.push({ t: 'p', small: true, text: `Some links on BabySaleSeason are affiliate links, so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](${site('/about#verdicts', 'footer-verdicts')}) · [Disclosure](${site('/disclosure', 'footer-disclosure')})` });
+B.push({ t: 'p', small: true, text: `Some links on BabySaleSeason are affiliate links (as an Amazon Associate I earn from qualifying purchases), so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](${site('/about#verdicts', 'footer-verdicts')}) · [Disclosure](${site('/disclosure', 'footer-disclosure')})` });
 B.push({ t: 'raw', md: `*You're getting this because you signed up at babysaleseason.com. [Unsubscribe](*|UNSUB|*) · [Update your preferences](*|UPDATE_PROFILE|*)*\n*|LIST:ADDRESSLINE|*`, html: '' });
 
 const issueLine = [`Issue #${issue}`, EDITION_LABEL[EDITION], sendDateLong].filter(Boolean).join(' · ');

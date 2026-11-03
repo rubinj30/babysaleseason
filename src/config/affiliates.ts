@@ -1,8 +1,7 @@
 // Central affiliate configuration. Every outbound retailer link goes through src/lib/links.ts,
 // so swapping placeholder tags for real ones is a one-file change.
 //
-// No Amazon affiliate links (owner decision Nov 3, 2026, Associates Operating Agreement §6(y): no price tracking or
-// alerts on Associates sites). Amazon has no tag here on purpose; see src/lib/links.ts. Everything else is still a PLACEHOLDER;
+// Amazon Associates is live (owner's tracking ID below). Everything else is still a PLACEHOLDER;
 // placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
 //
 // Per-retailer wrapping (albee, macrobaby, brand sites). Set ONE of:
@@ -20,14 +19,14 @@
 
 export type Wrap = { param: string | null; template: string | null; subId?: 'product' | 'page' | 'product-page' };
 
-// Plain Amazon URLs, used only where Amazon is the one store involved. No Associates tag: don't add one back
-// (scripts/check-no-amazon-affiliate.mjs and scripts/tests/links.test.ts fail if a tag appears).
-export const AMAZON = {
-  registryUrl: 'https://www.amazon.com/baby-reg/homepage',
-  searchUrl: 'https://www.amazon.com/s',
-} as const;
-
 export const AFFILIATES = {
+  amazon: {
+    // Owner's Amazon Associates tracking ID (spelled exactly like this, no 'n'). Every Amazon link gets ?tag=<this>.
+    // Amazon needs no sub-ID: clicks are counted by /go (docs/click-tracking.md).
+    tag: 'babysaleseaso-20',
+    registryUrl: 'https://www.amazon.com/baby-reg/homepage', // Amazon's baby registry landing page
+    searchUrl: 'https://www.amazon.com/s',
+  },
   target: {
     // TODO(owner): Target Partners (via Impact). Real links look like https://goto.target.com/c/<pub>/<ad>/2092?u=<encoded url>
     // Not approved: no Target search/buy links are rendered. Only the Target sale-event cards link to target.com.

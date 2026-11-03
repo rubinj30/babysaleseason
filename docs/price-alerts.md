@@ -81,6 +81,5 @@ SELECT COUNT(*) FROM price_alerts WHERE last_notified_at > datetime('now','-7 da
 ## Amazon note
 
 Amazon Associates Operating Agreement §6(y) says a site in the program must not have price tracking or price alerting
-"unless otherwise agreed by Amazon". Resolved Nov 3, 2026: we kept the tracker and alerts and stopped sending affiliate
-traffic to Amazon. No tagged Amazon links anywhere (guarded by `scripts/check-no-amazon-affiliate.mjs` and
-`scripts/tests/links.test.ts`); buy buttons go to the best non-Amazon store. Alert emails never contain Amazon links.
+"unless otherwise agreed by Amazon". Alert emails never contain Amazon links, but the feature itself sits on a site that
+uses the Amazon tag. Worth an email to Associates support or a decision before relying on it.

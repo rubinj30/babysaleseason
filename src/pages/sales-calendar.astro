@@ -1,5 +1,5 @@
 ---
-import { sourceHref, amazonSearch, amazonRegistry, goLink } from '../lib/links';
+import { sourceHref, amazonSearch, amazonRegistry, goLink, trackedAmazon } from '../lib/links';
 import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
@@ -113,7 +113,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
         {(e.shopLinks?.length || e.amazonLink) && (
           <p class="text-sm mt-3 flex flex-wrap gap-2">
             {e.shopLinks?.map((l) => <a class="inline-block rounded-full bg-ink text-cream px-3 py-1 hover:bg-clay-dark" href={goLink(l.url, { store: l.store, id: e.id, page: '/sales-calendar' })} rel="sponsored nofollow noopener" target="_blank">{l.label} →</a>)}
-            {e.amazonLink && (e.amazonLink.query || e.amazonLink.registry) && <a class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream" href={e.amazonLink.registry ? amazonRegistry() : amazonSearch(e.amazonLink.query!)} rel="nofollow noopener" target="_blank">{e.amazonLink.label} →</a>}
+            {e.amazonLink && (e.amazonLink.query || e.amazonLink.registry) && <a class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream" href={trackedAmazon(e.amazonLink.registry ? amazonRegistry() : amazonSearch(e.amazonLink.query!), { id: e.id, page: '/sales-calendar' })} rel="sponsored nofollow noopener" target="_blank">{e.amazonLink.label} →</a>}
           </p>
         )}
         {e.tips && <p class="text-sm mt-3 bg-paper rounded-lg px-3 py-2 border border-line"><strong>Tip:</strong> {e.tips}</p>}

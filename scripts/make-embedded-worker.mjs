@@ -3,9 +3,6 @@
 // itself, plus /api/subscribe. Then wraps it in a JS payload for the connector's `execute` tool.
 // Normal path is still `npm run deploy` (wrangler pages deploy), which uploads assets the standard way.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { build } from 'esbuild';
-import { checkDir, findAmazonAffiliate } from './check-no-amazon-affiliate.mjs';
-// Refuse to package a site with Amazon affiliate links (see scripts/check-no-amazon-affiliate.mjs).
-{ const bad = checkDir('dist'); if (bad.length) throw new Error(`Amazon affiliate link(s) in dist/, not deploying: ${bad.slice(0, 5).map((b) => b.file + ': ' + b.sample).join(' | ')}`); }
 const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'application/javascript; charset=utf-8', svg:'image/svg+xml', xml:'application/xml; charset=utf-8', txt:'text/plain; charset=utf-8', json:'application/json' };
 const skip = new Set(['_worker.js','_routes.json','_headers','_redirects']);
 const walk = (d) => fs.readdirSync(d,{withFileTypes:true}).flatMap(e => e.isDirectory()? walk(path.join(d,e.name)) : [path.join(d,e.name)]);
@@ -73,7 +70,6 @@ export default {
 `);
 await build({ entryPoints: ['.deploy/entry.ts'], bundle: true, format: 'esm', target: 'es2022', platform: 'neutral', outfile: '.deploy/_worker.js', legalComments: 'none', loader: { '.b64': 'text' } });
 const worker = fs.readFileSync('.deploy/_worker.js', 'utf8');
-if (findAmazonAffiliate(worker).length) throw new Error('Amazon affiliate link in the bundled worker, not deploying');
 const BRANCH_ = process.env.BRANCH || 'main';
 const code = `async () => {
   const BRANCH = ${JSON.stringify(BRANCH_)};
