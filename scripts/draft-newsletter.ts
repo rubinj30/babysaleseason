@@ -271,15 +271,6 @@ if (EDITION === 'weekly') {
   B.push({ t: 'p', small: true, text: `[Every product's price today, and what it went for last year →](${site('/black-friday-baby-gear', 'bf-guide')})` });
 }
 
-// Price alerts (product-page "Alert me" box, docs/price-alerts.md). From issue 2 on.
-if (issue >= 2) {
-  const vista = productViews.find((x) => x.slug === 'uppababy-vista-v3');
-  const example = vista ? `, like the [UPPAbaby Vista V3](${site(vista.path + '#price-alert', 'price-alert')})` : '';
-  B.push({ t: 'p', text: EDITION === 'cyber-monday'
-    ? `**New: price alerts.** Something on your list didn't drop today? Hit "Alert me" on any product page${example}, pick your price, and I'll email you when it gets there. No account needed.`
-    : `**New: price alerts.** Get an email when something on your list drops. Hit "Alert me" on any product page${example}, pick your price, and I'll email you when it gets there. No account needed.` });
-}
-
 const pushPlan = () => {
   B.push({ t: 'h2', text: '🗓️ Plan it by your due date' });
   B.push({ t: 'p', text: `Enter your due date at **[babysaleseason.com/plan](${site('/plan', 'plan')})** and get a 6-step timeline: what to buy when, and which sales land in each window. No account needed.` });
