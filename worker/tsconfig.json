@@ -1,4 +1,4 @@
 {
   "compilerOptions": { "target": "ES2022", "module": "ES2022", "moduleResolution": "Bundler", "lib": ["ES2022"], "types": ["@cloudflare/workers-types"], "strict": true, "noEmit": true, "skipLibCheck": true },
-  "include": ["./**/*.ts", "../src/lib/subscribe-core.ts", "../src/lib/price-alerts-core.ts"]
+  "include": ["./**/*.ts", "../src/lib/subscribe-core.ts"]
 }

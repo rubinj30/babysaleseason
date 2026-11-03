@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
 import PriceChart from '../../components/PriceChart.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
-import PriceAlertForm from '../../components/PriceAlertForm.astro';
 import { CATEGORIES } from '../../config/site';
 import { productViews, brands, fmtMoney, fmtDate, blackFriday, TODAY, STALE_AFTER_DAYS, type ProductView } from '../../lib/data';
 import { productTitle, PRODUCT_COPY, PRODUCT_META, EDITORIAL_UPDATED, GUIDES_UPDATED } from '../../config/seo-copy';
@@ -144,7 +143,6 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
       <div class="lg:col-span-3">
         <h2 class="font-display text-2xl">Price history</h2>
         <div class="mt-4"><PriceChart history={p.history} retailerNames={names} msrp={p.msrp?.amount} knownSales={p.knownSales} /></div>
-        <div class="mt-4"><PriceAlertForm slug={p.slug} name={p.name} price={p.best?.price ?? null} path={p.path} /></div>
       </div>
       <div class="lg:col-span-2">
         <h2 class="font-display text-2xl">When does {brandQuestionName(p.brand)} go on sale?</h2>

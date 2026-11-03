@@ -1,3 +1,4 @@
+-- SHELVED Nov 3, 2026: the price-alert feature was removed (docs/price-alerts.md). Table kept as-is; nothing uses it.
 -- Price-drop email alerts (worker/price-alerts.ts, docs/price-alerts.md).
 -- D1 database babysaleseason-clicks (bfae9cf0-c5e1-42e9-9a2e-2cb878b891b9), binding CLICKS_DB. Applied 2026-11-03.
 -- Only what's needed to send the alert. No IP, name, user agent or cookie. Stopping/unsubscribing deletes the row.

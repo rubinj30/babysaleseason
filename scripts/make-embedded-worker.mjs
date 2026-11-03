@@ -25,7 +25,7 @@ fs.writeFileSync('.deploy/files.json', JSON.stringify(files));
 // connector's 4 MB request limit, which the raw JSON (escaped twice on the way) had reached.
 fs.writeFileSync('.deploy/files.gz.b64', zlib.gzipSync(JSON.stringify(files), { level: 9 }).toString('base64'));
 fs.writeFileSync('.deploy/entry.ts', `
-import { handleSubscribe, handleGo, handleBeacon, handleAlerts, maybeRunAlerts, type Env } from '../worker/index';
+import { handleSubscribe, handleGo, handleBeacon, type Env } from '../worker/index';
 import GZ from './files.gz.b64';
 let F: Record<string, [string, string]>;
 async function loadFiles() {
@@ -40,13 +40,9 @@ function serve(key: string, status: number, head: boolean, noindex = false) {
   return new Response(head ? null : body, { status, headers: { 'content-type': ct, 'cache-control': cache, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) } });
 }
 export default {
-  async fetch(request: Request, rawEnv: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     if (!F) F = await loadFiles();
     const url = new URL(request.url);
-    // No asset upload in this deploy path, so ASSETS serves the embedded files (price alerts read /api/alert-prices.json).
-    const env = { ...rawEnv, ASSETS: { fetch: async (r: Request | string) => { const k = new URL(typeof r === 'string' ? r : r.url).pathname; return F[k] ? new Response(F[k][1], { headers: { 'content-type': F[k][0] } }) : new Response('Not found', { status: 404 }); } } as unknown as Fetcher } as Env;
-    if (url.pathname.startsWith('/api/alerts')) { const r = handleAlerts(request, env, ctx); if (r) return r; }
-    if (request.method === 'GET') maybeRunAlerts(env, url.origin, ctx);
     if (url.pathname === '/api/subscribe') return handleSubscribe(request, env, ctx);
     if (url.pathname === '/go') return handleGo(request, env, ctx);
     if (url.pathname === '/e') return handleBeacon(request, env, ctx);

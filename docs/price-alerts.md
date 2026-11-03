@@ -1,4 +1,11 @@
-# Price-drop email alerts
+# Price-drop email alerts (SHELVED)
+
+> **Shelved Nov 3, 2026 (owner decision).** Removed from the site to keep Amazon Associates links (Operating Agreement
+> §6(y) bars price alerting on Associates sites). No alert box on product pages, no `/api/alerts` endpoints, no
+> post-refresh drop check, no sender. The code lives in git history (commit a369e62). The D1 table `price_alerts`
+> (migrations/0003_price_alerts.sql) was left in place with its rows untouched; nothing reads or writes it now.
+> Everything below describes the feature as it was built, for reference if it ever comes back (it would need Amazon's
+> written OK or dropping the Associates tag).
 
 "Get an email when this drops" box on every product page (`src/components/PriceAlertForm.astro`, under the price chart).
 Email + optional target price (prefilled about 10% under today's best), optional unticked "also send me the newsletter" box. No account, no password.

@@ -2,15 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 ---
-<Base title="Privacy policy" description="BabySaleSeason privacy policy: what we collect (very little: your email if you sign up for the newsletter or a price alert), how we use it, and how to delete it.">
+<Base title="Privacy policy" description="BabySaleSeason privacy policy: what we collect (very little: your email if you sign up for the newsletter), how we use it, and how to delete it.">
   <section class="mx-auto max-w-3xl px-5 pt-10 prose-lite">
     <h1 class="font-display text-4xl">Privacy policy</h1>
-    <p class="text-sm text-muted">Last updated November 3, 2026. <em>(TODO(owner): have this reviewed before launch.)</em></p>
+    <p class="text-sm text-muted">Last updated October 27, 2026. <em>(TODO(owner): have this reviewed before launch.)</em></p>
     <h2 class="font-display text-2xl mt-6">What we collect</h2>
     <ul class="list-disc pl-5 space-y-1">
       <li><strong>Newsletter:</strong> if you subscribe, your email address, the date and which page you signed up from are stored by our email provider, Mailchimp (Intuit), which sends a confirmation email first. We only use it to send the newsletter. Every email has an unsubscribe link.</li>
       <li id="due-date"><strong>Due date or baby's birthday (optional):</strong> if you add it when subscribing, we store it in Mailchimp with your email (the exact date, or the 1st of the month if you only pick a month), plus whether you're expecting or your baby is here. We only use it to time the gear tips in our emails. We never share or sell it. To remove it, write to us or unsubscribe.</li>
-      <li id="price-alerts"><strong>Price-drop alerts:</strong> if you set an alert on a product page, we store your email address, the product, your target price (if you set one), the price that day, when you signed up, whether you confirmed, and the last price we emailed you about, in our own database at Cloudflare. We use it only to email you about that product's price, after you confirm your address. Every alert email has a one-click link to stop that alert or unsubscribe from all alerts, which deletes your alerts; unconfirmed alerts are deleted 14 days after the confirmation email. When we send these emails, our email-sending provider processes your address to deliver them. Ticking "also send me the newsletter" is a separate Mailchimp signup (above).</li>
       <li><strong>Plan my baby gear (/plan):</strong> the date you enter there stays in your own browser (localStorage) so your plan is there next time. It isn't sent to us. The "Clear" link on that page removes it.</li>
       <li id="analytics"><strong>Analytics:</strong> we use Cloudflare Web Analytics to count page views and measure page speed. It is cookieless: it sets no cookies, doesn't use local storage, and doesn't fingerprint or track you across sites. It records things like the page you visited, the referring site, your country and your browser/device type, only in aggregate. See <a href="https://www.cloudflare.com/web-analytics/">Cloudflare's description</a> and <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</li>
       <li id="clicks"><strong>Store-link click counts:</strong> links to Amazon go directly to Amazon with our Associates tag and are not counted in our own click database. Non-Amazon store links pass through <code>babysaleseason.com/go</code>, which counts a click and redirects to the store. For /go visits, we record only the time, store, product, page, destination domain, country, referring site's domain and a device type (desktop, mobile, tablet). We do not record your IP address, full browser user agent or cookies in this click database, and we cannot identify who clicked.</li>
@@ -21,7 +20,7 @@ import { SITE } from '../config/site';
     <h2 class="font-display text-2xl mt-6">Affiliate links</h2>
     <p>When you click through to a retailer, that retailer (and its affiliate network) may set cookies to attribute a purchase to us. Their privacy policies apply on their sites.</p>
     <h2 class="font-display text-2xl mt-6">Your choices</h2>
-    <p>To have your email deleted, unsubscribe (newsletter or price alerts) or write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+    <p>To have your email deleted, unsubscribe or write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
     <p>This site is meant for adults (parents and parents-to-be), not children.</p>
   </section>
 </Base>
