@@ -2,7 +2,7 @@
 // Pages' JWT asset upload). Bundles every file in ./dist INTO a single _worker.js that serves them
 // itself, plus /api/subscribe. Then wraps it in a JS payload for the connector's `execute` tool.
 // Normal path is still `npm run deploy` (wrangler pages deploy), which uploads assets the standard way.
-import fs from 'node:fs'; import path from 'node:path'; import { build } from 'esbuild';
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { build } from 'esbuild';
 const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'application/javascript; charset=utf-8', svg:'image/svg+xml', xml:'application/xml; charset=utf-8', txt:'text/plain; charset=utf-8', json:'application/json' };
 const skip = new Set(['_worker.js','_routes.json','_headers','_redirects']);
 const walk = (d) => fs.readdirSync(d,{withFileTypes:true}).flatMap(e => e.isDirectory()? walk(path.join(d,e.name)) : [path.join(d,e.name)]);
@@ -21,10 +21,17 @@ if (fs.existsSync('dist/_redirects')) for (const line of fs.readFileSync('dist/_
 }
 fs.mkdirSync('.deploy', { recursive: true });
 fs.writeFileSync('.deploy/files.json', JSON.stringify(files));
+// Files ship gzipped + base64 (decompressed once per isolate on its first request): keeps the payload well under the
+// connector's 4 MB request limit, which the raw JSON (escaped twice on the way) had reached.
+fs.writeFileSync('.deploy/files.gz.b64', zlib.gzipSync(JSON.stringify(files), { level: 9 }).toString('base64'));
 fs.writeFileSync('.deploy/entry.ts', `
-import { handleSubscribe, handleGo, handleBeacon, type Env } from '../worker/index';
-import FILES from './files.json';
-const F = FILES as unknown as Record<string, [string, string]>;
+import { handleSubscribe, handleGo, handleBeacon, handleAlerts, maybeRunAlerts, type Env } from '../worker/index';
+import GZ from './files.gz.b64';
+let F: Record<string, [string, string]>;
+async function loadFiles() {
+  const bin = Uint8Array.from(atob(GZ as unknown as string), (c) => c.charCodeAt(0));
+  return (await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json()) as Record<string, [string, string]>;
+}
 const R: Record<string, [string, number]> = ${JSON.stringify(redirects)};
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'DENY' };
 function serve(key: string, status: number, head: boolean, noindex = false) {
@@ -33,8 +40,13 @@ function serve(key: string, status: number, head: boolean, noindex = false) {
   return new Response(head ? null : body, { status, headers: { 'content-type': ct, 'cache-control': cache, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) } });
 }
 export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, rawEnv: Env, ctx: ExecutionContext): Promise<Response> {
+    if (!F) F = await loadFiles();
     const url = new URL(request.url);
+    // No asset upload in this deploy path, so ASSETS serves the embedded files (price alerts read /api/alert-prices.json).
+    const env = { ...rawEnv, ASSETS: { fetch: async (r: Request | string) => { const k = new URL(typeof r === 'string' ? r : r.url).pathname; return F[k] ? new Response(F[k][1], { headers: { 'content-type': F[k][0] } }) : new Response('Not found', { status: 404 }); } } as unknown as Fetcher } as Env;
+    if (url.pathname.startsWith('/api/alerts')) { const r = handleAlerts(request, env, ctx); if (r) return r; }
+    if (request.method === 'GET') maybeRunAlerts(env, url.origin, ctx);
     if (url.pathname === '/api/subscribe') return handleSubscribe(request, env, ctx);
     if (url.pathname === '/go') return handleGo(request, env, ctx);
     if (url.pathname === '/e') return handleBeacon(request, env, ctx);
@@ -56,7 +68,7 @@ export default {
   },
 };
 `);
-await build({ entryPoints: ['.deploy/entry.ts'], bundle: true, format: 'esm', target: 'es2022', platform: 'neutral', outfile: '.deploy/_worker.js', legalComments: 'none' });
+await build({ entryPoints: ['.deploy/entry.ts'], bundle: true, format: 'esm', target: 'es2022', platform: 'neutral', outfile: '.deploy/_worker.js', legalComments: 'none', loader: { '.b64': 'text' } });
 const worker = fs.readFileSync('.deploy/_worker.js', 'utf8');
 const BRANCH_ = process.env.BRANCH || 'main';
 const code = `async () => {

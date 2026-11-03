@@ -3,14 +3,17 @@
 // - POST /api/subscribe: newsletter signup -> Mailchimp.
 // - GET /go: outbound click counter + redirect (worker/go.ts, docs/click-tracking.md).
 // - POST /e: newsletter form view/focus/submit beacon (worker/signup-events.ts). /api/subscribe logs success/error.
+// - /api/alerts/*: price-drop email alerts (worker/price-alerts.ts, docs/price-alerts.md). Emails only go out once
+//   EMAIL_PROVIDER (+ EMAIL_API_KEY secret) is set (worker/email.ts).
 // Env: MAILCHIMP_API_KEY (secret) + MAILCHIMP_LIST_ID (variable). Without both, signups fail gracefully
 // with a "signups open soon" message. Optional MAILCHIMP_TAG (default "website").
 import { subscribe, MESSAGES } from '../src/lib/subscribe-core';
 import { handleGo, type ClicksEnv } from './go';
 import { handleBeacon, logSignupEvent, cleanPage } from './signup-events';
-export { handleGo, handleBeacon };
+import { handleAlerts, maybeRunAlerts, type AlertsEnv } from './price-alerts';
+export { handleGo, handleBeacon, handleAlerts, maybeRunAlerts };
 
-export interface Env extends ClicksEnv { ASSETS: Fetcher; MAILCHIMP_API_KEY?: string; MAILCHIMP_LIST_ID?: string; MAILCHIMP_TAG?: string }
+export interface Env extends ClicksEnv, AlertsEnv { ASSETS: Fetcher; MAILCHIMP_API_KEY?: string; MAILCHIMP_LIST_ID?: string; MAILCHIMP_TAG?: string }
 
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
@@ -67,8 +70,9 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/api/subscribe') return handleSubscribe(request, env, ctx);
-    if (url.pathname === '/go') return handleGo(request, env, ctx);
+    if (url.pathname === '/go') { maybeRunAlerts(env, url.origin, ctx); return handleGo(request, env, ctx); }
     if (url.pathname === '/e') return handleBeacon(request, env, ctx);
+    if (url.pathname.startsWith('/api/alerts')) { const r = handleAlerts(request, env, ctx); if (r) return r; }
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

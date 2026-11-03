@@ -5,6 +5,8 @@
 # Local:    npm run preview          (wrangler pages dev on http://127.0.0.1:8788)
 # Secret:   npx wrangler pages secret put MAILCHIMP_API_KEY --project-name babysaleseason
 # Variable: MAILCHIMP_LIST_ID (set in the dashboard or below under [vars])
+# Price alerts (docs/price-alerts.md): no emails go out until EMAIL_PROVIDER is set (resend|postmark|brevo|cloudflare)
+# plus the secret EMAIL_API_KEY (or a send_email binding named EMAIL for cloudflare). Table: migrations/0003_price_alerts.sql.
 # SITE_URL is a BUILD-time variable (canonical URLs, sitemap, robots.txt): SITE_URL=https://... npm run build
 name = "babysaleseason"
 pages_build_output_dir = "./dist"
