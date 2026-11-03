@@ -64,7 +64,7 @@ Jonathan · BabySaleSeason
 
 ---
 
-*Some links on BabySaleSeason are affiliate links (as an Amazon Associate I earn from qualifying purchases), so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](https://babysaleseason.com/about?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=footer-verdicts#verdicts) · [Disclosure](https://babysaleseason.com/disclosure?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=footer-disclosure)*
+*Some links on BabySaleSeason are affiliate links, so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](https://babysaleseason.com/about?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=footer-verdicts#verdicts) · [Disclosure](https://babysaleseason.com/disclosure?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=footer-disclosure)*
 
 *You're getting this because you signed up at babysaleseason.com. [Unsubscribe](*|UNSUB|*) · [Update your preferences](*|UPDATE_PROFILE|*)*
 *|LIST:ADDRESSLINE|*
