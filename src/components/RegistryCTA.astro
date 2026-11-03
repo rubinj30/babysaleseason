@@ -1,14 +1,23 @@
 ---
-import { amazonRegistry, trackedAmazon, pagePath } from '../lib/links';
+// Registry tip. No affiliate links (no Amazon Associates since Nov 3, 2026; see src/lib/links.ts): points to our
+// comparison guide, or, on the guide itself, to each store's registry page as plain links.
+import { amazonRegistry, pagePath } from '../lib/links';
+const onGuide = pagePath(Astro.url.pathname) === '/registry-completion-discounts';
+const stores = [
+  { name: 'Amazon', href: amazonRegistry() },
+  { name: 'Target', href: 'https://www.target.com/gift-registry/baby-registry' },
+  { name: 'Babylist', href: 'https://www.babylist.com/' },
+];
 ---
 <section class="card p-6 md:p-8 bg-gradient-to-br from-paper to-sage-soft/60">
   <div class="md:flex md:items-center md:gap-8">
     <div class="flex-1">
       <p class="text-xs uppercase tracking-wide text-sage font-medium">Registry tip</p>
-      <h2 class="font-display text-2xl mt-1">Start your Amazon baby registry, and plan for the 15% completion discount</h2>
-      <p class="text-sm text-muted mt-2 max-w-prose">Brands like UPPAbaby rarely go on sale. A registry completion discount (15% at Amazon, Target and Babylist) is often the most reliable way to get money off. <a class="underline" href="/registry-completion-discounts">Compare the rules</a>.</p>
+      <h2 class="font-display text-2xl mt-1">Start your baby registry early, and plan for the 15% completion discount</h2>
+      <p class="text-sm text-muted mt-2 max-w-prose">Brands like UPPAbaby rarely go on sale. A registry completion discount (15% at Amazon, Target and Babylist) is often the most reliable way to get money off.{!onGuide && <> <a class="underline" href="/registry-completion-discounts">Compare the rules</a>.</>}</p>
     </div>
-    <a href={trackedAmazon(amazonRegistry(), { page: pagePath(Astro.url.pathname), id: 'registry' })} rel="sponsored nofollow noopener" target="_blank" class="mt-4 md:mt-0 inline-block rounded-full bg-ink text-cream px-6 py-3 font-medium hover:bg-clay-dark focus-ring whitespace-nowrap">Start an Amazon registry →</a>
+    {onGuide
+      ? <p class="mt-4 md:mt-0 flex flex-wrap gap-2">{stores.map((s) => <a href={s.href} rel="nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 bg-white px-4 py-2 font-medium hover:bg-cream focus-ring whitespace-nowrap">{s.name} registry →</a>)}</p>
+      : <a href="/registry-completion-discounts" class="mt-4 md:mt-0 inline-block rounded-full bg-ink text-cream px-6 py-3 font-medium hover:bg-clay-dark focus-ring whitespace-nowrap">Amazon vs Target vs Babylist →</a>}
   </div>
-  <p class="text-[11px] text-muted mt-3">Affiliate link. We may earn a commission or bounty if you sign up.</p>
 </section>

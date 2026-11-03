@@ -1,12 +1,12 @@
 ---
-import { sourceHref, amazonSearch, amazonProductLink, trackedRetailerLink, trackedAmazon, pagePath } from '../../lib/links';
+import { sourceHref, trackedRetailerLink, pagePath } from '../../lib/links';
 // "When does <brand> go on sale?" pages. Built only from data/brands.json (sourced sale windows),
 // data/known-sale-prices.json (sourced past sale prices) and our own dated price snapshots.
 import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import { CATEGORIES } from '../../config/site';
-import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
+import { blackFriday, buyChoice, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
 import { BRAND_COPY, EDITORIAL_UPDATED } from '../../config/seo-copy';
 
@@ -20,10 +20,12 @@ const year = (bfOcc?.start ?? TODAY).slice(0, 4);
 const products = [...b.products].sort((x, y) => x.category.localeCompare(y.category) || x.name.localeCompare(y.name));
 const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
 const page = pagePath(Astro.url.pathname);
-// Each product row links to its best-price store (through /go); falls back to an Amazon search when no in-stock price is verified.
+// Each product row links to its best non-Amazon store through /go (buyChoice in src/lib/data.ts). No Amazon affiliate links.
 const bestLink = (p: (typeof products)[number]) => {
-  const r = p.best ? p.rows.find((x) => x.latest === p.best) : undefined;
-  return r ? { href: trackedRetailerLink(r.retailer, r.url, { page, id: p.slug, brand: p.brand }), label: `At ${r.retailerName.replace(' (brand site)', '')}` } : { href: trackedAmazon(amazonProductLink(p).href, { page, id: p.slug }), label: 'Check Amazon' };
+  const c = buyChoice(p);
+  if (!c) return { href: p.path, label: 'See prices' };
+  const store = c.row.retailerName.replace(' (brand site)', '');
+  return { href: trackedRetailerLink(c.row.retailer, c.row.url, { page, id: p.slug, brand: p.brand }), label: c.kind === 'best' ? `At ${store}` : `Check ${store}` };
 };
 const known = products.flatMap((p) => p.knownSales.map((k) => ({ p, k }))).sort((x, y) => y.k.date.localeCompare(x.k.date));
 const bfWindows = b.info.windows.filter((w) => /black friday|cyber/i.test(w.when));
@@ -74,7 +76,6 @@ const jsonLd = graph(
       <h1 class="font-display text-4xl leading-tight">{h1}</h1>
       <p class="text-lg mt-3"><strong>Short answer:</strong> {b.info.pattern}</p>
       <p class="text-sm text-muted mt-2">Every sale below links to its source. Prices are from {B} and specialty retailers' public pages, checked daily and dated. Updated {fmtDate(TODAY)}.</p>
-      <p class="mt-4 text-sm"><a href={trackedAmazon(amazonSearch(B), { page })} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-4 py-1.5 hover:bg-cream">Search {B} on Amazon →</a><span class="block text-xs text-muted mt-1">An Amazon search. Amazon may not carry every {B} model or color; the product list below links to the store with the best price we found.</span></p>
     </header>
 
     {bf.status.state === 'upcoming' && bfOcc && (

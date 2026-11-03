@@ -54,11 +54,7 @@
         "url": "https://www.albeebaby.com/collections/sale",
         "label": "Albee Baby sale"
       }
-    ],
-    "amazonLink": {
-      "query": "premium baby gear",
-      "label": "Or search baby gear deals on Amazon"
-    }
+    ]
   },
   {
     "id": "prime-big-deal-days",
@@ -238,11 +234,7 @@
         "url": "https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu",
         "label": "Target's Car Seat Trade-In page"
       }
-    ],
-    "amazonLink": {
-      "query": "infant car seat",
-      "label": "Or compare car seats on Amazon (not part of Target’s trade-in)"
-    }
+    ]
   },
   {
     "id": "target-circle-deal-days",
@@ -271,11 +263,7 @@
         "url": "https://www.target.com/c/baby/-/N-5xtly",
         "label": "Baby gear at Target"
       }
-    ],
-    "amazonLink": {
-      "query": "baby gear deals",
-      "label": "Or compare baby gear on Amazon"
-    }
+    ]
   },
   {
     "id": "walmart-deals",
@@ -316,11 +304,7 @@
         "url": "https://www.walmart.com/shop/deals",
         "label": "Walmart Deals"
       }
-    ],
-    "amazonLink": {
-      "query": "baby gear deals",
-      "label": "Or compare baby gear on Amazon"
-    }
+    ]
   },
   {
     "id": "nordstrom-anniversary-sale",
@@ -350,11 +334,7 @@
         "url": "https://www.nordstrom.com/browse/anniversary-sale",
         "label": "Nordstrom Anniversary Sale"
       }
-    ],
-    "amazonLink": {
-      "query": "baby stroller",
-      "label": "Or compare strollers on Amazon"
-    }
+    ]
   },
   {
     "id": "registry-completion-discounts",
@@ -388,11 +368,7 @@
         }
       }
     ],
-    "occurrences": [],
-    "amazonLink": {
-      "registry": true,
-      "label": "Start an Amazon baby registry"
-    }
+    "occurrences": []
   },
   {
     "id": "model-year-changeovers",
@@ -435,11 +411,7 @@
       }
     ],
     "occurrences": [],
-    "tips": "If you don't need the newest version, look for the previous generation in the weeks after a launch. (That's our advice, not a guaranteed pattern.)",
-    "amazonLink": {
-      "query": "stroller",
-      "label": "Search strollers on Amazon"
-    }
+    "tips": "If you don't need the newest version, look for the previous generation in the weeks after a launch. (That's our advice, not a guaranteed pattern.)"
   },
   {
     "id": "buy-buy-baby",
@@ -480,10 +452,6 @@
         "url": "https://buybuybaby.bedbathandbeyond.com/",
         "label": "buybuy BABY online"
       }
-    ],
-    "amazonLink": {
-      "query": "baby gear",
-      "label": "Or compare baby gear on Amazon"
-    }
+    ]
   }
 ]

@@ -23,7 +23,7 @@ const jsonLd = graph(
       <li>Every price we collect is saved as a <strong>dated snapshot</strong>. History only grows. We never backfill, estimate or invent past prices.</li>
       <li>A price we haven't been able to re-check in the last 3 days is never shown as today's or the best price. It stays in the retailer table with its date, marked as not re-verified.</li>
       <li>If we can't verify a price, we say so rather than guess. Today {verified} of {productViews.length} products have a verified price. Tracking started {fmtDate(firstTrackedDate)}.</li>
-      <li>We don't collect Amazon or Target prices yet. Amazon prices require its Product Advertising API, which we'll use once our Associates account is approved. Until then we link to a search.</li>
+      <li>We don't collect Amazon or Target prices, and we don't send you to Amazon: buy buttons go to the brand site or specialty store with the best price we found.</li>
       <li>Prices are for the specific color or version we link. Others can differ.</li>
     </ul>
 

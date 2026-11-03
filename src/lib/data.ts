@@ -117,6 +117,28 @@ export function productView(p: Product): ProductView {
 }
 
 export const productViews = products.map(productView);
+
+// Where a product's buy button goes. Never Amazon while another store is tracked (no Amazon affiliate traffic, see
+// src/lib/links.ts): the non-Amazon store with the lowest current verified in-stock price; else the lowest in-stock
+// price among stale readings; else the lowest price any non-Amazon store listed (e.g. all out of stock); else the first
+// non-Amazon store we track. Amazon only when it is the one store we have (kind 'amazon-only', a plain untagged link).
+export type BuyChoice = { row: RetailerRow; kind: 'best' | 'stale' | 'listed' | 'store' | 'amazon-only' };
+const isAmazonRow = (r: Pick<RetailerRow, 'retailer' | 'url'>) => r.retailer === 'amazon' || /(^|\.)amazon\.com$/i.test(new URL(r.url).hostname);
+export function buyChoice(p: Pick<ProductView, 'rows'>): BuyChoice | null {
+  const rows = p.rows.filter((r) => !isAmazonRow(r));
+  const low = (xs: RetailerRow[]) => xs.reduce<RetailerRow | null>((m, r) => (!m || r.latest!.price < m.latest!.price ? r : m), null);
+  const priced = rows.filter((r) => r.latest);
+  const inStock = priced.filter((r) => IN_STOCK(r.latest!));
+  const fresh = low(inStock.filter((r) => !r.stale));
+  if (fresh) return { row: fresh, kind: 'best' };
+  const stale = low(inStock);
+  if (stale) return { row: stale, kind: 'stale' };
+  const listed = low(priced);
+  if (listed) return { row: listed, kind: 'listed' };
+  if (rows[0]) return { row: rows[0], kind: 'store' };
+  const az = p.rows.find(isAmazonRow);
+  return az ? { row: az, kind: 'amazon-only' } : null;
+}
 // Every reading the outlier filter ignores, across all products (printed by scripts/list-outliers.ts).
 export const ignoredReadings = productViews.flatMap((p) => p.ignored);
 export const byCategory = (cat: string) => productViews.filter((p) => p.category === cat);

@@ -32,7 +32,7 @@ async function mc(method: string, path: string, body?: unknown) {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await r.text();
-  if (!r.ok) throw new Error(`Mailchimp ${method} ${path} -> ${r.status}: ${text.replace(key, '***').slice(0, 500)}`);
+  if (!r.ok) throw new Error(`Mailchimp ${method} ${path} -> ${r.status}: ${text.replace(key as string, '***').slice(0, 500)}`);
   return text ? JSON.parse(text) : null;
 }
 

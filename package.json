@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-worker.mjs",
+    "build": "astro build && node scripts/build-worker.mjs && node scripts/check-no-amazon-affiliate.mjs dist",
     "preview": "wrangler pages dev --ip 127.0.0.1 --port 8788",
     "start": "wrangler pages dev --ip 127.0.0.1 --port 8788",
     "refresh": "node --max-http-header-size=131072 scripts/refresh-prices.mjs",

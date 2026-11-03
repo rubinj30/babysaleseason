@@ -45,6 +45,9 @@ No cookies, still no personal data.
 
 ## Amazon policy (checked 2026-10-28)
 
+Since Nov 3, 2026 the site has no Amazon affiliate links at all (see docs/click-tracking.md); the email still has no Amazon links.
+
+
 Associates Program Policies (updated Apr 14, 2026), https://affiliate-program.amazon.com/help/operating/policies,
 Participation Requirements §4 "Promotional Limitations": Special Links may not be used in "printed material, ebook,
 mailing, or any oral solicitation", but "You may include Special Links in emails, SMS and direct messaging from your

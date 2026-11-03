@@ -34,10 +34,22 @@ export function isAllowedHost(host: string, domains: readonly string[] = ALLOWED
 }
 
 // Returns the parsed URL when it's a safe /go destination, otherwise null.
+// No Amazon affiliate traffic (owner decision Nov 3, 2026; see src/lib/links.ts). Amazon tag / affiliate tracking
+// params are removed from any Amazon URL we link or redirect to, including old /go links already out in the world.
+export const AMAZON_AFFILIATE_PARAMS = ['tag', 'ascsubtag', 'linkcode', 'linkid', 'creative', 'creativeasin', 'camp', 'ref_', 'asc_campaign', 'asc_source', 'asc_refurl'];
+export const isAmazonHost = (host: string) => /(^|\.)(amazon\.com|amzn\.to|amzn\.com)$/i.test(host);
+export function stripAmazonAffiliate(u: URL): URL {
+  if (!isAmazonHost(u.hostname)) return u;
+  const out = new URL(u.toString());
+  for (const k of [...out.searchParams.keys()]) if (AMAZON_AFFILIATE_PARAMS.includes(k.toLowerCase())) out.searchParams.delete(k);
+  out.pathname = out.pathname.replace(/\/ref=[^/]*$/, '');
+  return out;
+}
+
 export function safeDestination(raw: string | null | undefined): URL | null {
   if (!raw || raw.length > 4096) return null;
   let u: URL;
   try { u = new URL(raw); } catch { return null; }
   if (u.protocol !== 'https:' || u.username || u.password || (u.port && u.port !== '443')) return null;
-  return isAllowedHost(u.hostname) ? u : null;
+  return isAllowedHost(u.hostname) ? stripAmazonAffiliate(u) : null;
 }
