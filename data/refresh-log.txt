@@ -16,3 +16,4 @@
 2026-11-01 refreshed=52 failed=10 deploy=ok id=be03ec58
 2026-11-01 refreshed=62 failed=0 deploy=ok id=e86db5fa (manual rerun: Shopify .js fallback for 403 pages + fallback stores + 3-day staleness guard)
 2026-11-02 refreshed=62 failed=0 deploy=ok id=c3fa984f
+2026-11-03 refreshed=62 failed=0 deploy=ok id=a4d462e5
