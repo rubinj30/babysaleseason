@@ -4,7 +4,7 @@ subject: "Black Friday baby gear: what's on sale now, and what to watch for"
 preview: "On sale now: UPPAbaby Aria V2 car seat $399.99, Stokke Sleepi crib $1,299. Plus last year's Black Friday deals to watch for."
 send_date: 2026-11-23
 edition: black-friday
-prices_checked: 2026-11-01T04:38:16.336Z
+prices_checked: 2026-11-03T05:39:09.596Z
 status: draft
 ---
 
@@ -21,15 +21,17 @@ That's [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_me
 
 - **[UPPAbaby Aria V2](https://babysaleseason.com/car-seats/uppababy-aria-v2?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=deal-1-uppababy-aria-v2)**: **$399.99** at [UPPAbaby](https://babysaleseason.com/go?to=https%3A%2F%2Fuppababy.com%2Fcar-seats%2Finfant%2Faria-v2%2F&s=brand&id=uppababy-aria-v2&p=%2Fnewsletter%2Fissue-2) · Infant car seat · 11% off $449.99
 - **[Stokke Sleepi 3-in-1 Convertible Crib Bundle](https://babysaleseason.com/sleep/stokke-sleepi-mini?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=deal-2-stokke-sleepi-mini)**: **$1,299** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fnursery%2Fstokke-sleepi%2Fsleepi-complete-bundle-us.html&s=brand&id=stokke-sleepi-mini&p=%2Fnewsletter%2Fissue-2) · Convertible crib, mattresses included · 18% off $1,585
-- **[Stokke Nomi](https://babysaleseason.com/high-chairs/stokke-nomi?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=deal-3-stokke-nomi)**: **$184.50** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fhigh-chairs%2Fnomi-highchairs%2FNM01.html&s=brand&id=stokke-nomi&p=%2Fnewsletter%2Fissue-2) · High chair, from about 6 months · 50% off select colors · final sale
+- **[Miku Pro Smart Baby Monitor](https://babysaleseason.com/monitors/miku-pro?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=deal-3-miku-pro)**: **$100** at [Miku](https://babysaleseason.com/go?to=https%3A%2F%2Fmikucare.com%2Fproducts%2Fmiku-pro-smart-baby-monitor&s=brand&id=miku-pro&p=%2Fnewsletter%2Fissue-2) · Baby monitor · 23% off $130
+- **[Stokke Nomi](https://babysaleseason.com/high-chairs/stokke-nomi?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=deal-4-stokke-nomi)**: **$184.50** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fhigh-chairs%2Fnomi-highchairs%2FNM01.html&s=brand&id=stokke-nomi&p=%2Fnewsletter%2Fissue-2) · High chair, from about 6 months · 50% off select colors · final sale
+- **[Stokke Clikk](https://babysaleseason.com/high-chairs/stokke-clikk?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=deal-5-stokke-clikk)**: **$149** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fhigh-chairs%2Fclikk-highchairs%2F5521.html&s=brand&id=stokke-clikk&p=%2Fnewsletter%2Fissue-2) · High chair · 21% off $189
 
-*Prices checked Nov 1. They change, so check the store before you buy.*
+*Prices checked Nov 3. They change, so check the store before you buy.*
 
 **[See every deal on BabySaleSeason →](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=button-all-deals#good-deals)**
 
 ## 👀 Watch for these this week
 
-Still full price as of Nov 1, but each had a real deal last Black Friday. If one's on your registry, hold off a few days. (Due before then? Get the car seat now. You need it to bring baby home.)
+Still full price as of Nov 3, but each had a real deal last Black Friday. If one's on your registry, hold off a few days. (Due before then? Get the car seat now. You need it to bring baby home.)
 
 - **[Cybex Cloud T SensorSafe](https://babysaleseason.com/car-seats/cybex-cloud-t?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=watch-cybex-cloud-t)**: **$649.95** at [Cybex](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.cybex-online.com%2Fen%2Fus%2Fp%2Fcs-pl-cloud-t-sensorsafe-3.html&s=brand&id=cybex-cloud-t&p=%2Fnewsletter%2Fissue-2) · Infant car seat · last Black Friday: up to 40% off select Cybex car seats
 - **[UPPAbaby Vista V3](https://babysaleseason.com/strollers/uppababy-vista-v3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=watch-uppababy-vista-v3)**: **$899.99** at [UPPAbaby](https://babysaleseason.com/go?to=https%3A%2F%2Fuppababy.com%2Fstrollers%2Ffull-size%2Fvista-v3%2F&s=brand&id=uppababy-vista-v3&p=%2Fnewsletter%2Fissue-2) · Full-size stroller · price varies by color · last Black Friday: about 20% off at retailers
@@ -37,6 +39,7 @@ Still full price as of Nov 1, but each had a real deal last Black Friday. If one
 - **[Happiest Baby SNOO Smart Sleeper](https://babysaleseason.com/sleep/happiest-baby-snoo?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=watch-happiest-baby-snoo)**: **$1,995** at [Happiest Baby](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.happiestbaby.com%2Fproducts%2Fsnoo-smart-bassinet&s=brand&id=happiest-baby-snoo&p=%2Fnewsletter%2Fissue-2) · Smart bassinet · last Black Friday: 30% off, two years running
 - **[Owlet Dream Sock](https://babysaleseason.com/monitors/owlet-dream-sock?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=watch-owlet-dream-sock)**: **$299.99** at [Owlet](https://babysaleseason.com/go?to=https%3A%2F%2Fowletcare.com%2Fproducts%2Fowlet-dream-sock&s=brand&id=owlet-dream-sock&p=%2Fnewsletter%2Fissue-2) · Sock baby monitor · last Black Friday: $100 off
 - **[Owlet Dream Duo (Gen 3)](https://babysaleseason.com/monitors/owlet-dream-duo-3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=watch-owlet-dream-duo-3)**: **$379.99** at [Owlet](https://babysaleseason.com/go?to=https%3A%2F%2Fowletcare.com%2Fproducts%2Fdream-duo-3&s=brand&id=owlet-dream-duo-3&p=%2Fnewsletter%2Fissue-2) · Sock monitor + video camera · last Black Friday: $110 off
+- **[Ergobaby Omni Classic](https://babysaleseason.com/carriers/ergobaby-omni-classic?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=watch-ergobaby-omni-classic)**: **$179** at [Ergobaby](https://babysaleseason.com/go?to=https%3A%2F%2Fergobaby.com%2Fproducts%2Fomni-classic-baby-carrier&s=brand&id=ergobaby-omni-classic&p=%2Fnewsletter%2Fissue-2) · Baby carrier · last Black Friday: up to 40% off select Ergobaby carriers
 - **[Stokke Tripp Trapp](https://babysaleseason.com/high-chairs/stokke-tripp-trapp?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=watch-stokke-tripp-trapp)**: **$349** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fhigh-chairs%2Ftripp-trapp%2Fstokke-tripp-trapp-highchair.html&s=brand&id=stokke-tripp-trapp&p=%2Fnewsletter%2Fissue-2) · High chair, from about 6 months · last Cyber Week: up to 30% off sitewide at Stokke
 
 *[Last year's Black Friday deals and today's prices to beat →](https://babysaleseason.com/black-friday-baby-gear?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=bf-guide) · [Full sale calendar →](https://babysaleseason.com/sales-calendar?utm_source=newsletter&utm_medium=email&utm_campaign=issue-2&utm_content=calendar)*
