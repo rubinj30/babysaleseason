@@ -4,13 +4,13 @@ import Base from '../../layouts/Base.astro';
 <Base title="Check your inbox" noindex>
   <section class="mx-auto max-w-2xl px-5 pt-16 text-center">
     <h1 id="t" class="font-display text-4xl">Almost done!</h1>
-    <p id="m" class="text-muted mt-3">Check your inbox and tap the confirmation link to get the weekly email.</p>
+    <p id="m" class="text-muted mt-3">Check your inbox (and promotions or spam) for a confirm email from us, then tap the link to get the weekly email.</p>
     <p class="text-muted mt-3">Meanwhile, see <a class="underline" href="/#good-deals">today's good prices</a> or the <a class="underline" href="/sales-calendar">sale calendar</a>.</p>
   </section>
   <script>
     if (new URLSearchParams(location.search).get('already')) {
       document.getElementById('t')!.textContent = "You're already on the list";
-      document.getElementById('m')!.textContent = 'Or a confirmation email is waiting in your inbox.';
+      document.getElementById('m')!.textContent = 'Or a confirm email from us is waiting in your inbox (check promotions or spam too).';
     }
   </script>
 </Base>

@@ -16,7 +16,7 @@ export interface MailchimpConfig { apiKey?: string; listId?: string; tag?: strin
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const MESSAGES = {
-  pending: 'Almost done! Check your inbox and tap the confirmation link.',
+  pending: 'Almost done! Check your inbox (and promotions or spam) for a confirm email from us, then tap the link.',
   already: "You're already on the list. Thanks!",
   invalid: 'Please enter a valid email address.',
   unavailable: "Signups open very soon. We're still setting up the newsletter. Please check back in a few days!",
