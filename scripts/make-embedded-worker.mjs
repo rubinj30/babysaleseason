@@ -15,6 +15,27 @@ for (const f of walk('dist')) {
   const buf = fs.readFileSync(f), h = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
   files['/' + rel] = binary.has(ext) ? [mime[ext], buf.toString('base64'), 1, h] : [mime[ext], buf.toString('utf8'), 0, h];
 }
+// Early Hints: a `Link` header per HTML page, derived from that page's own HTML so it never goes stale. Cloudflare sends
+// preload/preconnect Link headers of 200 HTML responses as a 103 before the page. Kept to 2-3 hints: the stylesheet(s),
+// the fetchpriority=high hero <img> (same srcset/sizes/?v= URLs the page uses), and a preconnect to third-party script origins.
+const attr = (tag, name) => { const m = tag.match(new RegExp('\\s' + name + '="([^"]*)"')); return m ? m[1].replace(/&amp;/g, '&') : null; };
+const linkHeader = (html) => {
+  const out = [];
+  for (const t of html.match(/<link\b[^>]*>/g) || []) if (attr(t, 'rel') === 'stylesheet' && attr(t, 'href')?.startsWith('/')) out.push(`<${attr(t, 'href')}>; rel=preload; as=style`);
+  const hero = (html.match(/<img\b[^>]*>/g) || []).find((t) => attr(t, 'fetchpriority') === 'high' && attr(t, 'src')?.startsWith('/'));
+  if (hero) {
+    let h = `<${attr(hero, 'src')}>; rel=preload; as=image`;
+    if (attr(hero, 'srcset')) h += `; imagesrcset="${attr(hero, 'srcset')}"`;
+    if (attr(hero, 'sizes')) h += `; imagesizes="${attr(hero, 'sizes')}"`;
+    out.push(h + '; fetchpriority=high');
+  }
+  const origins = new Set();
+  for (const t of html.match(/<script\b[^>]*>/g) || []) { const src = attr(t, 'src'); if (src?.startsWith('https://')) origins.add(new URL(src).origin); }
+  for (const o of origins) out.push(`<${o}>; rel=preconnect`);
+  return out.join(', ');
+};
+const links = {};
+for (const [k, v] of Object.entries(files)) if (k.endsWith('.html')) { const l = linkHeader(v[1]); if (l) links[k] = l; }
 // Exact-path rules from dist/_redirects ("/from /to [status]"), e.g. retired products -> replacement.
 const redirects = {};
 if (fs.existsSync('dist/_redirects')) for (const line of fs.readFileSync('dist/_redirects', 'utf8').split('\n')) {
@@ -36,13 +57,15 @@ async function loadFiles() {
   return (await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json()) as Record<string, [string, string, number, string]>;
 }
 const R: Record<string, [string, number]> = ${JSON.stringify(redirects)};
+// Early Hints Link header per HTML file (see linkHeader() in make-embedded-worker.mjs)
+const L: Record<string, string> = ${JSON.stringify(links)};
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'DENY' };
 function serve(req: Request, key: string, status: number, head: boolean, noindex = false) {
   const [ct, text, bin, hash] = F[key];
   const etag = '"' + hash + '"';
   // Hashed URLs never change: /_astro/* (Astro's own file names) and images requested with their current ?v=<hash>.
   const immutable = key.startsWith('/_astro/') || (key.startsWith('/images/') && new URL(req.url).searchParams.get('v') === hash);
-  const headers = { 'content-type': ct, 'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate', etag, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) };
+  const headers = { 'content-type': ct, 'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate', etag, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}), ...(status === 200 && L[key] ? { link: L[key] } : {}) };
   if (status === 200 && (req.headers.get('if-none-match') || '').split(/\\s*,\\s*/).some((t) => t.replace(/^W\\//, '') === etag)) return new Response(null, { status: 304, headers });
   const body = bin ? Uint8Array.from(atob(text), (c) => c.charCodeAt(0)) : text;
   return new Response(head ? null : body, { status, headers });
