@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import productsJson from '../../data/products.json';
 import retailersJson from '../../data/retailers.json';
@@ -92,15 +93,18 @@ export type ProductView = Product & {
 };
 
 // Product photos (data/product-images.json, files made by scripts/product-images.mjs). Square WebP files.
-export type ProductPhoto = { src: string; thumb: string; size: number; thumbSize: number; alt: string; credit: string };
-const productImages = imagesJson as { sizes: { large: number; thumb: number }; images: Record<string, { image: string; page: string; retailer?: string }> };
+// URLs carry ?v=<content hash> (same hash as scripts/make-embedded-worker.mjs), so the worker can cache them for a year.
+export type ProductPhoto = { src: string; thumb: string; hero: string; size: number; thumbSize: number; heroSize: number; alt: string; credit: string };
+const productImages = imagesJson as { sizes: { large: number; thumb: number; hero: number }; images: Record<string, { image: string; page: string; retailer?: string }> };
+const pub = (f: string) => path.resolve(process.cwd(), 'public', f.slice(1));
+const versioned = (f: string) => fs.existsSync(pub(f)) ? `${f}?v=${crypto.createHash('sha256').update(fs.readFileSync(pub(f))).digest('hex').slice(0, 10)}` : null;
 function productPhoto(p: Product): ProductPhoto | null {
   const e = productImages.images[p.slug];
   if (!e) return null;
-  const pub = (f: string) => path.resolve(process.cwd(), 'public', f.slice(1));
-  const src = `/images/products/${p.slug}.webp`, thumb = `/images/products/${p.slug}-thumb.webp`;
-  if (!fs.existsSync(pub(src)) || !fs.existsSync(pub(thumb))) return null; // listed but not generated yet
-  return { src, thumb, size: productImages.sizes.large, thumbSize: productImages.sizes.thumb, alt: p.name.startsWith(p.brand) ? p.name : `${p.brand} ${p.name}`, credit: e.retailer ? retailers[e.retailer]?.name ?? e.retailer : p.brand };
+  const src = versioned(`/images/products/${p.slug}.webp`), thumb = versioned(`/images/products/${p.slug}-thumb.webp`);
+  if (!src || !thumb) return null; // listed but not generated yet
+  const hero = versioned(`/images/products/${p.slug}-${productImages.sizes.hero}.webp`);
+  return { src, thumb, hero: hero ?? src, size: productImages.sizes.large, thumbSize: productImages.sizes.thumb, heroSize: hero ? productImages.sizes.hero : productImages.sizes.large, alt: p.name.startsWith(p.brand) ? p.name : `${p.brand} ${p.name}`, credit: e.retailer ? retailers[e.retailer]?.name ?? e.retailer : p.brand };
 }
 
 const IN_STOCK = (s: Snapshot) => !s.availability || /InStock|LowStock|LimitedAvailability|PreOrder|BackOrder|OnlineOnly/i.test(s.availability);

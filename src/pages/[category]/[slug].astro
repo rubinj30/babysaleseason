@@ -79,7 +79,8 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
       </div>
       {p.photo && (
         <figure class="card p-3 self-start justify-self-center w-full max-w-[15rem] sm:max-w-[17rem] lg:max-w-none lg:col-start-3 lg:row-start-1 lg:row-span-2">
-          <img src={p.photo.src} width={p.photo.size} height={p.photo.size} alt={p.photo.alt} decoding="async" class="w-full h-auto aspect-square rounded-xl bg-white object-contain" />
+          <img src={p.photo.src} srcset={`${p.photo.src} ${p.photo.size}w, ${p.photo.hero} ${p.photo.heroSize}w`} sizes="(min-width: 1024px) 331px, (min-width: 640px) 248px, 216px"
+            width={p.photo.size} height={p.photo.size} alt={p.photo.alt} loading="eager" fetchpriority="high" decoding="async" class="w-full h-auto aspect-square rounded-xl bg-white object-contain" />
           <figcaption class="text-[11px] text-muted mt-1.5 text-center">Photo: {p.photo.credit}</figcaption>
         </figure>
       )}

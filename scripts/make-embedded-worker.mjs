@@ -2,7 +2,7 @@
 // Pages' JWT asset upload). Bundles every file in ./dist INTO a single _worker.js that serves them
 // itself, plus /api/subscribe. Then wraps it in a JS payload for the connector's `execute` tool.
 // Normal path is still `npm run deploy` (wrangler pages deploy), which uploads assets the standard way.
-import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { build } from 'esbuild';
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import crypto from 'node:crypto'; import { build } from 'esbuild';
 const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'application/javascript; charset=utf-8', svg:'image/svg+xml', xml:'application/xml; charset=utf-8', txt:'text/plain; charset=utf-8', json:'application/json', webp:'image/webp' };
 const binary = new Set(['webp']); // stored base64, decoded to bytes when served
 const skip = new Set(['_worker.js','_routes.json','_headers','_redirects']);
@@ -11,7 +11,9 @@ const files = {};
 for (const f of walk('dist')) {
   const rel = path.relative('dist', f).split(path.sep).join('/'); if (skip.has(rel)) continue;
   const ext = path.extname(f).slice(1); if (!mime[ext]) throw new Error('binary/unknown file type, use wrangler: ' + rel);
-  files['/' + rel] = binary.has(ext) ? [mime[ext], fs.readFileSync(f).toString('base64'), 1] : [mime[ext], fs.readFileSync(f, 'utf8')];
+  // [content type, body, 1 if base64, content hash]. The hash is the ETag and matches the ?v= that src/lib/data.ts puts on image URLs.
+  const buf = fs.readFileSync(f), h = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
+  files['/' + rel] = binary.has(ext) ? [mime[ext], buf.toString('base64'), 1, h] : [mime[ext], buf.toString('utf8'), 0, h];
 }
 // Exact-path rules from dist/_redirects ("/from /to [status]"), e.g. retired products -> replacement.
 const redirects = {};
@@ -28,18 +30,22 @@ fs.writeFileSync('.deploy/files.gz.b64', zlib.gzipSync(JSON.stringify(files), { 
 fs.writeFileSync('.deploy/entry.ts', `
 import { handleSubscribe, handleGo, handleBeacon, type Env } from '../worker/index';
 import GZ from './files.gz.b64';
-let F: Record<string, [string, string, number?]>;
+let F: Record<string, [string, string, number, string]>;
 async function loadFiles() {
   const bin = Uint8Array.from(atob(GZ as unknown as string), (c) => c.charCodeAt(0));
-  return (await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json()) as Record<string, [string, string, number?]>;
+  return (await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json()) as Record<string, [string, string, number, string]>;
 }
 const R: Record<string, [string, number]> = ${JSON.stringify(redirects)};
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'DENY' };
-function serve(key: string, status: number, head: boolean, noindex = false) {
-  const [ct, text, bin] = F[key];
+function serve(req: Request, key: string, status: number, head: boolean, noindex = false) {
+  const [ct, text, bin, hash] = F[key];
+  const etag = '"' + hash + '"';
+  // Hashed URLs never change: /_astro/* (Astro's own file names) and images requested with their current ?v=<hash>.
+  const immutable = key.startsWith('/_astro/') || (key.startsWith('/images/') && new URL(req.url).searchParams.get('v') === hash);
+  const headers = { 'content-type': ct, 'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate', etag, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) };
+  if (status === 200 && (req.headers.get('if-none-match') || '').split(/\\s*,\\s*/).some((t) => t.replace(/^W\\//, '') === etag)) return new Response(null, { status: 304, headers });
   const body = bin ? Uint8Array.from(atob(text), (c) => c.charCodeAt(0)) : text;
-  const cache = key.startsWith('/_astro/') ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate';
-  return new Response(head ? null : body, { status, headers: { 'content-type': ct, 'cache-control': cache, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) } });
+  return new Response(head ? null : body, { status, headers });
 }
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -58,11 +64,11 @@ export default {
     if (p.endsWith('.html')) return redirect(p.slice(0, -5));
     if (p.length > 1 && p.endsWith('/')) return redirect(p.replace(/\\/+$/, ''));
     if (R[p]) return Response.redirect(url.origin + R[p][0] + url.search, R[p][1]);
-    if (p === '/') return serve('/index.html', 200, head, ni);
-    if (F[p]) return serve(p, 200, head, ni);
-    if (F[p + '.html']) return serve(p + '.html', 200, head, ni);
-    if (F[p + '/index.html']) return serve(p + '/index.html', 200, head, ni);
-    return serve('/404.html', 404, head, ni);
+    if (p === '/') return serve(request, '/index.html', 200, head, ni);
+    if (F[p]) return serve(request, p, 200, head, ni);
+    if (F[p + '.html']) return serve(request, p + '.html', 200, head, ni);
+    if (F[p + '/index.html']) return serve(request, p + '/index.html', 200, head, ni);
+    return serve(request, '/404.html', 404, head, ni);
   },
 };
 `);

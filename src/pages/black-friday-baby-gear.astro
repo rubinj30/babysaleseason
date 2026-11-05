@@ -21,6 +21,7 @@ const prevYear = prev?.start.slice(0, 4);
 const bfBrands = brandPages.map((b) => ({ ...b, w: b.info.windows.filter((w) => /black friday|cyber/i.test(w.when)) })).filter((b) => b.w.length);
 const guideBrands = brandPages.filter((b) => BRAND_COPY[b.brand]);
 const rows = CATEGORIES.map((c) => ({ c, items: productViews.filter((p) => p.category === c.slug).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.items.length);
+const eagerThumbs = new Set(rows.flatMap((g) => g.items).filter((p) => p.photo).slice(0, 6).map((p) => p.slug)); // first table rows load right away
 const waitCount = productViews.filter((p) => p.verdict.tone === 'wait').length;
 const goodCount = productViews.filter((p) => p.verdict.tone === 'good').length;
 // What each brand has said about this year's Black Friday so far (checked on the date shown). Brands not listed: nothing verified yet.
@@ -112,7 +113,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
               <tbody>
                 {g.items.map((p) => { const k = bestKnown(p); return (
                   <tr class="border-b border-line last:border-0">
-                    <td class="p-3"><span class="flex items-center gap-2.5"><span class="hidden sm:block shrink-0"><ProductThumb p={p} class="w-9 h-9 rounded-lg" /></span><a class="underline" href={p.path}>{p.name}</a></span></td>
+                    <td class="p-3"><span class="flex items-center gap-2.5"><span class="hidden sm:block shrink-0"><ProductThumb p={p} class="w-9 h-9 rounded-lg" sizes="36px" loading={eagerThumbs.has(p.slug) ? 'eager' : 'lazy'} /></span><a class="underline" href={p.path}>{p.name}</a></span></td>
                     <td class="p-3">{p.best ? fmtMoney(p.best.price) : <span class="text-muted">—</span>}</td>
                     <td class="p-3 hidden sm:table-cell">{p.lowestSeen ? fmtMoney(p.lowestSeen.price) : '—'}</td>
                     <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url)} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>

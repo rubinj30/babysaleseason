@@ -1,8 +1,9 @@
 {
-  "about": "One product photo per product. 'image' is the original image URL (brand site, or an authorized retailer's own image when noted by 'retailer'), 'page' is the page it came from. Never Amazon-hosted images. Run `node scripts/product-images.mjs` to download + resize into public/images/products/ (<slug>.webp 480px, <slug>-thumb.webp 144px). Products without an entry show a neat fallback.",
+  "about": "One product photo per product. 'image' is the original image URL (brand site, or an authorized retailer's own image when noted by 'retailer'), 'page' is the page it came from. Never Amazon-hosted images. Run `node scripts/product-images.mjs` to download + resize into public/images/products/ (<slug>.webp 480px, <slug>-thumb.webp 144px, <slug>-720.webp 720px for sharp product-page photos on high-DPI phones). Products without an entry show a neat fallback.",
   "sizes": {
     "large": 480,
-    "thumb": 144
+    "thumb": 144,
+    "hero": 720
   },
   "images": {
     "4moms-mamaroo-sleep": {

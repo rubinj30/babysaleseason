@@ -139,7 +139,7 @@ const jsonLd = graph(
           <tbody>
             {products.map((p) => (
               <tr class="border-b border-line last:border-0">
-                <td class="p-3"><div class="flex items-center gap-3"><span class="hidden sm:block shrink-0"><ProductThumb p={p} class="w-10 h-10 rounded-lg" /></span><div><a class="font-medium underline" href={p.path}>{p.name}</a><span class="block text-xs text-muted">{catName(p.category)} · {p.tagline}</span></div></div></td>
+                <td class="p-3"><div class="flex items-center gap-3"><span class="hidden sm:block shrink-0"><ProductThumb p={p} class="w-10 h-10 rounded-lg" sizes="40px" /></span><div><a class="font-medium underline" href={p.path}>{p.name}</a><span class="block text-xs text-muted">{catName(p.category)} · {p.tagline}</span></div></div></td>
                 <td class="p-3">{p.best ? <span>{fmtMoney(p.best.price)}<span class="block text-xs text-muted">{p.rows.find((r) => r.retailer === p.best!.retailer)?.retailerName}, {fmtDate(p.best.date, { month: 'short', day: 'numeric' })}</span></span> : <span class="text-muted">Couldn't verify</span>}</td>
                 <td class="p-3 hidden md:table-cell">{p.lowestSeen ? <span>{fmtMoney(p.lowestSeen.price)}<span class="block text-xs text-muted">{fmtDate(p.lowestSeen.date)}</span></span> : '—'}</td>
                 <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>

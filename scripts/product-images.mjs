@@ -2,6 +2,7 @@
 // Product photos: downloads each image listed in data/product-images.json and writes two square WebP files per product
 //   public/images/products/<slug>.webp        (sizes.large px, product page)
 //   public/images/products/<slug>-thumb.webp  (sizes.thumb px, product cards)
+//   public/images/products/<slug>-720.webp    (sizes.hero px, product page on high-DPI screens, via srcset)
 // The product is trimmed of empty margins, centered on white and padded to a square, so every file has the same
 // width/height (set on the <img> tags, no layout shift). Originals are cached in .image-cache/ (gitignored).
 //
@@ -23,7 +24,7 @@ fs.mkdirSync(outDir, { recursive: true }); fs.mkdirSync(cacheDir, { recursive: t
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true]; }));
 const only = args.only ? new Set(String(args.only).split(',')) : null;
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
-const { large, thumb } = M.sizes;
+const { large, thumb, hero } = M.sizes;
 
 async function original(slug, url) {
   if (/amazon\.|media-amazon|ssl-images-amazon/i.test(url)) throw new Error('Amazon-hosted image not allowed');
@@ -54,17 +55,18 @@ let done = 0, total = 0;
 for (const p of products) {
   const e = M.images[p.slug];
   if (!e) { console.log('NO PHOTO  ', p.slug); continue; }
-  const lg = path.join(outDir, `${p.slug}.webp`), th = path.join(outDir, `${p.slug}-thumb.webp`);
-  const redo = args.force || (only ? only.has(p.slug) : !(fs.existsSync(lg) && fs.existsSync(th)));
+  const lg = path.join(outDir, `${p.slug}.webp`), th = path.join(outDir, `${p.slug}-thumb.webp`), hx = path.join(outDir, `${p.slug}-${hero}.webp`);
+  const redo = args.force || (only ? only.has(p.slug) : !(fs.existsSync(lg) && fs.existsSync(th) && fs.existsSync(hx)));
   if (redo) {
     try {
       const buf = await original(p.slug, e.image);
       fs.writeFileSync(lg, await square(buf, e.crop, large, 62));
       fs.writeFileSync(th, await square(buf, e.crop, thumb, 70));
+      fs.writeFileSync(hx, await square(buf, e.crop, hero, 60));
       done++;
     } catch (err) { console.log('FAILED    ', p.slug, String(err.message || err)); continue; }
   }
-  total += fs.statSync(lg).size + fs.statSync(th).size;
+  total += fs.statSync(lg).size + fs.statSync(th).size + fs.statSync(hx).size;
 }
 for (const s of Object.keys(M.images)) if (!products.some((p) => p.slug === s)) console.log('UNKNOWN SLUG in manifest:', s);
 console.log(`${done} processed; ${Object.keys(M.images).length}/${products.length} products have a photo; ${(total / 1024).toFixed(0)} KB total`);
