@@ -33,7 +33,7 @@ export type SaleEvent = {
   amazonLink?: { query?: string; registry?: boolean; label: string };
 };
 
-export const TODAY = process.env.TODAY || new Date().toISOString().slice(0, 10);
+export const TODAY = process.env.TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 export const products = productsJson as Product[];
 export const retailers = retailersJson as Record<string, { name: string; note: string }>;
 export const events = eventsJson as SaleEvent[];
