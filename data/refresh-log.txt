@@ -18,3 +18,4 @@
 2026-11-02 refreshed=62 failed=0 deploy=ok id=c3fa984f
 2026-11-03 refreshed=62 failed=0 deploy=ok id=a4d462e5
 2026-11-04 refreshed=62 failed=0 deploy=ok id=348c6943 (first deploy 224260a2 showed a repeat $105 Tripp Trapp mis-read as a Good price; outlier filter tightened and redeployed)
+2026-11-05 refreshed=62 failed=0 deploy=ok id=a74fe7fb
