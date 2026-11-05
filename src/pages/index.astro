@@ -96,7 +96,8 @@ const verified = productViews.filter((p) => p.best).length;
     <RegistryCTA />
   </section>
   {/* AvantLink website ownership verification (application 1672041). Keep until Jonathan confirms approval.
-      The executing tag uses https to avoid mixed-content blocking; the exact tag AvantLink issued (http) is kept in an HTML comment so their verifier's string match finds it. */}
+      The executing tag uses https to avoid mixed-content blocking; the exact tag AvantLink issued (http) is kept in an HTML comment so their verifier's string match finds it
+      (a comment, so browsers never fetch it). async: the URL returns an HTML page, not JS, so nothing waits on it; it was blocking the parser ~400-500 ms. */}
   <Fragment set:html={'<!-- AvantLink verification: <script type="text/javascript" src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=09bd2f86dc4706a7a0ddb466d03ec9acd6d92e8f"></script> -->'} />
-  <script is:inline type="text/javascript" src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=09bd2f86dc4706a7a0ddb466d03ec9acd6d92e8f"></script>
+  <script is:inline async type="text/javascript" src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=09bd2f86dc4706a7a0ddb466d03ec9acd6d92e8f"></script>
 </Base>

@@ -60,11 +60,14 @@ const L: Record<string, string> = ${JSON.stringify(links)};
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'DENY' };
 function serve(req: Request, key: string, status: number, head: boolean, noindex = false) {
   const [ct, text, bin, hash] = F[key];
-  const etag = '"' + hash + '"';
+  // Text (HTML/CSS/JS/...) gets a WEAK ETag: Cloudflare compresses these on the fly and drops a strong ETag when it does
+  // (seen in prod 2026-11-05: no etag on HTML or CSS, while uncompressed webp kept its strong one). Weak survives and still
+  // gets 304s. Still a content hash computed at build time. Binary images keep the strong ETag.
+  const etag = (bin ? '"' : 'W/"') + hash + '"';
   // Hashed URLs never change: /_astro/* (Astro's own file names) and images requested with their current ?v=<hash>.
   const immutable = key.startsWith('/_astro/') || (key.startsWith('/images/') && new URL(req.url).searchParams.get('v') === hash);
   const headers = { 'content-type': ct, 'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate', etag, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}), ...(status === 200 && L[key] ? { link: L[key] } : {}) };
-  if (status === 200 && (req.headers.get('if-none-match') || '').split(/\\s*,\\s*/).some((t) => t.replace(/^W\\//, '') === etag)) return new Response(null, { status: 304, headers });
+  if (status === 200 && (req.headers.get('if-none-match') || '').split(/\\s*,\\s*/).some((t) => t.replace(/^W\\//, '') === etag.replace(/^W\\//, ''))) return new Response(null, { status: 304, headers });
   const body = bin ? Uint8Array.from(atob(text), (c) => c.charCodeAt(0)) : text;
   return new Response(head ? null : body, { status, headers });
 }
