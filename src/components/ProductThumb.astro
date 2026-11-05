@@ -1,0 +1,13 @@
+---
+// Small square product photo for cards and tables. Falls back to a soft tile with the brand's initials.
+import type { ProductView } from '../lib/data';
+interface Props { p: ProductView; class?: string }
+const { p, class: cls = 'w-16 h-16 sm:w-[4.5rem] sm:h-[4.5rem] rounded-xl' } = Astro.props;
+const initials = p.brand.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || p.brand.slice(0, 2);
+---
+{p.photo ? (
+  <img src={p.photo.thumb} width={p.photo.thumbSize} height={p.photo.thumbSize} alt={p.photo.alt} loading="lazy" decoding="async"
+    class={`${cls} shrink-0 border border-line bg-white object-contain`} />
+) : (
+  <span class={`${cls} shrink-0 border border-line bg-cream flex items-center justify-center font-display text-base text-muted/70 select-none`} aria-hidden="true">{initials}</span>
+)}

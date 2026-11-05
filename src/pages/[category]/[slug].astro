@@ -71,12 +71,20 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href={`/${cat.slug}`} class="hover:text-ink">{cat.name}</a> / <span class="text-ink">{p.name}</span></nav>
     <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links on this page. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
 
-    <header class="mt-5 grid lg:grid-cols-3 gap-6">
-      <div class="lg:col-span-2">
+    <header class="mt-5 grid lg:grid-cols-3 gap-x-6 gap-y-5">
+      <div class="lg:col-span-2 lg:col-start-1 lg:row-start-1">
         <p class="text-sm uppercase tracking-wide text-muted">{brandHref ? <a class="hover:text-ink" href={brandHref}>{p.brand}</a> : p.brand}</p>
         <h1 class="font-display text-4xl leading-tight">{p.name}</h1>
         <p class="text-muted mt-2">{p.tagline}</p>
-        <div class="mt-5 card p-5">
+      </div>
+      {p.photo && (
+        <figure class="card p-3 self-start justify-self-center w-full max-w-[15rem] sm:max-w-[17rem] lg:max-w-none lg:col-start-3 lg:row-start-1 lg:row-span-2">
+          <img src={p.photo.src} width={p.photo.size} height={p.photo.size} alt={p.photo.alt} decoding="async" class="w-full h-auto aspect-square rounded-xl bg-white object-contain" />
+          <figcaption class="text-[11px] text-muted mt-1.5 text-center">Photo: {p.photo.credit}</figcaption>
+        </figure>
+      )}
+      <div class="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:row-span-2 self-start">
+        <div class="card p-5">
           <div class="flex flex-wrap items-center gap-3">
             <VerdictBadge verdict={p.verdict} size="lg" />
             {p.best && <span class="text-3xl font-semibold">{fmtMoney(p.best.price)}</span>}
@@ -95,7 +103,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
           </details>
         </div>
       </div>
-      <aside class="card p-5 text-sm space-y-3 self-start">
+      <aside class:list={['card p-5 text-sm space-y-3 self-start lg:col-start-3', p.photo ? 'lg:row-start-3' : 'lg:row-start-1 lg:row-span-3']}>
         <div class="flex justify-between gap-4"><span class="text-muted">MSRP</span>
           <span class="text-right">{p.msrp ? fmtMoney(p.msrp.amount) : p.brandPriceRange ? `${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)}` : 'Not verified yet'}</span></div>
         {p.msrp && <p class="text-xs text-muted -mt-2">{p.msrp.basis}, <a class="underline" href={sourceHref(p.msrp.source)} rel="noopener" target="_blank">checked {fmtDate(p.msrp.verifiedOn)}</a></p>}

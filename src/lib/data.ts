@@ -5,6 +5,7 @@ import retailersJson from '../../data/retailers.json';
 import eventsJson from '../../data/sale-events.json';
 import brandsJson from '../../data/brands.json';
 import knownJson from '../../data/known-sale-prices.json';
+import imagesJson from '../../data/product-images.json';
 import { computeVerdict, type Verdict } from './verdict';
 import { findOutliers } from './outliers';
 
@@ -83,8 +84,24 @@ export type ProductView = Product & {
   daysTracked: number;
   knownSales: KnownSale[];
   verdict: Verdict;
-  pctBelowMsrp: number | null;
+  // Price the "% off" and the struck-through list price compare against: the MSRP, unless the best reading's own
+  // page showed a LOWER regular price (a cheaper color/version, e.g. Stokke Nomi Black $369 vs walnut $429).
+  compareAt: number | null;
+  pctBelowMsrp: number | null; // (compareAt - best) / compareAt
+  photo: ProductPhoto | null;
 };
+
+// Product photos (data/product-images.json, files made by scripts/product-images.mjs). Square WebP files.
+export type ProductPhoto = { src: string; thumb: string; size: number; thumbSize: number; alt: string; credit: string };
+const productImages = imagesJson as { sizes: { large: number; thumb: number }; images: Record<string, { image: string; page: string; retailer?: string }> };
+function productPhoto(p: Product): ProductPhoto | null {
+  const e = productImages.images[p.slug];
+  if (!e) return null;
+  const pub = (f: string) => path.resolve(process.cwd(), 'public', f.slice(1));
+  const src = `/images/products/${p.slug}.webp`, thumb = `/images/products/${p.slug}-thumb.webp`;
+  if (!fs.existsSync(pub(src)) || !fs.existsSync(pub(thumb))) return null; // listed but not generated yet
+  return { src, thumb, size: productImages.sizes.large, thumbSize: productImages.sizes.thumb, alt: p.name.startsWith(p.brand) ? p.name : `${p.brand} ${p.name}`, credit: e.retailer ? retailers[e.retailer]?.name ?? e.retailer : p.brand };
+}
 
 const IN_STOCK = (s: Snapshot) => !s.availability || /InStock|LowStock|LimitedAvailability|PreOrder|BackOrder|OnlineOnly/i.test(s.availability);
 
@@ -111,9 +128,10 @@ export function productView(p: Product): ProductView {
   const trackingSince = history[0]?.date ?? null;
   const daysTracked = trackingSince ? daysBetween(trackingSince, TODAY) + 1 : 0;
   const knownSales = known[p.slug] ?? [];
-  const pctBelowMsrp = best && p.msrp ? (p.msrp.amount - best.price) / p.msrp.amount : null;
+  const compareAt = p.msrp ? (best?.listPrice && best.listPrice > best.price && best.listPrice < p.msrp.amount ? best.listPrice : p.msrp.amount) : null;
+  const pctBelowMsrp = best && compareAt ? (compareAt - best.price) / compareAt : null;
   const verdict = computeVerdict({ best: best?.price ?? null, lowestSeen: lowestSeen?.price ?? null, knownSale: knownSales.length ? Math.min(...knownSales.map((k) => k.price)) : null, msrp: p.msrp?.amount ?? null, daysTracked, nextBigSale: nextBigSaleDays(), brandRange: p.brandPriceRange ? [p.brandPriceRange.low, p.brandPriceRange.high] : null });
-  return { ...p, path: `/${p.category}/${p.slug}`, rows, history, ignored, best, staleBest, lowestSeen, trackingSince, daysTracked, knownSales, verdict, pctBelowMsrp };
+  return { ...p, path: `/${p.category}/${p.slug}`, rows, history, ignored, best, staleBest, lowestSeen, trackingSince, daysTracked, knownSales, verdict, compareAt, pctBelowMsrp, photo: productPhoto(p) };
 }
 
 export const productViews = products.map(productView);

@@ -110,7 +110,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
   <section class="mt-10" id="prices">
     <h2 class="font-display text-2xl scroll-mt-24">{noun[0].toUpperCase() + noun.slice(1)} prices today</h2>
     {deals.length > 0
-      ? <p class="text-sm mt-2 bg-sage-soft/50 border border-line rounded-lg px-3 py-2"><strong>At least 10% under list price today:</strong> {deals.map((p, i) => <>{i > 0 && '; '}<a class="underline" href={p.path}>{p.name}</a> {fmtMoney(p.best!.price)} ({Math.round(p.pctBelowMsrp! * 100)}% under {fmtMoney(p.msrp!.amount)})</>)}.</p>
+      ? <p class="text-sm mt-2 bg-sage-soft/50 border border-line rounded-lg px-3 py-2"><strong>At least 10% under list price today:</strong> {deals.map((p, i) => <>{i > 0 && '; '}<a class="underline" href={p.path}>{p.name}</a> {fmtMoney(p.best!.price)} ({Math.round(p.pctBelowMsrp! * 100)}% under {fmtMoney(p.compareAt!)})</>)}.</p>
       : <p class="text-sm text-muted mt-2">Nothing we track in this category is 10% or more under its list price today.</p>}
     <div class="card mt-4 overflow-x-auto">
       <table class="w-full text-sm">

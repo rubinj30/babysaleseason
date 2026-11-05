@@ -824,10 +824,10 @@
     "category": "high-chairs",
     "tagline": "Modern grow-with-me chair",
     "msrp": {
-      "amount": 429,
+      "amount": 369,
       "source": "https://www.stokke.com/USA/en-us/high-chairs/nomi-highchairs/NM01.html",
-      "basis": "Brand site's listed original price",
-      "verifiedOn": "2026-10-16"
+      "basis": "Brand site's list price for the base colors (White, Grey, Black); the walnut colors list at $429",
+      "verifiedOn": "2026-11-04"
     },
     "retailers": [
       {
@@ -835,7 +835,7 @@
         "url": "https://www.stokke.com/USA/en-us/high-chairs/nomi-highchairs/NM01.html"
       }
     ],
-    "note": "Stokke's $214.50 is its outlet promo: \"50% off select colors, limited quantities, final sale\" (checked Oct 17, 2026). Other colors are at the $429 list price."
+    "note": "Stokke's sale price is its outlet promo: \"50% off select colors, limited quantities, final sale\". On Nov 4, 2026 that was $184.50 for Black (list $369). Other base colors are at the $369 list price and the walnut colors at $429."
   },
   {
     "slug": "uppababy-ciro-v2",

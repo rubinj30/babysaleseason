@@ -23,6 +23,7 @@ npm run check && npm test  # type checks + unit tests (signup, worker handler, p
 | `brands.json` | When each brand has gone on sale before (with sources) |
 | `known-sale-prices.json` | Sourced past sale prices (e.g. Black Friday 2025), used by the verdict |
 | `retailers.json` | Retailer names and whether we can collect prices from them |
+| `product-images.json` | One product photo per product: the source image URL and the page it came from (brand site, or an authorized retailer if the brand has none) |
 
 ## Refresh prices
 ```bash
@@ -33,6 +34,14 @@ npm run build                            # rebuild the pages with the new data
 ```
 The refresher reads only public product pages. It respects robots.txt, waits 2.5 s between requests to the same site, and identifies itself with a bot user agent. It only uses prices from structured data (schema.org JSON-LD and product meta tags). If it can't find a price, it records nothing. Shopify stores whose product HTML answers 403 (Albee Baby and Ergobaby put it behind a Cloudflare JS challenge for non-browser clients around Oct 23, 2026) fall back to the store's public Ajax product JSON (`/products/<handle>.js`, allowed by their robots.txt), recorded with `method: "shopify-ajax"`. Readings older than 3 days (`STALE_AFTER_DAYS` in `src/lib/data.ts`) are never used as the current/best price, in Product structured data or as deals; they stay in the retailer table marked as not re-verified. **It does not collect Amazon or Target prices.** Amazon needs the Product Advertising API (requires Associates approval). Target needs an approved data source.
 To schedule it: run `npm run refresh && npm run build` daily (e.g. GitHub Actions cron), then commit `data/price-snapshots.jsonl` and redeploy.
+
+## Product photos (do this for every new product)
+Each product shows one photo: a square thumbnail on product cards and a larger photo on its product page. When you add a product to `products.json`, add its photo the same day:
+1. Find one plain product shot (on white or a light background, no lifestyle/scene shots or text callouts) on the **brand's own site**. Only if the brand has none, use an authorized retailer's own image (set `"retailer"` to its `retailers.json` key). **Never use Amazon-hosted images** (`m.media-amazon.com` etc.); the script refuses them.
+2. Add an entry under `images` in `data/product-images.json`: `"<slug>": { "image": "<image URL>", "page": "<page it's shown on>", "addedOn": "YYYY-MM-DD" }` (optional `"crop": { "top": 0, "height": 0.3 }`, as fractions of the source image, for multi-view images).
+3. Run `node scripts/product-images.mjs --only=<slug>` (`--force` re-downloads). It downloads the image once (cached in `.image-cache/`, not committed), trims it, centers it on white and writes `public/images/products/<slug>.webp` (480 px) and `<slug>-thumb.webp` (144 px). Commit both files and the JSON entry. Check that they are small: a few KB to about 25 KB each.
+4. `npm run build`. A product without an entry or files just shows a soft tile with the brand's initials, so a missing photo never breaks a page. The script prints the products still missing one.
+If a brand changes a product's look (new colorway, new version), replace the entry and rerun with `--force`.
 
 ## Plan my baby gear (`/plan`)
 - Enter a due month (or exact date) or the baby's birthday and get 6 steps, each with a buy window, the sales from `data/sale-events.json` inside that window, and 2–3 catalog picks with today's verdict. Confirmed dates are marked "Confirmed". Repeats of past events are marked "Expected" with the dates they're based on.

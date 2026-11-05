@@ -45,6 +45,10 @@ jobs:
         # verdicts, and sales from data/sale-events.json) is generated at build time and embedded in the page.
         run: npm run build
 
+      - name: Warn about products without a photo (see README "Product photos")
+        run: |
+          node -e "const fs=require('fs');const P=require('./data/products.json');const I=require('./data/product-images.json').images;const m=P.filter(p=>!I[p.slug]||!fs.existsSync('public/images/products/'+p.slug+'-thumb.webp')).map(p=>p.slug);if(m.length)console.log('::warning::'+m.length+' products have no photo yet: '+m.join(', '))"
+
       - name: Commit new snapshots
         run: |
           git config user.name "babysaleseason-bot"

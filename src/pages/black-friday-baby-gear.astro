@@ -1,4 +1,5 @@
 ---
+import ProductThumb from '../components/ProductThumb.astro';
 import { sourceHref } from '../lib/links';
 // Black Friday hub. Evergreen URL; the year in the title comes from the next (or last) occurrence in data/sale-events.json.
 import Base from '../layouts/Base.astro';
@@ -111,7 +112,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
               <tbody>
                 {g.items.map((p) => { const k = bestKnown(p); return (
                   <tr class="border-b border-line last:border-0">
-                    <td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td>
+                    <td class="p-3"><span class="flex items-center gap-2.5"><span class="hidden sm:block shrink-0"><ProductThumb p={p} class="w-9 h-9 rounded-lg" /></span><a class="underline" href={p.path}>{p.name}</a></span></td>
                     <td class="p-3">{p.best ? fmtMoney(p.best.price) : <span class="text-muted">—</span>}</td>
                     <td class="p-3 hidden sm:table-cell">{p.lowestSeen ? fmtMoney(p.lowestSeen.price) : '—'}</td>
                     <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url)} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>

@@ -2,24 +2,28 @@
 import type { ProductView } from '../lib/data';
 import { fmtMoney, fmtDate, TODAY } from '../lib/data';
 import VerdictBadge from './VerdictBadge.astro';
+import ProductThumb from './ProductThumb.astro';
 interface Props { p: ProductView }
 const { p } = Astro.props;
 const off = p.pctBelowMsrp != null && p.pctBelowMsrp > 0.02 ? Math.round(p.pctBelowMsrp * 100) : null;
 ---
 <a href={p.path} class="card block p-5 hover:border-clay/50 hover:shadow-sm transition focus-ring group">
-  <div class="flex items-start justify-between gap-3">
-    <div>
-      <p class="text-xs uppercase tracking-wide text-muted">{p.brand}</p>
-      <h3 class="font-display text-lg leading-snug text-ink group-hover:text-clay-dark">{p.name.replace(p.brand + ' ', '')}</h3>
+  <div class="flex items-start gap-3">
+    <ProductThumb p={p} />
+    <div class="min-w-0 flex-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+      <div class="min-w-0">
+        <p class="text-xs uppercase tracking-wide text-muted">{p.brand}</p>
+        <h3 class="font-display text-lg leading-snug text-ink group-hover:text-clay-dark">{p.name.replace(p.brand + ' ', '')}</h3>
+      </div>
+      <VerdictBadge verdict={p.verdict} />
     </div>
-    <VerdictBadge verdict={p.verdict} />
   </div>
   <p class="text-sm text-muted mt-1">{p.tagline}</p>
   <div class="mt-4 flex items-baseline gap-2">
     {p.best ? (
       <>
         <span class="text-2xl font-semibold text-ink">{fmtMoney(p.best.price)}</span>
-        {p.msrp && p.msrp.amount > p.best.price && <span class="text-sm text-muted line-through">{fmtMoney(p.msrp.amount)}</span>}
+        {p.compareAt && p.compareAt > p.best.price && <span class="text-sm text-muted line-through">{fmtMoney(p.compareAt)}</span>}
         {off && <span class="text-sm text-sage font-medium">{off}% off</span>}
       </>
     ) : p.staleBest ? (

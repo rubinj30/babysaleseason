@@ -3,14 +3,15 @@
 // itself, plus /api/subscribe. Then wraps it in a JS payload for the connector's `execute` tool.
 // Normal path is still `npm run deploy` (wrangler pages deploy), which uploads assets the standard way.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { build } from 'esbuild';
-const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'application/javascript; charset=utf-8', svg:'image/svg+xml', xml:'application/xml; charset=utf-8', txt:'text/plain; charset=utf-8', json:'application/json' };
+const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'application/javascript; charset=utf-8', svg:'image/svg+xml', xml:'application/xml; charset=utf-8', txt:'text/plain; charset=utf-8', json:'application/json', webp:'image/webp' };
+const binary = new Set(['webp']); // stored base64, decoded to bytes when served
 const skip = new Set(['_worker.js','_routes.json','_headers','_redirects']);
 const walk = (d) => fs.readdirSync(d,{withFileTypes:true}).flatMap(e => e.isDirectory()? walk(path.join(d,e.name)) : [path.join(d,e.name)]);
 const files = {};
 for (const f of walk('dist')) {
   const rel = path.relative('dist', f).split(path.sep).join('/'); if (skip.has(rel)) continue;
   const ext = path.extname(f).slice(1); if (!mime[ext]) throw new Error('binary/unknown file type, use wrangler: ' + rel);
-  files['/' + rel] = [mime[ext], fs.readFileSync(f, 'utf8')];
+  files['/' + rel] = binary.has(ext) ? [mime[ext], fs.readFileSync(f).toString('base64'), 1] : [mime[ext], fs.readFileSync(f, 'utf8')];
 }
 // Exact-path rules from dist/_redirects ("/from /to [status]"), e.g. retired products -> replacement.
 const redirects = {};
@@ -27,15 +28,16 @@ fs.writeFileSync('.deploy/files.gz.b64', zlib.gzipSync(JSON.stringify(files), { 
 fs.writeFileSync('.deploy/entry.ts', `
 import { handleSubscribe, handleGo, handleBeacon, type Env } from '../worker/index';
 import GZ from './files.gz.b64';
-let F: Record<string, [string, string]>;
+let F: Record<string, [string, string, number?]>;
 async function loadFiles() {
   const bin = Uint8Array.from(atob(GZ as unknown as string), (c) => c.charCodeAt(0));
-  return (await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json()) as Record<string, [string, string]>;
+  return (await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json()) as Record<string, [string, string, number?]>;
 }
 const R: Record<string, [string, number]> = ${JSON.stringify(redirects)};
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'DENY' };
 function serve(key: string, status: number, head: boolean, noindex = false) {
-  const [ct, body] = F[key];
+  const [ct, text, bin] = F[key];
+  const body = bin ? Uint8Array.from(atob(text), (c) => c.charCodeAt(0)) : text;
   const cache = key.startsWith('/_astro/') ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate';
   return new Response(head ? null : body, { status, headers: { 'content-type': ct, 'cache-control': cache, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}) } });
 }

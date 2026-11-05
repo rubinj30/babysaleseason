@@ -1,0 +1,306 @@
+{
+  "about": "One product photo per product. 'image' is the original image URL (brand site, or an authorized retailer's own image when noted by 'retailer'), 'page' is the page it came from. Never Amazon-hosted images. Run `node scripts/product-images.mjs` to download + resize into public/images/products/ (<slug>.webp 480px, <slug>-thumb.webp 144px). Products without an entry show a neat fallback.",
+  "sizes": {
+    "large": 480,
+    "thumb": 144
+  },
+  "images": {
+    "4moms-mamaroo-sleep": {
+      "image": "https://cdn.shopify.com/s/files/1/0325/7932/1915/files/4moms-mamaroo-sleep-bassinet_image_1.jpg?v=1764280756",
+      "page": "https://www.macrobaby.com/products/4moms-mamaroo-sleep-bassinet",
+      "retailer": "macrobaby",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-bottle-breastmilk-warmer": {
+      "image": "https://babybrezza.com/cdn/shop/files/BBW-featured-image.webp?v=1758554259",
+      "page": "https://babybrezza.com/products/bottle-breastmilk-warmer",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-bottle-washer-pro": {
+      "image": "https://babybrezza.com/cdn/shop/files/BRZ0103_BWP_CAR_CAR_Template_DTC_01.webp?v=1758553907",
+      "page": "https://babybrezza.com/products/bottle-washer-pro",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-food-maker-deluxe": {
+      "image": "https://babybrezza.com/cdn/shop/files/1771953145311_BRZ00141_FMD_CAR_DTC_01.webp?v=1771954821",
+      "page": "https://babybrezza.com/products/one-step-baby-food-maker-deluxe",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-formula-pro-advanced": {
+      "image": "https://babybrezza.com/cdn/shop/files/FRP0046_FPA_CAR_Template_DTC_01.webp?v=1758552353",
+      "page": "https://babybrezza.com/products/formula-pro-advanced",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-formula-pro-advanced-wifi": {
+      "image": "https://babybrezza.com/cdn/shop/files/1771953223343_FRP0066_FPA_WiFi_CAR_DTC_01.webp?v=1771966197",
+      "page": "https://babybrezza.com/products/formula-pro-advanced-wifi-baby-formula-dispenser",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-formula-pro-mini": {
+      "image": "https://babybrezza.com/cdn/shop/files/1771953189105_FRP0079_FPmini_CAR_DTC_01.webp?v=1771965796",
+      "page": "https://babybrezza.com/products/formula-pro-mini",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-sterilizer-dryer-advanced": {
+      "image": "https://babybrezza.com/cdn/shop/files/sda-featured-image-new.webp?v=1758554112",
+      "page": "https://babybrezza.com/products/sterilizer-and-dryer-advanced",
+      "addedOn": "2026-11-04"
+    },
+    "baby-brezza-superfast-sterilizer-dryer": {
+      "image": "https://cdn.shopify.com/s/files/1/0325/7932/1915/files/baby-brezza-superfast-sterilizer-dryer_image_1.jpg?v=1775157535",
+      "page": "https://www.macrobaby.com/products/baby-brezza-superfast-sterilizer-dryer",
+      "retailer": "macrobaby",
+      "addedOn": "2026-11-04"
+    },
+    "babybjorn-harmony": {
+      "image": "https://a.storyblok.com/f/187315/1064x1490/4844d05d8f/088002-baby-carrier-harmony-silver-3d-mesh-product-babybjorn.png",
+      "page": "https://www.babybjorn.com/products/baby-carriers/baby-carrier-harmony/",
+      "addedOn": "2026-11-04"
+    },
+    "babybjorn-mini": {
+      "image": "https://a.storyblok.com/f/187315/1800x2699/f810686553/021087-baby-carrier-mini-light-beige-3d-jersey-product-up-1.png",
+      "page": "https://www.babybjorn.com/products/baby-carriers/baby-carrier-mini/",
+      "addedOn": "2026-11-04"
+    },
+    "bugaboo-butterfly-2": {
+      "image": "https://www.bugaboo.com/on/demandware.static/-/Sites-bugaboo-master/default/dw5c671daf/images/100338034/HERO1_100338034-butterfly-2-complete-black-heritage-black-sideshot-1.png",
+      "page": "https://www.bugaboo.com/us-en/strollers/bugaboo-butterfly-2/bugaboo-butterfly-2-complete-black-heritage-black-heritage-black-100338028.html",
+      "addedOn": "2026-11-04"
+    },
+    "bugaboo-dragonfly": {
+      "image": "https://www.bugaboo.com/on/demandware.static/-/Sites-bugaboo-master/default/dw1c992ac9/images/PV006920/Bugaboo-Bassinet-and-Seat-Stroller-graphite-chassis-grey-melange-fabrics-grey-melange-sun-canopy-x-PV006920-03.png",
+      "page": "https://www.bugaboo.com/us-en/strollers/bugaboo-dragonfly/bugaboo-dragonfly-2-in-1-stroller-PM006447.html",
+      "addedOn": "2026-11-04"
+    },
+    "bugaboo-fox-5-renew": {
+      "image": "https://www.bugaboo.com/on/demandware.static/-/Sites-bugaboo-master/default/dw6968df0b/images/PV008141/Bugaboo-Fox-5-renew-bassinet-and-seat-stroller-black-base-fern-green-fabrics-fern-green-sun-canopy-x-PV008141-01.png",
+      "page": "https://www.bugaboo.com/us-en/strollers/bugaboo-fox-5-renew/bugaboo-fox-5-renew-2-in-1-stroller-PM007634.html",
+      "addedOn": "2026-11-04"
+    },
+    "bugaboo-giraffe": {
+      "image": "https://www.bugaboo.com/on/demandware.static/-/Sites-bugaboo-master/default/dwb50ecc75/images/PV008229/Bugaboo-giraffe-highchair-neutral-wood-white-x-PV008229-01.png",
+      "page": "https://www.bugaboo.com/us-en/high-chair/bugaboo-giraffe/bugaboo-giraffe-PM008226.html",
+      "addedOn": "2026-11-04"
+    },
+    "clek-foonf": {
+      "image": "https://clekinc.com/cdn/shop/files/clek-foonf-railroad-ziip.jpg?v=1711388056&width=1200",
+      "page": "https://clekinc.com/products/foonf",
+      "addedOn": "2026-11-04"
+    },
+    "clek-liing": {
+      "image": "https://clekinc.com/cdn/shop/files/clek-liing-railroad-ziip.jpg?v=1708873087&width=1200",
+      "page": "https://clekinc.com/products/liing",
+      "addedOn": "2026-11-04"
+    },
+    "cradlewise-smart-crib": {
+      "image": "https://assets.cradlewise.com/images/product/Crib.webp",
+      "page": "https://cradlewise.com/en-US/product/smart-crib",
+      "addedOn": "2026-11-04"
+    },
+    "cybex-aton-g-swivel": {
+      "image": "https://www.cybex-online.com/on/demandware.static/-/Sites-cybex-master-catalog/default/dw80450e73/images/products/10107970/cyb_23_us_y000_atong_swivel_sebe_boarding_18843675578aa270.jpeg",
+      "page": "https://www.cybex-online.com/en/us/p/cs-go-aton-g-swivel.html",
+      "addedOn": "2026-11-04"
+    },
+    "cybex-callisto-g-360": {
+      "image": "https://www.cybex-online.com/dw/image/v2/BFHM_PRD/on/demandware.static/-/Sites-cybex-master-catalog/default/dwcb39b3a9/images/products/10103455/cyb_25_us_y000_callistog360_albe_boarding_babymode_canopy_198a76e12ad33d70.jpeg?sw=815&sh=815&sm=fit&q=85&strip=false",
+      "page": "https://www.cybex-online.com/en/us/p/cs-go-callisto-g-360-sensorsafe-3.html",
+      "addedOn": "2026-11-04"
+    },
+    "cybex-cloud-t": {
+      "image": "https://www.cybex-online.com/dw/image/v2/BFHM_PRD/on/demandware.static/-/Sites-cybex-master-catalog/default/dw3cb2aa2b/images/products/10108858/cyb_26_us_y090_cloudt_cigr_plus_recline_canopy_19cd2276810deb70.jpeg?sw=815&sh=815&sm=fit&q=85&strip=false",
+      "page": "https://www.cybex-online.com/en/us/p/cs-pl-cloud-t-sensorsafe-3.html",
+      "addedOn": "2026-11-04"
+    },
+    "cybex-eos": {
+      "image": "https://www.cybex-online.com/dw/image/v2/BFHM_PRD/on/demandware.static/-/Sites-cybex-master-catalog/default/dwdf32c785/images/products/10097385/cyb_23_int_y045_eos_blk_moob_188248a5a8adc770.jpeg?sw=815&sh=815&sm=fit&q=85&strip=false",
+      "page": "https://www.cybex-online.com/en/us/p/st-go-eos.html",
+      "addedOn": "2026-11-04"
+    },
+    "doona-latch-base": {
+      "image": "https://images.ctfassets.net/a5ijcxwbf06s/7eR8vZXN2xF5ToWnjjior0/711deda173b23536ec26b3bfd28c4f74/LATCH_Base-halface-upper-angle.png?fm=webp",
+      "page": "https://www.doona.com/en-us/car-seat-stroller/accessories/latch-base",
+      "addedOn": "2026-11-04"
+    },
+    "doona-liki-trike-s3": {
+      "image": "https://images.ctfassets.net/a5ijcxwbf06s/4roHZXqxADEUTHFK853W3Y/838a67c74843bdbf5da722bdb3c7d74b/Liki_S3_Open___Close_13April2023-_Desert_Green_with_cup_holder.png?fm=webp",
+      "page": "https://www.doona.com/en-us/trike/series/s3-desert-green",
+      "addedOn": "2026-11-04"
+    },
+    "doona-liki-trike-s5": {
+      "image": "https://images.ctfassets.net/a5ijcxwbf06s/24Y0lkxI5cGZB1hyCrtrCK/fa1d7d82002ac4ffe6d3c0fac6e902c8/Liki_S5_Open___Close_13April2023-_Nitro_Black.png?fm=webp",
+      "page": "https://www.doona.com/en-us/trike/series/s5-nitro-black",
+      "addedOn": "2026-11-04"
+    },
+    "doona-plus": {
+      "image": "https://images.ctfassets.net/a5ijcxwbf06s/6Rw8XhtRiLRe0JXjyO7FGM/011e56242ccce9574c247982405e761a/1-Stroller_Latch_Nitro_Black_01.png?fm=webp",
+      "page": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black",
+      "addedOn": "2026-11-04"
+    },
+    "doona-x": {
+      "image": "https://images.ctfassets.net/a5ijcxwbf06s/6br7ceUYhgIJGyxGUrOMOX/698d6380b05be3c219be46562c49431e/2_Doona_X_Ocean_Blue.png?fm=webp",
+      "page": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-x-ocean-blue",
+      "addedOn": "2026-11-04"
+    },
+    "doona-x-latch-base": {
+      "image": "https://images.ctfassets.net/a5ijcxwbf06s/1Hec1jZKClgsABHBIV9YCl/c3499f42a1adeba814fa94e937c669ce/DOONA_X_LATCH_BASE_321285_Angle.png?fm=webp",
+      "page": "https://www.doona.com/en-us/car-seat-stroller/accessories/doona-x-latch-base",
+      "addedOn": "2026-11-04"
+    },
+    "ergobaby-aerloom": {
+      "image": "https://cdn.shopify.com/s/files/1/0968/4995/3056/files/3918c9db-6c80-42f3-87d0-80af1f2adcf8.jpg?v=1775145238",
+      "page": "https://ergobaby.com/products/aerloom-baby-carrier",
+      "addedOn": "2026-11-04"
+    },
+    "ergobaby-embrace": {
+      "image": "https://ergobaby.com/cdn/shop/files/BCEMAGRY_ergobaby_carrier_knit_embrace_gry_P01_front_31bf0188-6bfd-4a76-9a1a-056c69420ce5.webp?v=1775510850&width=2000",
+      "page": "https://ergobaby.com/products/embrace-newborn-carrier",
+      "addedOn": "2026-11-04"
+    },
+    "ergobaby-omni-classic": {
+      "image": "https://cdn.shopify.com/s/files/1/0968/4995/3056/files/BCS360MNATBGE_ergobaby_carrier_omni_classic_mesh_natbge_2_53d0a36a-f970-4253-bcde-868553a3a4b3.webp?v=1775511218",
+      "page": "https://ergobaby.com/products/omni-classic-baby-carrier",
+      "addedOn": "2026-11-04"
+    },
+    "ergobaby-omni-deluxe": {
+      "image": "https://ergobaby.com/cdn/shop/files/BCODMNATBGE_ergobaby_carrier_omni_deluxe_mesh_natbge_2_8a61f5ab-c8e1-424d-8f07-c36739fd9b5d.webp?v=1775511626&width=2000",
+      "page": "https://ergobaby.com/products/omni-deluxe-baby-carrier",
+      "addedOn": "2026-11-04"
+    },
+    "halo-bassinest-swivel-3": {
+      "image": "https://cdn.shopify.com/s/files/1/0708/2259/2731/files/HALO-Bassinest-Certifications6.jpg?v=1758904732",
+      "page": "https://www.halosleep.com/products/bassinest-swivel-sleeper-3-0-4792",
+      "addedOn": "2026-11-04"
+    },
+    "happiest-baby-snoo": {
+      "image": "https://cdn.sanity.io/images/301lhh0a/production/0ba67f3ff3b1ea20897552a4917bfb2772b18445-1200x1200.png",
+      "page": "https://www.happiestbaby.com/products/snoo-smart-bassinet",
+      "addedOn": "2026-11-04"
+    },
+    "miku-pro": {
+      "image": "https://cdn.shopify.com/s/files/1/2621/9254/files/860007002359_1.jpg",
+      "page": "https://mikucare.com/products/miku-pro-smart-baby-monitor",
+      "addedOn": "2026-11-04"
+    },
+    "nanit-pro": {
+      "image": "https://cdn.shopify.com/s/files/1/1354/7173/files/pdp_system_floor_stand.webp",
+      "page": "https://www.nanit.com/products/smart-baby-monitor",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-bryn": {
+      "image": "https://nunababy.com/media/catalog/product/N/u/Nuna_BRYN_Sanderson_Overhead_US_web_777c.png",
+      "page": "https://nunababy.com/usa/bryn-highchair",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-exec-next": {
+      "image": "https://nunababy.com/media/catalog/product/n/u/nuna_execnext_caviarccr_angle_us_web_1.png",
+      "page": "https://nunababy.com/usa/exec-next-all-in-one-car-seat",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-mixx-next": {
+      "image": "https://nunababy.com/media/catalog/product/M/I/MIXXnext_Caviar_Angle_US_adb9.png",
+      "page": "https://nunababy.com/usa/mixx-next-compact-stroller",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-pipa-aire-rx": {
+      "image": "https://nunababy.com/media/catalog/product/n/u/nuna_pipaairerx_caviarccr_angle_us_web_1.png",
+      "page": "https://nunababy.com/usa/pipa-aire-rx",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-rava-next": {
+      "image": "https://nunababy.com/media/catalog/product/n/u/nuna_ravanext_caviar_angle_us_web_1.png",
+      "page": "https://nunababy.com/usa/rava-next-convertible-car-seat",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-swiv": {
+      "image": "https://nunababy.com/media/catalog/product/n/u/nuna_swiv_caviarccr_angle_us_web_2.png",
+      "page": "https://nunababy.com/usa/swiv-stroller",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-trvl-lx": {
+      "image": "https://nunababy.com/media/catalog/product/n/u/nuna_trvllx_caviarccr_angle_us_web_2.png",
+      "page": "https://nunababy.com/usa/trvl-lx-stroller",
+      "addedOn": "2026-11-04"
+    },
+    "nuna-zaaz": {
+      "image": "https://nunababy.com/media/catalog/product/Z/A/ZAAZ_Oak_Frost_USNuna_ZAAZ_Frost_Front_US_Web_edbc.png",
+      "page": "https://nunababy.com/usa/zaaz-easy-clean-high-chair",
+      "addedOn": "2026-11-04"
+    },
+    "stokke-clikk": {
+      "image": "https://www.stokke.com/on/demandware.static/-/Sites-stokke-master-catalog/default/dw1efc90c3/images/inriverimages/mainview/StokkeClikk_Bamboo_GlacierGreen_Harness-Tray_Cnfg-3_1-1_eCom.png",
+      "page": "https://www.stokke.com/USA/en-us/high-chairs/clikk-highchairs/5521.html",
+      "addedOn": "2026-11-04"
+    },
+    "stokke-nomi": {
+      "image": "https://www.stokke.com/on/demandware.static/-/Sites-stokke-master-catalog/default/dw8f0da54e/images/inriverimages/mainview/Nomi_Black-Black_BS_US-Hrn-Ext_5426.jpg",
+      "page": "https://www.stokke.com/USA/en-us/high-chairs/nomi-highchairs/NM01.html",
+      "addedOn": "2026-11-04"
+    },
+    "stokke-sleepi-mini": {
+      "image": "https://www.stokke.com/on/demandware.static/-/Sites-stokke-master-catalog/default/dw7827d30f/images/inriverimages/mainview/Sleepi%203-1%20grow%20with%20you%20natural%203000x3000.png",
+      "page": "https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/stokke-sleepi-mini-bundle.html",
+      "crop": {
+        "top": 0,
+        "height": 0.29,
+        "note": "Top tile of the brand image (the Sleepi Mini stage), without its age label"
+      },
+      "addedOn": "2026-11-04"
+    },
+    "stokke-tripp-trapp": {
+      "image": "https://www.stokke.com/on/demandware.static/-/Sites-stokke-master-catalog/default/dw41e27e75/images/inriverimages/mainview/TrippTrappBS-Harness_Natural_US_1-5_1-1_eCom.png",
+      "page": "https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html",
+      "addedOn": "2026-11-04"
+    },
+    "stokke-yoyo3": {
+      "image": "https://www.stokke.com/on/demandware.static/-/Sites-stokke-master-catalog/default/dw3f6f996f/images/inriverimages/mainview/YOYO3_6PLUS_BlackFrame_3-4_naked_0478.jpg",
+      "page": "https://www.stokke.com/USA/en-us/strollers/yoyo-strollers/6480.html",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-aria-v2": {
+      "image": "https://back.uppababy.com/media/e5/f5/00/1755697222/1002-ARI-JKE_1.webp?ts=1762891918",
+      "page": "https://uppababy.com/car-seats/infant/aria-v2/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-ciro-v2": {
+      "image": "https://back.uppababy.com/media/01/9f/60/1788284321/1702-CIR-ANY_1_260710.webp?ts=1788284321",
+      "page": "https://uppababy.com/at-home/high-chair/ciro-v2/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-cruz-v3": {
+      "image": "https://back.uppababy.com/media/27/a8/69/1751311571/0403-CRZ-JKE_1.webp?ts=1760031117",
+      "page": "https://uppababy.com/strollers/full-size/cruz-v3/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-kona": {
+      "image": "https://back.uppababy.com/media/13/99/de/1785508184/2201-KNA-NA-JMS_1.webp?ts=1785508184",
+      "page": "https://uppababy.com/strollers/full-size/kona/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-mesa-v3": {
+      "image": "https://back.uppababy.com/media/60/7f/b4/1750681725/1003-MSA-JKE_1-1.webp?ts=1760030887",
+      "page": "https://uppababy.com/car-seats/infant/mesa-v3/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-minu-v3": {
+      "image": "https://back.uppababy.com/media/12/ab/db/1746985406/Minu%20V3_1-1.webp?ts=1746985406",
+      "page": "https://uppababy.com/strollers/lightweight/minu-v3/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-remi": {
+      "image": "https://back.uppababy.com/media/54/3e/20/1761839176/1601-REM-JKE_1-1_250205.webp?ts=1761839176",
+      "page": "https://uppababy.com/at-home/playard/remi/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-rove": {
+      "image": "https://back.uppababy.com/media/f3/e8/cb/1784838017/1103-ROV-JKE_1_260708.webp?ts=1784838017",
+      "page": "https://uppababy.com/car-seats/convertible/rove/",
+      "addedOn": "2026-11-04"
+    },
+    "uppababy-vista-v3": {
+      "image": "https://back.uppababy.com/media/b9/9a/71/1786652812/0303-VSO-JMS_1.webp?ts=1786652812",
+      "page": "https://uppababy.com/strollers/full-size/vista-v3/",
+      "addedOn": "2026-11-04"
+    }
+  }
+}
