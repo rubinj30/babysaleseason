@@ -16,19 +16,17 @@ for (const f of walk('dist')) {
   files['/' + rel] = binary.has(ext) ? [mime[ext], buf.toString('base64'), 1, h] : [mime[ext], buf.toString('utf8'), 0, h];
 }
 // Early Hints: a `Link` header per HTML page, derived from that page's own HTML so it never goes stale. Cloudflare sends
-// preload/preconnect Link headers of 200 HTML responses as a 103 before the page. Kept to 2-3 hints: the stylesheet(s),
-// the fetchpriority=high hero <img> (same srcset/sizes/?v= URLs the page uses), and a preconnect to third-party script origins.
+// preload/preconnect Link headers of 200 HTML responses as a 103 before the page. Kept small: the stylesheet(s),
+// the fetchpriority=high hero <img> (only without srcset, see below), and a preconnect to third-party script origins.
 const attr = (tag, name) => { const m = tag.match(new RegExp('\\s' + name + '="([^"]*)"')); return m ? m[1].replace(/&amp;/g, '&') : null; };
 const linkHeader = (html) => {
   const out = [];
   for (const t of html.match(/<link\b[^>]*>/g) || []) if (attr(t, 'rel') === 'stylesheet' && attr(t, 'href')?.startsWith('/')) out.push(`<${attr(t, 'href')}>; rel=preload; as=style`);
+  // Hero image: only when its <img> has no srcset. Cloudflare re-serializes Link params for the 103 WITHOUT quotes, so a
+  // quoted imagesrcset/imagesizes (which contain commas) gets split into broken links (seen in prod 2026-11-05), and preloading
+  // just the src would double-download on hi-DPI screens where the srcset picks the 720 variant.
   const hero = (html.match(/<img\b[^>]*>/g) || []).find((t) => attr(t, 'fetchpriority') === 'high' && attr(t, 'src')?.startsWith('/'));
-  if (hero) {
-    let h = `<${attr(hero, 'src')}>; rel=preload; as=image`;
-    if (attr(hero, 'srcset')) h += `; imagesrcset="${attr(hero, 'srcset')}"`;
-    if (attr(hero, 'sizes')) h += `; imagesizes="${attr(hero, 'sizes')}"`;
-    out.push(h + '; fetchpriority=high');
-  }
+  if (hero && !attr(hero, 'srcset')) out.push(`<${attr(hero, 'src')}>; rel=preload; as=image; fetchpriority=high`);
   const origins = new Set();
   for (const t of html.match(/<script\b[^>]*>/g) || []) { const src = attr(t, 'src'); if (src?.startsWith('https://')) origins.add(new URL(src).origin); }
   for (const o of origins) out.push(`<${o}>; rel=preconnect`);
