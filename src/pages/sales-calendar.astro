@@ -65,7 +65,19 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
     )}
 
     <h2 id="best-time" class="font-display text-2xl mt-10 scroll-mt-24">The best time to buy baby stuff on sale, month by month</h2>
-    <div class="card mt-4 overflow-x-auto">
+    {/* Mobile: stacked sale cards — no horizontal scroll or clipped cells. Desktop keeps the table below. */}
+    <div class="mt-4 flex flex-col gap-3 md:hidden" role="list">
+      {months.map((m) => (
+        <article class="card px-4 py-3.5" role="listitem">
+          <div class="mb-2 inline-flex items-center rounded-full border border-clay/20 bg-clay/10 px-2.5 py-1 text-[11px] font-semibold uppercase leading-tight tracking-wider text-clay-dark">{m.when}</div>
+          <a class="block text-[17px] font-semibold leading-snug underline" href={m.href ?? `#${m.id}`}>{ev(m.id).name}</a>
+          {m.o && <p class="mt-1.5 text-[13px] leading-snug text-muted">{m.o.label}{m.o.end < TODAY ? ' (last time)' : ''}</p>}
+          <p class="mt-3 text-[11px] font-semibold uppercase tracking-wider text-muted">Good for</p>
+          <p class="mt-1 text-sm leading-normal">{m.good}</p>
+        </article>
+      ))}
+    </div>
+    <div class="card mt-4 hidden overflow-x-auto md:block">
       <table class="w-full text-sm">
         <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">When</th><th class="p-3 font-medium">Sale</th><th class="p-3 font-medium">Good for</th></tr></thead>
         <tbody>
