@@ -32,10 +32,17 @@ const status2026: Record<string, { text: string; source?: { title: string; url: 
   Cybex: { text: 'Cybex\'s US Black Friday page points ahead to Black Friday 2026, with no details yet (checked Oct 23, 2026).', source: SRC.cybexBf },
 };
 const bestKnown = (p: (typeof productViews)[number]) => p.knownSales.length ? p.knownSales.reduce((m, k) => (k.price < m.price ? k : m)) : null;
+// This page only. The shared occurrence note still says retailer start dates haven't been
+// announced, and other brand pages plus the sales calendar keep that sentence. Here it
+// would contradict UPPAbaby's undated November 23 preview, so swap just that clause.
+const guideNote = next?.note?.replace(
+  'Retailer start dates for 2026 haven\'t been announced yet.',
+  'We have not verified complete 2026 sale dates and terms.',
+);
 
 const faqs = [
-  next ? { q: `When is Black Friday ${year}?`, a: `${next.label}. ${next.note ?? ''}`.trim() } : null,
-  prev ? { q: 'When do Black Friday baby gear sales start?', a: `Last year's deals ran ${fmtDate(prev.start)} to ${fmtDate(prev.end)} (${prev.label}). ${next?.note ?? ''}`.trim() } : null,
+  next ? { q: `When is Black Friday ${year}?`, a: `${next.label}. ${guideNote ?? ''}`.trim() } : null,
+  prev ? { q: 'When do Black Friday baby gear sales start?', a: `Last year's deals ran ${fmtDate(prev.start)} to ${fmtDate(prev.end)} (${prev.label}). ${guideNote ?? ''}`.trim() } : null,
   bfBrands.length ? { q: 'Which premium baby brands go on sale for Black Friday?', a: bfBrands.map((b) => `${brandQuestionName(b.brand)}: ${b.w.map((w) => w.detail).join(' ')}`).join(' ') } : null,
   { q: `What baby deals will there be on Black Friday ${year}?`, a: `We haven't seen a brand we track announce its main ${year} Black Friday deals as of ${fmtDate(GUIDES_UPDATED)}. Happiest Baby's early-access page is up with accessories about 25% off, but SNOO was still full price there. Last year's verified deals are the best guide: ${(e.babyGear ?? []).join('; ')}.` },
   { q: `Will SNOO be on sale for Black Friday ${year}?`, a: 'Nothing is announced yet, but it has been two years running: Happiest Baby took 30% off SNOO for Black Friday in both 2024 and 2025 (live by Nov 18 in 2025). SNOO now lists at $1,995, up from about $1,695 last year.' },
@@ -58,7 +65,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
         <>
           <p class="font-display text-2xl mt-1">{next.label}</p>
           {status.state === 'upcoming' && <p class="mt-1"><span class="text-4xl font-semibold text-clay-dark">{status.daysAway}</span> <span class="text-muted">days away</span></p>}
-          {next.note && <p class="text-sm text-muted mt-2">{next.note}</p>}
+          {guideNote && <p class="text-sm text-muted mt-2">{guideNote}</p>}
         </>
       ) : prev && <p class="font-display text-2xl mt-1">Last time: {prev.label}</p>}
       <p class="text-xs text-muted mt-3">Sources: {occ.flatMap((o) => o.sources).map((s, i) => <>{i > 0 && ' · '}<a class="underline" href={sourceHref(s.url)} rel="noopener" target="_blank">{s.title}</a></>)}</p>
