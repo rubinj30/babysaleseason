@@ -9,7 +9,7 @@ import NewsletterForm from '../../components/NewsletterForm.astro';
 import { CATEGORIES } from '../../config/site';
 import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
-import { BRAND_COPY, EDITORIAL_UPDATED } from '../../config/seo-copy';
+import { BRAND_COPY, EDITORIAL_UPDATED, SRC } from '../../config/seo-copy';
 
 export function getStaticPaths() { return brandPages.map((b) => ({ params: { brand: b.slug }, props: { b } })); }
 const { b } = Astro.props as { b: (typeof brandPages)[number] };
@@ -35,10 +35,16 @@ const trackingSince = products.map((p) => p.trackingSince).filter(Boolean).sort(
 const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
 
 const bfDates = bfOcc ? `${bf.event.name} ${year}: ${bfOcc.label}.` : '';
-const faqs: { q: string; a: string }[] = [
+// UPPAbaby's official page previews 20% off starting November 23 and does not state a year.
+// That answer replaces the shared "retailer start dates haven't been announced" note for this brand only.
+const uppaBfFaq = 'UPPAbaby\'s official Black Friday page previews 20% off starting November 23, featuring Greyson products. The announcement does not state the year, so we have not verified it as a 2026 offer. Check UPPAbaby\'s announcement for current products and terms before planning a purchase. Announcement checked November 6, 2026.';
+type Faq = { q: string; a: string; link?: { phrase: string; href: string } };
+const faqs: Faq[] = [
   { q: `When does ${Q} go on sale?`, a: `${b.info.pattern} The sale windows we've verified: ${b.info.windows.map((w) => `${w.when}: ${w.detail}`).join(' ')}` },
 ];
-if (bfWindows.length) faqs.push({ q: `Does ${Q} have a Black Friday sale?`, a: `It has in the past. ${bfWindows.map((w) => w.detail).join(' ')} ${bfDates} ${bfOcc?.note ?? ''}`.trim() });
+if (bfWindows.length) faqs.push(B === 'UPPAbaby'
+  ? { q: `Does ${Q} have a Black Friday sale?`, a: uppaBfFaq, link: { phrase: 'UPPAbaby\'s announcement', href: SRC.uppaBf.url } }
+  : { q: `Does ${Q} have a Black Friday sale?`, a: `It has in the past. ${bfWindows.map((w) => w.detail).join(' ')} ${bfDates} ${bfOcc?.note ?? ''}`.trim() });
 if (withLow.length) faqs.push({ q: `What's the lowest ${B} price you've seen?`, a: `Since we started tracking${trackingSince ? ` on ${fmtDate(trackingSince)}` : ''}: ${withLow.map((p) => `${p.name} ${fmtMoney(p.lowestSeen!.price)} (${p.lowestSeen!.retailer === 'brand' ? `${B} site` : p.rows.find((r) => r.retailer === p.lowestSeen!.retailer)?.retailerName ?? p.lowestSeen!.retailer}, ${fmtDate(p.lowestSeen!.date)})`).join('; ')}.` });
 if (registryWindow) faqs.push({ q: `Can I use a registry completion discount on ${Q}?`, a: `${registryWindow.detail} Amazon, Target and Babylist each give about 15% off what's left on your registry, with different rules and caps.` });
 
@@ -62,7 +68,7 @@ const multiRetailer = products.filter((p) => p.rows.filter((r) => r.latest).leng
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }, { name: `${B} sales`, path: b.path }]),
   itemListLd(`${B} products we track`, products.map((p) => ({ name: p.name, path: p.path }))),
-  faqLd(faqs),
+  faqLd(faqs.map((f) => ({ q: f.q, a: f.link ? f.a.replace(f.link.phrase, `${f.link.phrase} (${f.link.href})`) : f.a }))),
 );
 ---
 <Base title={title} description={description} jsonLd={jsonLd}>
@@ -167,7 +173,7 @@ const jsonLd = graph(
         {faqs.map((f) => (
           <details class="card p-4" open>
             <summary class="font-medium cursor-pointer">{f.q}</summary>
-            <p class="text-sm text-muted mt-2">{f.a}</p>
+            <p class="text-sm text-muted mt-2">{f.link ? <>{f.a.slice(0, f.a.indexOf(f.link.phrase))}<a class="underline" href={sourceHref(f.link.href)} rel="noopener" target="_blank">{f.link.phrase}</a>{f.a.slice(f.a.indexOf(f.link.phrase) + f.link.phrase.length)}</> : f.a}</p>
           </details>
         ))}
       </div>

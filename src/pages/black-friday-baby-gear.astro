@@ -26,6 +26,8 @@ const waitCount = productViews.filter((p) => p.verdict.tone === 'wait').length;
 const goodCount = productViews.filter((p) => p.verdict.tone === 'good').length;
 // What each brand has said about this year's Black Friday so far (checked on the date shown). Brands not listed: nothing verified yet.
 const status2026: Record<string, { text: string; source?: { title: string; url: string } }> = {
+  // Preview only. The official page does not state a year, so this is not a verified 2026 offer.
+  UPPAbaby: { text: 'UPPAbaby\'s official page previews 20% off starting November 23, featuring Greyson products. The announcement\'s year is unstated; applicability to 2026 remains unverified. Checked November 6, 2026.', source: SRC.uppaBf },
   'Happiest Baby': { text: 'Happiest Baby\'s "Black Friday Early Access Sale" page is up, but on Oct 30, 2026 it listed SNOO at full price ($1,995). Accessories were about 25% off.', source: SRC.hbEarly },
   Cybex: { text: 'Cybex\'s US Black Friday page points ahead to Black Friday 2026, with no details yet (checked Oct 23, 2026).', source: SRC.cybexBf },
 };
