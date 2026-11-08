@@ -6,6 +6,7 @@
 // Env: MAILCHIMP_API_KEY (secret) + MAILCHIMP_LIST_ID (variable). Without both, signups fail gracefully
 // with a "signups open soon" message. Optional MAILCHIMP_TAG (default "website").
 import { subscribe, MESSAGES } from '../src/lib/subscribe-core';
+import { previewAssetHeaders } from '../src/lib/nav-preview';
 import { handleGo, type ClicksEnv } from './go';
 import { handleBeacon, logSignupEvent, cleanPage } from './signup-events';
 export { handleGo, handleBeacon };
@@ -69,6 +70,14 @@ export default {
     if (url.pathname === '/api/subscribe') return handleSubscribe(request, env, ctx);
     if (url.pathname === '/go') return handleGo(request, env, ctx);
     if (url.pathname === '/e') return handleBeacon(request, env, ctx);
-    return env.ASSETS.fetch(request);
+    // Static HTML is normally served by Pages (_routes.json does not include it). This branch runs when the
+    // worker does serve the asset (embedded-style fallback, or a future route). Preview URLs are not cached.
+    const response = await env.ASSETS.fetch(request);
+    const extra = previewAssetHeaders(url, response.headers.get('content-type') || '');
+    if (!extra['cache-control'] && !extra['x-robots-tag']) return response;
+    const headers = new Headers(response.headers);
+    if (extra['cache-control']) headers.set('cache-control', extra['cache-control']);
+    if (extra['x-robots-tag']) headers.set('x-robots-tag', extra['x-robots-tag']);
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   },
 } satisfies ExportedHandler<Env>;

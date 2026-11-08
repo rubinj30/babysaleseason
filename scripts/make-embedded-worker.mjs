@@ -48,6 +48,7 @@ fs.writeFileSync('.deploy/files.json', JSON.stringify(files));
 fs.writeFileSync('.deploy/files.gz.b64', zlib.gzipSync(JSON.stringify(files), { level: 9 }).toString('base64'));
 fs.writeFileSync('.deploy/entry.ts', `
 import { handleSubscribe, handleGo, handleBeacon, type Env } from '../worker/index';
+import { previewAssetHeaders } from '../src/lib/nav-preview';
 import GZ from './files.gz.b64';
 let F: Record<string, [string, string, number, string]>;
 async function loadFiles() {
@@ -67,6 +68,10 @@ function serve(req: Request, key: string, status: number, head: boolean, noindex
   // Hashed URLs never change: /_astro/* (Astro's own file names) and images requested with their current ?v=<hash>.
   const immutable = key.startsWith('/_astro/') || (key.startsWith('/images/') && new URL(req.url).searchParams.get('v') === hash);
   const headers = { 'content-type': ct, 'cache-control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate', etag, ...SEC, ...(noindex ? { 'X-Robots-Tag': 'noindex' } : {}), ...(status === 200 && L[key] ? { link: L[key] } : {}) };
+  // ?nav_preview= is not a public URL. Don't cache it (a stored noindex response must not be reused for the clean URL) and don't index it.
+  const preview = previewAssetHeaders(new URL(req.url), ct);
+  if (preview['cache-control']) headers['cache-control'] = preview['cache-control'];
+  if (preview['x-robots-tag']) headers['X-Robots-Tag'] = preview['x-robots-tag'];
   if (status === 200 && (req.headers.get('if-none-match') || '').split(/\\s*,\\s*/).some((t) => t.replace(/^W\\//, '') === etag.replace(/^W\\//, ''))) return new Response(null, { status: 304, headers });
   const body = bin ? Uint8Array.from(atob(text), (c) => c.charCodeAt(0)) : text;
   return new Response(head ? null : body, { status, headers });

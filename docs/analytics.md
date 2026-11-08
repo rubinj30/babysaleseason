@@ -67,6 +67,10 @@ Other useful dimensions: `requestHost`, `refererPath`, `userAgentBrowser`, `user
 `requestPath_like: "/strollers/%"`, `countryName: "US"` and similar. Drop `bot:0` to include detected bots.
 The dashboard is under Analytics & Logs › Web Analytics › babysaleseason.com.
 
+## Navigation preview
+
+`?nav_preview=new` (see `docs/nav-preview.md`) does not load this beacon. Those pageviews are not in Web Analytics, so a preview visit is not an experiment exposure and is already excluded from RUM. `?nav_preview=current` and `?nav_preview=off` are the normal site and are counted.
+
 ## Limits / gaps
 
 - **No custom events.** Web Analytics only records pageloads and performance. It can't count outbound affiliate

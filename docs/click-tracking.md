@@ -109,6 +109,12 @@ curl -s "https://api.cloudflare.com/client/v4/accounts/43bb1fa24b0724245b187b216
           GROUP BY store, product, page ORDER BY clicks DESC"
 ```
 
+## Navigation preview (`?nav_preview=new`)
+
+The proposed nav (see `docs/nav-preview.md`) does not rewrite `/go` links and does not copy `nav_preview` into `to=`. A click from a preview page is stored like any other click: referrer **host only**, no experiment exposure, no preview column. The privacy policy is unchanged.
+
+Preview pageviews are already absent from Cloudflare Web Analytics (the beacon does not load). `/go` rows in D1 are not labeled, on purpose. To exclude them later, filter Cloudflare request logs for `GET /go` whose `Referer` contains `nav_preview=new`.
+
 ## Housekeeping
 
 - Bot clicks (`device = 'bot'`, which includes curl) are recorded but should be filtered out of reports.
