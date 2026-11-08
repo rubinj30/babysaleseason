@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE, CATEGORIES } from '../config/site';
 import { graph, organizationLd, websiteLd } from '../lib/seo';
 import NavPreviewPanel from '../components/NavPreviewPanel.astro';
+import Analytics from '../components/Analytics.astro';
 import { canonicalUrl, clientScript, previewCriticalCss } from '../lib/nav-preview';
 interface Props { title: string; description?: string; canonical?: string; jsonLd?: object | object[]; noindex?: boolean; ogType?: 'website' | 'article' }
 const { title, description = SITE.description, jsonLd, noindex, ogType = 'website' } = Astro.props;
@@ -32,6 +33,8 @@ const cfBeacon = import.meta.env.PROD
     <!-- Preview nav is opt-in (?nav_preview=new). This CSS is in the head so default visitors never paint the preview, and the boot script adds html.nav-preview before the body is parsed. -->
     <style is:inline set:html={previewCriticalCss}></style>
     <script is:inline set:html={clientScript()}></script>
+    <!-- PostHog stub. The nav boot script above is unchanged and still rewrites internal hrefs. -->
+    <Analytics />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

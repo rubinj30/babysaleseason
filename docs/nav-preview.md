@@ -46,10 +46,11 @@ Pages production serves HTML as static files (`dist/_routes.json` does not send 
 
 ## What is not recorded
 
-No new analytics event and no experiment exposure.
+No feature-flag assignment and no experiment exposure. The preview still sets no cookie and writes no `localStorage`.
 
 - **Cloudflare Web Analytics.** The beacon in `Base.astro` does not load when `nav_preview=new`. Preview pageviews are absent from RUM, which is how you exclude them. See `docs/analytics.md`.
+- **PostHog.** When product analytics is enabled, events include `nav_variant` `new` or `current` and no other query parameter. That is not a feature-flag exposure.
 - **Newsletter funnel.** `view` / `focus` / `submit` beacons (`POST /e`) are not sent during a preview session. The form still submits. A successful signup is still logged server-side as an ordinary signup (page path only, no preview flag), because `/api/subscribe` does not receive the param.
 - **`/go` clicks.** The link is not rewritten, so the retailer URL never contains `nav_preview`. `worker/go.ts` stores the referrer **host only**, not the query string, and does not add a preview column. The click is an ordinary anonymous click, not an experiment exposure. To exclude preview clicks later, use Cloudflare request logs for `GET /go` and drop requests whose `Referer` contains `nav_preview=new` (same-origin navigations send the full URL; the stored row does not). Retailers do not see the param: cross-origin `Referer` is the origin only (`strict-origin-when-cross-origin`), and the redirect `Location` is the original destination.
 
-The privacy policy is unchanged. This preview does not set a cookie or write `localStorage`. The existing `/plan` date (key `bss-plan`) is untouched.
+This preview does not set a cookie or write `localStorage`. The existing `/plan` date (key `bss-plan`) is untouched. The privacy policy describes the separate PostHog events, which store only the variant name.

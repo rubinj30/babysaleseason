@@ -94,8 +94,8 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
           </div>
           <p class="mt-3 text-ink">{p.verdict.reason}</p>
           <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {bestRow && <a href={rowHref(bestRow)} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring whitespace-nowrap">See it at {bestRow.retailerName.replace(' (brand site)', '')} →</a>}
-            <a href={amazonHref} rel="sponsored nofollow noopener" target="_blank" class={amazonCtaClass}>{amazonCtaLabel}</a>
+            {bestRow && <a href={rowHref(bestRow)} data-retailer={bestRow.retailer} data-product={p.slug} data-page={page} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full bg-ink text-cream px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring whitespace-nowrap">See it at {bestRow.retailerName.replace(' (brand site)', '')} →</a>}
+            <a href={amazonHref} data-retailer="amazon" data-product={p.slug} data-page={page} rel="sponsored nofollow noopener" target="_blank" class={amazonCtaClass}>{amazonCtaLabel}</a>
           </div>
           <p class="text-xs text-muted mt-1">{bestRow && <>{bestRow.retailerName} had the lowest in-stock price when we last checked. </>}{amazon.kind === 'search' && <>The Amazon link is a search for {p.name}; Amazon may not carry this exact model, color or version, and we don&rsquo;t track Amazon prices yet.</>}</p>
           <details class="mt-3 text-sm text-muted" id="rule">
@@ -135,12 +135,12 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
                   <td class="p-3">{r.latest ? <span>{fmtMoney(r.latest.price)}{r.latest.priceHigh && <span class="text-muted"> – {fmtMoney(r.latest.priceHigh)}</span>}</span> : <span class="text-muted">Couldn't verify</span>}</td>
                   <td class="p-3 hidden sm:table-cell text-muted">{r.latest ? availability(r.latest.availability) : ''}</td>
                   <td class="p-3 hidden md:table-cell text-muted">{r.latest ? fmtDate(r.latest.date) : '—'}{r.stale && <span class="block text-xs text-clay-dark">Not re-verified since; not used as current price</span>}</td>
-                  <td class="p-3 text-right"><a href={rowHref(r)} rel="sponsored nofollow noopener" target="_blank" class={`inline-block rounded-full px-3 py-1 whitespace-nowrap ${isBest ? 'bg-ink text-cream hover:bg-clay-dark' : 'border border-ink/15 hover:bg-cream'}`}>View →</a></td>
+                  <td class="p-3 text-right"><a href={rowHref(r)} data-retailer={r.retailer} data-product={p.slug} data-page={page} rel="sponsored nofollow noopener" target="_blank" class={`inline-block rounded-full px-3 py-1 whitespace-nowrap ${isBest ? 'bg-ink text-cream hover:bg-clay-dark' : 'border border-ink/15 hover:bg-cream'}`}>View →</a></td>
                 </tr>
               );
             })}
             {/* Rendered inside an expression on purpose: as a literal <tr> after the map, the Astro compiler re-opened this <a> after </table>. */}
-            {[amazonHref].map((h) => <tr><td class="p-3 font-medium">Amazon</td><td class="p-3 text-muted" colspan="3">Price not collected yet (needs Amazon API access)</td><td class="p-3 text-right"><a href={h} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">{amazonRowLabel}</a></td></tr>)}
+            {[amazonHref].map((h) => <tr><td class="p-3 font-medium">Amazon</td><td class="p-3 text-muted" colspan="3">Price not collected yet (needs Amazon API access)</td><td class="p-3 text-right"><a href={h} data-retailer="amazon" data-product={p.slug} data-page={page} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">{amazonRowLabel}</a></td></tr>)}
             
           </tbody>
         </table>

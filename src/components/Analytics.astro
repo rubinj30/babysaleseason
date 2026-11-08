@@ -1,0 +1,15 @@
+---
+import { posthogBootScript, posthogPublicConfig } from '../lib/analytics';
+// Public client key. PUBLIC_POSTHOG_KEY / PUBLIC_POSTHOG_HOST override the defaults at build time.
+const { token, host } = posthogPublicConfig({
+  PUBLIC_POSTHOG_KEY: import.meta.env.PUBLIC_POSTHOG_KEY,
+  PUBLIC_POSTHOG_HOST: import.meta.env.PUBLIC_POSTHOG_HOST,
+});
+const boot = posthogBootScript({ token, host, enabled: import.meta.env.PROD });
+---
+<!-- Stub only. startAnalytics() calls init after the production-host and Do Not Track checks. -->
+<script is:inline set:html={boot}></script>
+<script>
+  import { startAnalytics } from '../lib/analytics';
+  startAnalytics();
+</script>
