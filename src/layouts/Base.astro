@@ -2,11 +2,14 @@
 import '../styles/global.css';
 import { SITE, CATEGORIES } from '../config/site';
 import { graph, organizationLd, websiteLd } from '../lib/seo';
+import NavPreviewPanel from '../components/NavPreviewPanel.astro';
+import { canonicalUrl, clientScript, previewCriticalCss } from '../lib/nav-preview';
 interface Props { title: string; description?: string; canonical?: string; jsonLd?: object | object[]; noindex?: boolean; ogType?: 'website' | 'article' }
 const { title, description = SITE.description, jsonLd, noindex, ogType = 'website' } = Astro.props;
 const siteLd = graph(organizationLd(), websiteLd()); // entity markup on every page, so the name and description stay consistent
 const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/'; // build.format 'file' gives /about.html; the public URL is /about
-const canonical = Astro.props.canonical ?? new URL(cleanPath, Astro.site).toString();
+const canonical = Astro.props.canonical ?? canonicalUrl(Astro.url.pathname, Astro.site ?? SITE.url);
+const isHome = cleanPath === '/';
 // Brand suffix only when it fits in what Google shows (~65 chars); long, keyword-first titles go without it.
 const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 65 ? title : `${title} · ${SITE.name}`;
 const path = Astro.url.pathname;
@@ -18,7 +21,7 @@ const CF_BEACON_TOKEN = '9ae68dcae2d04ab9b8c91cad0ee550ca';
 // Impact (Target Partners) site verification: uses `value`, not `content`, exactly as Impact specifies.
 const impactVerification = '<meta name="impact-site-verification" value="fec28a8e-cf38-4260-9504-2d561ebf979b">';
 const cfBeacon = import.meta.env.PROD
-  ? `if(location.hostname==='babysaleseason.com'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "${CF_BEACON_TOKEN}"}');document.head.appendChild(s)}`
+  ? `if(location.hostname==='babysaleseason.com'&&new URLSearchParams(location.search).get('nav_preview')!=='new'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "${CF_BEACON_TOKEN}"}');document.head.appendChild(s)}`
   : '';
 ---
 <!doctype html>
@@ -26,6 +29,9 @@ const cfBeacon = import.meta.env.PROD
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Preview nav is opt-in (?nav_preview=new). This CSS is in the head so default visitors never paint the preview, and the boot script adds html.nav-preview before the body is parsed. -->
+    <style is:inline set:html={previewCriticalCss}></style>
+    <script is:inline set:html={clientScript()}></script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -52,7 +58,7 @@ const cfBeacon = import.meta.env.PROD
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-paper">Skip to content</a>
-    <header class="border-b border-line bg-cream sticky top-0 z-20">
+    <header class="nav-current border-b border-line bg-cream sticky top-0 z-20">
       <div class="mx-auto max-w-6xl px-5 py-3 flex items-center gap-6">
         <a href="/" class="flex items-center gap-2 font-display text-xl font-semibold text-ink no-underline focus-ring rounded">
           <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2754f"/><path d="M9 18c2 3 4.5 4.5 7 4.5S21 21 23 18" stroke="#fffdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="12.5" r="1.8" fill="#fffdf9"/><circle cx="20.5" cy="12.5" r="1.8" fill="#fffdf9"/></svg>
@@ -97,7 +103,24 @@ const cfBeacon = import.meta.env.PROD
         {CATEGORIES.map((c) => <a href={`/${c.slug}`} class="whitespace-nowrap">{c.name}</a>)}
       </nav>
     </header>
-    <main id="main" class="flex-1"><slot /></main>
+    <!-- Proposed nav. Hidden unless html.nav-preview (set only for ?nav_preview=new). Same URLs as the current nav. -->
+    <header class="nav-preview-header nav-preview-only border-b border-line bg-cream sticky top-0 z-20">
+      <div class="mx-auto max-w-6xl px-5 py-2 flex items-center justify-between gap-3">
+        <a href="/" class="flex items-center gap-2 font-display text-xl font-semibold text-ink no-underline focus-ring rounded min-h-11">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2754f"/><path d="M9 18c2 3 4.5 4.5 7 4.5S21 21 23 18" stroke="#fffdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="12.5" r="1.8" fill="#fffdf9"/><circle cx="20.5" cy="12.5" r="1.8" fill="#fffdf9"/></svg>
+          BabySaleSeason
+        </a>
+        <button id="nav-preview-toggle" type="button" aria-expanded={isHome ? 'true' : 'false'} aria-controls={isHome ? 'nav-preview-home' : 'nav-preview-panel'}
+          class="inline-flex items-center gap-1.5 rounded-full border border-[#cdbdab] bg-paper min-h-11 px-3.5 text-[13px] font-semibold text-ink cursor-pointer focus-ring">
+          Categories <span data-chevron aria-hidden="true">{isHome ? '−' : '+'}</span>
+        </button>
+      </div>
+    </header>
+    {!isHome && <NavPreviewPanel id="nav-preview-panel" variant="menu" current={currentCategory} path={cleanPath} />}
+    <main id="main" class="flex-1">
+      {isHome && <NavPreviewPanel id="nav-preview-home" variant="home" current={currentCategory} path={cleanPath} />}
+      <slot />
+    </main>
     <footer class="border-t border-line mt-20 bg-paper">
       <div class="mx-auto max-w-6xl px-5 py-10 grid gap-8 md:grid-cols-5 text-sm text-muted">
         <div class="md:col-span-2">

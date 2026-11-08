@@ -73,6 +73,8 @@ const YEARS = [y - 2, y - 1, y, y + 1];
   }
   // Anonymous funnel beacon (POST /e): event + page path + form placement only. Never blocks the form.
   const beacon = (form: HTMLFormElement, e: 'view' | 'focus' | 'submit') => {
+    // Preview sessions (?nav_preview=new) are not funnel exposures. The form itself still works.
+    if (new URLSearchParams(location.search).get('nav_preview') === 'new') return;
     try {
       const body = JSON.stringify({ e, p: form.dataset.page || location.pathname, f: form.dataset.formId || '' });
       if (!navigator.sendBeacon?.('/e', body)) fetch('/e', { method: 'POST', body, keepalive: true }).catch(() => {});

@@ -1,0 +1,69 @@
+---
+import { CATEGORIES } from '../config/site';
+
+interface Props {
+  id: string;
+  variant: 'home' | 'menu';
+  /** Category slug for the page being viewed, when it is a category or a product in one. */
+  current?: string;
+  /** Clean public path, used to mark the current tool. */
+  path: string;
+}
+const { id, variant, current, path } = Astro.props;
+const home = variant === 'home';
+const here = (href: string) => (path === href ? 'page' : path.startsWith(href + '/') ? 'true' : undefined);
+const tools = [
+  { href: '/sales-calendar', label: 'Sale calendar' },
+  { href: '/brands', label: 'Brands' },
+  { href: '/plan', label: 'Plan by due date' },
+];
+---
+<section
+  id={id}
+  class:list={['nav-preview-only', home ? 'nav-preview-home' : 'nav-preview-panel', !home && 'border-b border-line bg-[#f5eee4]']}
+  {...(home ? {} : { hidden: true })}
+  aria-label={home ? 'Shop by category' : 'Category navigation'}
+>
+  <div class:list={['mx-auto max-w-6xl px-5', home ? 'pt-8 pb-2' : 'py-4']}>
+    <div class="max-w-[680px]">
+      {home && (
+        <>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-clay-dark m-0">Find your next baby-gear buy</p>
+          <p class="font-display text-[1.875rem] leading-[1.12] text-ink mt-1.5 mb-0">Good gear.<br />Better timing.</p>
+          <p class="text-sm text-muted mt-2 mb-5">Start with what you’re shopping for.</p>
+        </>
+      )}
+      <div class="flex items-baseline gap-2 mb-3">
+        <p class="font-display text-[1.375rem] text-ink m-0">Shop by category</p>
+        <span class="text-xs text-muted">All {CATEGORIES.length}</span>
+      </div>
+      <nav class="grid grid-cols-2 gap-2" aria-label="Gear categories">
+        {CATEGORIES.map((c) => {
+          const active = current === c.slug;
+          return (
+            <a
+              href={`/${c.slug}`}
+              aria-current={active ? here(`/${c.slug}`) ?? 'true' : undefined}
+              class:list={['flex items-center justify-between gap-2 min-h-12 rounded-[11px] px-3 py-2 text-sm no-underline focus-ring', active ? 'border-2 border-clay bg-[#f4e7db] font-medium text-ink' : 'border border-line bg-paper text-ink hover:border-clay']}
+            >
+              <span>{c.name}</span>
+              <span aria-hidden="true" class="text-clay shrink-0">›</span>
+            </a>
+          );
+        })}
+      </nav>
+      <div class="border-t border-line mt-5 pt-3">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted m-0">Explore & plan</p>
+        <nav class="flex flex-wrap gap-x-4" aria-label="Shopping tools">
+          {tools.map((t) => (
+            <a href={t.href} aria-current={here(t.href)} class:list={['inline-flex items-center min-h-11 text-[13px] underline underline-offset-4', here(t.href) ? 'text-ink font-medium' : 'text-ink']}>{t.label}</a>
+          ))}
+        </nav>
+        <a href="/black-friday-baby-gear" aria-current={here('/black-friday-baby-gear')} class:list={['mt-1 flex items-center justify-between gap-3 min-h-12 rounded-[10px] border border-[#dec5b5] bg-[#f4e7db] px-3 py-2 text-sm no-underline text-ink focus-ring', here('/black-friday-baby-gear') && 'font-medium']}>
+          <span>Black Friday baby-gear guide</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
