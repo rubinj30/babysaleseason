@@ -29,8 +29,10 @@ export const GUIDES_UPDATED = '2026-10-30';
 export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-08';
 
 // SNOO product page read on SALE_ANNOUNCEMENTS_REVIEWED: price 1995.00 USD, compareAtPrice null.
+// SNOO_PRICE_ON_CHECK is that historical observation. It stays $1,995 even when the daily snapshot moves.
 // Distinct from SNOO_RENTAL.checked (rental fees, Oct 30) and from the daily snapshot date.
 export const SNOO_PRICE_CHECKED = '2026-11-08';
+export const SNOO_PRICE_ON_CHECK = 1995;
 
 export type Editorial = { heading: string; points: { text: string; sources?: Source[] }[] };
 
