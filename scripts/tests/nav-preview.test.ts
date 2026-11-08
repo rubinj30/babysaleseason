@@ -83,7 +83,22 @@ assert.deepEqual(htmlHeaders(''), {});
 assert.deepEqual(previewAssetHeaders(new URL('https://babysaleseason.com/app.css?nav_preview=new'), 'text/css'), {});
 
 assert.match(previewCriticalCss, /\.nav-preview-only\{display:none!important\}/);
-assert.match(previewCriticalCss, /html\.nav-preview \.nav-current\{display:none!important\}/);
+assert.match(previewCriticalCss, /@media \(max-width:767px\)\{html\.nav-preview \.nav-current\{display:none!important\}\}/);
+assert.doesNotMatch(previewCriticalCss, /(^|})html\.nav-preview \.nav-current\{display:none!important\}/);
+assert.match(previewCriticalCss, /html\.nav-preview \.nav-preview-header\{display:block!important\}/);
+assert.match(previewCriticalCss, /@media \(min-width:768px\)\{html\.nav-preview \.nav-preview-header\{display:none!important\}\}/);
+
+const base = fs.readFileSync('src/layouts/Base.astro', 'utf8');
+const currentHeader = base.slice(base.indexOf('<header class="nav-current'), base.indexOf('</header>') + '</header>'.length);
+const previewHeader = base.slice(base.indexOf('<header class="nav-preview-header'), base.indexOf('</header>', base.indexOf('nav-preview-header')) + '</header>'.length);
+assert.match(currentHeader, /href="\/newsletter"[^>]*>Weekly email<\/a>/);
+assert.match(currentHeader, /aria-label="Main mobile"/);
+assert.doesNotMatch(currentHeader, /nav-preview-toggle|All \{CATEGORIES/);
+assert.match(previewHeader, /href="\/newsletter"[^>]*>Weekly email<\/a>/);
+assert.match(previewHeader, /id="nav-preview-toggle"/);
+assert.match(previewHeader, />Categories</);
+assert.match(previewHeader, /All \{CATEGORIES\.length\}/);
+assert.equal(previewHeader.includes('Weekly email') && previewHeader.indexOf('Weekly email') < previewHeader.indexOf('nav-preview-toggle'), true, 'email is row 1, categories is row 2');
 const script = clientScript();
 assert.doesNotMatch(script, /localStorage|sessionStorage|document\.cookie|posthog|experiment/i);
 assert.match(script, /noindex/);
@@ -131,7 +146,9 @@ preview.links.forEach((link, i) => assert.equal(link.href, cases[i][2], 'client 
 
 const early = runClient('?nav_preview=new', ['/carriers']);
 assert.equal(early.links[0].href, '/carriers');
-early.listeners.click[0]({ target: early.links[0] });
+let prevented = false;
+early.listeners.click[0]({ target: early.links[0], preventDefault() { prevented = true; } });
+assert.equal(prevented, false, 'preview click rewrite must not cancel navigation');
 assert.equal(early.links[0].href, '/carriers?nav_preview=new');
 for (const fn of early.listeners.DOMContentLoaded) fn();
 assert.equal(early.links[0].href, '/carriers?nav_preview=new');
@@ -177,6 +194,8 @@ if (fs.existsSync('dist/index.html')) {
   assert.doesNotMatch(page, /<meta name="robots" content="[^"]*noindex/);
   assert.equal((page.match(/<h1[\s>]/g) || []).length, 1);
   const inline = [...page.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('nav-preview-toggle'));
+  assert.match(page, /nav-preview-header[\s\S]*Weekly email[\s\S]*id="nav-preview-toggle"[\s\S]*All 7/);
+  assert.match(page, /class="nav-current[\s\S]*?Weekly email/);
   assert.ok(inline, 'built home inlines the preview boot script');
   assert.doesNotMatch(inline!, /&amp;|&lt;/);
   const built = runBuilt(inline!, '?nav_preview=new', ['/strollers', go, amazon]);

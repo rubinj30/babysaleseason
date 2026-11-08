@@ -14,7 +14,9 @@ Add `nav_preview=new` to any page. The boot script in `src/layouts/Base.astro` (
 | `https://babysaleseason.com/strollers/stokke-yoyo3?nav_preview=new` | A real product page. Same panel, closed until Categories is opened. |
 | `https://babysaleseason.com/?nav_preview=current` | Current nav. Also `nav_preview=off`. |
 
-The Categories control is a labeled button (44px), not an icon. Escape closes the panel and returns focus to the button. On the homepage the category grid starts open in the content. On every other page it starts closed. Tools (Sale calendar, Brands, Plan by due date) sit in their own group. Black Friday is a separate row, not an eighth category.
+On screens below 768px the preview replaces the current header with two rows. Row 1 is the logo and a dark Weekly email button (`/newsletter`). Row 2 is one Categories control, labeled with an All 7 cue, that opens the existing panel. The sticky block stays those two rows; the seven categories, Sale calendar, Brands, Plan by due date, and the Black Friday guide stay in the panel. From 768px up, the preview keeps the current desktop header. The Categories control is at least 44px, not an icon. Escape closes the panel and returns focus to the button. On the homepage the category grid starts open in the content. On every other page it starts closed.
+
+The boot script rewrites the `href` of same-site page links to include `nav_preview=new`. After it runs, the Strollers tile's attribute is `/strollers?nav_preview=new`, so a selector for the original `a[href="/strollers"]` matches nothing. The tile is still a normal link: a tap navigates, and the click handler does not call `preventDefault`.
 
 Real products, prices, copy, and affiliate links are unchanged. The preview does not add sample deals or placeholder product pages.
 

@@ -78,11 +78,16 @@ export function previewAssetHeaders(url: URL, contentType: string): { 'cache-con
   return { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex' };
 }
 
-/** In the document head, before first paint. Hides the preview UI unless html.nav-preview is set. */
+/**
+ * In the document head, before first paint. Hides the preview UI unless html.nav-preview is set.
+ * The current header is hidden only below the md breakpoint (768px), so desktop preview keeps it.
+ * The two-row preview header is hidden from md up.
+ */
 export const previewCriticalCss = [
   '.nav-preview-only{display:none!important}',
-  'html.nav-preview .nav-current{display:none!important}',
+  '@media (max-width:767px){html.nav-preview .nav-current{display:none!important}}',
   'html.nav-preview .nav-preview-header{display:block!important}',
+  '@media (min-width:768px){html.nav-preview .nav-preview-header{display:none!important}}',
   'html.nav-preview .nav-preview-home:not([hidden]){display:block!important}',
   'html.nav-preview .nav-preview-panel:not([hidden]){display:block!important}',
   'html.nav-preview .nav-home-browse{display:none!important}',
