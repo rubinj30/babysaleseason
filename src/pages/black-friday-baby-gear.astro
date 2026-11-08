@@ -10,7 +10,7 @@ import { CATEGORIES } from '../config/site';
 import { blackFriday, productViews, fmtMoney, fmtDate, TODAY } from '../lib/data';
 import { RULE } from '../lib/verdict';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
-import { BRAND_COPY, SRC, GUIDES_UPDATED } from '../config/seo-copy';
+import { BRAND_COPY, SRC, GUIDES_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED } from '../config/seo-copy';
 
 const { event: e, status } = blackFriday();
 const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
@@ -24,28 +24,25 @@ const rows = CATEGORIES.map((c) => ({ c, items: productViews.filter((p) => p.cat
 const eagerThumbs = new Set(rows.flatMap((g) => g.items).filter((p) => p.photo).slice(0, 6).map((p) => p.slug)); // first table rows load right away
 const waitCount = productViews.filter((p) => p.verdict.tone === 'wait').length;
 const goodCount = productViews.filter((p) => p.verdict.tone === 'good').length;
-// What each brand has said about this year's Black Friday so far (checked on the date shown). Brands not listed: nothing verified yet.
-const status2026: Record<string, { text: string; source?: { title: string; url: string } }> = {
+// What each brand has said about this year's Black Friday so far. The date in each cell is that cell's check, not a sitewide refresh.
+// Brands not listed: nothing verified on GUIDES_UPDATED, and not re-reviewed on SALE_ANNOUNCEMENTS_REVIEWED.
+const status2026: Record<string, { text: string; source?: { title: string; url: string }; also?: { href: string; label: string } }> = {
   // Preview only. The official page does not state a year, so this is not a verified 2026 offer.
   UPPAbaby: { text: 'UPPAbaby\'s official page previews 20% off starting November 23, featuring Greyson products. The announcement\'s year is unstated; applicability to 2026 remains unverified. Checked November 6, 2026.', source: SRC.uppaBf },
-  'Happiest Baby': { text: 'Happiest Baby\'s "Black Friday Early Access Sale" page is up, but on Oct 30, 2026 it listed SNOO at full price ($1,995). Accessories were about 25% off.', source: SRC.hbEarly },
+  'Happiest Baby': { text: 'Happiest Baby\'s Black Friday Sale page states a select-product offer from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for US delivery, while supplies last and subject to change. Sale page reviewed November 8, 2026: the new SNOO was $1,995 with no struck-through price, so we are not calling SNOO discounted. Some other products on that page showed a struck-through price and a lower price (SNOO Sleep Sack 3-Pack of Sizes, $110.85 struck through and $82.95 shown). The SNOO product page the same day listed $1,995 with no compare-at price.', source: SRC.hbBf, also: { href: '/sleep/happiest-baby-snoo', label: 'SNOO price history' } },
   Cybex: { text: 'Cybex\'s US Black Friday page points ahead to Black Friday 2026, with no details yet (checked Oct 23, 2026).', source: SRC.cybexBf },
 };
 const bestKnown = (p: (typeof productViews)[number]) => p.knownSales.length ? p.knownSales.reduce((m, k) => (k.price < m.price ? k : m)) : null;
-// This page only. The shared occurrence note still says retailer start dates haven't been
-// announced, and other brand pages plus the sales calendar keep that sentence. Here it
-// would contradict UPPAbaby's undated November 23 preview, so swap just that clause.
-const guideNote = next?.note?.replace(
-  'Retailer start dates for 2026 haven\'t been announced yet.',
-  'We have not verified complete 2026 sale dates and terms.',
-);
+// Shared occurrence note. It no longer says retailer dates are unannounced. UPPAbaby's undated
+// preview stays in the brand cell above; this note stays the conservative cross-brand line.
+const guideNote = next?.note;
 
 const faqs = [
   next ? { q: `When is Black Friday ${year}?`, a: `${next.label}. ${guideNote ?? ''}`.trim() } : null,
   prev ? { q: 'When do Black Friday baby gear sales start?', a: `Last year's deals ran ${fmtDate(prev.start)} to ${fmtDate(prev.end)} (${prev.label}). ${guideNote ?? ''}`.trim() } : null,
   bfBrands.length ? { q: 'Which premium baby brands go on sale for Black Friday?', a: bfBrands.map((b) => `${brandQuestionName(b.brand)}: ${b.w.map((w) => w.detail).join(' ')}`).join(' ') } : null,
-  { q: `What baby deals will there be on Black Friday ${year}?`, a: `We haven't seen a brand we track announce its main ${year} Black Friday deals as of ${fmtDate(GUIDES_UPDATED)}. Happiest Baby's early-access page is up with accessories about 25% off, but SNOO was still full price there. Last year's verified deals are the best guide: ${(e.babyGear ?? []).join('; ')}.` },
-  { q: `Will SNOO be on sale for Black Friday ${year}?`, a: 'Nothing is announced yet, but it has been two years running: Happiest Baby took 30% off SNOO for Black Friday in both 2024 and 2025 (live by Nov 18 in 2025). SNOO now lists at $1,995, up from about $1,695 last year.' },
+  { q: `What baby deals will there be on Black Friday ${year}?`, a: `We have not verified complete ${year} sale dates and terms. Sale announcements in this guide were reviewed ${fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}; that date is separate from each price's own check date. Happiest Baby has published a select-product window from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026. On the review date the new SNOO was listed at $1,995 with no struck-through price. UPPAbaby's official page previews 20% off starting November 23, featuring Greyson products. The announcement's year is unstated; applicability to 2026 remains unverified. Checked November 6, 2026. Last year's verified deals: ${(e.babyGear ?? []).join('; ')}.` },
+  { q: `Will SNOO be on sale for Black Friday ${year}?`, a: `Happiest Baby has dated a ${year} select-product sale, from 12:00 a.m. PST on November 9 through 11:59 p.m. PST on November 29, on happiestbaby.com for US delivery. On ${fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)} the new SNOO was listed at $1,995 with no struck-through price on that page, and the product page listed $1,995 with no compare-at price. That is not a verified SNOO discount. History: 30% off new and pre-owned in 2024 and 2025 (Forbes saw the 2025 sale live by November 18 and running through December 1, and says it matched 2024). The list price is now $1,995, up from about $1,695 last year.` },
   { q: 'Do car seats and strollers go on sale for Black Friday?', a: 'Yes, some. In 2025, Cybex had up to 40% off select car seats on its US site, retailers took about 20% off the UPPAbaby Vista V3 and select Cruz V3 colors, and Nordstrom had 30% off the Nuna PIPA urbn + MIXX next travel system in Cyber Week. Target\'s Car Seat Trade-In (20%) is a separate spring and fall event.' },
   { q: 'Should I wait for Black Friday to buy baby gear?', a: `If you don't need it before then, often yes. Our rule rates an item "Wait" when it's at or near full price and Black Friday is less than ${RULE.bigSaleWindowDays} days away. Today ${waitCount} of the ${productViews.length} products we track are rated Wait and ${goodCount} are rated Good price. Car seats and anything you need for the birth shouldn't wait on a sale that might not include your model.` },
 ].filter((x): x is { q: string; a: string } => !!x);
@@ -57,7 +54,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Black Friday</span></nav>
     <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
     <h1 class="font-display text-4xl leading-tight mt-4">Black Friday baby deals {year}: what to expect, brand by brand</h1>
-    <p class="text-lg text-muted mt-3">If you're expecting, Black Friday is the most reliable sale of the year for big-ticket baby gear like strollers, car seats and SNOO. Brands that almost never discount have marked down here. Below: the {year} dates, every deal we verified last year (with sources), what's been announced for {year} so far, and today's price on everything we track, so you'll know a real deal when you see one. Updated {fmtDate(TODAY)}.</p>
+    <p class="text-lg text-muted mt-3">If you're expecting, Black Friday is the most reliable sale of the year for big-ticket baby gear like strollers, car seats and SNOO. Brands that almost never discount have marked down here. Below: the {year} dates, every deal we verified last year (with sources), what's been announced for {year} so far, and today's price on everything we track, so you'll know a real deal when you see one. Prices updated {fmtDate(TODAY)}. Sale announcements reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}.</p>
 
     <section class="card p-6 mt-6">
       <p class="text-xs uppercase tracking-wide text-muted">Black Friday {year}</p>
@@ -83,7 +80,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
     {bfBrands.length > 0 && (
       <section class="mt-10" id="brands">
         <h2 class="font-display text-2xl">Black Friday {year}, brand by brand</h2>
-        <p class="text-sm text-muted mt-1">What each brand did last time (sourced) and what it has said about {year} so far. As of {fmtDate(GUIDES_UPDATED)} we haven't seen any of them announce main {year} Black Friday deals.</p>
+        <p class="text-sm text-muted mt-1">What each brand did last time (sourced) and what we have verified about {year} so far. Sale-announcement review: {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. Rows that name an earlier check were not re-reviewed that day. We have not verified complete {year} sale dates and terms. A dated window is not a discount on every product in it. Price columns below keep each price's own check date.</p>
         <div class="card mt-4 overflow-x-auto">
           <table class="w-full text-sm">
             <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Brand</th><th class="p-3 font-medium">Last time (verified)</th><th class="p-3 font-medium">{year} so far</th></tr></thead>
@@ -92,7 +89,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
                 <tr class="border-b border-line last:border-0 align-top">
                   <td class="p-3 font-medium"><a class="underline" href={b.path}>{b.brand}</a><span class="block text-xs text-muted font-normal mt-1">{b.info.pattern.split(/(?<=\.)\s/)[0]}</span></td>
                   <td class="p-3">{b.w.map((w, i) => <p class:list={[i > 0 && 'mt-1']}><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={sourceHref(w.source.url)} rel="noopener" target="_blank">Source</a></p>)}</td>
-                  <td class="p-3 text-muted">{st ? <>{st.text} {st.source && <a class="underline" href={sourceHref(st.source.url)} rel="noopener" target="_blank">Source</a>}</> : `Nothing announced that we've verified (as of ${fmtDate(GUIDES_UPDATED)}).`}</td>
+                  <td class="p-3 text-muted">{st ? <>{st.text} {st.source && <a class="underline" href={sourceHref(st.source.url)} rel="noopener" target="_blank">Source</a>}{st.also && <> · <a class="underline" href={st.also.href}>{st.also.label}</a></>}</> : `Nothing announced that we've verified (as of ${fmtDate(GUIDES_UPDATED)}).`}</td>
                 </tr>
               ); })}
             </tbody>

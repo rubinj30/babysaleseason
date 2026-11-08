@@ -9,7 +9,7 @@ import NewsletterForm from '../../components/NewsletterForm.astro';
 import { CATEGORIES } from '../../config/site';
 import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
-import { BRAND_COPY, EDITORIAL_UPDATED, SRC } from '../../config/seo-copy';
+import { BRAND_COPY, EDITORIAL_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED, SRC } from '../../config/seo-copy';
 
 export function getStaticPaths() { return brandPages.map((b) => ({ params: { brand: b.slug }, props: { b } })); }
 const { b } = Astro.props as { b: (typeof brandPages)[number] };
@@ -36,7 +36,7 @@ const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' &&
 
 const bfDates = bfOcc ? `${bf.event.name} ${year}: ${bfOcc.label}.` : '';
 // UPPAbaby's official page previews 20% off starting November 23 and does not state a year.
-// That answer replaces the shared "retailer start dates haven't been announced" note for this brand only.
+// That answer replaces the shared calendar note for this brand only, so the undated preview is not restated as a verified 2026 offer.
 const uppaBfFaq = 'UPPAbaby\'s official Black Friday page previews 20% off starting November 23, featuring Greyson products. The announcement does not state the year, so we have not verified it as a 2026 offer. Check UPPAbaby\'s announcement for current products and terms before planning a purchase. Announcement checked November 6, 2026.';
 type Faq = { q: string; a: string; link?: { phrase: string; href: string } };
 const faqs: Faq[] = [
@@ -107,7 +107,17 @@ const jsonLd = graph(
             {multiRetailer > 0 && allSameAcrossRetailers && <> Where we track more than one retailer, they charge the same price.</>}
           </li>
         </ul>
-        <p class="text-xs text-muted mt-2">Last updated {fmtDate(EDITORIAL_UPDATED)}.</p>
+        <p class="text-xs text-muted mt-2">{B === 'Nuna' || B === 'Happiest Baby' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. Prices below keep their own check dates.</> : <>Last updated {fmtDate(EDITORIAL_UPDATED)}.</>}</p>
+        {(B === 'Nuna' || B === 'Happiest Baby') && (
+          <p class="text-sm mt-3">
+            <a class="underline text-clay-dark" href="/sales-calendar#black-friday-cyber-monday">Sale calendar</a>
+            {' · '}
+            <a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday guide</a>
+            {B === 'Happiest Baby' && <>{' · '}<a class="underline text-clay-dark" href="/sleep/happiest-baby-snoo">SNOO price and buy vs rent</a></>}
+            {B === 'Nuna' && <>{' · '}<a class="underline text-clay-dark" href="/strollers/nuna-mixx-next">MIXX next price</a>{' · '}<a class="underline text-clay-dark" href="/car-seats/nuna-rava-next">RAVA next price</a></>}
+          </p>
+        )}
+        {B === 'Nuna' && <p class="text-sm text-muted mt-2">The price table on this page is from the retailers we check daily. It is not a Nuna Direct price, and it is not a stock or price guarantee.</p>}
       </section>
     )}
 

@@ -21,7 +21,18 @@ export function productTitle(name: string, max = 65) {
 export const EDITORIAL_UPDATED = '2026-10-23';
 
 // Date for the sale-timing guides and the SNOO / RAVA next / registry sections added Oct 30, 2026.
+// Do not bump this when only a sale-announcement sentence changes. Price-check dates stay on the claim they date.
 export const GUIDES_UPDATED = '2026-10-30';
+
+// America/New_York calendar date of this sale-announcement review. Not a price-check date.
+// Happiest Baby's own clocks are quoted in PST, as written on its pages, and are not converted.
+export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-08';
+
+// SNOO product page read on SALE_ANNOUNCEMENTS_REVIEWED: price 1995.00 USD, compareAtPrice null.
+// SNOO_PRICE_ON_CHECK is that historical observation. It stays $1,995 even when the daily snapshot moves.
+// Distinct from SNOO_RENTAL.checked (rental fees, Oct 30) and from the daily snapshot date.
+export const SNOO_PRICE_CHECKED = '2026-11-08';
+export const SNOO_PRICE_ON_CHECK = 1995;
 
 export type Editorial = { heading: string; points: { text: string; sources?: Source[] }[] };
 
@@ -39,7 +50,10 @@ export const SRC = {
   forbesSnoo: { title: 'Forbes: SNOO Black Friday sale, 30% off (Nov 18, 2025)', url: 'https://www.forbes.com/sites/forbes-personal-shopper/2025/11/18/snoo-black-friday-sale/' },
   hbSnoo: { title: 'Happiest Baby: SNOO Smart Sleeper (price and FAQ)', url: 'https://www.happiestbaby.com/products/snoo-smart-bassinet' },
   hbRental: { title: 'Happiest Baby: SNOO rental plans and fees', url: 'https://www.happiestbaby.com/products/snoo-rental' },
-  hbEarly: { title: 'Happiest Baby: Black Friday Early Access Sale', url: 'https://www.happiestbaby.com/collections/black-friday-early-access-sale' },
+  hbBf: { title: 'Happiest Baby: Black Friday Sale', url: 'https://www.happiestbaby.com/collections/black-friday-sale' },
+  hbEarly: { title: 'Happiest Baby: Black Friday Early Access VIP Sale', url: 'https://www.happiestbaby.com/collections/black-friday-early-access-sale' },
+  nunaShop: { title: 'Nuna US shop', url: 'https://nunababy.com/usa/' },
+  nunaShip: { title: 'Nuna: Shipping & Tax (Nuna Direct)', url: 'https://usasupport.nunababy.com/hc/en-us/articles/12836143482127-Shipping-Tax' },
   ravaLaunch: { title: 'PR Newswire: Nuna launches the RAVA next (Jan 7, 2026)', url: 'https://www.prnewswire.com/news-releases/nuna-expands-its-premium-car-seat-portfolio-with-the-launch-of-the-rava-next-convertible-car-seat-302655408.html' },
   babylistReg: { title: 'Babylist: Registry Completion Discount (brand exclusions)', url: 'https://www.babylist.com/registry-discount' },
   aapCar: { title: 'AAP (HealthyChildren.org): Car seats, information for families', url: 'https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx' },
@@ -64,12 +78,12 @@ export const BRAND_COPY: Record<string, { title: string; h1: string; description
   Nuna: {
     title: 'Does Nuna go on sale? Black Friday 2026, Nordstrom & sale history',
     h1: 'Does Nuna go on sale? Black Friday 2026, Nordstrom & sale history',
-    description: 'Yes, but through retailers, not Nuna. Cyber Week 2025 had 30% off the PIPA urbn + MIXX next at Nordstrom. Today\'s Nuna prices and Black Friday 2026 dates.',
+    description: 'Nuna sells direct in the US and through authorized retailers. Cyber Week 2025: 30% off the PIPA urbn + MIXX next at Nordstrom. Today\'s prices and dates.',
     answer: {
       heading: 'Does Nuna go on sale?',
       points: [
-        { text: 'Yes, but not often, and not from Nuna. Nuna doesn\'t sell direct in the US, so any discount comes from a retailer.' },
-        { text: 'The biggest one we\'ve verified: 30% off the PIPA urbn + MIXX next travel system at Nordstrom during Cyber Week 2025.', sources: [SRC.bumpCyber] },
+        { text: 'Yes, but not often. Nuna sells in the US two ways: direct, and through authorized retailers. Its US shop links to a Shipping & Tax page that describes orders on Nuna Direct. That page says standard shipping is free except Alaska and Hawaii, where it is a flat $80, and that Nuna ships to all 50 states. It also says Nuna will not ship to US territories, international addresses, P.O. boxes, or APO/AE addresses. The shop has a separate authorized-dealer finder. We have not verified a Nuna Direct discount, current stock, or that a direct price is the lowest.', sources: [SRC.nunaShip, SRC.nunaShop] },
+        { text: 'The biggest discount we\'ve verified was at a retailer, not on Nuna Direct: 30% off the PIPA urbn + MIXX next travel system at Nordstrom during Cyber Week 2025.', sources: [SRC.bumpCyber] },
         { text: 'Nordstrom carries Nuna, so its Anniversary Sale (July 18 – Aug 9 in 2026) is worth a look. We haven\'t verified which Nuna items were in it.', sources: [SRC.nordAnniv] },
       ],
     },
@@ -77,12 +91,13 @@ export const BRAND_COPY: Record<string, { title: string; h1: string; description
   'Happiest Baby': {
     title: 'SNOO Black Friday 2026: will it be 30% off again? Price history',
     h1: 'SNOO Black Friday 2026: will it be 30% off again?',
-    description: 'SNOO was 30% off for Black Friday 2025, about $1,186. Happiest Baby now lists it at $1,995. What that means for Black Friday 2026, with price history.',
+    description: 'SNOO was 30% off for Black Friday 2024 and 2025. Happiest Baby\'s 2026 select-product sale is November 9–29, PST. On November 8 the new SNOO was $1,995.',
     answer: {
       heading: 'Will SNOO be 30% off again?',
       points: [
-        { text: 'Last year it was. For Black Friday 2025, Happiest Baby took 30% off SNOO, from about $1,695 to about $1,186, and the same discount showed up on Amazon.', sources: [SRC.sheknowsSnoo] },
-        { text: 'Nobody has announced a 2026 deal yet. 2025 is the only SNOO Black Friday we\'ve verified, so treat 30% as the price to beat, not a promise.' },
+        { text: 'It was in 2024 and 2025. For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned, from about $1,695 to about $1,186, and the same discount showed up on Amazon. Forbes saw that sale live by November 18, 2025, running through December 1, and says it matched the 2024 Black Friday offer. Both years are history. They are not a 2026 price.', sources: [SRC.sheknowsSnoo, SRC.forbesSnoo] },
+        { text: 'Happiest Baby has published 2026 dates for a select-product sale. That is not a verified discount on the new SNOO. The Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Sale page reviewed November 8, 2026: the new SNOO was listed at $1,995 with no struck-through price. Some other products on that page showed a struck-through price and a lower price, including the SNOO Sleep Sack 3-Pack of Sizes at $110.85 struck through and $82.95 shown. Listing SNOO in the collection is not itself a discount.', sources: [SRC.hbBf] },
+        { text: 'A separate Early Access VIP page says its offer, with code VIP, runs from 12:00 a.m. PST on November 6, 2026 through 11:59 p.m. PST on November 8, 2026, on the same site and delivery limits. On November 8 the new SNOO was $1,995 there too, with no struck-through price. No product card on that page showed a struck-through price. We did not test code VIP, so we are not calling any VIP-page item a verified discount.', sources: [SRC.hbEarly] },
       ],
     },
   },
@@ -114,7 +129,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
     heading: 'When does the Nuna RAVA next go on sale?',
     points: [
       { text: 'It\'s new: Nuna launched the RAVA next on Jan 7, 2026, replacing the RAVA, so there\'s no Black Friday history for this model yet.', sources: [SRC.ravaLaunch] },
-      { text: 'Nuna discounts we\'ve verified came through retailers around Black Friday and Cyber Week. The biggest: 30% off the PIPA urbn + MIXX next travel system at Nordstrom in Cyber Week 2025. We haven\'t verified a RAVA next discount yet.', sources: [SRC.bumpCyber] },
+      { text: 'Nuna also sells direct in the US. Discounts we\'ve verified came through retailers around Black Friday and Cyber Week. The biggest: 30% off the PIPA urbn + MIXX next travel system at Nordstrom in Cyber Week 2025. We haven\'t verified a RAVA next discount on Nuna Direct or at a retailer.', sources: [SRC.bumpCyber, SRC.nunaShip] },
       { text: 'Registry heads-up: Babylist\'s 15% completion discount excludes Nuna (checked Oct 30, 2026). Amazon and Target apply their own eligibility rules, so check the RAVA next qualifies before you count on 15% there.', sources: [SRC.babylistReg] },
       { text: 'Our take: a convertible seat is usually the second seat, needed around 9 to 12 months or when your baby nears the infant seat\'s limits (the AAP says to switch at those limits). If that\'s you, you have time to wait for Black Friday or a registry discount. If you plan to use it from birth, buy it in time to install before your due date.', sources: [SRC.aapCar] },
     ],
@@ -125,7 +140,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
 export const PRODUCT_META: Record<string, { title: string; description: (best: number | null) => string }> = {
   'happiest-baby-snoo': {
     title: 'SNOO Black Friday 2026 sale & cost: buy vs rent, price history',
-    description: (best) => `SNOO costs ${best ? `$${best.toLocaleString('en-US')}` : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). It was 30% off for Black Friday 2025. What to expect in 2026.`,
+    description: (best) => `SNOO costs ${best ? `$${best.toLocaleString('en-US')}` : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025. No verified 2026 SNOO discount as of November 8.`,
   },
 };
 

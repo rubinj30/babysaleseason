@@ -5,7 +5,7 @@ import PriceChart from '../../components/PriceChart.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import { CATEGORIES } from '../../config/site';
 import { productViews, brands, fmtMoney, fmtDate, blackFriday, TODAY, STALE_AFTER_DAYS, type ProductView } from '../../lib/data';
-import { productTitle, PRODUCT_COPY, PRODUCT_META, EDITORIAL_UPDATED, GUIDES_UPDATED } from '../../config/seo-copy';
+import { productTitle, PRODUCT_COPY, PRODUCT_META, EDITORIAL_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED } from '../../config/seo-copy';
 import SnooGuide from '../../components/SnooGuide.astro';
 import { snooFaqs } from '../../lib/snoo';
 import { VERDICT_RULES } from '../../lib/verdict';
@@ -180,7 +180,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
           {p.best && <li><span class="font-medium">Today:</span> {fmtMoney(p.best.price)} at {names[p.best.retailer]}{p.brandPriceRange ? `; ${p.brand}'s site ranges ${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)} by color` : ''}. Lowest we've seen since {fmtDate(p.trackingSince!)}: {fmtMoney(p.lowestSeen?.price)}.</li>}
           {editorial.points.map((pt) => <li>{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url)} rel="noopener" target="_blank">{src.title}</a></>)}</li>)}
         </ul>
-        <p class="text-xs text-muted mt-2">Last updated {fmtDate(p.slug === 'nuna-rava-next' ? GUIDES_UPDATED : EDITORIAL_UPDATED)}.</p>
+        <p class="text-xs text-muted mt-2">{p.slug === 'nuna-rava-next' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. The registry sentence above keeps its own October 30, 2026 check. Prices on this page keep their own check dates.</> : <>Last updated {fmtDate(EDITORIAL_UPDATED)}.</>}</p>
       </section>
     )}
 

@@ -8,7 +8,7 @@ import { fmtMoney, fmtDate, TODAY, type Source } from '../lib/data';
 import { sourceHref } from '../lib/links';
 import { brandPath } from '../lib/seo';
 import { timeline, productRows, belowMsrp, brandRows, shortDate, type GuideCat } from '../lib/sale-timing';
-import { GUIDES_UPDATED } from '../config/seo-copy';
+import { GUIDES_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED } from '../config/seo-copy';
 
 type Note = { text: string; sources?: Source[] };
 interface Props {
@@ -58,7 +58,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
         </li>
       ))}
     </ol>
-    <p class="text-xs text-muted mt-2">Dates for next year aren't announced yet unless they're shown above. Recurring events have landed in the same months so far, but that isn't a promise.</p>
+    <p class="text-xs text-muted mt-2">We have not verified complete 2026 sale dates and terms (wording reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}). A date above is either a fixed calendar date or a past occurrence, unless that row cites a published window. Recurring events have landed in the same months so far, but that isn't a promise.</p>
   </section>
 
   <section class="mt-10" id="discounts">

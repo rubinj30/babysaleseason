@@ -25,7 +25,7 @@ const months = [
   { when: 'Mid-July to early August', id: 'nordstrom-anniversary-sale', o: occOf('nordstrom-anniversary-sale'), good: 'Nordstrom carries Nuna, UPPAbaby and Stokke. We haven\'t verified which baby items were in the 2026 sale.' },
   { when: 'Late September', id: 'target-car-seat-trade-in', o: occOf('target-car-seat-trade-in', false), good: 'The fall round of Target\'s trade-in: 20% off car seats, strollers and select gear.', href: '/target-car-seat-trade-in' },
   { when: 'Early October', id: 'prime-big-deal-days', o: occOf('prime-big-deal-days'), good: 'Monitors and carriers (Owlet, Nanit, Ergobaby). In 2026 also the Stokke YOYO³ at $399.20 and Bugaboo Donkey 6. Target and Walmart run rival sales.' },
-  { when: 'Late November', id: 'black-friday-cyber-monday', o: occOf('black-friday-cyber-monday'), good: 'The big one for big-ticket gear. In 2025: SNOO 30% off, UPPAbaby about 20% off at retailers, up to 40% off select Cybex car seats, up to 30% off Stokke.', href: '/black-friday-baby-gear' },
+  { when: 'Late November', id: 'black-friday-cyber-monday', o: occOf('black-friday-cyber-monday'), good: 'The big one for big-ticket gear. In 2025: SNOO 30% off, UPPAbaby about 20% off at retailers, up to 40% off select Cybex car seats, up to 30% off Stokke. For 2026 we have not verified complete sale dates and terms.', href: '/black-friday-baby-gear' },
   { when: 'Your last 2 months', id: 'registry-completion-discounts', o: null, good: '15% off what\'s left on your registry at Amazon, Target or Babylist. Often the best deal on brands that rarely discount.', href: '/registry-completion-discounts' },
 ];
 const faqs = [
@@ -45,7 +45,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
 <Base title="Baby gear sale calendar 2026: when every brand goes on sale" description="When baby gear goes on sale in 2026, month by month and brand by brand: Black Friday, Prime Day, Target's car seat trade-in, Nordstrom and registry discounts." jsonLd={jsonLd}>
   <section class="mx-auto max-w-4xl px-5 pt-10">
     <h1 class="font-display text-4xl">Baby gear sale calendar 2026: when every brand goes on sale</h1>
-    <p class="text-muted mt-3 max-w-2xl">The recurring sales that matter for strollers, car seats, bassinets and monitors. Every date links to its source. If next year's date isn't announced yet, we say "typically" and show when it happened last time. Updated {fmtDate(TODAY)}.</p>
+    <p class="text-muted mt-3 max-w-2xl">The recurring sales that matter for strollers, car seats, bassinets and monitors. Every date links to its source. If a future date isn't published, we say "typically" and show when it happened last time. Black Friday and Cyber Monday dates here are the calendar dates. We have not verified complete 2026 sale dates and terms. Where a brand has published a window, its row says so. Updated {fmtDate(TODAY)}.</p>
     <nav class="flex flex-wrap gap-2 mt-5 text-sm">
       <a href="#best-time" class="rounded-full bg-paper border border-line px-3 py-1">Best time to buy</a>
       <a href="#by-brand" class="rounded-full bg-paper border border-line px-3 py-1">Brand by brand</a>
@@ -110,7 +110,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
     <div class="mt-4 space-y-4">{upcoming.map((e) => <EventCard e={e} />)}</div>
 
     <h2 id="later" class="font-display text-2xl mt-12 scroll-mt-24">Later in the year (based on 2026 dates)</h2>
-    <p class="text-sm text-muted mt-1">Not announced yet. In date order from today.</p>
+    <p class="text-sm text-muted mt-1">These next dates are not ones we've verified as announced. Shown in date order from today. We have not verified complete 2026 sale dates and terms.</p>
     <div class="mt-4 space-y-4">{later.map((e) => <EventCard e={e} />)}</div>
 
     {[registry, models, bbb].map((e) => (
