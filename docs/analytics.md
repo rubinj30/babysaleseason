@@ -1,7 +1,28 @@
-# Analytics (Cloudflare Web Analytics)
+# Analytics (Cloudflare Web Analytics and PostHog)
 
-Cookieless real-user monitoring (RUM) from Cloudflare. No cookies, no local storage, no fingerprinting,
-no other analytics vendor. The privacy policy (`src/pages/privacy.astro`, `#analytics`) describes it.
+Cookieless measurements only. No cookies and no local storage.
+
+Cloudflare Web Analytics, below, counts page views and page speed. The privacy policy (`src/pages/privacy.astro`, `#analytics`) describes it.
+
+PostHog (`src/lib/analytics.ts`, privacy policy `#product-analytics`) adds a few anonymous in-memory events. It does not replace the D1 click log or the signup funnel.
+
+## PostHog
+
+| | |
+|---|---|
+| Project token | `PUBLIC_POSTHOG_KEY`, default `phc_z7trSVsWrFURGaTwLxDcAER3rynWL3VjdsSREEGQbVeN` (public client key) |
+| Host | `PUBLIC_POSTHOG_HOST`, default `https://us.i.posthog.com` |
+| Persistence | `memory` (no cookie, no localStorage) |
+| Person profiles | `never` (no `identify`) |
+| Off | autocapture, session replay, surveys, console logs, performance, heatmaps, rage clicks, dead clicks |
+| Do Not Track | init is skipped, and `respect_dnt` is on |
+| URLs | query string and fragment stripped from the page URL and the referrer |
+| Events | `$pageview`; `retailer_clicked` (`page_path`, `retailer`, `product_slug`) once per click for `/go` and sponsored Amazon links; `newsletter_signup_submitted`; `newsletter_signup_completed` only after `{ ok: true }` |
+| `nav_variant` | `new` or `current` when that `nav_preview` value is in the URL. No other query param is sent. |
+
+Production builds only, and only on `babysaleseason.com` (and `www`). Preview hosts do not send events. `?nav_preview=new` still loads PostHog so the variant can be compared. The Cloudflare beacon below still does not.
+
+## Cloudflare Web Analytics
 
 | | |
 |---|---|
@@ -21,8 +42,8 @@ only when:
 - the page is served from `babysaleseason.com`, so `*.babysaleseason.pages.dev` previews and local previews don't send beacons.
 
 The beacon posts to `https://cloudflareinsights.com/cdn-cgi/rum`. There is no CSP header
-(see `scripts/make-embedded-worker.mjs`, `SEC`). If you add one, allow `script-src https://static.cloudflareinsights.com`
-and `connect-src https://cloudflareinsights.com`.
+(see `scripts/make-embedded-worker.mjs`, `SEC`). If you add one, allow `script-src https://static.cloudflareinsights.com https://us.i.posthog.com`
+and `connect-src https://cloudflareinsights.com https://us.i.posthog.com`. PostHog loads `array.js` from that same ingestion host.
 
 Edge auto-injection is turned **off** on purpose (site `auto_install: false`, zone setting `rum: off`), because
 Cloudflare allows only one snippet per page. If you turn it back on, remove the snippet from `Base.astro` or every pageview counts twice.
@@ -73,9 +94,7 @@ The dashboard is under Analytics & Logs › Web Analytics › babysaleseason.com
 
 ## Limits / gaps
 
-- **No custom events.** Web Analytics only records pageloads and performance. It can't count outbound affiliate
-  clicks or newsletter signups. Proxies: Mailchimp has signup counts (and `/newsletter/thanks` pageviews
-  are a signup proxy); affiliate network dashboards have clicks and orders. We chose not to add a second vendor.
+- **Cloudflare has no custom events.** Web Analytics only records pageloads and performance. PostHog records retailer clicks and newsletter signup submitted/completed. Mailchimp, the D1 click log, and affiliate dashboards are still the detailed stores.
 - **Retention:** about 6 months of queryable history.
 - **Sampling:** about 7 days of unsampled data, then it's aggregated down to about 10%. The `Adaptive` datasets may
   sample, so treat older numbers as estimates.

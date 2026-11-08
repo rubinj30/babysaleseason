@@ -63,6 +63,7 @@ const YEARS = [y - 2, y - 1, y, y + 1];
   <p class="form-msg text-sm mt-2 text-muted" role="status" aria-live="polite"></p>
 </form>
 <script>
+  import { capture } from '../lib/analytics';
   // Progressive enhancement: submit without a page reload when JS is available,
   // and prefill the optional baby fields from the /plan page (localStorage) or the URL.
   type Plan = { stage?: string; month?: string; year?: string; date?: string };
@@ -113,12 +114,17 @@ const YEARS = [y - 2, y - 1, y, y + 1];
       e.preventDefault();
       beacon(form, 'submit');
       const data = Object.fromEntries(new FormData(form));
+      const bot = String(data.website || '').trim() !== '';
+      const page_path = form.dataset.page || location.pathname;
+      // Page path only. Never the email, due date, or any other field.
+      if (!bot) capture('newsletter_signup_submitted', { page_path });
       // Only send the baby fields if a month or date was actually picked
       if (!data.due_month && !data.due_date) { delete data.baby_stage; delete data.due_month; delete data.due_year; delete data.due_date; }
       try {
         const r = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json();
         msg.textContent = j.ok ? j.message : j.error;
+        if (j.ok === true && !bot) capture('newsletter_signup_completed', { page_path });
         if (j.ok) form.reset();
       } catch { msg.textContent = 'Something went wrong. Please try again.'; }
     });

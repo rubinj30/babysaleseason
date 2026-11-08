@@ -111,7 +111,7 @@ curl -s "https://api.cloudflare.com/client/v4/accounts/43bb1fa24b0724245b187b216
 
 ## Navigation preview (`?nav_preview=new`)
 
-The proposed nav (see `docs/nav-preview.md`) does not rewrite `/go` links and does not copy `nav_preview` into `to=`. A click from a preview page is stored like any other click: referrer **host only**, no experiment exposure, no preview column. The privacy policy is unchanged.
+The proposed nav (see `docs/nav-preview.md`) does not rewrite `/go` links and does not copy `nav_preview` into `to=`. A click from a preview page is stored like any other click: referrer **host only**, no experiment exposure, no preview column. PostHog's `retailer_clicked` event, when analytics is on, records the page path, retailer, and product slug for that same click (and for direct Amazon links) without the destination URL or other query params.
 
 Preview pageviews are already absent from Cloudflare Web Analytics (the beacon does not load). `/go` rows in D1 are not labeled, on purpose. To exclude them later, filter Cloudflare request logs for `GET /go` whose `Referer` contains `nav_preview=new`.
 
