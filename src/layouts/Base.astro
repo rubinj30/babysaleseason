@@ -103,17 +103,26 @@ const cfBeacon = import.meta.env.PROD
         {CATEGORIES.map((c) => <a href={`/${c.slug}`} class="whitespace-nowrap">{c.name}</a>)}
       </nav>
     </header>
-    <!-- Proposed nav. Hidden unless html.nav-preview (set only for ?nav_preview=new). Same URLs as the current nav. -->
+    <!-- Proposed nav. Hidden unless html.nav-preview (set only for ?nav_preview=new). Mobile only; desktop keeps .nav-current. Same URLs as the current nav. -->
     <header class="nav-preview-header nav-preview-only border-b border-line bg-cream sticky top-0 z-20">
-      <div class="mx-auto max-w-6xl px-5 py-2 flex items-center justify-between gap-3">
-        <a href="/" class="flex items-center gap-2 font-display text-xl font-semibold text-ink no-underline focus-ring rounded min-h-11">
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2754f"/><path d="M9 18c2 3 4.5 4.5 7 4.5S21 21 23 18" stroke="#fffdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="12.5" r="1.8" fill="#fffdf9"/><circle cx="20.5" cy="12.5" r="1.8" fill="#fffdf9"/></svg>
-          BabySaleSeason
-        </a>
-        <button id="nav-preview-toggle" type="button" aria-expanded={isHome ? 'true' : 'false'} aria-controls={isHome ? 'nav-preview-home' : 'nav-preview-panel'}
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#cdbdab] bg-paper min-h-11 px-3.5 text-[13px] font-semibold text-ink cursor-pointer focus-ring">
-          Categories <span data-chevron aria-hidden="true">{isHome ? '−' : '+'}</span>
-        </button>
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex items-center justify-between gap-2.5 h-12">
+          <a href="/" class="flex items-center gap-2 min-h-11 min-w-0 font-display text-xl font-semibold leading-none text-ink no-underline focus-ring rounded">
+            <svg class="shrink-0" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#c2754f"/><path d="M9 18c2 3 4.5 4.5 7 4.5S21 21 23 18" stroke="#fffdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="11.5" cy="12.5" r="1.8" fill="#fffdf9"/><circle cx="20.5" cy="12.5" r="1.8" fill="#fffdf9"/></svg>
+            <span class="truncate">BabySaleSeason</span>
+          </a>
+          <a href="/newsletter" class="shrink-0 inline-flex items-center justify-center min-h-11 whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-cream no-underline hover:bg-clay-dark focus-ring">Weekly email</a>
+        </div>
+        <div class="border-t border-line py-1.5">
+          <button id="nav-preview-toggle" type="button" aria-expanded={isHome ? 'true' : 'false'} aria-controls={isHome ? 'nav-preview-home' : 'nav-preview-panel'}
+            class="flex w-full items-center justify-between gap-3 min-h-11 rounded-full border border-[#cdbdab] bg-paper px-3.5 text-sm font-semibold text-ink cursor-pointer focus-ring">
+            <span>Categories</span>
+            <span class="inline-flex items-center gap-2">
+              <span class="text-xs font-medium text-muted">All {CATEGORIES.length}</span>
+              <span data-chevron aria-hidden="true" class="text-base leading-none">{isHome ? '−' : '+'}</span>
+            </span>
+          </button>
+        </div>
       </div>
     </header>
     {!isHome && <NavPreviewPanel id="nav-preview-panel" variant="menu" current={currentCategory} path={cleanPath} />}
