@@ -29,7 +29,7 @@
     ]
   },
   "Nuna": {
-    "pattern": "Nuna doesn't sell direct in the US. Discounts come from retailers, mostly around Black Friday and Cyber Week.",
+    "pattern": "Nuna sells direct in the US through Nuna Direct, which ships to all 50 states, and through authorized retailers. Discounts we've verified have been at retailers around Black Friday and Cyber Week. We have not verified a Nuna Direct sale price.",
     "windows": [
       {
         "when": "Cyber Week",
@@ -50,7 +50,7 @@
     ]
   },
   "Happiest Baby": {
-    "pattern": "SNOO rarely goes on sale. Black Friday has been the big one.",
+    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. Happiest Baby has published a November 9–29, 2026 (PST) sale for select products. On November 8, 2026 the new SNOO was listed there at $1,995, with no marked discount.",
     "windows": [
       {
         "when": "Black Friday / Cyber Week",
@@ -66,6 +66,22 @@
         "source": {
           "title": "Forbes: SNOO Black Friday sale, 30% off (Nov 18, 2025)",
           "url": "https://www.forbes.com/sites/forbes-personal-shopper/2025/11/18/snoo-black-friday-sale/"
+        }
+      },
+      {
+        "when": "Black Friday 2026 (select products, announced)",
+        "detail": "Happiest Baby's Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Reviewed November 8, 2026: the new SNOO was listed at $1,995 with no struck-through price. Being in the collection is not a SNOO discount.",
+        "source": {
+          "title": "Happiest Baby: Black Friday Sale",
+          "url": "https://www.happiestbaby.com/collections/black-friday-sale"
+        }
+      },
+      {
+        "when": "Black Friday Early Access VIP 2026",
+        "detail": "Happiest Baby's Early Access VIP page says the offer, with code VIP, runs from 12:00 a.m. PST on November 6, 2026 through 11:59 p.m. PST on November 8, 2026, only on happiestbaby.com for US delivery, on select products as marked. On November 8, 2026 the new SNOO was listed at $1,995 with no struck-through price. We did not test code VIP, so this is not a verified discount.",
+        "source": {
+          "title": "Happiest Baby: Black Friday Early Access VIP Sale",
+          "url": "https://www.happiestbaby.com/collections/black-friday-early-access-sale"
         }
       }
     ]

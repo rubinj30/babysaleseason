@@ -1,9 +1,10 @@
 ---
 // "SNOO Black Friday sale" + "How much does SNOO cost?" sections for the SNOO product page.
-// Facts: Happiest Baby (product page, rental page, early-access sale page), Forbes and SheKnows. Math is labelled as ours.
+// Facts: Happiest Baby (product page, rental page, Black Friday Sale page, Early Access VIP page), Forbes and SheKnows. Math is labelled as ours.
+// Sale-window dates are the November 8, 2026 review. Rental fees stay on SNOO_RENTAL.checked. The buy price uses the snapshot plus SNOO_PRICE_CHECKED.
 import { fmtMoney, fmtDate, type ProductView } from '../lib/data';
 import { sourceHref } from '../lib/links';
-import { SRC, SNOO_RENTAL as R } from '../config/seo-copy';
+import { SRC, SNOO_RENTAL as R, SALE_ANNOUNCEMENTS_REVIEWED, SNOO_PRICE_CHECKED } from '../config/seo-copy';
 import { snooFacts } from '../lib/snoo';
 interface Props { p: ProductView }
 const { p } = Astro.props;
@@ -18,16 +19,18 @@ const be = (n: number) => Math.round(f.breakEven(n) * 10) / 10;
   <ul class="card p-5 mt-4 text-sm space-y-3">
     <li><span class="font-medium">2024 and 2025: 30% off.</span> For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned. Forbes saw it live by Nov 18, running through Dec 1, and says it matched the 2024 Black Friday offer. <a class="underline text-muted" href={s(SRC.forbesSnoo).href} rel="noopener" target="_blank">{SRC.forbesSnoo.title}</a></li>
     <li>That took SNOO from about $1,695 to about {f.bf2025 ? fmtMoney(f.bf2025.price) : '$1,186'}, and the same discount showed up on Amazon. <a class="underline text-muted" href={s(SRC.sheknowsSnoo).href} rel="noopener" target="_blank">{SRC.sheknowsSnoo.title}</a></li>
-    {f.buy && <li><span class="font-medium">What's different now:</span> Happiest Baby lists SNOO at {fmtMoney(f.buy)} today{p.trackingSince ? ` (we've checked daily since ${fmtDate(p.trackingSince)})` : ''}, up from about $1,695 last year. If 30% off came back on {fmtMoney(f.buy)}, that would be {fmtMoney(f.ifRepeat)}. That's our math, not an announced price.</li>}
-    <li><span class="font-medium">No 2026 SNOO deal yet.</span> Happiest Baby's "Black Friday Early Access Sale" page is up, but on {fmtDate(R.checked)} it listed SNOO at full price ($1,995); the markdowns there were on accessories (for example, the SNOObie at $52.46, was $69.95, about 25% off). <a class="underline text-muted" href={s(SRC.hbEarly).href} rel="noopener" target="_blank">{SRC.hbEarly.title}</a></li>
-    {bfOcc && <li><span class="font-medium">When to look:</span> {bfOcc.label} ({f.bf.status.daysAway} days away). Last year's SNOO deal started more than a week before Black Friday, so check from mid-November. We'll update this page when a 2026 deal is live.</li>}
+    {f.buy && <li><span class="font-medium">What's different now:</span> Happiest Baby's product page listed SNOO at {fmtMoney(f.buy)} on {fmtDate(SNOO_PRICE_CHECKED)}, with no compare-at price{p.trackingSince ? `. We've also checked daily since ${fmtDate(p.trackingSince)}; the latest saved check is ${f.buyChecked ? fmtDate(f.buyChecked) : 'dated on the price chart'}` : ''}. That is up from about $1,695 last year. If 30% off came back on {fmtMoney(f.buy)}, that would be {fmtMoney(f.ifRepeat)}. That's our math, not an announced price.</li>}
+    <li><span class="font-medium">2026 dates are for select products, not a verified SNOO discount.</span> Happiest Baby's Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}: the new SNOO was listed at $1,995 with no struck-through price. The SNOO Sleep Sack 3-Pack of Sizes on that page was $110.85 struck through and $82.95 shown. A product can sit in the collection without being discounted. <a class="underline text-muted" href={s(SRC.hbBf).href} rel="noopener" target="_blank">{SRC.hbBf.title}</a></li>
+    <li><span class="font-medium">Early Access VIP is a separate, shorter window.</span> That page says the offer, with code VIP, runs from 12:00 a.m. PST on November 6, 2026 through 11:59 p.m. PST on November 8, 2026. On {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)} the new SNOO was $1,995 there with no struck-through price, and no product card on the page showed a struck-through price. We did not test code VIP. <a class="underline text-muted" href={s(SRC.hbEarly).href} rel="noopener" target="_blank">{SRC.hbEarly.title}</a></li>
+    {bfOcc && <li><span class="font-medium">When to look:</span> {bfOcc.label} ({f.bf.status.daysAway} days away). Those are the calendar dates. Happiest Baby's stated select-product window starts earlier, at 12:00 a.m. PST on November 9. Last year's verified SNOO discount was live by November 18. We have not verified a 2026 discount on the new SNOO.</li>}
     <li><span class="font-medium">Our take:</span> 2024 and 2025 make 30% off a reasonable price to beat, not a promise. If you'll only use SNOO for a few months, renting (below) can cost less than even a Black Friday price.</li>
   </ul>
+  <p class="text-sm mt-3"><a class="underline text-clay-dark" href="/sales-calendar#black-friday-cyber-monday">Sale calendar</a> · <a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday guide</a> · <a class="underline text-clay-dark" href="/brands/happiest-baby">Happiest Baby sale history</a></p>
 </section>
 
 <section class="mt-10" id="cost">
   <h2 class="font-display text-2xl">How much does SNOO cost? Buy vs rent</h2>
-  <p class="text-sm text-muted mt-1">Prices and fees from Happiest Baby's product and rental pages, checked {fmtDate(R.checked)}. Six-month totals are our arithmetic and leave out tax and resale value.</p>
+  <p class="text-sm text-muted mt-1">Rental prices and fees are from Happiest Baby's rental page, checked {fmtDate(R.checked)}. The new-SNOO price in the table is the tracked product-page price{f.buyChecked ? `, last saved ${fmtDate(f.buyChecked)}` : ''}; we also read the product page on {fmtDate(SNOO_PRICE_CHECKED)}. Six-month totals are our arithmetic and leave out tax and resale value. Those price-check dates are separate from the {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)} sale-announcement review above.</p>
   <div class="card mt-4 overflow-x-auto">
     <table class="w-full text-sm">
       <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Option</th><th class="p-3 font-medium">Price</th><th class="p-3 font-medium">6 months, all-in (our math)</th><th class="p-3 font-medium hidden md:table-cell">Notes</th></tr></thead>
