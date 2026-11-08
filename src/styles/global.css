@@ -27,3 +27,7 @@ a { text-underline-offset: 3px; }
 .prose-lite a { color: var(--color-clay-dark); text-decoration: underline; }
 .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 1rem; }
 .focus-ring:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-clay) 50%, transparent); outline-offset: 2px; }
+
+/* iOS WebKit: date inputs ignore width:100% and overflow their card */
+input[type="date"] { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; min-height: 2.6rem; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
