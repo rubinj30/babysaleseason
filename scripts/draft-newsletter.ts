@@ -295,7 +295,7 @@ B.push({ t: 'hr' });
 B.push({ t: 'p', text: 'Not sure which stroller, car seat or crib to get, or when to buy it? Just hit reply. It comes straight to me, and I read every one. And if this was useful, forward it to a friend who\'s expecting.' });
 B.push({ t: 'p', text: 'Jonathan · BabySaleSeason' });
 B.push({ t: 'hr' });
-B.push({ t: 'p', small: true, text: `Some links on BabySaleSeason are affiliate links (as an Amazon Associate I earn from qualifying purchases), so I may earn a commission at no extra cost to you. It never changes a verdict. [How our verdicts work](${site('/about#verdicts', 'footer-verdicts')}) · [Disclosure](${site('/disclosure', 'footer-disclosure')})` });
+B.push({ t: 'p', small: true, text: `Some links may be affiliate links, though I don't currently earn from them. It never affects my picks. [How our verdicts work](${site('/about#verdicts', 'footer-verdicts')}) · [Disclosure](${site('/disclosure', 'footer-disclosure')})` });
 B.push({ t: 'raw', md: `*You're getting this because you signed up at babysaleseason.com. [Unsubscribe](*|UNSUB|*) · [Update your preferences](*|UPDATE_PROFILE|*)*\n*|LIST:ADDRESSLINE|*`, html: '' });
 
 const issueLine = [`Issue #${issue}`, EDITION_LABEL[EDITION], sendDateLong].filter(Boolean).join(' · ');

@@ -27,7 +27,7 @@ Public paths are identical. There is no `/preview/...` route. Links in the built
 The param is not added to:
 
 - `/go?...` (and not to the `to=` destination)
-- Amazon and other retailer URLs (the Associates tag stays `babysaleseaso-20`)
+- Amazon and other retailer URLs (Amazon links are plain and untagged since Nov 9, 2026)
 - `/e` and `/api/subscribe`
 - `mailto:` and other sites (Pinterest, sources)
 

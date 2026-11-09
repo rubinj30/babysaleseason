@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { amazonTagged, goLink } from '../../src/lib/links';
+import { amazonPlain, goLink } from '../../src/lib/links';
 import {
   applyNavPreview,
   canonicalUrl,
@@ -47,9 +47,9 @@ const dest = new URL(new URL(go, 'https://babysaleseason.com').searchParams.get(
 assert.equal(dest.searchParams.has('nav_preview'), false);
 assert.equal(dest.hostname, 'www.stokke.com');
 
-const amazon = amazonTagged('https://www.amazon.com/dp/B00TEST?th=1');
+const amazon = amazonPlain('https://www.amazon.com/dp/B00TEST?th=1');
 assert.equal(applyNavPreview(amazon, BASE), amazon, 'do not rewrite Amazon');
-assert.equal(new URL(amazon).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(new URL(amazon).searchParams.get('tag'), null);
 assert.equal(new URL(amazon).searchParams.has('nav_preview'), false);
 
 assert.equal(applyNavPreview('/e', BASE), '/e');

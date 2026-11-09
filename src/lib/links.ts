@@ -1,9 +1,11 @@
 import { AFFILIATES, BRANDS, isPlaceholder, type Wrap } from '../config/affiliates';
+import { AMAZON_TRACKING_PARAMS } from '../config/outbound';
+export { AMAZON_TRACKING_PARAMS };
 
 // All outbound commerce links go through here.
 //   retailerLink()  the store's own URL, with that store's affiliate param or deep-link template applied
 //                   (only when it's configured, i.e. not a placeholder).
-//   goLink()        goes directly to Amazon with the Associates tag; other stores use /go for anonymous click counting.
+//   goLink()        goes directly to Amazon as a plain, untagged link; other stores use /go for anonymous click counting.
 // Citation/source links use sourceHref() and stay direct (no /go, no rel=sponsored).
 
 export type LinkMeta = { page?: string; id?: string; store?: string };
@@ -39,7 +41,7 @@ export function applyWrap(url: string, w: Wrap | undefined, meta: LinkMeta = {})
 // The store's own product URL, affiliate-wrapped if configured. Returns { href, sponsored } so templates add rel="sponsored".
 export function retailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
   new URL(url); // throws on a malformed URL at build time
-  return { href: isAmazonUrl(url) ? amazonTagged(url) : applyWrap(url, wrapFor(retailer, meta.brand), meta), sponsored: true };
+  return { href: isAmazonUrl(url) ? amazonPlain(url) : applyWrap(url, wrapFor(retailer, meta.brand), meta), sponsored: true };
 }
 
 // Direct Amazon links avoid obscuring the referral site with an intermediary redirect.
@@ -48,7 +50,7 @@ export function goLink(to: string, meta: LinkMeta & { store: string }) {
   if (isAmazonUrl(to)) {
     const u = new URL(to);
     if (u.protocol === 'https:' && !u.username && !u.password && (!u.port || u.port === '443'))
-      return amazonTagged(to);
+      return amazonPlain(to);
   }
   const q = new URLSearchParams({ to });
   if (meta.store) q.set('s', meta.store);
@@ -57,7 +59,7 @@ export function goLink(to: string, meta: LinkMeta & { store: string }) {
   return '/go?' + q.toString();
 }
 
-// Retailer row / best-store CTA: tagged and direct for Amazon, /go for other stores.
+// Retailer row / best-store CTA: plain and direct for Amazon, /go for other stores.
 export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
   return goLink(retailerLink(retailer, url, meta).href, { ...meta, store: meta.store ?? retailer });
 }
@@ -66,42 +68,41 @@ export function amazonSearch(query: string) {
   const u = new URL(AFFILIATES.amazon.searchUrl);
   u.searchParams.set('k', query);
   u.searchParams.set('i', 'baby-products');
-  u.searchParams.set('tag', AFFILIATES.amazon.tag);
   return u.toString();
 }
 
 export function amazonRegistry() {
-  const u = new URL(AFFILIATES.amazon.registryUrl);
-  u.searchParams.set('tag', AFFILIATES.amazon.tag);
-  return u.toString();
+  return new URL(AFFILIATES.amazon.registryUrl).toString();
 }
 
-// Tag any amazon.com URL (product pages, help articles) with our Associates ID. Non-Amazon URLs pass through unchanged.
+// We are not in Amazon Associates (application declined Nov 9, 2026). Amazon links are plain product/search URLs:
+// amazonPlain() strips any Associates tag or tracking params that may be stored in data. Non-Amazon URLs are untouched.
 export function isAmazonUrl(url: string) {
   try { return /(^|\.)amazon\.com$/i.test(new URL(url).hostname); } catch { return false; }
 }
-export function amazonTagged(url: string) {
+export function amazonPlain(url: string) {
   const u = new URL(url);
-  u.searchParams.set('tag', AFFILIATES.amazon.tag);
+  if (!isAmazonUrl(url)) return url;
+  for (const k of AMAZON_TRACKING_PARAMS) u.searchParams.delete(k);
   return u.toString();
 }
 
-// For citation/source links: tags Amazon URLs, leaves everything else alone (no sponsored rel, not a buy link, not /go).
+// For citation/source links: strips Amazon tracking params, leaves everything else alone (no sponsored rel, not a buy link, not /go).
 export function sourceHref(url: string) {
-  return isAmazonUrl(url) ? amazonTagged(url) : url;
+  return isAmazonUrl(url) ? amazonPlain(url) : url;
 }
 
-// Secondary Amazon option for a product: its Amazon product page if products.json has one, otherwise a tagged
+// Secondary Amazon option for a product: its Amazon product page if products.json has one, otherwise a plain
 // Amazon search for "<brand> <product name>".
 export function amazonQuery(p: { brand: string; name: string }) {
   return p.name.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.name : `${p.brand} ${p.name}`;
 }
 export function amazonProductLink(p: { brand: string; name: string; retailers?: { retailer: string; url: string }[] }) {
   const az = p.retailers?.find((r) => r.retailer === 'amazon' && isAmazonUrl(r.url));
-  return az ? { href: amazonTagged(az.url), kind: 'product' as const } : { href: amazonSearch(amazonQuery(p)), kind: 'search' as const };
+  return az ? { href: amazonPlain(az.url), kind: 'product' as const } : { href: amazonSearch(amazonQuery(p)), kind: 'search' as const };
 }
 
-// Existing helper for Amazon CTAs, now returns a direct tagged Amazon URL (never /go).
+// Existing helper for Amazon CTAs, now returns a direct, untagged Amazon URL (never /go).
 export const trackedAmazon = (href: string, meta: LinkMeta = {}) => goLink(href, { ...meta, store: 'amazon' });
 
 // Not used for any rendered link: Target isn't an approved program. Kept for a possible future Target Partners setup.

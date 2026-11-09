@@ -56,7 +56,7 @@ const rotated = [...sameCat.slice(idx + 1), ...sameCat.slice(0, idx)];
 const related = [...rotated.filter((x) => x.brand !== p.brand), ...rotated.filter((x) => x.brand === p.brand)].slice(0, 3);
 // Store links: each retailer row links to that store's product page (affiliate-wrapped when configured, see
 // src/config/affiliates.ts). The primary CTA goes to the best-price store; Amazon is a secondary, honestly labelled option.
-// Amazon links go directly to Amazon with the Associates tag; other shop links use /go (worker/go.ts).
+// Amazon links go directly to Amazon as plain, untagged links; other shop links use /go (worker/go.ts).
 const page = p.path;
 const amazon = amazonProductLink(p);
 const bestRow = p.best ? p.rows.find((r) => r.latest === p.best) : undefined;
@@ -69,7 +69,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
 <Base title={title} description={desc} jsonLd={jsonLd}>
   <article class="mx-auto max-w-6xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href={`/${cat.slug}`} class="hover:text-ink">{cat.name}</a> / <span class="text-ink">{p.name}</span></nav>
-    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">We may earn a commission from retailer links on this page. It never affects the verdict. <a href="/disclosure" class="underline">Disclosure</a></p>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links may be affiliate links, though we don't currently earn from them. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
 
     <header class="mt-5 grid lg:grid-cols-3 gap-x-6 gap-y-5">
       <div class="lg:col-span-2 lg:col-start-1 lg:row-start-1">

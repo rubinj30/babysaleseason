@@ -1,25 +1,26 @@
-// Run: npm test   (affiliate links carry the right tags; buy links go to Amazon)
+// Run: npm test   (no Amazon Associates tag anywhere; Amazon links are plain; store wrapping still works)
 import assert from 'node:assert/strict';
-import { amazonSearch, amazonRegistry, targetSearch, amazonProductLink, amazonQuery, sourceHref, amazonTagged } from '../../src/lib/links';
+import { amazonSearch, amazonRegistry, targetSearch, amazonProductLink, amazonQuery, sourceHref, amazonPlain } from '../../src/lib/links';
 import { AFFILIATES, isPlaceholder } from '../../src/config/affiliates';
-assert.equal(AFFILIATES.amazon.tag, 'babysaleseaso-20');
+assert.equal('tag' in AFFILIATES.amazon, false, 'no Amazon Associates tag configured');
 const s = new URL(amazonSearch('UPPAbaby Vista V3'));
-assert.equal(s.hostname, 'www.amazon.com'); assert.equal(s.searchParams.get('tag'), 'babysaleseaso-20'); assert.equal(s.searchParams.get('k'), 'UPPAbaby Vista V3');
+assert.equal(s.hostname, 'www.amazon.com'); assert.equal(s.searchParams.get('tag'), null); assert.equal(s.searchParams.get('k'), 'UPPAbaby Vista V3');
 const r = new URL(amazonRegistry());
-assert.equal(r.origin + r.pathname, 'https://www.amazon.com/baby-reg/homepage'); assert.equal(r.searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(r.origin + r.pathname, 'https://www.amazon.com/baby-reg/homepage'); assert.equal(r.search, '');
 assert.ok(isPlaceholder(AFFILIATES.target.impactPublisherId), 'Target stays a placeholder');
 assert.ok(!targetSearch('x').includes('TODO'));
 // Product buy link: Amazon product URL when we have one, else a tagged search on "<brand> <name>".
 assert.equal(amazonQuery({ brand: 'UPPAbaby', name: 'UPPAbaby Vista V3' }), 'UPPAbaby Vista V3');
 assert.equal(amazonQuery({ brand: 'Happiest Baby', name: 'SNOO' }), 'Happiest Baby SNOO');
 const a = amazonProductLink({ brand: 'X', name: 'X Y', retailers: [{ retailer: 'macrobaby', url: 'https://www.macrobaby.com/p' }, { retailer: 'amazon', url: 'https://www.amazon.com/dp/B000TEST?tag=wrong-20' }] });
-assert.equal(a.kind, 'product'); assert.equal(new URL(a.href).searchParams.get('tag'), 'babysaleseaso-20'); assert.ok(a.href.startsWith('https://www.amazon.com/dp/B000TEST'));
+assert.equal(a.kind, 'product'); assert.equal(new URL(a.href).searchParams.get('tag'), null); assert.ok(a.href.startsWith('https://www.amazon.com/dp/B000TEST'));
 const b = amazonProductLink({ brand: 'Doona', name: 'Doona+', retailers: [{ retailer: 'brand', url: 'https://www.doona.com/x' }] });
-assert.equal(b.kind, 'search'); assert.equal(new URL(b.href).hostname, 'www.amazon.com'); assert.equal(new URL(b.href).searchParams.get('tag'), 'babysaleseaso-20');
-// Source links: Amazon ones get tagged, others pass through untouched.
-assert.equal(new URL(sourceHref('https://www.amazon.com/gp/help/customer/display.html?nodeId=1')).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(b.kind, 'search'); assert.equal(new URL(b.href).hostname, 'www.amazon.com'); assert.equal(new URL(b.href).searchParams.get('tag'), null);
+// Source links: Amazon ones lose any tracking params, others pass through untouched.
+assert.equal(sourceHref('https://www.amazon.com/gp/help/customer/display.html?nodeId=1&tag=babysaleseaso-20'), 'https://www.amazon.com/gp/help/customer/display.html?nodeId=1');
 assert.equal(sourceHref('https://corporate.target.com/x'), 'https://corporate.target.com/x');
-assert.equal(new URL(amazonTagged('https://www.amazon.com/dp/B1')).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(amazonPlain('https://www.amazon.com/dp/B1?tag=x-20&linkCode=ll1&ascsubtag=a&th=1'), 'https://www.amazon.com/dp/B1?th=1');
+assert.equal(amazonPlain('https://www.macrobaby.com/p?tag=keep'), 'https://www.macrobaby.com/p?tag=keep');
 console.log('links: all tests passed');
 
 // --- Store links + per-retailer affiliate wrapping ---
@@ -48,18 +49,18 @@ assert.equal(aw.searchParams.get('ued'), PURL); assert.equal(aw.searchParams.get
 assert.equal(subIdFor({ subId: 'page' }, { page: '/' }), 'home');
 // Template wins over param when both are set
 assert.equal(new URL(applyWrap(PURL, { ...W, param: 'ref=x' }, meta)).hostname, 'classic.avantlink.com');
-// Amazon links go directly to Amazon and keep our Associates tracking ID.
+// Amazon links go directly to Amazon, untagged.
 const direct = goLink(amazonSearch('Nuna PIPA'), { store: 'amazon', id: 'nuna-pipa', page: '/car-seats/nuna-pipa' });
 assert.equal(new URL(direct).hostname, 'www.amazon.com');
-assert.equal(new URL(direct).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(new URL(direct).searchParams.get('tag'), null);
 assert.equal(new URL(direct).searchParams.get('k'), 'Nuna PIPA');
 assert.ok(!direct.includes('/go?'), 'Amazon links should not go through the redirect');
 assert.equal(trackedAmazon(amazonRegistry()), amazonRegistry());
 const product = trackedRetailerLink('amazon', 'https://www.amazon.com/dp/B000TEST?tag=wrong-20', meta);
 assert.equal(new URL(product).pathname, '/dp/B000TEST');
-assert.equal(new URL(product).searchParams.get('tag'), 'babysaleseaso-20');
-assert.equal(new URL(retailerLink('amazon', 'https://www.amazon.com/dp/B000TEST').href).searchParams.get('tag'), 'babysaleseaso-20');
-assert.equal(new URL(goLink('https://www.amazon.com/s?k=baby', { store: 'other' })).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(new URL(product).searchParams.get('tag'), null);
+assert.equal(retailerLink('amazon', 'https://www.amazon.com/dp/B000TEST').href, 'https://www.amazon.com/dp/B000TEST');
+assert.equal(goLink('https://www.amazon.com/s?k=baby&tag=babysaleseaso-20', { store: 'other' }), 'https://www.amazon.com/s?k=baby');
 // Non-HTTPS Amazon links remain subject to the /go redirect allowlist.
 assert.ok(goLink('http://www.amazon.com/s', { store: 'amazon' }).startsWith('/go?'));
 // Other retailers still pass through /go for anonymous counting.

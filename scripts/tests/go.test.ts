@@ -16,11 +16,12 @@ const req = (path: string, init: RequestInit & { headers?: Record<string, string
 
 // /go handles legacy Amazon redirects from previously published pages.
 // New Amazon links bypass /go (tested in links.test.ts).
+// Legacy links carry the closed Associates tag; /go strips it.
 const dest = amazonSearch('UPPAbaby Vista V3');
-const legacyAmazonLink = '/go?to=' + encodeURIComponent(dest) + '&s=amazon&id=uppababy-vista-v3&p=/strollers/uppababy-vista-v3';
+const legacyAmazonLink = '/go?to=' + encodeURIComponent(dest + '&tag=babysaleseaso-20') + '&s=amazon&id=uppababy-vista-v3&p=/strollers/uppababy-vista-v3';
 let r = handleGo(req(legacyAmazonLink, { headers: { 'user-agent': UA_IPHONE, referer: 'https://babysaleseason.com/strollers/uppababy-vista-v3?utm=x', cookie: 'a=b', 'cf-connecting-ip': '203.0.113.9' } }), env);
 assert.equal(r.status, 302); assert.equal(r.headers.get('location'), dest);
-assert.equal(new URL(r.headers.get('location')!).searchParams.get('tag'), 'babysaleseaso-20');
+assert.equal(new URL(r.headers.get('location')!).searchParams.get('tag'), null);
 assert.match(r.headers.get('x-robots-tag')!, /noindex/); assert.equal(r.headers.get('cache-control'), 'no-store');
 assert.equal(points.length, 1);
 assert.deepEqual(points[0].blobs, ['amazon', 'uppababy-vista-v3', '/strollers/uppababy-vista-v3', 'www.amazon.com', 'US', 'babysaleseason.com', 'mobile']);

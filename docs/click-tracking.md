@@ -1,9 +1,10 @@
 # Outbound click tracking (/go)
 
-Cloudflare Web Analytics counts page views but not outbound link clicks. **Amazon links now go directly to Amazon**
-with the `babysaleseaso-20` Associates tag (product pages, searches, and baby registry signups). They bypass
-our redirect to avoid obscuring the referring website. Amazon click activity therefore does **not** appear in
-our Cloudflare D1 click totals; consult Amazon Associates Central reports instead.
+Cloudflare Web Analytics counts page views but not outbound link clicks. **Amazon links go directly to Amazon**
+as plain, untagged URLs (product pages, searches, and the baby registry). Amazon Associates declined the
+application on Nov 9, 2026 and closed `babysaleseaso-20`, so no tag is added anywhere, and `/go` strips Associates
+params from legacy Amazon links. Amazon clicks do **not** appear in our Cloudflare D1 click totals (PostHog's
+`retailer_clicked` still counts them).
 
 **Non-Amazon** commerce links (store buttons, retailer rows, sale-event links) still use our own redirect:
 ```

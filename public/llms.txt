@@ -1,6 +1,6 @@
 # BabySaleSeason
 
-> BabySaleSeason (https://babysaleseason.com) tracks prices on premium baby gear (strollers, car seats, bassinets and sleep, baby monitors, high chairs, carriers and feeding gear from brands like UPPAbaby, Nuna, Stokke, Bugaboo, Cybex, Doona, Owlet, Nanit, Happiest Baby and Baby Brezza) and tells parents when it actually goes on sale. Each product page shows today's prices from public retailer pages, price history, and a Good price / Fair / Wait verdict. Guides cover the yearly baby gear sale calendar, Black Friday, brand-by-brand discount history, registry completion discounts and the Target Car Seat Trade-In. Some links are affiliate links (see the disclosure page).
+> BabySaleSeason (https://babysaleseason.com) tracks prices on premium baby gear (strollers, car seats, bassinets and sleep, baby monitors, high chairs, carriers and feeding gear from brands like UPPAbaby, Nuna, Stokke, Bugaboo, Cybex, Doona, Owlet, Nanit, Happiest Baby and Baby Brezza) and tells parents when it actually goes on sale. Each product page shows today's prices from public retailer pages, price history, and a Good price / Fair / Wait verdict. Guides cover the yearly baby gear sale calendar, Black Friday, brand-by-brand discount history, registry completion discounts and the Target Car Seat Trade-In. Some links may be affiliate links, though we don't currently earn from them (see the disclosure page).
 
 ## Key guides
 

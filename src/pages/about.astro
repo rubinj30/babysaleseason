@@ -23,7 +23,7 @@ const jsonLd = graph(
       <li>Every price we collect is saved as a <strong>dated snapshot</strong>. History only grows. We never backfill, estimate or invent past prices.</li>
       <li>A price we haven't been able to re-check in the last 3 days is never shown as today's or the best price. It stays in the retailer table with its date, marked as not re-verified.</li>
       <li>If we can't verify a price, we say so rather than guess. Today {verified} of {productViews.length} products have a verified price. Tracking started {fmtDate(firstTrackedDate)}.</li>
-      <li>We don't collect Amazon or Target prices yet. Amazon prices require its Product Advertising API, which we'll use once our Associates account is approved. Until then we link to a search.</li>
+      <li>We don't collect Amazon or Target prices yet. We link to Amazon (a product page or a search) so you can compare.</li>
       <li>Prices are for the specific color or version we link. Others can differ.</li>
     </ul>
 
@@ -31,8 +31,8 @@ const jsonLd = graph(
     <ul class="list-disc pl-5 space-y-2">{VERDICT_RULES.map((r) => <li>{r}</li>)}</ul>
     <p>"Verified past sale price" means a sale price from a past event that we can point to a source for, such as a brand's own promo terms or a dated deal write-up. Each one is linked on the product page.</p>
 
-    <h2 class="font-display text-2xl mt-10">How we make money</h2>
-    <p>Some retailer links are affiliate links, so we may earn a commission if you buy. We may also run clearly labeled sponsorships in the future. Neither ever changes a verdict; the rule above is the same for every product. See our <a href="/disclosure">affiliate disclosure</a>.</p>
+    <h2 class="font-display text-2xl mt-10">Affiliate links</h2>
+    <p>Some store links may be affiliate links, though we don't currently earn from them. It never affects our picks: the verdict rule above is the same for every product, and our main button goes to the store with the lowest price we found. See our <a href="/disclosure">disclosure</a>.</p>
 
     <h2 id="contact" class="font-display text-2xl mt-10">Contact</h2>
     <p>Spotted a wrong price or a sale we missed? Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. You can also get our <a href="/newsletter">weekly email</a>, see the <a href="/sales-calendar">sale calendar</a>, or check <a href="/brands">when each brand goes on sale</a>.</p>

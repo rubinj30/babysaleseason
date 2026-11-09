@@ -13,7 +13,7 @@
   },
   "amazon": {
     "name": "Amazon",
-    "note": "Prices not collected yet. Requires Amazon Product Advertising API access (needs an Associates account)."
+    "note": "Prices not collected yet. Requires Amazon Product Advertising API access."
   },
   "target": {
     "name": "Target",

@@ -5,7 +5,7 @@
 // Stored per click: timestamp (automatic), store, product slug, source page, destination host, country,
 // referrer host, device class. Never stored: IP address, full user agent, cookies, full referrer URL.
 // No bindings (or a write error) -> still redirects, just without logging.
-import { safeDestination } from '../src/config/outbound';
+import { safeDestination, AMAZON_TRACKING_PARAMS } from '../src/config/outbound';
 
 export interface ClicksEnv { CLICKS?: AnalyticsEngineDataset; CLICKS_DB?: D1Database }
 type Ctx = { waitUntil(p: Promise<unknown>): void };
@@ -32,6 +32,8 @@ export function handleGo(request: Request, env: ClicksEnv, ctx?: Ctx): Response 
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: HEADERS });
   const url = new URL(request.url);
   const dest = safeDestination(url.searchParams.get('to'));
+  // Legacy links (old pages, sent newsletters) may carry our closed Amazon Associates tag: send them on untagged.
+  if (dest && /(^|\.)amazon\.com$/i.test(dest.hostname)) for (const k of AMAZON_TRACKING_PARAMS) dest.searchParams.delete(k);
   if (!dest) {
     return new Response('This link points somewhere we don\'t send visitors. Go back to https://babysaleseason.com', { status: 400, headers: { ...HEADERS, 'content-type': 'text/plain; charset=utf-8' } });
   }

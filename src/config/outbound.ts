@@ -41,3 +41,6 @@ export function safeDestination(raw: string | null | undefined): URL | null {
   if (u.protocol !== 'https:' || u.username || u.password || (u.port && u.port !== '443')) return null;
   return isAllowedHost(u.hostname) ? u : null;
 }
+
+// Amazon Associates / tracking query params. We're not an Associates site, so links and /go redirects strip these.
+export const AMAZON_TRACKING_PARAMS = ['tag', 'ascsubtag', 'linkCode', 'linkId', 'creative', 'creativeASIN', 'camp', 'ref_'];

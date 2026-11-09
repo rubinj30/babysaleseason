@@ -1,7 +1,8 @@
 // Central affiliate configuration. Every outbound retailer link goes through src/lib/links.ts,
 // so swapping placeholder tags for real ones is a one-file change.
 //
-// Amazon Associates is live (owner's tracking ID below). Everything else is still a PLACEHOLDER;
+// No program is live. Amazon Associates declined the application on Nov 9, 2026 (store ID closed), so Amazon
+// links are plain and untagged. Everything else is still a PLACEHOLDER;
 // placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
 //
 // Per-retailer wrapping (albee, macrobaby, brand sites). Set ONE of:
@@ -21,9 +22,7 @@ export type Wrap = { param: string | null; template: string | null; subId?: 'pro
 
 export const AFFILIATES = {
   amazon: {
-    // Owner's Amazon Associates tracking ID (spelled exactly like this, no 'n'). Every Amazon link gets ?tag=<this>.
-    // Amazon needs no sub-ID: clicks are counted by /go (docs/click-tracking.md).
-    tag: 'babysaleseaso-20',
+    // Not an Associates site: no tag. Amazon links are plain URLs (src/lib/links.ts amazonPlain).
     registryUrl: 'https://www.amazon.com/baby-reg/homepage', // Amazon's baby registry landing page
     searchUrl: 'https://www.amazon.com/s',
   },

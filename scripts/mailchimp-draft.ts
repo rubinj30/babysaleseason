@@ -49,7 +49,8 @@ const sendDate = fm('send_date');
 const edition = fm('edition');
 if (!subject || !preview || !sendDate) throw new Error(`${base}.md is missing subject/preview/send_date`);
 if (preview.length > 150) throw new Error(`preview text is ${preview.length} chars; Mailchimp cuts it at 150`);
-if (/href="[^"]*amazon\.|href="[^"]*amzn\./i.test(html) || /\bto=https?%3A%2F%2F(www\.)?(amazon|amzn)\./i.test(html)) throw new Error('Amazon link found in the email HTML');
+// Not an Amazon Associates site: plain Amazon links are fine, tagged/short ones are not.
+if (/babysaleseaso-20|href="[^"]*amzn\.|href="[^"]*amazon\.[^"]*[?&](tag|ascsubtag|linkCode)=/i.test(html) || /\bto=https?%3A%2F%2F(www\.)?amazon\.[^"&]*(%3F|%26)(tag|ascsubtag)%3D/i.test(html)) throw new Error('Tagged Amazon link found in the email HTML');
 
 const LABEL: Record<string, string> = { 'black-friday': 'Black Friday', 'cyber-monday': 'Cyber Monday' };
 const sendLong = new Date(sendDate + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).replace(/,(?= \w{3} )/, '');
