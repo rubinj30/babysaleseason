@@ -17,7 +17,8 @@
 //   - Store names ("at Stokke") go through our /go click counter with p=/newsletter/issue-N, built by
 //     trackedRetailerLink(), so they pick up any affiliate wrap configured in src/config/affiliates.ts
 //     (CJ/Awin/Impact templates) automatically: approve a program -> set its template -> re-run this script.
-//   - No Amazon links (direct or via /go) in the email. Amazon buy links live on the site pages the email links to.
+//   - No Amazon links (direct or via /go) in the email, and never an Amazon Associates tag (we're not in the program).
+//     Amazon links live on the site pages the email links to.
 import fs from 'node:fs';
 import { productViews, fmtMoney, fmtDate, TODAY, blackFriday, events, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
@@ -79,6 +80,9 @@ const NEED_ORDER: Record<string, number> = { 'car-seats': 1, strollers: 2, sleep
 const need = (p: ProductView) => NEED_ORDER[p.category] ?? 9;
 const KIND: Record<string, string> = {
   'uppababy-aria-v2': 'Infant car seat',
+  'cybex-aton-g-swivel': 'Rotating infant car seat',
+  'bugaboo-dragonfly': 'Compact city stroller',
+  'bugaboo-fox-5-renew': 'Full-size stroller',
   'doona-plus': 'Infant car seat with built-in wheels',
   'uppababy-cruz-v3': 'Full-size stroller',
   'uppababy-vista-v3': 'Full-size stroller',
@@ -121,23 +125,44 @@ const DEAL_NOTE: Record<string, string> = {
 
 // ---------- top deals: only fresh prices that are a real deal today ----------
 const dealNote = (p: ProductView, price: number) => {
+  if (verifiedSale(p)) return verifiedSale(p)!.note;
   if (DEAL_NOTE[p.slug]) return DEAL_NOTE[p.slug];
   const off = pct(p, price);
   if (off >= 1) return `${off}% off ${fmtMoney(p.msrp!.amount)}`;
   if (p.verdict.basis === 'history') return 'as low as its best verified sale price';
   return '';
 };
+// Live sales checked by hand on the store's own page, for products the verdict rule can't call a deal (no verified
+// MSRP yet, or last year's sale was deeper). Each one only counts while today's fresh best price still equals
+// `price` at `store` (so an ended sale drops out on the next refresh). `was` is the store's own regular price.
+const VERIFIED_SALE: Record<string, { price: number; was: number; note: string; checked: string }> = {
+  // happiestbaby.com SNOO page: sale $1,496.25, regular $1,995, "Our Black Friday Sale is here!"; sale page terms
+  // Nov 9 12:00 a.m. PST through Nov 29 11:59 p.m. PST. Checked 2026-11-09.
+  'happiest-baby-snoo': { price: 1496.25, was: 1995, note: '25% off $1,995 · Black Friday sale through Nov 29 (last year it hit 30% off)', checked: '2026-11-09' },
+  // albeebaby.com product JSON: Beach Blue $299.97, compare-at $499.95 (MacroBaby $499.95 same day), in stock. Checked 2026-11-09.
+  'cybex-aton-g-swivel': { price: 299.97, was: 499.95, note: '40% off $499.95 · Beach Blue color', checked: '2026-11-09' },
+  // albeebaby.com product JSON: Black/Midnight Black complete $769.30, compare-at $1,099, in stock. Checked 2026-11-09.
+  'bugaboo-dragonfly': { price: 769.3, was: 1099, note: '30% off $1,099 · black', checked: '2026-11-09' },
+};
+const verifiedSale = (p: ProductView) => {
+  const v = VERIFIED_SALE[p.slug]; const b = freshBest(p);
+  return v && b && Math.abs(b.price - v.price) < 0.005 && b.price <= p.best!.price + 0.005 ? v : null;
+};
 const isDealToday = (p: ProductView) => {
   if (NOT_A_DEAL.has(p.slug)) return false;
+  if (verifiedSale(p)) return true;
   const b = freshBest(p);
   if (!b || (p.verdict.tone !== 'good' && p.verdict.tone !== 'fair')) return false;
   // the verdict must be about the fresh price, not a stale cheaper one
   return b.price <= p.best!.price + 0.005;
 };
-const rank = (p: ProductView) => (p.verdict.tone === 'good' ? 1 : 0) * 1000 + pct(p, freshBest(p)!.price);
-const TOP_N = EDITION === 'weekly' ? 5 : 6;
+const offPct = (p: ProductView, price: number) => { const v = verifiedSale(p); return v ? Math.round(((v.was - price) / v.was) * 100) : pct(p, price); };
+const rank = (p: ProductView) => (p.verdict.tone === 'good' || verifiedSale(p) ? 1 : 0) * 1000 + offPct(p, freshBest(p)!.price);
+const TOP_N = EDITION === 'weekly' ? 5 : 9;
+// Weekly: need order (car seat first). Black Friday / Cyber Monday: the biggest real discounts on registry gear go first,
+// high chairs (not needed until about 6 months) last.
 const topDeals = productViews.filter(isDealToday).sort((a, b) => rank(b) - rank(a)).slice(0, TOP_N)
-  .sort((a, b) => need(a) - need(b) || rank(b) - rank(a))
+  .sort((a, b) => EDITION === 'weekly' ? need(a) - need(b) || rank(b) - rank(a) : (need(a) >= 6 ? 1 : 0) - (need(b) >= 6 ? 1 : 0) || rank(b) - rank(a))
   .map((p, i) => toDeal(p, dealNote(p, freshBest(p)!.price), `deal-${i + 1}-${p.slug}`)!);
 const skippedStale = productViews.filter((p) => (p.verdict.tone === 'good' || p.verdict.tone === 'fair') && !isDealToday(p) && !NOT_A_DEAL.has(p.slug));
 
@@ -212,7 +237,7 @@ const SUBJECT: Record<Edition, string> = {
 };
 const subject = SUBJECT[EDITION];
 // Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached. Fewer deals if it won't fit in 150.
-const PREVIEW_NAME: Record<string, string> = { 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp' };
+const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
 const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ' };
 const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.' };
@@ -236,7 +261,7 @@ if (issue <= 2) {
   B.push({ t: 'p', text: `Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on the big gear you need before baby arrives (stroller, car seat, crib and the rest) and tells you plainly whether to **buy now or wait**.` });
   B.push({ t: 'p', text: issue === 1
     ? `That's [BabySaleSeason](${site('/', 'intro')}), and this is the first email. If you're expecting and building a registry, once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."`
-    : `That's [BabySaleSeason](${site('/', 'intro')}), and this is the second email. Thanks for sticking around! Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."` });
+    : `That's [BabySaleSeason](${site('/', 'intro')}), and this is the second email. Thanks for sticking around! Quick confession: nearly every affiliate program I applied to turned me down (Amazon included), so at this point I'm just doing this to help other parents find good deals. Once a week or so I'll send what's actually on sale, what's coming up, and what to hold off on. Short, honest, no fake "deals."` });
 } else if (EDITION === 'cyber-monday') {
   B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). It's Cyber Monday, so here's the short version: what's actually on sale in big baby gear today, and what still hasn't budged.` });
 } else {
@@ -261,7 +286,7 @@ if (EDITION === 'weekly') {
   B.push({ t: 'p', small: true, text: `[Last year's Black Friday prices, with sources →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
 } else if (EDITION === 'black-friday' && waitDeals.length) {
   B.push({ t: 'h2', text: '👀 Watch for these this week' });
-  B.push({ t: 'p', text: `Still full price as of ${md_(lastCheckDay)}, but each had a real deal last Black Friday. If one's on your registry, hold off a few days. (Due before then? Get the car seat now. You need it to bring baby home.)` });
+  B.push({ t: 'p', text: `Still full price as of ${md_(lastCheckDay)}, but each had a real deal last Black Friday. If one's on your registry, it may be worth holding off. (Due before then? Get the car seat now. You need it to bring baby home.)` });
   B.push({ t: 'deals', items: waitDeals });
   B.push({ t: 'p', small: true, text: `[Last year's Black Friday deals and today's prices to beat →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
 } else if (EDITION === 'cyber-monday' && waitDeals.length) {
