@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { FIRST_GIFTS } from '../config/site';
+import { byCategory, fmtDate, TODAY } from '../lib/data';
+import { graph, breadcrumbLd, itemListLd, articleLd } from '../lib/seo';
+import { trackedRetailerLink, pagePath } from '../lib/links';
+
+const page = pagePath(Astro.url.pathname);
+const GUIDE_SLUGS = [
+  'step2-sports-tastic-activity-center',
+  'step2-rain-showers-splash-pond-water-table',
+  'step2-whisper-ride-cruiser',
+  'step2-play-ball-fun-climber',
+  'step2-panda-climber',
+  'step2-side-by-side-push-around-suv',
+  'step2-all-around-canopy-wagon',
+  'step2-neat-tidy-cottage',
+  'step2-lookout-treehouse',
+  'step2-fun-with-friends-kitchen',
+  'step2-up-down-roller-coaster-platinum',
+  'step2-great-gourmet-kitchen',
+  'step2-lifestyle-dream-kitchen',
+  'step2-woodland-climber-ii',
+  'step2-charming-cottage',
+] as const;
+
+const all = byCategory(FIRST_GIFTS.slug);
+const bySlug = new Map(all.map((p) => [p.slug, p]));
+const items = GUIDE_SLUGS.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p);
+
+const sections = [
+  { id: 'age-12m', chip: '12m+', heading: '1 year and up', age: '1+ years old' },
+  { id: 'age-18m', chip: '18m+', heading: '18 months and up', age: '1.5+ years old' },
+  { id: 'age-2y', chip: '2y+', heading: '2 years and up', age: '2+ years old' },
+] as const;
+
+const shopHref = (p: (typeof items)[number]) => {
+  const r = p.retailers.find((x) => x.retailer === 'brand') ?? p.retailers[0];
+  return trackedRetailerLink(r.retailer, r.url, { page, id: p.slug, brand: p.brand, store: r.retailer });
+};
+
+const title = "Baby's first holiday & birthday gift guide 2026";
+const description = "Big Step2 gifts for baby's first holiday or first birthday, the ones grandparents ask about. Play kitchens, climbers, wagons and more, with today's prices from Step2.com.";
+const jsonLd = graph(
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: FIRST_GIFTS.name, path: FIRST_GIFTS.path }]),
+  articleLd({
+    headline: title,
+    description,
+    path: FIRST_GIFTS.path,
+    datePublished: '2026-11-10',
+    dateModified: '2026-11-10',
+  }),
+  itemListLd("Baby's first holiday and first birthday gifts", items.map((p) => ({ name: p.name, path: p.path }))),
+);
+---
+<Base title={title} description={description} jsonLd={jsonLd} ogType="article">
+  <article class="mx-auto max-w-6xl px-5 pt-8">
+    <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <span class="text-ink">{FIRST_GIFTS.name}</span></nav>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links may be affiliate links, though we don't currently earn from them. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
+
+    <header class="mt-5 max-w-3xl">
+      <p class="text-sm uppercase tracking-wide text-muted">Gift guide</p>
+      <h1 class="font-display text-4xl leading-tight">Baby's first holiday and first birthday gifts</h1>
+      <p class="text-lg mt-3">Big gifts for baby's first holiday or first birthday, the ones grandparents ask about.</p>
+      <p class="text-sm text-muted mt-3">These are Step2 toys for ages about 1 to 3: play kitchens, first climbers, playhouses, wagons, push cars and a water table. Prices are from Step2.com, checked {fmtDate(TODAY)}. Age badges are Step2's own stated ranges. <a class="underline text-clay-dark" href="/brands/step2">When Step2 goes on sale</a>.</p>
+    </header>
+
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to age group">
+      <a href="#all" class="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-paper px-4 text-sm font-medium hover:border-clay/50 focus-ring">All</a>
+      {sections.map((s) => (
+        <a href={`#${s.id}`} class="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-paper px-4 text-sm font-medium hover:border-clay/50 focus-ring">{s.chip}</a>
+      ))}
+    </nav>
+
+    <div id="all" class="scroll-mt-24">
+      {sections.map((s) => {
+        const group = items.filter((p) => p.ageLabel === s.age);
+        return (
+          <section id={s.id} class="mt-12 scroll-mt-24">
+            <h2 class="font-display text-2xl">{s.heading}</h2>
+            <p class="text-sm text-muted mt-1">Step2 states these are for {s.age}.</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+              {group.map((p) => <ProductCard p={p} showDetails={true} shopHref={shopHref(p)} />)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+
+    <p class="mt-12 text-sm"><a class="underline text-clay-dark" href="/brands/step2">When does Step2 go on sale? →</a> · <a class="underline text-clay-dark" href="/registry-completion-discounts">Registry completion discounts, including gifts that grow with baby →</a> · <a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide →</a></p>
+    <section class="mt-10 max-w-xl"><NewsletterForm source="first-gifts-guide" /></section>
+  </article>
+</Base>

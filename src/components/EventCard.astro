@@ -31,7 +31,7 @@ const range = (o: { start: string; end: string }) => o.start === o.end ? fmtDate
     </div>
   )}
   {e.id === 'target-car-seat-trade-in' && <p class="text-sm mt-2"><a class="underline text-clay-dark" href="/target-car-seat-trade-in">Target Car Seat Trade-In: rules, past dates and the next event →</a></p>}
-  {e.id === 'black-friday-cyber-monday' && <p class="text-sm mt-2"><a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide and prices to beat →</a></p>}
+  {e.id === 'black-friday-cyber-monday' && <p class="text-sm mt-2"><a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide and prices to beat →</a><span class="block mt-1"><a class="underline text-clay-dark" href="/first-holiday-birthday-gifts">First holiday and first birthday gifts →</a></span></p>}
   {!compact && (e.shopLinks?.length || e.amazonLink) && (
     <p class="text-sm mt-3 flex flex-wrap gap-2">
       {e.shopLinks?.map((l) => <a class="inline-block rounded-full bg-ink text-cream px-3 py-1 hover:bg-clay-dark" href={goLink(l.url, { store: l.store, id: e.id, page })} data-retailer={l.store} data-product={e.id} data-page={page} rel="sponsored nofollow noopener" target="_blank">{l.label} →</a>)}

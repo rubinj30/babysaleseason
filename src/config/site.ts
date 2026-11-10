@@ -20,3 +20,13 @@ export const CATEGORIES = [
 ] as const;
 
 export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
+
+// Step2 gift-guide products live under this slug so they get product pages, but it is not
+// one of the seven baby-gear categories and must stay out of the category grid and Categories panel.
+export const FIRST_GIFTS = {
+  slug: 'first-gifts',
+  name: 'First holiday & birthday gifts',
+  path: '/first-holiday-birthday-gifts',
+} as const;
+
+export const isCoreCategory = (slug: string) => CATEGORIES.some((c) => c.slug === slug);

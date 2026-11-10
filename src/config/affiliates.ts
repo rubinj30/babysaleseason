@@ -1,7 +1,9 @@
 // Central affiliate configuration. Every outbound retailer link goes through src/lib/links.ts,
 // so swapping placeholder tags for real ones is a one-file change.
 //
-// No program is live. Amazon Associates declined the application on Nov 9, 2026 (store ID closed), so Amazon
+// Step2 (US) on Awin is live: advertiser id 85105, publisher id 3135721 (Gizmo Signal). Both were confirmed
+// in Step2's October 28, 2026 welcome email, which also gave the default cread.php tracking link.
+// Amazon Associates declined the application on Nov 9, 2026 (store ID closed), so Amazon
 // links are plain and untagged. Everything else is still a PLACEHOLDER;
 // placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
 //
@@ -53,6 +55,14 @@ export const AFFILIATES = {
 
 // Brand-site programs, keyed by the brand name as written in data/products.json ("UPPAbaby", "Baby Brezza", ...).
 // Example once approved: 'Nanit': { param: null, template: 'https://nanit.sjv.io/c/<PUB>/<AD>/<CAMP>?subId1={subid}&u={url}', subId: 'product-page' }
-export const BRANDS: Record<string, Wrap> = {};
+export const BRANDS: Record<string, Wrap> = {
+  // Confirmed Oct 28, 2026 welcome email: http://www.awin1.com/cread.php?awinmid=85105&awinaffid=3135721
+  // Deep links add clickref (sub-id) and ued (encoded Step2 product URL). HTTPS matches the rest of our templates.
+  Step2: {
+    param: null,
+    template: 'https://www.awin1.com/cread.php?awinmid=85105&awinaffid=3135721&clickref={subid}&ued={url}',
+    subId: 'product-page',
+  },
+};
 
 export const isPlaceholder = (v: string | null | undefined) => !v || v.startsWith('TODO') || /<[A-Z_]+>/.test(v);

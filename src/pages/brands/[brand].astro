@@ -6,7 +6,7 @@ import { sourceHref, amazonSearch, amazonProductLink, trackedRetailerLink, track
 import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
-import { CATEGORIES } from '../../config/site';
+import { CATEGORIES, FIRST_GIFTS } from '../../config/site';
 import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
 import { BRAND_COPY, EDITORIAL_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED, SRC } from '../../config/seo-copy';
@@ -19,7 +19,7 @@ const bf = blackFriday();
 const bfOcc = bf.status.occurrence;
 const year = (bfOcc?.start ?? TODAY).slice(0, 4);
 const products = [...b.products].sort((x, y) => x.category.localeCompare(y.category) || x.name.localeCompare(y.name));
-const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
+const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? (slug === FIRST_GIFTS.slug ? FIRST_GIFTS.name : slug);
 const page = pagePath(Astro.url.pathname);
 // Each product row links to its best-price store (through /go); falls back to an Amazon search when no in-stock price is verified.
 const bestLink = (p: (typeof products)[number]) => {

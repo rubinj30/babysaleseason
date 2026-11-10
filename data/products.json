@@ -126,7 +126,7 @@
     "name": "Nuna SWIV",
     "brand": "Nuna",
     "category": "strollers",
-    "tagline": "Lightweight, 360° swivel wheels",
+    "tagline": "Lightweight, 360\u00b0 swivel wheels",
     "msrp": null,
     "retailers": [
       {
@@ -219,7 +219,7 @@
   },
   {
     "slug": "stokke-yoyo3",
-    "name": "Stokke YOYO³",
+    "name": "Stokke YOYO\u00b3",
     "brand": "Stokke",
     "category": "strollers",
     "tagline": "Iconic carry-on travel stroller",
@@ -1003,8 +1003,8 @@
   },
   {
     "slug": "babybjorn-harmony",
-    "name": "BabyBjörn Baby Carrier Harmony",
-    "brand": "BabyBjörn",
+    "name": "BabyBj\u00f6rn Baby Carrier Harmony",
+    "brand": "BabyBj\u00f6rn",
     "category": "carriers",
     "tagline": "Premium mesh carrier",
     "msrp": {
@@ -1030,8 +1030,8 @@
   },
   {
     "slug": "babybjorn-mini",
-    "name": "BabyBjörn Baby Carrier Mini",
-    "brand": "BabyBjörn",
+    "name": "BabyBj\u00f6rn Baby Carrier Mini",
+    "brand": "BabyBj\u00f6rn",
     "category": "carriers",
     "tagline": "Simple newborn carrier",
     "msrp": {
@@ -1294,6 +1294,418 @@
       {
         "retailer": "macrobaby",
         "url": "https://www.macrobaby.com/products/doona-liki-trike-s3-desert-green"
+      }
+    ]
+  },
+  {
+    "slug": "step2-sports-tastic-activity-center",
+    "name": "Step2 Sports-tastic Activity Center",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "Indoor activity table for early walkers",
+    "ageLabel": "1+ years old",
+    "assembled": "15.5\" H x 27\" W x 29\" D",
+    "setting": "indoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 69.99,
+      "high": 69.99,
+      "source": "https://www.step2.com/products/sports-tastic-activity-center",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/sports-tastic-activity-center"
+      }
+    ]
+  },
+  {
+    "slug": "step2-lookout-treehouse",
+    "name": "Step2 Lookout Treehouse",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A first climber with a lookout",
+    "ageLabel": "1.5+ years old",
+    "assembled": "57.5\" H x 25\" W x 66.5\" D",
+    "setting": "indoor/outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 199.99,
+      "high": 199.99,
+      "source": "https://www.step2.com/products/naturally-playful-lookout-treehouse",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/naturally-playful-lookout-treehouse"
+      }
+    ]
+  },
+  {
+    "slug": "step2-panda-climber",
+    "name": "Step2 Panda Climber",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A compact first climber",
+    "ageLabel": "1.5+ years old",
+    "assembled": "43.5\" H x 33.25\" W x 52.5\" D",
+    "setting": "indoor/outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 169.99,
+      "high": 169.99,
+      "source": "https://www.step2.com/products/panda-climber",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/panda-climber"
+      }
+    ]
+  },
+  {
+    "slug": "step2-play-ball-fun-climber",
+    "name": "Step2 Play Ball Fun Climber",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A first climber with a ball run",
+    "ageLabel": "1.5+ years old",
+    "assembled": "38.25\" H x 53.25\" W x 35.75\" D",
+    "setting": "indoor/outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 149.99,
+      "high": 149.99,
+      "source": "https://www.step2.com/products/play-ball-fun-climber",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/play-ball-fun-climber"
+      }
+    ]
+  },
+  {
+    "slug": "step2-neat-tidy-cottage",
+    "name": "Step2 Neat & Tidy Cottage Homestyle Edition",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A first outdoor playhouse",
+    "ageLabel": "1.5+ years old",
+    "assembled": "49.75\" H x 53.25\" W x 33.75\" D",
+    "setting": "outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 269.99,
+      "high": 269.99,
+      "source": "https://www.step2.com/products/neat-tidy-cottage-homestyle-edition-gray",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/neat-tidy-cottage-homestyle-edition-gray"
+      }
+    ]
+  },
+  {
+    "slug": "step2-all-around-canopy-wagon",
+    "name": "Step2 All Around Canopy Wagon",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A canopy wagon for walks and play",
+    "ageLabel": "1.5+ years old",
+    "assembled": "39.5\" H x 41\" W x 19.5\" D",
+    "setting": "outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 169.99,
+      "high": 169.99,
+      "source": "https://www.step2.com/products/all-around-canopy-wagon",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/all-around-canopy-wagon"
+      }
+    ]
+  },
+  {
+    "slug": "step2-side-by-side-push-around-suv",
+    "name": "Step2 Side-By-Side Push Around SUV",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A two-seat push car",
+    "ageLabel": "1.5+ years old",
+    "assembled": "39\" H x 25\" W x 35\" D",
+    "setting": "outdoor",
+    "msrp": {
+      "amount": 209.99,
+      "source": "https://www.step2.com/products/side-by-side-push-around-suv",
+      "basis": "Compare-at price on Step2.com for the Blue and Gray variants",
+      "verifiedOn": "2026-11-10"
+    },
+    "brandPriceRange": {
+      "low": 199.99,
+      "high": 199.99,
+      "source": "https://www.step2.com/products/side-by-side-push-around-suv",
+      "verifiedOn": "2026-11-10",
+      "note": "Sale price on Step2.com when we checked November 10, 2026; compare-at was $209.99"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/side-by-side-push-around-suv"
+      }
+    ]
+  },
+  {
+    "slug": "step2-whisper-ride-cruiser",
+    "name": "Step2 Whisper Ride Cruiser",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A classic push car",
+    "ageLabel": "1.5+ years old",
+    "assembled": "34\" H x 19\" W x 46\" D",
+    "setting": "outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 99.99,
+      "high": 99.99,
+      "source": "https://www.step2.com/products/whisper-ride-cruiser",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/whisper-ride-cruiser"
+      }
+    ]
+  },
+  {
+    "slug": "step2-rain-showers-splash-pond-water-table",
+    "name": "Step2 Rain Showers Splash Pond Water Table",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "An outdoor water table",
+    "ageLabel": "1.5+ years old",
+    "assembled": "32\" H x 24\" W x 39\" D",
+    "setting": "outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 89.99,
+      "high": 89.99,
+      "source": "https://www.step2.com/products/rain-showers-splash-pond-water-table",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/rain-showers-splash-pond-water-table"
+      }
+    ]
+  },
+  {
+    "slug": "step2-lifestyle-dream-kitchen",
+    "name": "Step2 LifeStyle Dream Kitchen",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A full-size play kitchen",
+    "ageLabel": "2+ years old",
+    "assembled": "44.75\" H x 35.5\" W x 15.5\" D",
+    "setting": "indoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 259.99,
+      "high": 259.99,
+      "source": "https://www.step2.com/products/lifestyle-dream-kitchen",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/lifestyle-dream-kitchen"
+      }
+    ]
+  },
+  {
+    "slug": "step2-great-gourmet-kitchen",
+    "name": "Step2 Great Gourmet Kitchen",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A mid-size play kitchen",
+    "ageLabel": "2+ years old",
+    "assembled": "46\" H x 39\" W x 16.75\" D",
+    "setting": "indoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 179.99,
+      "high": 179.99,
+      "source": "https://www.step2.com/products/great-gourmet-kitchen",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/great-gourmet-kitchen"
+      }
+    ]
+  },
+  {
+    "slug": "step2-fun-with-friends-kitchen",
+    "name": "Step2 Fun With Friends Kitchen",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A compact play kitchen",
+    "ageLabel": "2+ years old",
+    "assembled": "40.88\" H x 35.75\" W x 12.5\" D",
+    "setting": "indoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 139.99,
+      "high": 139.99,
+      "source": "https://www.step2.com/products/fun-with-friends-kitchen",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/fun-with-friends-kitchen"
+      }
+    ]
+  },
+  {
+    "slug": "step2-charming-cottage",
+    "name": "Step2 Charming Cottage",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A large outdoor playhouse",
+    "ageLabel": "2+ years old",
+    "assembled": "58\" H x 58.75\" W x 50.13\" D",
+    "setting": "outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 599.99,
+      "high": 599.99,
+      "source": "https://www.step2.com/products/charming-cottage",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/charming-cottage"
+      }
+    ]
+  },
+  {
+    "slug": "step2-woodland-climber-ii",
+    "name": "Step2 Naturally Playful Woodland Climber II",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A backyard climber and slide",
+    "ageLabel": "2+ years old",
+    "assembled": "53.75\" H x 47\" W x 75\" D",
+    "setting": "outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 399.99,
+      "high": 399.99,
+      "source": "https://www.step2.com/products/naturally-playful-woodland-climber-ii",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/naturally-playful-woodland-climber-ii"
+      }
+    ]
+  },
+  {
+    "slug": "step2-up-down-roller-coaster-platinum",
+    "name": "Step2 Up & Down Roller Coaster Platinum Edition",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "An indoor or outdoor ride-on coaster",
+    "ageLabel": "2+ years old",
+    "assembled": "12.75\" H x 110\" W x 27\" D",
+    "setting": "indoor/outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 139.99,
+      "high": 139.99,
+      "source": "https://www.step2.com/products/up-down-roller-coaster-platinum-edition",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/up-down-roller-coaster-platinum-edition"
+      }
+    ]
+  },
+  {
+    "slug": "step2-push-around-buggy-gt",
+    "name": "Step2 Push Around Buggy GT",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A first push buggy",
+    "ageLabel": "1.5+ years old",
+    "assembled": "35.5\" H x 40.75\" W x 17.38\" D",
+    "setting": "outdoor",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 89.99,
+      "high": 89.99,
+      "source": "https://www.step2.com/products/push-around-buggy-gt",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/push-around-buggy-gt"
+      }
+    ]
+  },
+  {
+    "slug": "step2-roadster-toddler-to-twin-bed",
+    "name": "Step2 Roadster Toddler-To-Twin Transitional Bed",
+    "brand": "Step2",
+    "category": "first-gifts",
+    "tagline": "A toddler bed that converts to a twin",
+    "ageLabel": "3+ years old",
+    "assembled": "46.75\" H x 16.25\" W x 86.25\" D",
+    "msrp": null,
+    "brandPriceRange": {
+      "low": 349.99,
+      "high": 349.99,
+      "source": "https://www.step2.com/products/roadster-toddler-to-twin-bed",
+      "verifiedOn": "2026-11-10",
+      "note": "Price on Step2.com when we checked November 10, 2026"
+    },
+    "retailers": [
+      {
+        "retailer": "brand",
+        "url": "https://www.step2.com/products/roadster-toddler-to-twin-bed"
       }
     ]
   }

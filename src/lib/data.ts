@@ -19,6 +19,10 @@ export type Product = {
   slug: string; name: string; brand: string; category: string; tagline: string;
   msrp: { amount: number; source: string; basis: string; verifiedOn: string } | null;
   note?: string;
+  // Optional product facts, used on the Step2 gift guide. Only set when read from the brand's own page.
+  ageLabel?: string; // exact wording from Step2's age badge, e.g. "1.5+ years old"
+  assembled?: string; // exact "Assembled Dimensions" string from the Step2 product page
+  setting?: 'indoor' | 'outdoor' | 'indoor/outdoor'; // only from Step2's Indoor Toys / Outdoor Toys tags
   brandPriceRange?: { low: number; high: number; source: string; verifiedOn: string; note: string };
   retailers: { retailer: string; url: string }[];
 };
