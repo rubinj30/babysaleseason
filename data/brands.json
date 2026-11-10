@@ -50,7 +50,7 @@
     ]
   },
   "Happiest Baby": {
-    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. Happiest Baby has published a November 9–29, 2026 (PST) sale for select products. On November 8, 2026 the new SNOO was listed there at $1,995, with no marked discount.",
+    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. In Happiest Baby's November 9–29, 2026 (PST) Black Friday Sale, the new SNOO was marked down to $1,496.25 from $1,995 (25% off) when we checked on November 10, 2026. On November 8, before the sale started, it was $1,995 with no marked discount.",
     "windows": [
       {
         "when": "Black Friday / Cyber Week",
@@ -69,8 +69,8 @@
         }
       },
       {
-        "when": "Black Friday 2026 (select products, announced)",
-        "detail": "Happiest Baby's Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Reviewed November 8, 2026: the new SNOO was listed at $1,995 with no struck-through price. Being in the collection is not a SNOO discount.",
+        "when": "Black Friday 2026 (live, select products)",
+        "detail": "Happiest Baby's Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Reviewed November 10, 2026: the new SNOO showed $1,995 struck through and $1,496.25 (25% off), and Certified Pre-Loved SNOO $1,395 struck through and $1,046.25. On November 8, before the sale started, the new SNOO was $1,995 with no struck-through price.",
         "source": {
           "title": "Happiest Baby: Black Friday Sale",
           "url": "https://www.happiestbaby.com/collections/black-friday-sale"

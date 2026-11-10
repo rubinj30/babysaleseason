@@ -1,4 +1,4 @@
-// Locks the November 8, 2026 sale-announcement corrections. Run: npm test
+// Locks the November 8, 2026 sale-announcement corrections and the November 10, 2026 live-SNOO-sale update. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { BRAND_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK } from '../../src/config/seo-copy';
@@ -23,21 +23,29 @@ assert.ok(BRAND_COPY.Nuna.answer.points[0].sources?.some((s) => s.url === SRC.nu
 
 assert.match(hb, /2024 and 2025/);
 assert.match(hb, /\$1,995/);
-assert.match(hb, /no marked discount/);
+assert.match(hb, /\$1,496\.25/);
+assert.match(hb, /25% off/);
+assert.match(hb, /November 10, 2026/);
 assert.equal(/only SNOO Black Friday we've verified/.test(BRAND_COPY['Happiest Baby'].answer.points.map((p) => p.text).join(' ')), false);
 assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /12:00 a\.m\. PST on November 9, 2026/);
 assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /11:59 p\.m\. PST on November 29, 2026/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /\$1,995/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /not itself a discount/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /\$1,995 struck through and \$1,496\.25 \(25% off\)/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /reviewed November 10, 2026/);
+// No surface may still say the 2026 SNOO sale is unverified.
+for (const t of [JSON.stringify(brands['Happiest Baby']), BRAND_COPY['Happiest Baby'].answer.points.map((p) => p.text).join(' '), bf, fs.readFileSync('src/components/SnooGuide.astro', 'utf8'), fs.readFileSync('src/lib/snoo.ts', 'utf8')]) {
+  assert.equal(/not a verified SNOO discount|not calling SNOO discounted|No verified 2026 SNOO discount|not verified a 2026 discount on the new SNOO/.test(t), false);
+}
 assert.equal(note.includes("haven't been announced"), false);
 assert.match(note, /We have not verified complete 2026 sale dates and terms/);
 assert.match(note, /November 27, 2026/);
 assert.equal(note.includes('Nov 26'), false);
 
 // Merged UPPAbaby wording stays an unverified, undated preview.
-assert.match(bf, /The announcement's year is unstated; applicability to 2026 remains unverified\. Checked November 6, 2026\./);
+assert.match(bf, /The announcement's year is unstated; applicability to 2026 remains unverified\. Checked November 10, 2026\./);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-08'/);
+assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-10'/);
+assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-10'/);
+assert.match(src, /SNOO_SALE_PRICE = 1496\.25/);
 assert.match(src, /SNOO_PRICE_CHECKED = '2026-11-08'/);
 assert.match(src, /SNOO_PRICE_ON_CHECK = 1995/);
 assert.equal(SNOO_PRICE_ON_CHECK, 1995);
@@ -70,6 +78,16 @@ assert.equal(cost.a.includes(`listed SNOO at ${moved}`), false);
 const aroundNov8 = cost.a.slice(cost.a.indexOf(nov8), cost.a.indexOf(nov8) + 80);
 assert.ok(aroundNov8.includes(listed), aroundNov8);
 assert.equal(aroundNov8.includes(moved), false);
+
+// The visible FAQ text and its FAQPage JSON-LD say the same thing about the live 2026 sale.
+const live = snooFaqs(snoo);
+const onSale = live.find((f) => f.q === 'Does SNOO go on sale for Black Friday?');
+assert.ok(onSale);
+assert.match(onSale.a, /\$1,995 struck through and \$1,496\.25/);
+assert.equal(faqLd(live).mainEntity.find((q) => q.name === onSale.q)?.acceptedAnswer.text, onSale.a);
+// 30% off is computed on the $1,995 list price, never on an already-discounted price.
+assert.equal(snooFacts(snoo).repeatBase, 1995);
+assert.equal(snooFacts(snoo).ifRepeat, 1396.5);
 
 const guide = fs.readFileSync('src/components/SnooGuide.astro', 'utf8');
 assert.ok(guide.includes('{f.listedOnCheck}'));
