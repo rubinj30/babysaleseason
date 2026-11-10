@@ -91,5 +91,19 @@ assert.ok(goLink('http://www.amazon.com/s', { store: 'amazon' }).startsWith('/go
 // Other retailers still pass through /go for anonymous counting.
 const tr = new URL(trackedRetailerLink('macrobaby', PURL, meta), 'https://x.test');
 assert.equal(tr.pathname, '/go'); assert.equal(tr.searchParams.get('to'), PURL); assert.equal(tr.searchParams.get('s'), 'macrobaby');
+const step2Url = 'https://www.step2.com/products/sports-tastic-activity-center';
+const step2 = new URL(trackedRetailerLink('brand', step2Url, { ...meta, brand: 'Step2', store: 'brand' }), 'https://x.test');
+assert.equal(step2.pathname, '/go');
+assert.equal(step2.searchParams.get('s'), 'step2', 'Step2 brand-site links use s=step2, like Amazon uses s=amazon');
+assert.match(step2.searchParams.get('to') || '', /awinmid=85105/);
+assert.match(step2.searchParams.get('to') || '', /awinaffid=3135721/);
+const longSlug = 'step2-up-down-roller-coaster-platinum';
+const giftGo = new URL(trackedRetailerLink('brand', 'https://www.step2.com/products/up-and-down-roller-coaster', { page: '/first-holiday-birthday-gifts', id: longSlug, brand: 'Step2' }), 'https://x.test');
+const giftTo = new URL(giftGo.searchParams.get('to') || '');
+const clickref = giftTo.searchParams.get('clickref') || '';
+assert.equal(clickref, longSlug + '.gifts');
+assert.ok(clickref.length < 50, 'Awin clickref stays well under 64 characters, got ' + clickref.length);
+const regGo = new URL(trackedRetailerLink('brand', 'https://www.step2.com/products/up-and-down-roller-coaster', { page: '/registry-completion-discounts', id: 'step2-roadster-toddler-to-twin-bed', brand: 'Step2' }), 'https://x.test');
+assert.equal(new URL(regGo.searchParams.get('to') || '').searchParams.get('clickref'), 'step2-roadster-toddler-to-twin-bed.registry');
 assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy-vista-v3'); assert.equal(pagePath('/'), '/'); assert.equal(pagePath('/brands/nuna/'), '/brands/nuna');
 console.log('links (store links + wrapping): all tests passed');

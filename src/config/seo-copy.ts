@@ -118,6 +118,17 @@ export const BRAND_COPY: Record<string, { title: string; h1: string; description
       ],
     },
   },
+  Step2: {
+    title: 'When does Step2 go on sale? Black Friday history & 2026 dates',
+    h1: 'When does Step2 go on sale?',
+    description: "Step2 marks down select toys on step2.com during the year, and bigger cuts often show up at retailers around Black Friday. 2026 dates and today's prices.",
+    answer: {
+      heading: 'When Step2 goes on sale',
+      points: [
+        { text: "In short: small markdowns on step2.com through the year, and the deepest cuts we have sourced came around Black Friday. Each dated sale, with its source, is under Step2 sale history below." },
+      ],
+    },
+  },
 };
 
 // Product-page editorial ("Is it worth buying on sale?"). Keyed by product slug.

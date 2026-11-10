@@ -50,7 +50,7 @@
     ]
   },
   "Happiest Baby": {
-    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. In Happiest Baby's November 9–29, 2026 (PST) Black Friday Sale, the new SNOO was marked down to $1,496.25 from $1,995 (25% off) when we checked on November 10, 2026. On November 8, before the sale started, it was $1,995 with no marked discount.",
+    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. In Happiest Baby's November 9\u201329, 2026 (PST) Black Friday Sale, the new SNOO was marked down to $1,496.25 from $1,995 (25% off) when we checked on November 10, 2026. On November 8, before the sale started, it was $1,995 with no marked discount.",
     "windows": [
       {
         "when": "Black Friday / Cyber Week",
@@ -90,7 +90,7 @@
     "pattern": "Brand-site promos around Black Friday, plus Prime events.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
         "detail": "Prime Big Deal Days 2026: Dream Sock $219.99 and Dream Duo 3 $299.99 on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -98,7 +98,7 @@
         }
       },
       {
-        "when": "Black Friday 2025 (Nov 20 – Dec 2)",
+        "when": "Black Friday 2025 (Nov 20 \u2013 Dec 2)",
         "detail": "$100 off Dream Sock, $110 off Dream Duo 3, $30 off Dream Sight on owletcare.com.",
         "source": {
           "title": "Owlet: Black Friday 2025 promo terms",
@@ -111,7 +111,7 @@
     "pattern": "Prime Day and Black Friday/Cyber Week.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
         "detail": "Prime Big Deal Days 2026: Nanit monitor $217.49 (was $289.99) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -140,8 +140,8 @@
     "pattern": "Stokke runs sales on its own site fairly often (one is on right now), plus a sitewide Cyber Week sale.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
-        "detail": "Prime Big Deal Days 2026: YOYO³ $399.20 (was $499.99) on Amazon.",
+        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
+        "detail": "Prime Big Deal Days 2026: YOYO\u00b3 $399.20 (was $499.99) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
           "url": "https://www.thebump.com/a/amazon-prime-day-deals"
@@ -169,7 +169,7 @@
     "pattern": "Long holiday sale on its own site.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
         "detail": "Prime Big Deal Days 2026: Omni Classic $128.24 (was $179) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -221,10 +221,10 @@
     ]
   },
   "Baby Brezza": {
-    "pattern": "Baby Brezza runs a rotating weekly sale on its own site and joins Amazon's Prime events. Formula makers and the Bottle Washer Pro have been about 20–25% off in recent events.",
+    "pattern": "Baby Brezza runs a rotating weekly sale on its own site and joins Amazon's Prime events. Formula makers and the Bottle Washer Pro have been about 20\u201325% off in recent events.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
         "detail": "Bottle Washer Pro was $239.99 (was $299.99) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -253,7 +253,7 @@
     "pattern": "Cybex runs a Black Friday sale on its own US site, with the biggest cuts on select car seats. Retailers discount some seats and colors at other times.",
     "windows": [
       {
-        "when": "Black Friday 2025 (seen Nov 7 – Dec 1)",
+        "when": "Black Friday 2025 (seen Nov 7 \u2013 Dec 1)",
         "detail": "Cybex's US site advertised up to 40% off select car seats, plus stroller discounts and gifts.",
         "source": {
           "title": "Shomp: Cybex Black Friday sale history (2025)",
@@ -274,6 +274,35 @@
         "source": {
           "title": "Albee Baby: Cybex Aton G Swivel",
           "url": "https://www.albeebaby.com/products/cybex-aton-g-swivel-sensorsafe-infant-car-seat-beach-blue-1"
+        }
+      }
+    ]
+  },
+  "Step2": {
+    "pattern": "Step2 marks down select toys on step2.com during the year, and bigger cuts often show up at retailers around Black Friday. We have not verified a live 2026 Black Friday offer on Step2's own site.",
+    "windows": [
+      {
+        "when": "Black Friday 2026 on step2.com",
+        "detail": "Step2's Black Friday collection is titled \"Merry Moments Toy Sale\". When we checked on November 10, 2026, it listed no products.",
+        "source": {
+          "title": "Step2: Merry Moments Toy Sale (Black Friday collection)",
+          "url": "https://www.step2.com/collections/black-friday-sale"
+        }
+      },
+      {
+        "when": "Black Friday 2025",
+        "detail": "NJ.com reported on November 21, 2025 that Amazon had the Step2 Up & Down Roller Coaster at $99, down from $139, and that Step2's own Black Friday Sneak Peek price for it was $128, down from $160.",
+        "source": {
+          "title": "NJ.com: Step2 Up & Down Roller Coaster Black Friday 2025",
+          "url": "https://www.nj.com/shopping-deals/2025/11/amazons-bestselling-kids-roller-coaster-is-under-100-for-the-first-time-ever.html"
+        }
+      },
+      {
+        "when": "Current deals on step2.com (checked November 10, 2026)",
+        "detail": "Among the Step2 products we track, the Side-By-Side Push Around SUV was $199.99, with a $209.99 compare-at price, on step2.com. Other tracked items were at their regular listed prices that day.",
+        "source": {
+          "title": "Step2: Side-By-Side Push Around SUV",
+          "url": "https://www.step2.com/products/side-by-side-push-around-suv"
         }
       }
     ]

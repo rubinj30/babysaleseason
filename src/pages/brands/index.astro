@@ -1,22 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { productViews, fmtDate, TODAY } from '../../lib/data';
+import { isCoreCategory } from '../../config/site';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, itemListLd } from '../../lib/seo';
 const pages = [...brandPages].sort((a, b) => b.products.length - a.products.length || a.brand.localeCompare(b.brand));
+const isToysAndGifts = (b: (typeof pages)[number]) => b.products.every((p) => !isCoreCategory(p.category));
+const gearPages = pages.filter((b) => !isToysAndGifts(b));
+const toyPages = pages.filter(isToysAndGifts);
 const covered = new Set(pages.map((p) => p.brand));
 const others = [...new Set(productViews.map((p) => p.brand))].filter((b) => !covered.has(b)).sort().map((b) => ({ brand: b, products: productViews.filter((p) => p.brand === b) }));
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }]),
-  itemListLd('When premium baby brands go on sale', pages.map((p) => ({ name: `When does ${brandQuestionName(p.brand)} go on sale?`, path: p.path }))),
+  itemListLd('When premium baby brands go on sale', [...gearPages, ...toyPages].map((p) => ({ name: `When does ${brandQuestionName(p.brand)} go on sale?`, path: p.path }))),
 );
 ---
-<Base title="When do baby gear brands go on sale? Brand-by-brand history" description={`${pages.slice(0, 7).map((p) => brandQuestionName(p.brand)).join(', ')} and more: how often each brand discounts, sourced past sale prices, and today's prices.`} jsonLd={jsonLd}>
+<Base title="When do baby gear brands go on sale? Brand-by-brand history" description={`${gearPages.slice(0, 7).map((p) => brandQuestionName(p.brand)).join(', ')} and more: how often each brand discounts, sourced past sale prices, and today's prices.`} jsonLd={jsonLd}>
   <section class="mx-auto max-w-5xl px-5 pt-10">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <span>Brands</span></nav>
     <h1 class="font-display text-4xl mt-2">When do premium baby brands go on sale?</h1>
     <p class="text-muted mt-3 max-w-2xl">Some brands discount every few weeks. Others almost never do. Here's what we've verified for each brand, with sources, plus today's prices from our daily tracking. Updated {fmtDate(TODAY)}.</p>
     <div class="grid md:grid-cols-2 gap-4 mt-8">
-      {pages.map((p) => (
+      {gearPages.map((p) => (
         <a href={p.path} class="card p-5 hover:border-clay/50 focus-ring block">
           <h2 class="font-display text-xl">When does {brandQuestionName(p.brand)} go on sale?</h2>
           <p class="text-sm text-muted mt-1">{p.info.pattern}</p>
@@ -24,6 +28,22 @@ const jsonLd = graph(
         </a>
       ))}
     </div>
+
+    {toyPages.length > 0 && (
+      <section class="mt-12">
+        <h2 class="font-display text-2xl">Toys and gifts</h2>
+        <p class="text-sm text-muted mt-1">Play kitchens, climbers, wagons and other gifts we track, separate from the strollers and car seats above.</p>
+        <div class="grid md:grid-cols-2 gap-4 mt-4">
+          {toyPages.map((p) => (
+            <a href={p.path} class="card p-5 hover:border-clay/50 focus-ring block">
+              <h2 class="font-display text-xl">When does {brandQuestionName(p.brand)} go on sale?</h2>
+              <p class="text-sm text-muted mt-1">{p.info.pattern}</p>
+              <p class="text-xs text-clay-dark mt-3">{p.products.length} product{p.products.length > 1 ? 's' : ''} tracked · {p.info.windows.length} sourced sale window{p.info.windows.length > 1 ? 's' : ''} →</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
 
     {others.length > 0 && (
       <section class="mt-12">

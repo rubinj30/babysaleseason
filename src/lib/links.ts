@@ -18,8 +18,14 @@ function wrapFor(retailer: string, brand?: string): Wrap | undefined {
   return c && 'param' in c ? c : undefined;
 }
 
+// Short page codes keep network sub-IDs (e.g. Awin clickref) well under 64 characters.
+const PAGE_CODES: Record<string, string> = {
+  'first-holiday-birthday-gifts': 'gifts',
+  'registry-completion-discounts': 'registry',
+};
 export function subIdFor(w: Pick<Wrap, 'subId'>, meta: LinkMeta = {}) {
-  const page = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '').replace(/\//g, '_') || 'home';
+  const raw = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '');
+  const page = PAGE_CODES[raw] ?? (raw.replace(/\//g, '_') || 'home');
   const id = (meta.id || '').replace(/[^a-z0-9-]/gi, '');
   const v = w.subId === 'page' ? page : w.subId === 'product' ? id || page : [id, page].filter(Boolean).join('.');
   return v.slice(0, 64);
@@ -61,7 +67,10 @@ export function goLink(to: string, meta: LinkMeta & { store: string }) {
 
 // Retailer row / best-store CTA: /go for every store, including Amazon (untagged destination).
 export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
-  return goLink(retailerLink(retailer, url, meta).href, { ...meta, store: meta.store ?? retailer });
+  // Step2 is a live Awin program; tag those clicks s=step2 (not s=brand) so they are not mixed
+  // with other brand-site visits after the destination host becomes awin1.com.
+  const store = meta.brand === 'Step2' ? 'step2' : (meta.store ?? retailer);
+  return goLink(retailerLink(retailer, url, meta).href, { ...meta, store });
 }
 
 export function amazonSearch(query: string) {

@@ -6,7 +6,8 @@ import { sourceHref, amazonSearch, amazonProductLink, trackedRetailerLink, track
 import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
-import { CATEGORIES } from '../../config/site';
+import { CATEGORIES, FIRST_GIFTS, isCoreCategory } from '../../config/site';
+import { RULE } from '../../lib/verdict';
 import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
 import { BRAND_COPY, EDITORIAL_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED, SRC } from '../../config/seo-copy';
@@ -19,7 +20,7 @@ const bf = blackFriday();
 const bfOcc = bf.status.occurrence;
 const year = (bfOcc?.start ?? TODAY).slice(0, 4);
 const products = [...b.products].sort((x, y) => x.category.localeCompare(y.category) || x.name.localeCompare(y.name));
-const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? slug;
+const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name ?? (slug === FIRST_GIFTS.slug ? FIRST_GIFTS.name : slug);
 const page = pagePath(Astro.url.pathname);
 // Each product row links to its best-price store (through /go); falls back to an Amazon search when no in-stock price is verified.
 const bestLink = (p: (typeof products)[number]) => {
@@ -31,9 +32,16 @@ const bestLink = (p: (typeof products)[number]) => {
 const known = products.flatMap((p) => p.knownSales.map((k) => ({ p, k }))).sort((x, y) => y.k.date.localeCompare(x.k.date));
 const bfWindows = b.info.windows.filter((w) => /black friday|cyber/i.test(w.when));
 const registryWindow = b.info.windows.find((w) => /registry/i.test(w.when));
-const tally = { good: products.filter((p) => p.verdict.tone === 'good').length, fair: products.filter((p) => p.verdict.tone === 'fair').length, wait: products.filter((p) => p.verdict.tone === 'wait').length, neutral: products.filter((p) => p.verdict.tone === 'neutral').length };
+// Core baby-gear brands already show MSRP-based verdicts before 30 days (e.g. UPPAbaby Fair/Wait).
+// Gift-guide products (Step2) stay on "New to our tracker" until we have 30 days of our own history.
+const hasHistory = (p: (typeof products)[number]) => isCoreCategory(p.category) || p.daysTracked >= RULE.minDaysForHistory;
+const matured = products.filter(hasHistory);
+const newcomers = products.length - matured.length;
+const tally = { good: matured.filter((p) => p.verdict.tone === 'good').length, fair: matured.filter((p) => p.verdict.tone === 'fair').length, wait: matured.filter((p) => p.verdict.tone === 'wait').length, neutral: matured.filter((p) => p.verdict.tone === 'neutral').length };
 const withLow = products.filter((p) => p.lowestSeen);
 const trackingSince = products.map((p) => p.trackingSince).filter(Boolean).sort()[0] as string | undefined;
+// Most recent verified price reading for this brand (not the sitewide editorial date).
+const lastCheck = products.flatMap((p) => [p.best?.date, p.staleBest?.date, ...p.rows.map((r) => r.latest?.date)].filter((d): d is string => !!d)).sort().at(-1);
 const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
 
 const bfDates = bfOcc ? `${bf.event.name} ${year}: ${bfOcc.label}.` : '';
@@ -82,7 +90,7 @@ const jsonLd = graph(
       <p class="text-sm uppercase tracking-wide text-muted">{B} sale history</p>
       <h1 class="font-display text-4xl leading-tight">{h1}</h1>
       <p class="text-lg mt-3"><strong>Short answer:</strong> {b.info.pattern}</p>
-      <p class="text-sm text-muted mt-2">Every sale below links to its source. Prices are from {B} and specialty retailers' public pages, checked daily and dated. Updated {fmtDate(TODAY)}.</p>
+      <p class="text-sm text-muted mt-2">Every sale below links to its source. Prices are from {B} and specialty retailers' public pages, checked daily and dated.{lastCheck && <> Last checked {fmtDate(lastCheck)}.</>}</p>
       <p class="mt-4 text-sm"><a href={trackedAmazon(amazonSearch(B), { page, id: b.slug })} data-retailer="amazon" data-page={page} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-4 py-1.5 hover:bg-cream">Search {B} on Amazon →</a><span class="block text-xs text-muted mt-1">An Amazon search. Amazon may not carry every {B} model or color; the product list below links to the store with the best price we found.</span></p>
     </header>
 
@@ -109,7 +117,7 @@ const jsonLd = graph(
             {multiRetailer > 0 && allSameAcrossRetailers && <> Where we track more than one retailer, they charge the same price.</>}
           </li>
         </ul>
-        <p class="text-xs text-muted mt-2">{B === 'Nuna' || B === 'Happiest Baby' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. Prices below keep their own check dates.</> : <>Last updated {fmtDate(EDITORIAL_UPDATED)}.</>}</p>
+        <p class="text-xs text-muted mt-2">{B === 'Nuna' || B === 'Happiest Baby' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. Prices below keep their own check dates.</> : <>Last updated {fmtDate(lastCheck ?? EDITORIAL_UPDATED)}.</>}</p>
         {(B === 'Nuna' || B === 'Happiest Baby') && (
           <p class="text-sm mt-3">
             <a class="underline text-clay-dark" href="/sales-calendar#black-friday-cyber-monday">Sale calendar</a>
@@ -151,7 +159,40 @@ const jsonLd = graph(
     <section class="mt-10">
       <h2 class="font-display text-2xl">{B} prices today</h2>
       <p class="text-sm text-muted mt-1">{products.length} {B} product{products.length > 1 ? 's' : ''} tracked. Click through for the full price history chart.</p>
-      <div class="card mt-4 overflow-x-auto">
+      <div class="mt-4 flex flex-col gap-3 sm:hidden" role="list">
+        {products.map((p) => {
+          const l = bestLink(p);
+          return (
+            <article class="card px-4 py-3.5" role="listitem">
+              <div class="flex items-start gap-3">
+                <span class="shrink-0"><ProductThumb p={p} class="w-14 h-14 rounded-lg" sizes="56px" /></span>
+                <div class="min-w-0">
+                  <a class="font-medium underline" href={p.path}>{p.name}</a>
+                  <p class="text-xs text-muted mt-0.5">{catName(p.category)} · {p.tagline}</p>
+                </div>
+              </div>
+              <dl class="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <dt class="text-[11px] font-semibold uppercase tracking-wider text-muted">Best price today</dt>
+                  <dd class="mt-0.5">{p.best ? <><span class="font-medium">{fmtMoney(p.best.price)}</span><span class="block text-xs text-muted">{p.rows.find((r) => r.retailer === p.best!.retailer)?.retailerName}, {fmtDate(p.best.date, { month: 'short', day: 'numeric' })}</span></> : <span class="text-muted">Couldn't verify</span>}</dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-semibold uppercase tracking-wider text-muted">Lowest we've seen</dt>
+                  <dd class="mt-0.5">{p.lowestSeen ? <><span class="font-medium">{fmtMoney(p.lowestSeen.price)}</span><span class="block text-xs text-muted">{fmtDate(p.lowestSeen.date)}</span></> : '—'}</dd>
+                </div>
+              </dl>
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                {hasHistory(p)
+                  ? <VerdictBadge verdict={p.verdict} />
+                  : <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-sky-soft px-2.5 py-0.5 text-xs font-medium text-muted">New to our tracker</span>}
+                <a href={l.href} data-retailer={l.retailer} data-product={l.product} data-page={l.page} rel="sponsored nofollow noopener" target="_blank" class="ml-auto inline-flex min-h-11 items-center justify-center rounded-full border border-ink/15 px-4 text-sm hover:bg-cream whitespace-nowrap">{l.label} →</a>
+              </div>
+              {hasHistory(p) && p.verdict.tone === 'wait' && <p class="mt-2 text-xs text-rose">{p.verdict.reason}</p>}
+            </article>
+          );
+        })}
+      </div>
+      <div class="card mt-4 hidden overflow-x-auto sm:block">
         <table class="w-full text-sm">
           <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Best price today</th><th class="p-3 font-medium hidden md:table-cell">Lowest we've seen</th><th class="p-3 font-medium">Verdict</th><th class="p-3"></th></tr></thead>
           <tbody>
@@ -160,8 +201,8 @@ const jsonLd = graph(
                 <td class="p-3"><div class="flex items-center gap-3"><span class="hidden sm:block shrink-0"><ProductThumb p={p} class="w-10 h-10 rounded-lg" sizes="40px" /></span><div><a class="font-medium underline" href={p.path}>{p.name}</a><span class="block text-xs text-muted">{catName(p.category)} · {p.tagline}</span></div></div></td>
                 <td class="p-3">{p.best ? <span>{fmtMoney(p.best.price)}<span class="block text-xs text-muted">{p.rows.find((r) => r.retailer === p.best!.retailer)?.retailerName}, {fmtDate(p.best.date, { month: 'short', day: 'numeric' })}</span></span> : <span class="text-muted">Couldn't verify</span>}</td>
                 <td class="p-3 hidden md:table-cell">{p.lowestSeen ? <span>{fmtMoney(p.lowestSeen.price)}<span class="block text-xs text-muted">{fmtDate(p.lowestSeen.date)}</span></span> : '—'}</td>
-                <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
-                <td class="p-3 text-right">{(() => { const l = bestLink(p); return <a href={l.href} data-retailer={l.retailer} data-product={l.product} data-page={l.page} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">{l.label} →</a>; })()}</td>
+                <td class="p-3">{hasHistory(p) ? <VerdictBadge verdict={p.verdict} /> : <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-sky-soft px-2.5 py-0.5 text-xs font-medium text-muted">New to our tracker</span>}</td>
+                <td class="p-3 text-right">{(() => { const l = bestLink(p); return <a href={l.href} data-retailer={l.retailer} data-product={l.product} data-page={l.page} rel="sponsored nofollow noopener" target="_blank" class="inline-flex min-h-11 items-center justify-center rounded-full border border-ink/15 px-3 py-1 hover:bg-cream whitespace-nowrap">{l.label} →</a>; })()}</td>
               </tr>
             ))}
           </tbody>
@@ -171,7 +212,12 @@ const jsonLd = graph(
 
     <section class="mt-10">
       <h2 class="font-display text-2xl">Should you buy {Q} now or wait?</h2>
-      <p class="mt-2">Of the {products.length} {B} products we track, today {tally.good} {tally.good === 1 ? 'is' : 'are'} rated <strong>Good price</strong>, {tally.fair} <strong>Fair</strong> and {tally.wait} <strong>Wait</strong>{tally.neutral ? `, and ${tally.neutral} ${tally.neutral === 1 ? 'is' : 'are'} too early to call` : ''}. {bf.status.state === 'upcoming' ? `Black Friday is ${bf.status.daysAway} days away.` : ''} <a class="underline" href="/about#verdicts">How we decide</a>.</p>
+      <p class="mt-2">
+        {matured.length === 0
+          ? <>We just started tracking {products.length === 1 ? `this ${B} product` : `these ${products.length} ${B} products`}, so we don't have a price call yet. We'll rate them once we have {RULE.minDaysForHistory} days of history.</>
+          : <>Of the {products.length}{' '}{B} product{products.length > 1 ? 's' : ''} we track, today {tally.good}{' '}{tally.good === 1 ? 'is' : 'are'} rated <strong>Good price</strong>, {tally.fair}{' '}<strong>Fair</strong> and {tally.wait}{' '}<strong>Wait</strong>{tally.neutral ? `, and ${tally.neutral} ${tally.neutral === 1 ? 'is' : 'are'} too early to call` : ''}.{newcomers ? ` ${newcomers} ${newcomers === 1 ? 'is' : 'are'} new to our tracker.` : ''}</>}
+        {' '}{bf.status.state === 'upcoming' ? `Black Friday is ${bf.status.daysAway} days away.` : ''} <a class="underline" href="/about#verdicts">How we decide</a>.
+      </p>
       <ul class="mt-4 text-sm space-y-2">
         {registryWindow && <li>→ {registryWindow.detail} <a class="underline" href="/registry-completion-discounts">Registry completion discounts compared</a></li>}
         {otherEvents.length > 0 && <li>→ Other sales on our calendar that mention {B}: {otherEvents.map((e, i) => <>{i > 0 && ', '}<a class="underline" href={`/sales-calendar#${e.id}`}>{e.name}</a></>)}.</li>}

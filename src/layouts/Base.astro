@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, CATEGORIES } from '../config/site';
+import { SITE, CATEGORIES, FIRST_GIFTS } from '../config/site';
 import { graph, organizationLd, websiteLd } from '../lib/seo';
 import NavPreviewPanel from '../components/NavPreviewPanel.astro';
 import Analytics from '../components/Analytics.astro';
@@ -148,6 +148,7 @@ const cfBeacon = import.meta.env.PROD
           <p class="text-ink font-medium mb-2">Sale guides</p>
           <ul class="space-y-1">
             <li><a class="hover:text-ink" href="/black-friday-baby-gear">Black Friday baby deals</a></li>
+            <li><a class="hover:text-ink" href={FIRST_GIFTS.path}>First holiday &amp; birthday gifts</a></li>
             <li><a class="hover:text-ink" href="/when-do-car-seats-go-on-sale">When car seats go on sale</a></li>
             <li><a class="hover:text-ink" href="/when-do-strollers-go-on-sale">When strollers go on sale</a></li>
             <li><a class="hover:text-ink" href="/registry-completion-discounts">Registry completion discounts</a></li>
