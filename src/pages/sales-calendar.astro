@@ -1,10 +1,11 @@
 ---
-import { sourceHref, amazonSearch, amazonRegistry, goLink, trackedAmazon } from '../lib/links';
+import { sourceHref, amazonSearch, amazonRegistry, goLink, trackedAmazon, pagePath } from '../lib/links';
 import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { events, calendarOrder, eventStatus, fmtDate, TODAY } from '../lib/data';
 import { graph, breadcrumbLd, itemListLd, faqLd, brandPages } from '../lib/seo';
+const page = pagePath(Astro.url.pathname);
 const ordered = calendarOrder();
 const upcoming = ordered.filter((e) => ['live', 'upcoming'].includes(eventStatus(e).state));
 const later = ordered.filter((e) => eventStatus(e).state === 'typical');
@@ -61,7 +62,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
     </nav>
 
     {fallTradeIn && (
-      <p class="mt-6 rounded-xl bg-honey-soft border border-honey/30 px-4 py-3 text-sm"><strong>Ends soon:</strong> If you traded in a car seat at Target this fall, your 20% Target Circle bonus is usable through {fmtDate(fallTradeIn.redeemUntil!)}. <a class="underline" href={sourceHref(fallTradeIn.sources[fallTradeIn.sources.length - 1].url)} target="_blank" rel="noopener">Source</a></p>
+      <p class="mt-6 rounded-xl bg-honey-soft border border-honey/30 px-4 py-3 text-sm"><strong>Ends soon:</strong> If you traded in a car seat at Target this fall, your 20% Target Circle bonus is usable through {fmtDate(fallTradeIn.redeemUntil!)}. <a class="underline" href={sourceHref(fallTradeIn.sources[fallTradeIn.sources.length - 1].url, { page })} target="_blank" rel="noopener">Source</a></p>
     )}
 
     <h2 id="best-time" class="font-display text-2xl mt-10 scroll-mt-24">The best time to buy baby stuff on sale, month by month</h2>
@@ -119,7 +120,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
         <p class="text-muted mt-2">{e.summary}</p>
         <div class="card mt-4 divide-y divide-line">
           {e.details!.map((d) => (
-            <div class="p-4 text-sm"><p class="font-medium">{d.who}</p><p class="text-muted mt-1">{d.what} <a class="underline" href={sourceHref(d.source.url)} target="_blank" rel="noopener">{d.source.title}</a></p></div>
+            <div class="p-4 text-sm"><p class="font-medium">{d.who}</p><p class="text-muted mt-1">{d.what} <a class="underline" href={sourceHref(d.source.url, { page })} target="_blank" rel="noopener">{d.source.title}</a></p></div>
           ))}
         </div>
         {(e.shopLinks?.length || e.amazonLink) && (

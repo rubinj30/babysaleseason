@@ -56,7 +56,7 @@ const rotated = [...sameCat.slice(idx + 1), ...sameCat.slice(0, idx)];
 const related = [...rotated.filter((x) => x.brand !== p.brand), ...rotated.filter((x) => x.brand === p.brand)].slice(0, 3);
 // Store links: each retailer row links to that store's product page (affiliate-wrapped when configured, see
 // src/config/affiliates.ts). The primary CTA goes to the best-price store; Amazon is a secondary, honestly labelled option.
-// Amazon links go directly to Amazon as plain, untagged links; other shop links use /go (worker/go.ts).
+// All shop links, including untagged Amazon links, use /go (worker/go.ts).
 const page = p.path;
 const amazon = amazonProductLink(p);
 const bestRow = p.best ? p.rows.find((r) => r.latest === p.best) : undefined;
@@ -107,15 +107,15 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
       <aside class:list={['card p-5 text-sm space-y-3 self-start lg:col-start-3', p.photo ? 'lg:row-start-3' : 'lg:row-start-1 lg:row-span-3']}>
         <div class="flex justify-between gap-4"><span class="text-muted">MSRP</span>
           <span class="text-right">{p.msrp ? fmtMoney(p.msrp.amount) : p.brandPriceRange ? `${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)}` : 'Not verified yet'}</span></div>
-        {p.msrp && <p class="text-xs text-muted -mt-2">{p.msrp.basis}, <a class="underline" href={sourceHref(p.msrp.source)} rel="noopener" target="_blank">checked {fmtDate(p.msrp.verifiedOn)}</a></p>}
-        {!p.msrp && p.brandPriceRange && <p class="text-xs text-muted -mt-2">{p.brandPriceRange.note} (<a class="underline" href={sourceHref(p.brandPriceRange.source)} rel="noopener" target="_blank">brand site, {fmtDate(p.brandPriceRange.verifiedOn)}</a>)</p>}
+        {p.msrp && <p class="text-xs text-muted -mt-2">{p.msrp.basis}, <a class="underline" href={sourceHref(p.msrp.source, { page })} rel="noopener" target="_blank">checked {fmtDate(p.msrp.verifiedOn)}</a></p>}
+        {!p.msrp && p.brandPriceRange && <p class="text-xs text-muted -mt-2">{p.brandPriceRange.note} (<a class="underline" href={sourceHref(p.brandPriceRange.source, { page })} rel="noopener" target="_blank">brand site, {fmtDate(p.brandPriceRange.verifiedOn)}</a>)</p>}
         <div class="flex justify-between gap-4"><span class="text-muted">Lowest we've seen</span><span class="text-right">{p.lowestSeen ? `${fmtMoney(p.lowestSeen.price)}` : '—'}</span></div>
         {p.lowestSeen && <p class="text-xs text-muted -mt-2">{names[p.lowestSeen.retailer]}, {fmtDate(p.lowestSeen.date)}</p>}
         <div class="flex justify-between gap-4"><span class="text-muted">Tracking since</span><span>{p.trackingSince ? fmtDate(p.trackingSince) : 'Not started'}</span></div>
         {p.knownSales.length > 0 && (
           <div class="border-t border-line pt-3">
             <p class="text-muted">Verified past sale prices</p>
-            <ul class="mt-1 space-y-1">{p.knownSales.map((k) => <li><span class="font-medium">{fmtMoney(k.price)}</span>, {k.event}. <a class="underline text-xs text-muted" href={sourceHref(k.source.url)} rel="noopener" target="_blank">source</a></li>)}</ul>
+            <ul class="mt-1 space-y-1">{p.knownSales.map((k) => <li><span class="font-medium">{fmtMoney(k.price)}</span>, {k.event}. <a class="underline text-xs text-muted" href={sourceHref(k.source.url, { page })} rel="noopener" target="_blank">source</a></li>)}</ul>
           </div>
         )}
       </aside>
@@ -160,7 +160,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
             <>
               <p>{brand.pattern}</p>
               <ul class="mt-3 space-y-3">
-                {brand.windows.map((w) => <li><p class="font-medium">{w.when}</p><p class="text-muted">{w.detail} <a class="underline" href={sourceHref(w.source.url)} rel="noopener" target="_blank">Source</a></p></li>)}
+                {brand.windows.map((w) => <li><p class="font-medium">{w.when}</p><p class="text-muted">{w.detail} <a class="underline" href={sourceHref(w.source.url, { page })} rel="noopener" target="_blank">Source</a></p></li>)}
               </ul>
             </>
           ) : (
@@ -178,7 +178,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
         <h2 class="font-display text-2xl">{editorial.heading}</h2>
         <ul class="card p-5 mt-4 text-sm space-y-3">
           {p.best && <li><span class="font-medium">Today:</span> {fmtMoney(p.best.price)} at {names[p.best.retailer]}{p.brandPriceRange ? `; ${p.brand}'s site ranges ${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)} by color` : ''}. Lowest we've seen since {fmtDate(p.trackingSince!)}: {fmtMoney(p.lowestSeen?.price)}.</li>}
-          {editorial.points.map((pt) => <li>{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url)} rel="noopener" target="_blank">{src.title}</a></>)}</li>)}
+          {editorial.points.map((pt) => <li>{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url, { page })} rel="noopener" target="_blank">{src.title}</a></>)}</li>)}
         </ul>
         <p class="text-xs text-muted mt-2">{p.slug === 'nuna-rava-next' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. The registry sentence above keeps its own October 30, 2026 check. Prices on this page keep their own check dates.</> : <>Last updated {fmtDate(EDITORIAL_UPDATED)}.</>}</p>
       </section>

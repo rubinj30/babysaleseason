@@ -14,9 +14,8 @@ const req = (path: string, init: RequestInit & { headers?: Record<string, string
   return r;
 };
 
-// /go handles legacy Amazon redirects from previously published pages.
-// New Amazon links bypass /go (tested in links.test.ts).
-// Legacy links carry the closed Associates tag; /go strips it.
+// /go handles Amazon redirects (new links and legacy pages/newsletters).
+// Legacy links may carry the closed Associates tag; /go strips it.
 const dest = amazonSearch('UPPAbaby Vista V3');
 const legacyAmazonLink = '/go?to=' + encodeURIComponent(dest + '&tag=babysaleseaso-20') + '&s=amazon&id=uppababy-vista-v3&p=/strollers/uppababy-vista-v3';
 let r = handleGo(req(legacyAmazonLink, { headers: { 'user-agent': UA_IPHONE, referer: 'https://babysaleseason.com/strollers/uppababy-vista-v3?utm=x', cookie: 'a=b', 'cf-connecting-ip': '203.0.113.9' } }), env);
@@ -71,4 +70,16 @@ assert.equal(handleGo(req(goLink('https://www.macrobaby.com/p', { store: 'macrob
 await Promise.all(waits);
 assert.equal(rows.length, 1); assert.match(rows[0][0], /^INSERT INTO clicks/); assert.deepEqual(rows[0].slice(3), ['macrobaby', 'nuna-pipa', '/x', 'www.macrobaby.com', 'US', '', 'mobile']);
 assert.equal(handleGo(req(goLink('https://www.macrobaby.com/p', { store: 'macrobaby' })), { CLICKS_DB: { prepare() { throw new Error('down'); } } } as any).status, 302);
+// New Amazon /go links (from goLink) redirect untagged and are logged.
+points.length = 0;
+const amazonGo = goLink(amazonSearch('Nuna PIPA'), { store: 'amazon', id: 'nuna-pipa', page: '/car-seats/nuna-pipa' });
+const amazonRes = handleGo(req(amazonGo, { headers: { 'user-agent': UA_IPHONE } }), env);
+assert.equal(amazonRes.status, 302);
+const amazonLoc = new URL(amazonRes.headers.get('location')!);
+assert.equal(amazonLoc.hostname, 'www.amazon.com');
+assert.equal(amazonLoc.searchParams.get('tag'), null);
+assert.equal(amazonLoc.searchParams.get('linkCode'), null);
+assert.equal(amazonLoc.searchParams.get('ascsubtag'), null);
+assert.equal(amazonLoc.searchParams.get('k'), 'Nuna PIPA');
+assert.deepEqual(points[0].blobs.slice(0, 4), ['amazon', 'nuna-pipa', '/car-seats/nuna-pipa', 'www.amazon.com']);
 console.log('go: all tests passed');

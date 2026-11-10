@@ -1,15 +1,14 @@
 # Outbound click tracking (/go)
 
-Cloudflare Web Analytics counts page views but not outbound link clicks. **Amazon links go directly to Amazon**
-as plain, untagged URLs (product pages, searches, and the baby registry). Amazon Associates declined the
-application on Nov 9, 2026 and closed `babysaleseaso-20`, so no tag is added anywhere, and `/go` strips Associates
-params from legacy Amazon links. Amazon clicks do **not** appear in our Cloudflare D1 click totals (PostHog's
-`retailer_clicked` still counts them).
-
-**Non-Amazon** commerce links (store buttons, retailer rows, sale-event links) still use our own redirect:
+Cloudflare Web Analytics counts page views but not outbound link clicks. **Every commerce link**, including
+Amazon (product pages, searches, the baby registry, and Amazon help/citation links), goes through our own
+redirect so clicks are counted in D1:
 ```
 /go?to=<encoded destination URL>&s=<store>&id=<product slug or event id>&p=<source page>
 ```
+Amazon Associates declined the application on Nov 9, 2026 and closed `babysaleseaso-20`, so no tag is added
+anywhere. `/go` destinations for Amazon are untagged, and the worker also strips Associates params from
+legacy Amazon links (old pages, sent newsletters).
 
 `worker/go.ts` handles it (wired into `worker/index.ts` and the embedded worker built by `scripts/make-embedded-worker.mjs`):
 
@@ -20,12 +19,12 @@ params from legacy Amazon links. Amazon clicks do **not** appear in our Cloudfla
    Cloudflare's `cf.country`), referrer **host only**, and device class (`desktop` / `mobile` / `tablet` / `bot` /
    `unknown`, derived in memory from the user agent). **Not stored:** IP address, full user agent, cookies, full referrer
    URL, query strings of the referrer. No cookies are set.
-3. **302** to the non-Amazon destination unchanged. Response headers:
+3. **302** to the destination (Amazon URLs with Associates params stripped first). Response headers:
    `cache-control: no-store`, `x-robots-tag: noindex, nofollow`.
 
 Logging never blocks or breaks the redirect: with no bindings, or if a write fails, the visitor is still redirected.
 `robots.txt` has `Disallow: /go` for every user agent, and the links keep `rel="sponsored nofollow noopener"`.
-Citation/source links are not routed through `/go`.
+Non-Amazon citation/source links are not routed through `/go`. Amazon help/citation links are, so those clicks are counted, still untagged, and they keep `rel="noopener"` (not sponsored).
 
 ## Where clicks are stored
 
@@ -62,9 +61,9 @@ CREATE INDEX clicks_day ON clicks(day);
 `ts` and `day` are **UTC** (`day` = `YYYY-MM-DD`). Analytics Engine blobs: `blob1` store, `blob2` product, `blob3` page,
 `blob4` destination host, `blob5` country, `blob6` referrer host, `blob7` device; `double1` = 1; `index1` = store.
 
-`store` values in new /go visits include `brand` (brand website; see `host`), `albee`, `macrobaby`, `target`,
-`walmart`, `nordstrom`, and `buybuybaby`. Historical entries may contain `amazon` and an id of `registry`.
-`id` in new visits is the product slug or sale-event id.
+`store` values in new /go visits include `amazon`, `brand` (brand website; see `host`), `albee`, `macrobaby`,
+`target`, `walmart`, `nordstrom`, and `buybuybaby`. `id` is the product slug, sale-event id, `registry`, or
+a help-article slug (`help-<nodeId>`) for Amazon citation links.
 
 ## How to see click counts
 
@@ -112,7 +111,7 @@ curl -s "https://api.cloudflare.com/client/v4/accounts/43bb1fa24b0724245b187b216
 
 ## Navigation preview (`?nav_preview=new`)
 
-The proposed nav (see `docs/nav-preview.md`) does not rewrite `/go` links and does not copy `nav_preview` into `to=`. A click from a preview page is stored like any other click: referrer **host only**, no experiment exposure, no preview column. PostHog's `retailer_clicked` event, when analytics is on, records the page path, retailer, and product slug for that same click (and for direct Amazon links) without the destination URL or other query params.
+The proposed nav (see `docs/nav-preview.md`) does not rewrite `/go` links and does not copy `nav_preview` into `to=`. A click from a preview page is stored like any other click: referrer **host only**, no experiment exposure, no preview column. PostHog's `retailer_clicked` event, when analytics is on, records the page path, retailer, and product slug for that same click without the destination URL or other query params.
 
 Preview pageviews are already absent from Cloudflare Web Analytics (the beacon does not load). `/go` rows in D1 are not labeled, on purpose. To exclude them later, filter Cloudflare request logs for `GET /go` whose `Referer` contains `nav_preview=new`.
 
@@ -125,7 +124,7 @@ Preview pageviews are already absent from Cloudflare Web Analytics (the beacon d
 
 ## Affiliate sub-IDs
 
-Amazon needs none (direct links retain the tag). For other programs, set `template` (or `param`) in `src/config/affiliates.ts`;
+Amazon needs none (we are not in Associates; destinations stay untagged). For other programs, set `template` (or `param`) in `src/config/affiliates.ts`;
 `{subid}` is filled with the product slug and/or page (`subId: 'product' | 'page' | 'product-page'`) at build time,
 so network reports show which product/page earned the sale. Add the network's click host to
 `NETWORK_HOSTS` in `src/config/outbound.ts` if it isn't there yet.

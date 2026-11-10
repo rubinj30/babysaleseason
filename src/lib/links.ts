@@ -5,8 +5,10 @@ export { AMAZON_TRACKING_PARAMS };
 // All outbound commerce links go through here.
 //   retailerLink()  the store's own URL, with that store's affiliate param or deep-link template applied
 //                   (only when it's configured, i.e. not a placeholder).
-//   goLink()        goes directly to Amazon as a plain, untagged link; other stores use /go for anonymous click counting.
-// Citation/source links use sourceHref() and stay direct (no /go, no rel=sponsored).
+//   goLink()        same-origin /go click counter (worker/go.ts). Amazon destinations are untagged;
+//                   /go also strips leftover Associates params on the redirect.
+// Citation/source links use sourceHref(): non-Amazon stay direct (no /go, no rel=sponsored).
+// Amazon citation/help URLs also go through /go so those clicks are counted, still untagged.
 
 export type LinkMeta = { page?: string; id?: string; store?: string };
 
@@ -44,22 +46,20 @@ export function retailerLink(retailer: string, url: string, meta: LinkMeta & { b
   return { href: isAmazonUrl(url) ? amazonPlain(url) : applyWrap(url, wrapFor(retailer, meta.brand), meta), sponsored: true };
 }
 
-// Direct Amazon links avoid obscuring the referral site with an intermediary redirect.
-// Other shops use our same-origin /go click counter (worker/go.ts).
+// Same-origin /go click counter (worker/go.ts) for every store, including Amazon.
+// Amazon `to` values are untagged; the worker also strips leftover Associates params.
 export function goLink(to: string, meta: LinkMeta & { store: string }) {
-  if (isAmazonUrl(to)) {
-    const u = new URL(to);
-    if (u.protocol === 'https:' && !u.username && !u.password && (!u.port || u.port === '443'))
-      return amazonPlain(to);
-  }
-  const q = new URLSearchParams({ to });
-  if (meta.store) q.set('s', meta.store);
+  const amazon = isAmazonUrl(to);
+  const dest = amazon ? amazonPlain(to) : to;
+  const store = amazon ? 'amazon' : meta.store;
+  const q = new URLSearchParams({ to: dest });
+  if (store) q.set('s', store);
   if (meta.id) q.set('id', meta.id);
   if (meta.page) q.set('p', meta.page);
   return '/go?' + q.toString();
 }
 
-// Retailer row / best-store CTA: plain and direct for Amazon, /go for other stores.
+// Retailer row / best-store CTA: /go for every store, including Amazon (untagged destination).
 export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
   return goLink(retailerLink(retailer, url, meta).href, { ...meta, store: meta.store ?? retailer });
 }
@@ -87,9 +87,29 @@ export function amazonPlain(url: string) {
   return u.toString();
 }
 
-// For citation/source links: strips Amazon tracking params, leaves everything else alone (no sponsored rel, not a buy link, not /go).
-export function sourceHref(url: string) {
-  return isAmazonUrl(url) ? amazonPlain(url) : url;
+// Slug for an Amazon citation/help URL, used as /go id= when no product id is provided.
+export function amazonSourceId(url: string) {
+  try {
+    const u = new URL(url);
+    const node = u.searchParams.get('nodeId');
+    if (node) return ('help-' + node).replace(/[^a-z0-9-]/gi, '').slice(0, 80).toLowerCase();
+    const dp = u.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{8,})/i);
+    if (dp) return dp[1].toLowerCase().slice(0, 80);
+    const last = (u.pathname.split('/').filter(Boolean).pop() || 'source')
+      .replace(/[^a-z0-9-]/gi, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    return (last || 'source').slice(0, 80).toLowerCase();
+  } catch {
+    return 'source';
+  }
+}
+
+// For citation/source links: non-Amazon URLs stay direct (no sponsored rel, not /go).
+// Amazon help/citation URLs go through /go untagged so those clicks are counted.
+export function sourceHref(url: string, meta: LinkMeta = {}) {
+  if (!isAmazonUrl(url)) return url;
+  return goLink(url, { store: 'amazon', id: meta.id || amazonSourceId(url), page: meta.page });
 }
 
 // Secondary Amazon option for a product: its Amazon product page if products.json has one, otherwise a plain
@@ -102,7 +122,7 @@ export function amazonProductLink(p: { brand: string; name: string; retailers?: 
   return az ? { href: amazonPlain(az.url), kind: 'product' as const } : { href: amazonSearch(amazonQuery(p)), kind: 'search' as const };
 }
 
-// Existing helper for Amazon CTAs, now returns a direct, untagged Amazon URL (never /go).
+// Amazon CTAs: /go with s=amazon and an untagged destination.
 export const trackedAmazon = (href: string, meta: LinkMeta = {}) => goLink(href, { ...meta, store: 'amazon' });
 
 // Not used for any rendered link: Target isn't an approved program. Kept for a possible future Target Partners setup.

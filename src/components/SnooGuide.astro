@@ -4,13 +4,14 @@
 // Sale-window dates and the live 25% markdown are the November 10, 2026 review (SNOO_SALE_VERIFIED). Rental fees stay on SNOO_RENTAL.checked.
 // The Nov 8 product-page price stays $1,995 (listedOnCheck). The table price is the daily snapshot, with its own date.
 import { fmtMoney, fmtDate, type ProductView } from '../lib/data';
-import { sourceHref } from '../lib/links';
+import { sourceHref, pagePath } from '../lib/links';
 import { SRC, SNOO_RENTAL as R, SNOO_SALE_VERIFIED, SNOO_SALE_PRICE, SNOO_SALE_COMPARE_AT } from '../config/seo-copy';
 import { snooFacts } from '../lib/snoo';
+const page = pagePath(Astro.url.pathname);
 interface Props { p: ProductView }
 const { p } = Astro.props;
 const f = snooFacts(p);
-const s = (x: { title: string; url: string }) => ({ href: sourceHref(x.url), title: x.title });
+const s = (x: { title: string; url: string }) => ({ href: sourceHref(x.url, { page }), title: x.title });
 const bfOcc = f.bf.status.state === 'upcoming' ? f.bf.status.occurrence : null;
 const avail = (a: string | null) => (a && /OutOfStock|SoldOut/i.test(a) ? 'out of stock' : 'listed');
 const be = (n: number) => Math.round(f.breakEven(n) * 10) / 10;
@@ -39,7 +40,7 @@ const be = (n: number) => Math.round(f.breakEven(n) * 10) / 10;
         <tr class="border-b border-line"><td class="p-3 font-medium">Buy new (Happiest Baby)</td><td class="p-3">{f.buy ? fmtMoney(f.buy) : '—'}</td><td class="p-3">{f.buy ? fmtMoney(f.buy) : '—'}</td><td class="p-3 hidden md:table-cell text-muted">Happiest Baby says SNOO purchases include 9 months of the SNOO Premium app. <a class="underline" href={s(SRC.hbSnoo).href} rel="noopener" target="_blank">Source</a></td></tr>
         <tr class="border-b border-line"><td class="p-3 font-medium">Rent: monthly (Basic)</td><td class="p-3">${R.basicMonthly}/month + {fmtMoney(R.reconditioning)} reconditioning + ${R.returnShipping} return shipping</td><td class="p-3">{fmtMoney(f.basic6)}</td><td class="p-3 hidden md:table-cell text-muted">1-month minimum. Fees are due at checkout and non-refundable once processing starts. <a class="underline" href={s(SRC.hbRental).href} rel="noopener" target="_blank">Source</a></td></tr>
         <tr class="border-b border-line"><td class="p-3 font-medium">Rent: 6-Month Special</td><td class="p-3">${R.specialNow} up front (list ${R.specialList}, marked "Limited Time Offer") + the same fees</td><td class="p-3">{fmtMoney(f.special6)} <span class="text-muted">({fmtMoney(f.special6List)} at ${R.specialList})</span></td><td class="p-3 hidden md:table-cell text-muted">Monthly fees start after month 6. Renters get SNOO Premium for the rental plus one month. <a class="underline" href={s(SRC.hbRental).href} rel="noopener" target="_blank">Source</a></td></tr>
-        {f.bf2025 && <tr><td class="p-3 font-medium">For reference: Black Friday 2025</td><td class="p-3">{fmtMoney(f.bf2025.price)}</td><td class="p-3">{fmtMoney(f.bf2025.price)}</td><td class="p-3 hidden md:table-cell text-muted">30% off; past price, not available now. <a class="underline" href={sourceHref(f.bf2025.source.url)} rel="noopener" target="_blank">Source</a></td></tr>}
+        {f.bf2025 && <tr><td class="p-3 font-medium">For reference: Black Friday 2025</td><td class="p-3">{fmtMoney(f.bf2025.price)}</td><td class="p-3">{fmtMoney(f.bf2025.price)}</td><td class="p-3 hidden md:table-cell text-muted">30% off; past price, not available now. <a class="underline" href={sourceHref(f.bf2025.source.url, { page })} rel="noopener" target="_blank">Source</a></td></tr>}
       </tbody>
     </table>
   </div>

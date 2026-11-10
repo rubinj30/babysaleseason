@@ -28,9 +28,9 @@ export type SaleEvent = {
   id: string; name: string; retailer: string; kind: string; summary: string; occurrences: Occurrence[];
   typicalMonth?: string; babyGear?: string[]; tips?: string; extraSources?: Source[];
   details?: { who: string; what: string; source: Source }[];
-  // Store's own shop link, rendered first; non-Amazon destinations pass through /go.
+  // Store's own shop link, rendered first; destinations pass through /go.
   shopLinks?: { store: string; url: string; label: string }[];
-  // Optional secondary Amazon option (tagged search or registry), linked directly to Amazon.
+  // Optional secondary Amazon option (untagged search or registry), linked through /go.
   amazonLink?: { query?: string; registry?: boolean; label: string };
 };
 

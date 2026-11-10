@@ -47,6 +47,9 @@ for (const f of pages) {
     checkNode(j, rel);
   }
   for (const img of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(img[0])) errors.push(`${rel}: <img> without alt`);
+  for (const m of html.matchAll(/\bhref=(["\'])(https?:\/\/(?:www\.)?amazon\.com[^"\']*)\1/gi)) {
+    errors.push(`${rel}: direct Amazon href ${m[2]}`);
+  }
 }
 console.log(`${pages.length} pages checked. JSON-LD types:`, types);
 warn.forEach((w) => console.log('warn:', w));

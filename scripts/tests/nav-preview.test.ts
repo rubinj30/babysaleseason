@@ -48,9 +48,12 @@ assert.equal(dest.searchParams.has('nav_preview'), false);
 assert.equal(dest.hostname, 'www.stokke.com');
 
 const amazon = amazonPlain('https://www.amazon.com/dp/B00TEST?th=1');
-assert.equal(applyNavPreview(amazon, BASE), amazon, 'do not rewrite Amazon');
 assert.equal(new URL(amazon).searchParams.get('tag'), null);
 assert.equal(new URL(amazon).searchParams.has('nav_preview'), false);
+const amazonGo = goLink(amazon, { store: 'amazon', id: 'demo', page: '/strollers/stokke-yoyo3' });
+assert.equal(applyNavPreview(amazonGo, BASE), amazonGo, 'do not rewrite Amazon /go links');
+assert.equal(isInternalPageLink(amazonGo, BASE), false);
+assert.equal(new URL(amazonGo, 'https://babysaleseason.com').searchParams.get('to'), amazon);
 
 assert.equal(applyNavPreview('/e', BASE), '/e');
 assert.equal(applyNavPreview('/api/subscribe', BASE), '/api/subscribe');

@@ -99,7 +99,7 @@ const jsonLd = graph(
         <h2 class="font-display text-2xl">{copy.answer.heading}</h2>
         <ul class="card mt-4 divide-y divide-line">
           {copy.answer.points.map((pt) => (
-            <li class="p-4 text-sm">{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url)} rel="noopener" target="_blank">{src.title}</a></>)}</li>
+            <li class="p-4 text-sm">{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url, { page })} rel="noopener" target="_blank">{src.title}</a></>)}</li>
           ))}
           <li class="p-4 text-sm">
             <span class="font-medium">What our tracking shows{trackingSince ? ` (since ${fmtDate(trackingSince)})` : ''}:</span>{' '}
@@ -127,7 +127,7 @@ const jsonLd = graph(
       <h2 class="font-display text-2xl">{B} sale history</h2>
       <ul class="card mt-4 divide-y divide-line">
         {b.info.windows.map((w) => (
-          <li class="p-4 text-sm"><p class="font-medium">{w.when}</p><p class="text-muted mt-1">{w.detail} <a class="underline" href={sourceHref(w.source.url)} rel="noopener" target="_blank">{w.source.title}</a></p></li>
+          <li class="p-4 text-sm"><p class="font-medium">{w.when}</p><p class="text-muted mt-1">{w.detail} <a class="underline" href={sourceHref(w.source.url, { page })} rel="noopener" target="_blank">{w.source.title}</a></p></li>
         ))}
       </ul>
     </section>
@@ -140,7 +140,7 @@ const jsonLd = graph(
             <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Sale price</th><th class="p-3 font-medium">Event</th><th class="p-3 font-medium hidden sm:table-cell">Source</th></tr></thead>
             <tbody>
               {known.map(({ p, k }) => (
-                <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3 font-medium">{fmtMoney(k.price)}</td><td class="p-3 text-muted">{k.event}, {fmtDate(k.date)}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={sourceHref(k.source.url)} rel="noopener" target="_blank">{k.source.title}</a></td></tr>
+                <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3 font-medium">{fmtMoney(k.price)}</td><td class="p-3 text-muted">{k.event}, {fmtDate(k.date)}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={sourceHref(k.source.url, { page })} rel="noopener" target="_blank">{k.source.title}</a></td></tr>
               ))}
             </tbody>
           </table>
@@ -185,7 +185,7 @@ const jsonLd = graph(
         {faqs.map((f) => (
           <details class="card p-4" open>
             <summary class="font-medium cursor-pointer">{f.q}</summary>
-            <p class="text-sm text-muted mt-2">{f.link ? <>{f.a.slice(0, f.a.indexOf(f.link.phrase))}<a class="underline" href={sourceHref(f.link.href)} rel="noopener" target="_blank">{f.link.phrase}</a>{f.a.slice(f.a.indexOf(f.link.phrase) + f.link.phrase.length)}</> : f.a}</p>
+            <p class="text-sm text-muted mt-2">{f.link ? <>{f.a.slice(0, f.a.indexOf(f.link.phrase))}<a class="underline" href={sourceHref(f.link.href, { page })} rel="noopener" target="_blank">{f.link.phrase}</a>{f.a.slice(f.a.indexOf(f.link.phrase) + f.link.phrase.length)}</> : f.a}</p>
           </details>
         ))}
       </div>
