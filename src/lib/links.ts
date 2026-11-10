@@ -61,7 +61,10 @@ export function goLink(to: string, meta: LinkMeta & { store: string }) {
 
 // Retailer row / best-store CTA: /go for every store, including Amazon (untagged destination).
 export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
-  return goLink(retailerLink(retailer, url, meta).href, { ...meta, store: meta.store ?? retailer });
+  // Step2 is a live Awin program; tag those clicks s=step2 (not s=brand) so they are not mixed
+  // with other brand-site visits after the destination host becomes awin1.com.
+  const store = meta.brand === 'Step2' ? 'step2' : (meta.store ?? retailer);
+  return goLink(retailerLink(retailer, url, meta).href, { ...meta, store });
 }
 
 export function amazonSearch(query: string) {

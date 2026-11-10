@@ -61,7 +61,7 @@ CREATE INDEX clicks_day ON clicks(day);
 `ts` and `day` are **UTC** (`day` = `YYYY-MM-DD`). Analytics Engine blobs: `blob1` store, `blob2` product, `blob3` page,
 `blob4` destination host, `blob5` country, `blob6` referrer host, `blob7` device; `double1` = 1; `index1` = store.
 
-`store` values in new /go visits include `amazon`, `brand` (brand website; see `host`), `albee`, `macrobaby`,
+`store` values in new /go visits include `amazon`, `step2` (Step2 via Awin), `brand` (other brand websites; see `host`), `albee`, `macrobaby`,
 `target`, `walmart`, `nordstrom`, and `buybuybaby`. `id` is the product slug, sale-event id, `registry`, or
 a help-article slug (`help-<nodeId>`) for Amazon citation links.
 

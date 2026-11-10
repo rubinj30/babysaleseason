@@ -91,5 +91,11 @@ assert.ok(goLink('http://www.amazon.com/s', { store: 'amazon' }).startsWith('/go
 // Other retailers still pass through /go for anonymous counting.
 const tr = new URL(trackedRetailerLink('macrobaby', PURL, meta), 'https://x.test');
 assert.equal(tr.pathname, '/go'); assert.equal(tr.searchParams.get('to'), PURL); assert.equal(tr.searchParams.get('s'), 'macrobaby');
+const step2Url = 'https://www.step2.com/products/sports-tastic-activity-center';
+const step2 = new URL(trackedRetailerLink('brand', step2Url, { ...meta, brand: 'Step2', store: 'brand' }), 'https://x.test');
+assert.equal(step2.pathname, '/go');
+assert.equal(step2.searchParams.get('s'), 'step2', 'Step2 brand-site links use s=step2, like Amazon uses s=amazon');
+assert.match(step2.searchParams.get('to') || '', /awinmid=85105/);
+assert.match(step2.searchParams.get('to') || '', /awinaffid=3135721/);
 assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy-vista-v3'); assert.equal(pagePath('/'), '/'); assert.equal(pagePath('/brands/nuna/'), '/brands/nuna');
 console.log('links (store links + wrapping): all tests passed');
