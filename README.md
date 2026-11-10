@@ -76,7 +76,7 @@ SITE_URL=https://babysaleseason.com npm run deploy
 - `MAILCHIMP_API_KEY` (Pages secret) + `MAILCHIMP_LIST_ID` (Pages variable), runtime: enable real signups. Optional `MAILCHIMP_TAG` (default `website`).
 - Daily refresh + deploy: `.github/workflows/daily-refresh.yml` (inactive until the secrets, variable and schedule described in the file are set).
 - Preview deployments: `npx wrangler pages deploy --project-name babysaleseason --branch <name>` (any branch except `main`) gives `https://<name>.babysaleseason.pages.dev`. Preview has no Mailchimp vars, so signups show the fallback.
-- `scripts/make-embedded-worker.mjs` (set `BRANCH=<name>` for a preview) is a fallback used for the first deploy through the Cloudflare API (it packs all pages into the Worker). Prefer `npm run deploy`. Its uploaded assets replace the embedded ones.
+- `scripts/make-embedded-worker.mjs` (set `BRANCH=<name>` for a preview) is a fallback used for deploys through the Cloudflare API connector (it packs all pages into the Worker as gzip+Z85 so the execute payload stays under the 4 MiB request limit). Prefer `npm run deploy`. Its uploaded assets replace the embedded ones.
 
 ## TODO (owner)
 Affiliate tags (Amazon done; Target and others pending), legal review of Privacy/Disclosure, Mailchimp audience settings (see below), custom domain, analytics (none installed).

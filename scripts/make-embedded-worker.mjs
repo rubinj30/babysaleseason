@@ -3,6 +3,12 @@
 // itself, plus /api/subscribe. Then wraps it in a JS payload for the connector's `execute` tool.
 // Normal path is still `npm run deploy` (wrangler pages deploy), which uploads assets the standard way.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import crypto from 'node:crypto'; import { build } from 'esbuild';
+import { encodeZ85 } from './lib/z85.mjs';
+
+// Cloudflare MCP `execute` rejects request bodies over this size (seen 2026-11-10).
+const MCP_EXECUTE_LIMIT = 4_194_304;
+// Slack for the JSON-RPC envelope around the `code` argument.
+const PAYLOAD_MAX = MCP_EXECUTE_LIMIT - 16_384;
 const mime = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'application/javascript; charset=utf-8', svg:'image/svg+xml', xml:'application/xml; charset=utf-8', txt:'text/plain; charset=utf-8', json:'application/json', webp:'image/webp' };
 const binary = new Set(['webp']); // stored base64, decoded to bytes when served
 const skip = new Set(['_worker.js','_routes.json','_headers','_redirects']);
@@ -43,16 +49,22 @@ if (fs.existsSync('dist/_redirects')) for (const line of fs.readFileSync('dist/_
 }
 fs.mkdirSync('.deploy', { recursive: true });
 fs.writeFileSync('.deploy/files.json', JSON.stringify(files));
-// Files ship gzipped + base64 (decompressed once per isolate on its first request): keeps the payload well under the
-// connector's 4 MB request limit, which the raw JSON (escaped twice on the way) had reached.
-fs.writeFileSync('.deploy/files.gz.b64', zlib.gzipSync(JSON.stringify(files), { level: 9 }).toString('base64'));
+// Files ship gzipped + Z85 (decompressed once per isolate on its first request).
+// Z85 is 5 chars per 4 bytes and needs no JS/JSON escaping, so the execute payload
+// stays under the connector's 4 MiB request limit (base64 of the same gzip does not).
+const gz = zlib.gzipSync(JSON.stringify(files), { level: 9 });
+const packed = encodeZ85(gz);
+if (/["\\\x00-\x1f]/.test(packed.encoded)) throw new Error('z85 output is not JS-string-safe');
+fs.writeFileSync('.deploy/files.gz', gz);
+fs.writeFileSync('.deploy/files.gz.z85', packed.encoded);
 fs.writeFileSync('.deploy/entry.ts', `
 import { handleSubscribe, handleGo, handleBeacon, type Env } from '../worker/index';
 import { previewAssetHeaders } from '../src/lib/nav-preview';
-import GZ from './files.gz.b64';
+import { decodeZ85 } from '../scripts/lib/z85.mjs';
+import GZ from './files.gz.z85';
 let F: Record<string, [string, string, number, string]>;
 async function loadFiles() {
-  const bin = Uint8Array.from(atob(GZ as unknown as string), (c) => c.charCodeAt(0));
+  const bin = decodeZ85(GZ as unknown as string, ${packed.length});
   return (await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json()) as Record<string, [string, string, number, string]>;
 }
 const R: Record<string, [string, number]> = ${JSON.stringify(redirects)};
@@ -101,7 +113,7 @@ export default {
   },
 };
 `);
-await build({ entryPoints: ['.deploy/entry.ts'], bundle: true, format: 'esm', target: 'es2022', platform: 'neutral', outfile: '.deploy/_worker.js', legalComments: 'none', loader: { '.b64': 'text' } });
+await build({ entryPoints: ['.deploy/entry.ts'], bundle: true, format: 'esm', target: 'es2022', platform: 'neutral', outfile: '.deploy/_worker.js', legalComments: 'none', minify: true, loader: { '.z85': 'text' } });
 const worker = fs.readFileSync('.deploy/_worker.js', 'utf8');
 const BRANCH_ = process.env.BRANCH || 'main';
 const code = `async () => {
@@ -116,4 +128,9 @@ const code = `async () => {
   return { success: d.success, errors: d.errors, id: d.result && d.result.id, url: d.result && d.result.url, aliases: d.result && d.result.aliases, stage: d.result && d.result.latest_stage };
 }`;
 fs.writeFileSync('.deploy/payload-embedded.js', code);
-console.log('files', Object.keys(files).length, 'worker bytes', worker.length, 'payload bytes', code.length);
+const payloadBytes = Buffer.byteLength(code);
+const headroom = MCP_EXECUTE_LIMIT - payloadBytes;
+console.log('files', Object.keys(files).length, 'gzip bytes', gz.length, 'worker bytes', worker.length, 'payload bytes', payloadBytes, 'limit', MCP_EXECUTE_LIMIT, 'headroom', headroom);
+if (payloadBytes > PAYLOAD_MAX) {
+  throw new Error('embedded payload is ' + payloadBytes + ' bytes; must stay at or under ' + PAYLOAD_MAX + ' (MCP execute limit ' + MCP_EXECUTE_LIMIT + ' minus envelope slack). gzip+Z85 is already in use; trim assets or switch to wrangler pages deploy.');
+}
