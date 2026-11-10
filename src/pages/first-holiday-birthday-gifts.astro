@@ -68,26 +68,23 @@ const jsonLd = graph(
     </header>
 
     <nav class="mt-6 flex flex-wrap gap-2" aria-label="Jump to age group">
-      <a href="#all" class="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-paper px-4 text-sm font-medium hover:border-clay/50 focus-ring">All</a>
       {sections.map((s) => (
         <a href={`#${s.id}`} class="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-paper px-4 text-sm font-medium hover:border-clay/50 focus-ring">{s.chip}</a>
       ))}
     </nav>
 
-    <div id="all" class="scroll-mt-24">
-      {sections.map((s) => {
-        const group = items.filter((p) => p.ageLabel === s.age);
-        return (
-          <section id={s.id} class="mt-12 scroll-mt-24">
-            <h2 class="font-display text-2xl">{s.heading}</h2>
-            <p class="text-sm text-muted mt-1">Step2 states these are for {s.age}.</p>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-              {group.map((p) => <ProductCard p={p} showDetails={true} shopHref={shopHref(p)} />)}
-            </div>
-          </section>
-        );
-      })}
-    </div>
+    {sections.map((s) => {
+      const group = items.filter((p) => p.ageLabel === s.age);
+      return (
+        <section id={s.id} class="mt-12 scroll-mt-24">
+          <h2 class="font-display text-2xl">{s.heading}</h2>
+          <p class="text-sm text-muted mt-1">Step2 states these are for {s.age}.</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+            {group.map((p) => <ProductCard p={p} showDetails={true} shopHref={shopHref(p)} />)}
+          </div>
+        </section>
+      );
+    })}
 
     <p class="mt-12 text-sm"><a class="underline text-clay-dark" href="/brands/step2">When does Step2 go on sale? →</a> · <a class="underline text-clay-dark" href="/registry-completion-discounts">Registry completion discounts, including gifts that grow with baby →</a> · <a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide →</a></p>
     <section class="mt-10 max-w-xl"><NewsletterForm source="first-gifts-guide" /></section>

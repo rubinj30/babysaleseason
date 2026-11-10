@@ -125,9 +125,7 @@ export const BRAND_COPY: Record<string, { title: string; h1: string; description
     answer: {
       heading: 'When Step2 goes on sale',
       points: [
-        { text: "Step2's own Black Friday collection is titled Merry Moments Toy Sale. When we checked on November 10, 2026, that collection listed no products, so we have not verified a live 2026 Black Friday offer on step2.com.", sources: [{ title: 'Step2: Merry Moments Toy Sale', url: 'https://www.step2.com/collections/black-friday-sale' }] },
-        { text: "In 2025, NJ.com reported that Amazon had the Step2 Up & Down Roller Coaster at $99, down from $139, for Black Friday, and that Step2's own Black Friday Sneak Peek price for it was $128, down from $160.", sources: [{ title: 'NJ.com: Step2 Up & Down Roller Coaster Black Friday 2025', url: 'https://www.nj.com/shopping-deals/2025/11/amazons-bestselling-kids-roller-coaster-is-under-100-for-the-first-time-ever.html' }] },
-        { text: "Among the Step2 products we track, the Side-By-Side Push Around SUV was $199.99, with a $209.99 compare-at price, on step2.com on November 10, 2026. Other tracked items were at their regular listed prices that day.", sources: [{ title: 'Step2: Side-By-Side Push Around SUV', url: 'https://www.step2.com/products/side-by-side-push-around-suv' }] },
+        { text: "In short: small markdowns on step2.com through the year, and the deepest cuts we have sourced came around Black Friday. Each dated sale, with its source, is under Step2 sale history below." },
       ],
     },
   },

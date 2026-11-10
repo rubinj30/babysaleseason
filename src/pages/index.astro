@@ -7,6 +7,7 @@ import RegistryCTA from '../components/RegistryCTA.astro';
 import { SITE, CATEGORIES, isCoreCategory, FIRST_GIFTS } from '../config/site';
 import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY } from '../lib/data';
 import { brandPages, brandQuestionName } from '../lib/seo';
+const saleBrands = [...brandPages].sort((a, b) => Number(a.products.every((p) => !isCoreCategory(p.category))) - Number(b.products.every((p) => !isCoreCategory(p.category))) || a.brand.localeCompare(b.brand));
 
 const core = productViews.filter((p) => isCoreCategory(p.category));
 const good = core.filter((p) => p.verdict.tone === 'good').sort((a, b) => (b.pctBelowMsrp ?? 0) - (a.pctBelowMsrp ?? 0));
@@ -103,7 +104,7 @@ const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
   <section class="mx-auto max-w-6xl px-5 py-8">
     <div class="flex items-end justify-between"><h2 class="font-display text-3xl">When do brands go on sale?</h2><a href="/brands" class="text-sm underline text-clay-dark">All brands →</a></div>
     <p class="text-muted mt-1 text-sm">Sourced sale history and today's prices, brand by brand.</p>
-    <ul class="flex flex-wrap gap-2 mt-4 text-sm">{brandPages.map((b) => <li><a class="rounded-full bg-paper border border-line px-3 py-1.5 inline-block hover:border-clay/50" href={b.path}>{brandQuestionName(b.brand)}</a></li>)}</ul>
+    <ul class="flex flex-wrap gap-2 mt-4 text-sm">{saleBrands.map((b) => <li><a class="rounded-full bg-paper border border-line px-3 py-1.5 inline-block hover:border-clay/50" href={b.path}>{brandQuestionName(b.brand)}</a></li>)}</ul>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 py-8 grid lg:grid-cols-2 gap-6">

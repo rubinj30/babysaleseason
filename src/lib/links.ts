@@ -18,8 +18,14 @@ function wrapFor(retailer: string, brand?: string): Wrap | undefined {
   return c && 'param' in c ? c : undefined;
 }
 
+// Short page codes keep network sub-IDs (e.g. Awin clickref) well under 64 characters.
+const PAGE_CODES: Record<string, string> = {
+  'first-holiday-birthday-gifts': 'gifts',
+  'registry-completion-discounts': 'registry',
+};
 export function subIdFor(w: Pick<Wrap, 'subId'>, meta: LinkMeta = {}) {
-  const page = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '').replace(/\//g, '_') || 'home';
+  const raw = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '');
+  const page = PAGE_CODES[raw] ?? (raw.replace(/\//g, '_') || 'home');
   const id = (meta.id || '').replace(/[^a-z0-9-]/gi, '');
   const v = w.subId === 'page' ? page : w.subId === 'product' ? id || page : [id, page].filter(Boolean).join('.');
   return v.slice(0, 64);

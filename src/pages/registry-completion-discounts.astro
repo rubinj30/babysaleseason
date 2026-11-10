@@ -108,9 +108,10 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
     </section>
 
     {grows.length > 0 && (
-      <section class="mt-12" id="grows-with-baby">
+      <section class="mt-12 scroll-mt-24" id="grows-with-baby">
         <h2 class="font-display text-2xl">Grows with baby</h2>
-        <p class="text-sm text-muted mt-1">After the crib and stroller, these are the next-stage Step2 pieces grandparents often ask about: a toddler bed, a first push car, a first climber. Age badges are Step2's own stated ranges. <a class="underline text-clay-dark" href={FIRST_GIFTS.path}>See the full first holiday and first birthday gift guide →</a></p>
+        <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links may be affiliate links, though we don't currently earn from them. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
+        <p class="text-sm text-muted mt-3">After the crib and stroller, these are the next-stage Step2 pieces grandparents often ask about: a toddler bed, a first push car, a first climber. Age badges are Step2's own stated ranges. <a class="underline text-clay-dark" href={FIRST_GIFTS.path}>See the full first holiday and first birthday gift guide →</a></p>
         <div class="grid sm:grid-cols-2 gap-4 mt-6">
           {grows.map((p) => <ProductCard p={p} showDetails={true} shopHref={growsShop(p)} />)}
         </div>
