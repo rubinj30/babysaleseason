@@ -26,9 +26,14 @@ export const GUIDES_UPDATED = '2026-10-30';
 
 // America/New_York calendar date of this sale-announcement review. Not a price-check date.
 // Happiest Baby's own clocks are quoted in PST, as written on its pages, and are not converted.
-export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-08';
+export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-10';
+// Nov 10, 2026 (ET) re-review: Happiest Baby's Black Friday Sale page and SNOO product page now mark SNOO down.
+// SNOO_SALE_* is that observation; it is editorial and separate from the daily snapshot date.
+export const SNOO_SALE_VERIFIED = '2026-11-10';
+export const SNOO_SALE_PRICE = 1496.25;
+export const SNOO_SALE_COMPARE_AT = 1995;
 
-// SNOO product page read on SALE_ANNOUNCEMENTS_REVIEWED: price 1995.00 USD, compareAtPrice null.
+// SNOO product page read on Nov 8, 2026 (SNOO_PRICE_CHECKED): price 1995.00 USD, compareAtPrice null.
 // SNOO_PRICE_ON_CHECK is that historical observation. It stays $1,995 even when the daily snapshot moves.
 // Distinct from SNOO_RENTAL.checked (rental fees, Oct 30) and from the daily snapshot date.
 export const SNOO_PRICE_CHECKED = '2026-11-08';
@@ -91,12 +96,12 @@ export const BRAND_COPY: Record<string, { title: string; h1: string; description
   'Happiest Baby': {
     title: 'SNOO Black Friday 2026: will it be 30% off again? Price history',
     h1: 'SNOO Black Friday 2026: will it be 30% off again?',
-    description: 'SNOO was 30% off for Black Friday 2024 and 2025. Happiest Baby\'s 2026 select-product sale is November 9–29, PST. On November 8 the new SNOO was $1,995.',
+    description: 'SNOO was 30% off for Black Friday 2024 and 2025. On November 10, 2026 Happiest Baby marked it $1,496.25, down from $1,995, in its Nov 9–29 (PST) sale.',
     answer: {
       heading: 'Will SNOO be 30% off again?',
       points: [
         { text: 'It was in 2024 and 2025. For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned, from about $1,695 to about $1,186, and the same discount showed up on Amazon. Forbes saw that sale live by November 18, 2025, running through December 1, and says it matched the 2024 Black Friday offer. Both years are history. They are not a 2026 price.', sources: [SRC.sheknowsSnoo, SRC.forbesSnoo] },
-        { text: 'Happiest Baby has published 2026 dates for a select-product sale. That is not a verified discount on the new SNOO. The Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Sale page reviewed November 8, 2026: the new SNOO was listed at $1,995 with no struck-through price. Some other products on that page showed a struck-through price and a lower price, including the SNOO Sleep Sack 3-Pack of Sizes at $110.85 struck through and $82.95 shown. Listing SNOO in the collection is not itself a discount.', sources: [SRC.hbBf] },
+        { text: 'For 2026, SNOO is marked down in Happiest Baby\'s Black Friday Sale. The sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change; it can\'t be combined with other promotions. Sale page reviewed November 10, 2026: the new SNOO Smart Sleeper Bassinet showed $1,995 struck through and $1,496.25 (25% off), Certified Pre-Loved SNOO $1,395 struck through and $1,046.25, and SNOO rental $159–$599 struck through and $159–$399. The SNOO product page the same day listed $1,496.25 with a $1,995 compare-at price. On November 8, before the sale started, SNOO was $1,995 with no struck-through price. That is less off than the 30% of 2024 and 2025.', sources: [SRC.hbBf] },
         { text: 'A separate Early Access VIP page says its offer, with code VIP, runs from 12:00 a.m. PST on November 6, 2026 through 11:59 p.m. PST on November 8, 2026, on the same site and delivery limits. On November 8 the new SNOO was $1,995 there too, with no struck-through price. No product card on that page showed a struck-through price. We did not test code VIP, so we are not calling any VIP-page item a verified discount.', sources: [SRC.hbEarly] },
       ],
     },
@@ -140,7 +145,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
 export const PRODUCT_META: Record<string, { title: string; description: (best: number | null) => string }> = {
   'happiest-baby-snoo': {
     title: 'SNOO Black Friday 2026 sale & cost: buy vs rent, price history',
-    description: (best) => `SNOO costs ${best ? `$${best.toLocaleString('en-US')}` : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025. No verified 2026 SNOO discount as of November 8.`,
+    description: (best) => `SNOO costs ${best ? `$${best.toLocaleString('en-US')}` : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025; 25% off in its Nov 9–29, 2026 sale.`,
   },
 };
 
