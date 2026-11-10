@@ -83,7 +83,7 @@ const jsonLd = graph(
       <h1 class="font-display text-4xl leading-tight">{h1}</h1>
       <p class="text-lg mt-3"><strong>Short answer:</strong> {b.info.pattern}</p>
       <p class="text-sm text-muted mt-2">Every sale below links to its source. Prices are from {B} and specialty retailers' public pages, checked daily and dated. Updated {fmtDate(TODAY)}.</p>
-      <p class="mt-4 text-sm"><a href={trackedAmazon(amazonSearch(B), { page })} data-retailer="amazon" data-page={page} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-4 py-1.5 hover:bg-cream">Search {B} on Amazon →</a><span class="block text-xs text-muted mt-1">An Amazon search. Amazon may not carry every {B} model or color; the product list below links to the store with the best price we found.</span></p>
+      <p class="mt-4 text-sm"><a href={trackedAmazon(amazonSearch(B), { page, id: b.slug })} data-retailer="amazon" data-page={page} rel="sponsored nofollow noopener" target="_blank" class="inline-block rounded-full border border-ink/15 px-4 py-1.5 hover:bg-cream">Search {B} on Amazon →</a><span class="block text-xs text-muted mt-1">An Amazon search. Amazon may not carry every {B} model or color; the product list below links to the store with the best price we found.</span></p>
     </header>
 
     {bf.status.state === 'upcoming' && bfOcc && (
