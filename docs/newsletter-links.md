@@ -22,6 +22,8 @@ Store links already go through `trackedRetailerLink()`, so when a brand program 
 3. Re-run `npm run newsletter -- --issue=N` and re-upload the HTML. The `/go` `to=` becomes the network deep link and
    `{subid}` becomes e.g. `stokke-nomi.newsletter_issue-1`, so network reports show the sale came from the email.
 
+**Stokke newsletter exception (issue #3):** Stokke US is approved on CJ, but the live site is not wired yet (`affiliates.ts` has no Stokke template). The newsletter generator wraps Stokke brand-site destinations in a CJ click URL itself, then sends that through `/go`. The property PID is **101912541** (Baby Sale Season promotional property on publisher account 8107809 — do not use the company CID as the click PID). Link IDs came from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same link ID, so those (and the sale page) use sale-page ID 17380569 plus the destination URL.
+
 ## Counting newsletter traffic
 
 - **Store clicks from the email:** D1, no code change needed:
@@ -59,21 +61,24 @@ functionality." Worth an owner review for the site itself.
 
 ## Black Friday / Cyber Monday issues (2026)
 
-| Issue | Edition | Send | Mailchimp draft |
-|---|---|---|---|
-| #2 | `black-friday` | Mon Nov 23, 2026, 8:30 AM ET | `612be711d8` |
-| #3 | `cyber-monday` | Mon Nov 30, 2026, 8:30 AM ET | `bf32efea65` |
+Weekly cadence after issue #1 (Mon Nov 2) and issue #2 (Mon Nov 9):
 
-Campaign IDs are in `content/newsletter/campaigns.json`. Refresh the day before (Nov 22 / Nov 29):
+| Issue | Edition | Send | Day-before refresh | Mailchimp draft |
+|---|---|---|---|---|
+| #2 | `black-friday` | Mon Nov 9, 2026, 8:30 AM ET (sent) | Nov 8 | `612be711d8` |
+| #3 | `black-friday` (Stokke sale starts Nov 19) | Mon Nov 16, 2026, 8:30 AM ET | Nov 15, 10 AM ET | `bf32efea65` |
+
+A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh the day before issue #3:
 
 ```
 npm run refresh:all
-npm run newsletter -- --issue=2 --send-date=2026-11-23
-npm run newsletter:push -- --issue=2 --test=jonathan.a.rubin@gmail.com
+npm run newsletter -- --issue=3 --send-date=2026-11-16
+npm run newsletter:push -- --issue=3 --test=jonathan.a.rubin@gmail.com
 ```
 
-(`--issue=3 --send-date=2026-11-30` for Cyber Monday.) Anything on sale by then moves into the top deals on its own;
-the watch / still-full-price list only shows items still at full price. Store-wide or code-only sales the price
-tracker can't see go in `ANNOUNCED` in `scripts/draft-newsletter.ts` (store page + date verified; they only show while
-live on the send date). `newsletter:push` only updates the draft and sends tests; it can't send or schedule to the list
-(the free Mailchimp plan can't schedule either, so the send is manual).
+Anything on sale by then moves into the top deals on its own; the watch list only shows items still at full price.
+Issue #3 also has a hand-written upcoming Stokke section (percentages from Stokke, current prices from our snapshots
+only — no invented sale prices before Nov 19). Store-wide or code-only sales the price tracker can't see go in
+`ANNOUNCED` in `scripts/draft-newsletter.ts` (store page + date verified; they only show while live on the send date).
+`newsletter:push` only updates the draft and sends tests; it can't send or schedule to the list (the free Mailchimp
+plan can't schedule either, so the send is manual).
