@@ -235,8 +235,8 @@ const offPct = (p: ProductView, price: number) => {
   if (p.slug === 'stokke-yoyo3') return Math.round(((YOYO_FRAME_REGULAR - price) / YOYO_FRAME_REGULAR) * 100);
   return pct(p, price);
 };
-// Verified live sales slightly ahead of a same-% "good" verdict so ties (e.g. SNOO and YOYO at 25%) stay stable.
-const rank = (p: ProductView) => (p.verdict.tone === 'good' || verifiedSale(p) ? 1 : 0) * 1000 + offPct(p, freshBest(p)!.price) * 10 + (verifiedSale(p) ? 1 : 0);
+// On a same-percentage tie, Stokke ranks ahead of other brands (e.g. YOYO³ ahead of SNOO at 25% off).
+const rank = (p: ProductView) => (p.verdict.tone === 'good' || verifiedSale(p) ? 1 : 0) * 1000 + offPct(p, freshBest(p)!.price) * 10 + (p.brand === 'Stokke' ? 1 : 0);
 const TOP_N = EDITION === 'weekly' ? 5 : 9;
 // Weekly: need order (car seat first). Black Friday / Cyber Monday: the biggest real discounts on registry gear go first,
 // high chairs (not needed until about 6 months) last.
