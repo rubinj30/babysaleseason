@@ -32,8 +32,13 @@ export type SaleEvent = {
   id: string; name: string; retailer: string; kind: string; summary: string; occurrences: Occurrence[];
   typicalMonth?: string; babyGear?: string[]; tips?: string; extraSources?: Source[];
   details?: { who: string; what: string; source: Source }[];
-  // Store's own shop link, rendered first; destinations pass through /go.
-  shopLinks?: { store: string; url: string; label: string }[];
+  // Store's own shop link, rendered first; destinations pass through /go. `brand` (a key of BRANDS in
+  // src/config/affiliates.ts) wraps the link in that brand's affiliate program, like its product links.
+  shopLinks?: { store: string; url: string; label: string; brand?: string }[];
+  // Brand-run sale (kind 'brand-sale'): the brand (data/brands.json key) and the discounts it announced, item by item.
+  // `product` is our product slug when we track it; untracked items are linked mentions with no price.
+  brand?: string;
+  announcedDeals?: { id: string; name: string; discount: string; url: string; product?: string; note?: string }[];
   // Optional secondary Amazon option (untagged search or registry), linked through /go.
   amazonLink?: { query?: string; registry?: boolean; label: string };
 };

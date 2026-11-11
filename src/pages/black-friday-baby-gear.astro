@@ -6,12 +6,18 @@ import Base from '../layouts/Base.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
+import BrandSaleDeals from '../components/BrandSaleDeals.astro';
 import { CATEGORIES } from '../config/site';
-import { blackFriday, productViews, fmtMoney, fmtDate, TODAY } from '../lib/data';
+import { blackFriday, productViews, fmtMoney, fmtDate, TODAY, events, eventStatus } from '../lib/data';
 import { RULE } from '../lib/verdict';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
 import { BRAND_COPY, SRC, GUIDES_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED } from '../config/seo-copy';
 const page = pagePath(Astro.url.pathname);
+// Brand-run sales with announced dates and discounts (data/sale-events.json kind 'brand-sale'), shown until they end.
+const brandSales = events.filter((x) => x.kind === 'brand-sale' && ['upcoming', 'live'].includes(eventStatus(x).state));
+const stokkeSale = brandSales.find((x) => x.brand === 'Stokke');
+const stokkeOcc = stokkeSale ? eventStatus(stokkeSale).occurrence : null;
+const stokkeLive = stokkeSale ? eventStatus(stokkeSale).state === 'live' : false;
 
 const { event: e, status } = blackFriday();
 const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
@@ -31,6 +37,7 @@ const status2026: Record<string, { text: string; source?: { title: string; url: 
   // Preview only. The official page does not state a year, so this is not a verified 2026 offer.
   UPPAbaby: { text: 'UPPAbaby\'s official page previews 20% off starting November 23, featuring Greyson products. The announcement\'s year is unstated; applicability to 2026 remains unverified. Checked November 10, 2026.', source: SRC.uppaBf },
   'Happiest Baby': { text: 'Happiest Baby\'s Black Friday Sale page states a select-product offer from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for US delivery, while supplies last and subject to change. Sale page reviewed November 10, 2026: the new SNOO showed $1,995 struck through and $1,496.25 (25% off), and Certified Pre-Loved SNOO $1,395 struck through and $1,046.25. The SNOO product page the same day listed $1,496.25 with a $1,995 compare-at price.', source: SRC.hbBf, also: { href: '/sleep/happiest-baby-snoo', label: 'SNOO price history' } },
+  ...(stokkeSale && stokkeOcc ? { Stokke: { text: `Per Stokke, its Black Friday and holiday sale ${stokkeLive ? 'is on' : `starts ${fmtDate(stokkeOcc.start, { weekday: 'long', month: 'short', day: 'numeric' })} and runs`} through ${fmtDate(stokkeOcc.end, { month: 'short', day: 'numeric' })}: Tripp Trapp starting at 20% off, YOYO³ up to 25% off (accessories up to 35%), Snoozi up to 35%, Limas up to 30%, and more. Announced November 10, 2026.`, also: { href: '#stokke', label: 'Every item and discount' } } } : {}),
   Cybex: { text: 'Cybex\'s US Black Friday page points ahead to Black Friday 2026, with no details yet (checked Oct 23, 2026).', source: SRC.cybexBf },
 };
 const bestKnown = (p: (typeof productViews)[number]) => p.knownSales.length ? p.knownSales.reduce((m, k) => (k.price < m.price ? k : m)) : null;
@@ -42,7 +49,7 @@ const faqs = [
   next ? { q: `When is Black Friday ${year}?`, a: `${next.label}. ${guideNote ?? ''}`.trim() } : null,
   prev ? { q: 'When do Black Friday baby gear sales start?', a: `Last year's deals ran ${fmtDate(prev.start)} to ${fmtDate(prev.end)} (${prev.label}). ${guideNote ?? ''}`.trim() } : null,
   bfBrands.length ? { q: 'Which premium baby brands go on sale for Black Friday?', a: bfBrands.map((b) => `${brandQuestionName(b.brand)}: ${b.w.map((w) => w.detail).join(' ')}`).join(' ') } : null,
-  { q: `What baby deals will there be on Black Friday ${year}?`, a: `We have not verified complete ${year} sale dates and terms. Sale announcements in this guide were reviewed ${fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}; that date is separate from each price's own check date. Happiest Baby has published a select-product window from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026. On November 10, 2026 the new SNOO was marked $1,496.25, down from $1,995 (25% off). UPPAbaby's official page previews 20% off starting November 23, featuring Greyson products. The announcement's year is unstated; applicability to 2026 remains unverified. Checked November 10, 2026. Last year's verified deals: ${(e.babyGear ?? []).join('; ')}.` },
+  { q: `What baby deals will there be on Black Friday ${year}?`, a: `We have not verified complete ${year} sale dates and terms. Sale announcements in this guide were reviewed ${fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}; that date is separate from each price's own check date. Happiest Baby has published a select-product window from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026. On November 10, 2026 the new SNOO was marked $1,496.25, down from $1,995 (25% off). UPPAbaby's official page previews 20% off starting November 23, featuring Greyson products. The announcement's year is unstated; applicability to 2026 remains unverified. Checked November 10, 2026.${stokkeSale && stokkeOcc ? ` Stokke says its Black Friday and holiday sale runs ${fmtDate(stokkeOcc.start, { month: 'long', day: 'numeric' })} to ${fmtDate(stokkeOcc.end)}, with the Tripp Trapp starting at 20% off and the YOYO³ up to 25% off, per Stokke.` : ''} Last year's verified deals: ${(e.babyGear ?? []).join('; ')}.` },
   { q: `Will SNOO be on sale for Black Friday ${year}?`, a: `Happiest Baby has dated a ${year} select-product sale, from 12:00 a.m. PST on November 9 through 11:59 p.m. PST on November 29, on happiestbaby.com for US delivery. It's live: on November 10, 2026 the new SNOO showed $1,995 struck through and $1,496.25 (25% off) on that page, and the product page listed $1,496.25 with a $1,995 compare-at price. Before the sale started, on November 8, it was $1,995 with no discount. History: 30% off new and pre-owned in 2024 and 2025 (Forbes saw the 2025 sale live by November 18 and running through December 1, and says it matched 2024). The list price is now $1,995, up from about $1,695 last year.` },
   { q: 'Do car seats and strollers go on sale for Black Friday?', a: 'Yes, some. In 2025, Cybex had up to 40% off select car seats on its US site, retailers took about 20% off the UPPAbaby Vista V3 and select Cruz V3 colors, and Nordstrom had 30% off the Nuna PIPA urbn + MIXX next travel system in Cyber Week. Target\'s Car Seat Trade-In (20%) is a separate spring and fall event.' },
   { q: 'Should I wait for Black Friday to buy baby gear?', a: `If you don't need it before then, often yes. Our rule rates an item "Wait" when it's at or near full price and Black Friday is less than ${RULE.bigSaleWindowDays} days away. Today ${waitCount} of the ${productViews.length} products we track are rated Wait and ${goodCount} are rated Good price. Car seats and anything you need for the birth shouldn't wait on a sale that might not include your model.` },
@@ -53,7 +60,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
 <Base title={`Black Friday baby deals ${year}: dates, past deals & prices`} description={`Black Friday baby deals ${year}${next ? ` (${fmtDate(next.start, { month: 'short', day: 'numeric' })})` : ''}: what SNOO, UPPAbaby, Cybex, Nuna and Stokke discounted${prevYear ? ` in ${prevYear}` : ''}, with sources, and today's prices to beat on ${productViews.length} products.`} jsonLd={jsonLd} ogType="article">
   <article class="mx-auto max-w-4xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Black Friday</span></nav>
-    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links may be affiliate links, though we don't currently earn from them. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links are affiliate links, and we may earn a small commission at no cost to you. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
     <h1 class="font-display text-4xl leading-tight mt-4">Black Friday baby deals {year}: what to expect, brand by brand</h1>
     <p class="text-lg text-muted mt-3">If you're expecting, Black Friday is the most reliable sale of the year for big-ticket baby gear like strollers, car seats and SNOO. Brands that almost never discount have marked down here. Below: the {year} dates, every deal we verified last year (with sources), what's been announced for {year} so far, and today's price on everything we track, so you'll know a real deal when you see one. Prices updated {fmtDate(TODAY)}. Sale announcements reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}.</p>
 
@@ -96,6 +103,16 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
             </tbody>
           </table>
         </div>
+      </section>
+    )}
+
+    {stokkeSale && (
+      <section class="mt-10 scroll-mt-24" id="stokke">
+        <h2 class="font-display text-2xl">{stokkeSale.name}{stokkeOcc ? `, ${fmtDate(stokkeOcc.start, { month: 'short', day: 'numeric' })} – ${fmtDate(stokkeOcc.end, { month: 'short', day: 'numeric' })}` : ''}</h2>
+        <p class="text-sm text-muted mt-1">{stokkeSale.summary}</p>
+        <div class="mt-4"><BrandSaleDeals e={stokkeSale} /></div>
+        {stokkeSale.tips && <p class="text-sm mt-3 bg-paper rounded-lg px-3 py-2 border border-line"><strong>Tip:</strong> {stokkeSale.tips}</p>}
+        <p class="text-sm mt-3"><a class="underline text-clay-dark" href="/brands/stokke">When does Stokke go on sale? Sale history and prices →</a> · <a class="underline text-clay-dark" href="/sales-calendar#stokke-holiday-sale">On the sale calendar →</a></p>
       </section>
     )}
 

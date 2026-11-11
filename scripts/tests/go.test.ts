@@ -63,6 +63,13 @@ assert.ok(!isAllowedHost('target.com.evil.io'));
 const products = JSON.parse(fs.readFileSync('data/products.json', 'utf8'));
 for (const p of (Array.isArray(products) ? products : products.products)) for (const x of p.retailers) assert.ok(safeDestination(x.url), `${p.slug} ${x.url}`);
 for (const e of JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8'))) for (const l of e.shopLinks ?? []) assert.ok(safeDestination(l.url), `${e.id} ${l.url}`);
+for (const e of JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8'))) for (const d of e.announcedDeals ?? []) assert.ok(safeDestination(d.url), `${e.id} ${d.url}`);
+// Stokke CJ deep links (anrdoezrs.net) are allowed and redirect as-is.
+{
+  const cjUrl = 'https://www.anrdoezrs.net/click-101912541-17384114?sid=stokke-tripp-trapp.bf&url=' + encodeURIComponent('https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html');
+  const rr = handleGo(req(goLink(cjUrl, { store: 'stokke', id: 'stokke-tripp-trapp', page: '/black-friday-baby-gear' })), {});
+  assert.equal(rr.status, 302); assert.equal(rr.headers.get('location'), cjUrl);
+}
 // D1 row written via waitUntil, same fields, no IP/UA.
 const rows: any[][] = []; const waits: Promise<unknown>[] = [];
 const db = { prepare: (sql: string) => ({ bind: (...a: any[]) => ({ run: async () => { rows.push([sql, ...a]); } }) }) };

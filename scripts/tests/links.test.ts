@@ -31,7 +31,8 @@ assert.equal(amazonPlain('https://www.macrobaby.com/p?tag=keep'), 'https://www.m
 console.log('links: all tests passed');
 
 // --- Store links + per-retailer affiliate wrapping ---
-import { retailerLink, applyWrap, goLink, trackedRetailerLink, trackedAmazon, subIdFor, pagePath } from '../../src/lib/links';
+import { retailerLink, applyWrap, goLink, trackedRetailerLink, brandSiteLink, trackedAmazon, subIdFor, pagePath } from '../../src/lib/links';
+import fs from 'node:fs';
 import type { Wrap } from '../../src/config/affiliates';
 const PURL = 'https://www.macrobaby.com/products/uppababy-vista-v3?variant=1';
 // Placeholders (null / TODO / <ANGLE_IDS>) leave the store URL exactly as is.
@@ -106,4 +107,57 @@ assert.ok(clickref.length < 50, 'Awin clickref stays well under 64 characters, g
 const regGo = new URL(trackedRetailerLink('brand', 'https://www.step2.com/products/up-and-down-roller-coaster', { page: '/registry-completion-discounts', id: 'step2-roadster-toddler-to-twin-bed', brand: 'Step2' }), 'https://x.test');
 assert.equal(new URL(regGo.searchParams.get('to') || '').searchParams.get('clickref'), 'step2-roadster-toddler-to-twin-bed.registry');
 assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy-vista-v3'); assert.equal(pagePath('/'), '/'); assert.equal(pagePath('/brands/nuna/'), '/brands/nuna');
+
+// Stokke (CJ, PID 101912541): one link ID per product, sale-page ID for the four products whose email IDs were duplicates.
+{
+  const products = JSON.parse(fs.readFileSync('data/products.json', 'utf8'));
+  const events = JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8'));
+  const stokkeUrl = (slug: string) => products.find((p: any) => p.slug === slug).retailers.find((r: any) => r.retailer === 'brand').url;
+  const cj = (slug: string, page: string, retailer = 'brand', url = stokkeUrl(slug)) => {
+    const go = new URL(trackedRetailerLink(retailer, url, { page, id: slug, brand: 'Stokke' }), 'https://x.test');
+    return { go, to: new URL(go.searchParams.get('to') || '') };
+  };
+  const expected: Record<string, string> = {
+    'stokke-tripp-trapp': '17384114', 'stokke-clikk': '17384331', 'stokke-nomi': '17384332',
+    'stokke-yoyo3': '17380569', 'stokke-sleepi-mini': '17380569',
+  };
+  const tracked = products.filter((p: any) => p.brand === 'Stokke').map((p: any) => p.slug);
+  assert.deepEqual([...tracked].sort(), Object.keys(expected).sort(), 'every tracked Stokke product has an expected CJ link ID');
+  for (const [slug, lid] of Object.entries(expected)) {
+    const { go, to } = cj(slug, `/x/${slug}`);
+    assert.equal(go.pathname, '/go');
+    assert.equal(go.searchParams.get('s'), 'stokke', 'Stokke brand-site clicks log as s=stokke');
+    assert.equal(go.searchParams.get('id'), slug);
+    assert.equal(to.origin + to.pathname, `https://www.anrdoezrs.net/click-101912541-${lid}`, slug);
+    assert.equal(to.searchParams.get('url'), stokkeUrl(slug), 'url= is the Stokke product page');
+    assert.equal(to.searchParams.get('sid'), `${slug}.x_${slug}`);
+    assert.ok((to.searchParams.get('sid') || '').length <= 64);
+  }
+  assert.equal(cj('stokke-tripp-trapp', '/black-friday-baby-gear').to.searchParams.get('sid'), 'stokke-tripp-trapp.bf');
+  // Untracked sale items and the sale page.
+  const ids: Record<string, string> = { 'stokke-snoozi': '17384327', 'stokke-jetkids': '17384328', 'stokke-limas': '17384335', 'stokke-yoga': '17384337', 'stokke-steps': '17380569', 'stokke-flexi-bath': '17380569', 'stokke-holiday-sale': '17380569' };
+  const sale = events.find((e: any) => e.id === 'stokke-holiday-sale');
+  assert.equal(sale.occurrences[0].start, '2026-11-19'); assert.equal(sale.occurrences[0].end, '2026-12-08');
+  for (const d of sale.announcedDeals.filter((x: any) => !x.product)) {
+    assert.ok(d.id in ids, d.id);
+    const go = new URL(brandSiteLink('Stokke', d.url, { id: d.id, page: '/black-friday-baby-gear' }), 'https://x.test');
+    const to = new URL(go.searchParams.get('to') || '');
+    assert.equal(go.searchParams.get('s'), 'stokke');
+    assert.equal(to.pathname, `/click-101912541-${ids[d.id]}`, d.id);
+    assert.equal(to.searchParams.get('url'), d.url);
+    assert.ok(new URL(d.url).hostname === 'www.stokke.com', d.url);
+  }
+  for (const d of sale.announcedDeals.filter((x: any) => x.product)) assert.equal(d.url, stokkeUrl(d.product), `${d.id} links the tracked product URL`);
+  // Clikk at a retailer stays a plain retailer /go link.
+  const albee = cj('stokke-clikk', '/high-chairs/stokke-clikk', 'albee', 'https://www.albeebaby.com/products/stokke-clikk-high-chair-cloud-grey');
+  assert.equal(albee.go.searchParams.get('s'), 'albee'); assert.equal(albee.to.hostname, 'www.albeebaby.com');
+  // Step2 still logs s=step2 with Awin.
+  assert.equal(new URL(trackedRetailerLink('brand', 'https://www.step2.com/products/x', { page: '/p', id: 'step2-x', brand: 'Step2' }), 'https://x.test').searchParams.get('s'), 'step2');
+}
+// Disclosure: nothing on the site says we don't earn from links.
+for (const f of ['src/layouts/Base.astro', 'src/pages/disclosure.astro', 'src/pages/about.astro', 'src/components/RegistryCTA.astro', 'src/pages/black-friday-baby-gear.astro', 'src/pages/brands/[brand].astro', 'src/pages/[category]/[slug].astro', 'src/pages/first-holiday-birthday-gifts.astro', 'src/pages/registry-completion-discounts.astro', 'src/pages/privacy.astro']) {
+  const t = fs.readFileSync(f, 'utf8');
+  assert.equal(/don't (currently )?earn|do not earn|Amazon Associates/i.test(t), false, f);
+}
+assert.match(fs.readFileSync('src/layouts/Base.astro', 'utf8'), /Some links are affiliate links, and we may earn a small commission at no cost to you\. It never affects our picks\./);
 console.log('links (store links + wrapping): all tests passed');

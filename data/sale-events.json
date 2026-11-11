@@ -61,6 +61,112 @@
     }
   },
   {
+    "id": "stokke-holiday-sale",
+    "name": "Stokke Black Friday & Holiday Sale",
+    "retailer": "Stokke (stokke.com)",
+    "kind": "brand-sale",
+    "brand": "Stokke",
+    "summary": "Stokke's own Black Friday and holiday sale on its US site, with the Tripp Trapp and YOYO³ as the headline items. The dates and discounts here are what Stokke announced. We'll check real sale prices on the products we track once it starts.",
+    "occurrences": [
+      {
+        "start": "2026-11-19",
+        "end": "2026-12-08",
+        "label": "Thursday, Nov 19 – Tuesday, Dec 8, 2026",
+        "announced": true,
+        "note": "Dates and discounts per Stokke, announced November 10, 2026. \"Up to\" means not every color, size or bundle gets the top discount.",
+        "sources": [
+          {
+            "title": "Stokke US: Sale",
+            "url": "https://www.stokke.com/USA/en-us/category/sale"
+          }
+        ]
+      }
+    ],
+    "announcedDeals": [
+      {
+        "id": "stokke-tripp-trapp",
+        "name": "Tripp Trapp high chair",
+        "discount": "starting at 20% off",
+        "url": "https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html",
+        "product": "stokke-tripp-trapp"
+      },
+      {
+        "id": "stokke-yoyo3",
+        "name": "YOYO³ stroller",
+        "discount": "up to 25% off (accessories up to 35% off)",
+        "url": "https://www.stokke.com/USA/en-us/strollers/yoyo-strollers/6480.html",
+        "product": "stokke-yoyo3"
+      },
+      {
+        "id": "stokke-sleepi-mini",
+        "name": "Sleepi bed",
+        "discount": "up to 10% off (Sleepi Mini only)",
+        "url": "https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/stokke-sleepi-mini-bundle.html",
+        "product": "stokke-sleepi-mini",
+        "note": "The Sleepi bundle we track now opens Stokke's Sleepi complete bundle page, so the Mini-only discount may not apply to it."
+      },
+      {
+        "id": "stokke-clikk",
+        "name": "Clikk high chair",
+        "discount": "up to 20% off",
+        "url": "https://www.stokke.com/USA/en-us/high-chairs/clikk-highchairs/5521.html",
+        "product": "stokke-clikk"
+      },
+      {
+        "id": "stokke-nomi",
+        "name": "Nomi high chair",
+        "discount": "up to 20% off",
+        "url": "https://www.stokke.com/USA/en-us/high-chairs/nomi-highchairs/NM01.html",
+        "product": "stokke-nomi"
+      },
+      {
+        "id": "stokke-steps",
+        "name": "Steps high chair",
+        "discount": "up to 20% off",
+        "url": "https://www.stokke.com/USA/en-us/high-chairs/stokke-steps/stokke-steps-highchair.html"
+      },
+      {
+        "id": "stokke-flexi-bath",
+        "name": "Flexi Bath",
+        "discount": "up to 25% off",
+        "url": "https://www.stokke.com/USA/en-us/category/bath/stokke-flexi-bath"
+      },
+      {
+        "id": "stokke-snoozi",
+        "name": "Snoozi bassinet",
+        "discount": "up to 35% off",
+        "url": "https://www.stokke.com/USA/en-us/category/nursery/stokke-snoozi"
+      },
+      {
+        "id": "stokke-jetkids",
+        "name": "JetKids ride-on suitcase",
+        "discount": "up to 25% off",
+        "url": "https://www.stokke.com/USA/en-us/category/travel"
+      },
+      {
+        "id": "stokke-limas",
+        "name": "Limas baby carrier",
+        "discount": "up to 30% off",
+        "url": "https://www.stokke.com/USA/en-us/category/stokke-limas-baby-carriers-collection"
+      },
+      {
+        "id": "stokke-yoga",
+        "name": "Yoga bouncer",
+        "discount": "up to 20% off",
+        "url": "https://www.stokke.com/USA/en-us/baby-bouncer-swing/stokke-yoga-baby-bouncer-swing.html"
+      }
+    ],
+    "tips": "Some Stokke items we track are already marked down. Compare today's price on each product page with the announced discount before you wait for Nov 19.",
+    "shopLinks": [
+      {
+        "store": "stokke",
+        "brand": "Stokke",
+        "url": "https://www.stokke.com/USA/en-us/category/sale",
+        "label": "Stokke sale page"
+      }
+    ]
+  },
+  {
     "id": "prime-big-deal-days",
     "name": "Amazon Prime Big Deal Days",
     "retailer": "Amazon",

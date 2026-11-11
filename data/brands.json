@@ -137,7 +137,7 @@
     ]
   },
   "Stokke": {
-    "pattern": "Stokke runs sales on its own site fairly often (one is on right now), plus a sitewide Cyber Week sale.",
+    "pattern": "Stokke runs sales on its own site fairly often, plus a sitewide Cyber Week sale. For 2026, Stokke says its Black Friday and holiday sale runs Nov 19 to Dec 8.",
     "windows": [
       {
         "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
@@ -156,7 +156,7 @@
         }
       },
       {
-        "when": "Right now (Oct 2026)",
+        "when": "October 2026 sale (ended Oct 23)",
         "detail": "Stokke's US site shows \"Up to 20% off, sale ends 10/23\" (checked Oct 17, 2026). Tripp Trapp is $295.90 (list $349), Clikk and Sleepi Mini are marked down, and select Nomi colors are 50% off as a final-sale outlet promo.",
         "source": {
           "title": "Stokke US: Sale",
