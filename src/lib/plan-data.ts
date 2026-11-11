@@ -24,6 +24,8 @@ function planSales(): PlanSale[] {
     if (!e.occurrences.length || e.kind === 'always-on') continue;
     const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
     for (const o of occ) if (o.end >= TODAY) out.push({ id: e.id, name: e.name, start: o.start, end: o.end, label: o.label, expected: false, source: o.sources[0] ?? null });
+    // A single brand's announced sale isn't projected into future years.
+    if (e.kind === 'brand-sale') continue;
     const latest: Occurrence = occ[occ.length - 1];
     // Repeat each occurrence from the most recent year, 1 and 2 years on
     const lastYear = latest.start.slice(0, 4);

@@ -47,6 +47,7 @@ export const SRC = {
   uppaPriceCut: { title: 'UPPAbaby: Our same premium baby gear, now at lower prices (Sept 12, 2025)', url: 'https://uppababy.com/blog/our-same-premium-baby-gear-now-at-lower-prices/' },
   // Official Black Friday page. The visible copy says 20% off starting November 23 and features Greyson; it does not state a sale year. Do not treat the copyright line or a media filename as the sale year.
   uppaBf: { title: 'UPPAbaby: Black Friday', url: 'https://uppababy.com/black-friday-cyber-monday/' },
+  stokkeSale: { title: 'Stokke US: Sale', url: 'https://www.stokke.com/USA/en-us/category/sale' },
   bumpCyber: { title: 'The Bump: Cyber Week baby deals 2025', url: 'https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals' },
   nordAnniv: { title: 'Nordstrom via PR Newswire: Anniversary Sale July 18 – Aug 9, 2026', url: 'https://www.prnewswire.com/news-releases/youre-invited-to-the-party-of-the-year-the-nordstrom-anniversary-sale-302818511.html' },
   sheknowsSnoo: { title: 'SheKnows: SNOO Black Friday 2025', url: 'https://www.sheknows.com/parenting/articles/2895257/snoo-sale/' },
@@ -115,6 +116,20 @@ export const BRAND_COPY: Record<string, { title: string; h1: string; description
       points: [
         { text: 'Black Friday. In 2025, Cybex\'s US site advertised up to 40% off select car seats, plus stroller discounts and gifts. The sale was seen from Nov 7 to Dec 1, 2025.', sources: [SRC.shompCybex] },
         { text: 'Cybex\'s own Black Friday page says the 2025 sale is over and points ahead to Black Friday 2026. No 2026 details yet.', sources: [SRC.cybexBf] },
+      ],
+    },
+  },
+  // Stokke's Nov 10, 2026 announcement of its Black Friday / holiday sale. Percentages are Stokke's, not our prices.
+  Stokke: {
+    title: 'Stokke Black Friday 2026: Nov 19 – Dec 8 sale & price history',
+    h1: 'When does Stokke go on sale? Black Friday 2026 and sale history',
+    description: 'Stokke says its 2026 Black Friday and holiday sale runs Nov 19 – Dec 8: Tripp Trapp from 20% off, YOYO³ up to 25% off. Sale history and prices.',
+    answer: {
+      heading: 'When Stokke goes on sale',
+      points: [
+        { text: 'Black Friday and Cyber Week. Stokke says its 2026 Black Friday and holiday sale runs Thursday, Nov 19 through Tuesday, Dec 8, with the Tripp Trapp starting at 20% off and the YOYO³ stroller up to 25% off (accessories up to 35%), per Stokke. The full item list is in the holiday sale section below.', sources: [SRC.stokkeSale] },
+        { text: 'In 2025, Stokke had up to 30% off sitewide through Dec 8, 2025.', sources: [SRC.bumpCyber] },
+        { text: 'Stokke also runs shorter sales on its own site during the year, like the "up to 20% off" sale that ended Oct 23, 2026. Each dated sale, with its source, is under Stokke sale history below.' },
       ],
     },
   },

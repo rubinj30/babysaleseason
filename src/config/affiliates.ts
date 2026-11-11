@@ -3,6 +3,8 @@
 //
 // Step2 (US) on Awin is live: advertiser id 85105, publisher id 3135721 (Gizmo Signal). Both were confirmed
 // in Step2's October 28, 2026 welcome email, which also gave the default cread.php tracking link.
+// Stokke US on CJ is live: advertiser CID 5389032, property PID 101912541, approved Nov 10, 2026. The per-product
+// link IDs come from Stokke's Nov 10, 2026 Black Friday / Holiday email (see BRANDS.Stokke below).
 // Amazon Associates declined the application on Nov 9, 2026 (store ID closed), so Amazon
 // links are plain and untagged. Everything else is still a PLACEHOLDER;
 // placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
@@ -20,7 +22,13 @@
 // subId: what to send as {subid}: 'product' (product slug), 'page' (source page path) or 'product-page'.
 // If the network host isn't in src/config/outbound.ts NETWORK_HOSTS, /go will refuse to redirect to it: add it there.
 
-export type Wrap = { param: string | null; template: string | null; subId?: 'product' | 'page' | 'product-page' };
+// linkIds / defaultLinkId: for networks with one link ID per product (CJ), {lid} in the template is replaced by
+//   linkIds[<product slug>] when there is one, otherwise defaultLinkId.
+// store: the /go s= value for this program's brand-site clicks (e.g. 'step2', 'stokke'), so they're counted apart from s=brand.
+export type Wrap = {
+  param: string | null; template: string | null; subId?: 'product' | 'page' | 'product-page';
+  linkIds?: Record<string, string>; defaultLinkId?: string; store?: string;
+};
 
 export const AFFILIATES = {
   amazon: {
@@ -62,6 +70,28 @@ export const BRANDS: Record<string, Wrap> = {
     param: null,
     template: 'https://www.awin1.com/cread.php?awinmid=85105&awinaffid=3135721&clickref={subid}&ued={url}',
     subId: 'product-page',
+    store: 'step2',
+  },
+  // CJ deep link: https://www.anrdoezrs.net/click-<PID>-<LINK ID>?sid=<slug>.<placement>&url=<encoded stokke.com URL>
+  // Link IDs from Stokke's Nov 10, 2026 email. That email gave YOYO³ and Sleepi the same ID (17384325), and Steps and
+  // Flexi the same ID (17384121), so those four use the sale-page ID (17380569) with url= pointing at the product page.
+  // Keys are our product slugs (data/products.json) or the slugs of untracked items in the Stokke sale (data/sale-events.json).
+  Stokke: {
+    param: null,
+    template: 'https://www.anrdoezrs.net/click-101912541-{lid}?sid={subid}&url={url}',
+    subId: 'product-page',
+    store: 'stokke',
+    defaultLinkId: '17380569', // US sale page
+    linkIds: {
+      'stokke-tripp-trapp': '17384114',
+      'stokke-clikk': '17384331',
+      'stokke-nomi': '17384332',
+      'stokke-snoozi': '17384327',
+      'stokke-jetkids': '17384328',
+      'stokke-limas': '17384335',
+      'stokke-yoga': '17384337',
+      // stokke-yoyo3, stokke-sleepi-mini, stokke-steps, stokke-flexi-bath, stokke-sale: defaultLinkId (see above)
+    },
   },
 };
 

@@ -6,9 +6,10 @@ import { sourceHref, amazonSearch, amazonProductLink, trackedRetailerLink, track
 import Base from '../../layouts/Base.astro';
 import VerdictBadge from '../../components/VerdictBadge.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
+import BrandSaleDeals from '../../components/BrandSaleDeals.astro';
 import { CATEGORIES, FIRST_GIFTS, isCoreCategory } from '../../config/site';
 import { RULE } from '../../lib/verdict';
-import { blackFriday, fmtMoney, fmtDate, events, TODAY } from '../../lib/data';
+import { blackFriday, fmtMoney, fmtDate, events, eventStatus, TODAY } from '../../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
 import { BRAND_COPY, EDITORIAL_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED, SRC } from '../../config/seo-copy';
 
@@ -42,6 +43,10 @@ const withLow = products.filter((p) => p.lowestSeen);
 const trackingSince = products.map((p) => p.trackingSince).filter(Boolean).sort()[0] as string | undefined;
 // Most recent verified price reading for this brand (not the sitewide editorial date).
 const lastCheck = products.flatMap((p) => [p.best?.date, p.staleBest?.date, ...p.rows.map((r) => r.latest?.date)].filter((d): d is string => !!d)).sort().at(-1);
+// This brand's own announced sale (data/sale-events.json kind 'brand-sale'), shown until it ends.
+const brandSale = events.find((e) => e.kind === 'brand-sale' && e.brand === B && ['upcoming', 'live'].includes(eventStatus(e).state));
+const brandSaleOcc = brandSale ? eventStatus(brandSale).occurrence : null;
+const brandSaleLine = brandSale && brandSaleOcc ? `${B} says its ${brandSaleOcc.start.slice(0, 4)} Black Friday and holiday sale runs ${fmtDate(brandSaleOcc.start, { month: 'long', day: 'numeric' })} to ${fmtDate(brandSaleOcc.end)}: ${(brandSale.announcedDeals ?? []).slice(0, 2).map((d) => `${d.name} ${d.discount}`).join(', ')}, per ${B}. ` : '';
 const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
 
 const bfDates = bfOcc ? `${bf.event.name} ${year}: ${bfOcc.label}.` : '';
@@ -54,7 +59,7 @@ const faqs: Faq[] = [
 ];
 if (bfWindows.length) faqs.push(B === 'UPPAbaby'
   ? { q: `Does ${Q} have a Black Friday sale?`, a: uppaBfFaq, link: { phrase: 'UPPAbaby\'s announcement', href: SRC.uppaBf.url } }
-  : { q: `Does ${Q} have a Black Friday sale?`, a: `It has in the past. ${bfWindows.map((w) => w.detail).join(' ')} ${bfDates} ${bfOcc?.note ?? ''}`.trim() });
+  : { q: `Does ${Q} have a Black Friday sale?`, a: `It has in the past. ${bfWindows.map((w) => w.detail).join(' ')} ${brandSaleLine}${bfDates} ${bfOcc?.note ?? ''}`.trim() });
 if (withLow.length) faqs.push({ q: `What's the lowest ${B} price you've seen?`, a: `Since we started tracking${trackingSince ? ` on ${fmtDate(trackingSince)}` : ''}: ${withLow.map((p) => `${p.name} ${fmtMoney(p.lowestSeen!.price)} (${p.lowestSeen!.retailer === 'brand' ? `${B} site` : p.rows.find((r) => r.retailer === p.lowestSeen!.retailer)?.retailerName ?? p.lowestSeen!.retailer}, ${fmtDate(p.lowestSeen!.date)})`).join('; ')}.` });
 if (registryWindow) faqs.push({ q: `Can I use a registry completion discount on ${Q}?`, a: `${registryWindow.detail} Amazon, Target and Babylist each give about 15% off what's left on your registry, with different rules and caps.` });
 
@@ -84,7 +89,7 @@ const jsonLd = graph(
 <Base title={title} description={description} jsonLd={jsonLd}>
   <article class="mx-auto max-w-4xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/brands" class="hover:text-ink">Brands</a> / <span class="text-ink">{B}</span></nav>
-    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links may be affiliate links, though we don't currently earn from them. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
+    <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links are affiliate links, and we may earn a small commission at no cost to you. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
 
     <header class="mt-5">
       <p class="text-sm uppercase tracking-wide text-muted">{B} sale history</p>
@@ -100,6 +105,16 @@ const jsonLd = graph(
         <span class="flex-1"><span class="block font-medium">days until Black Friday {year}</span><span class="block text-sm text-muted">{bfOcc.label}. {bfWindows.length ? `${B} has had Black Friday or Cyber Week deals before (see below).` : `We haven't verified a ${B} Black Friday deal yet.`}</span></span>
         <span class="text-sm underline text-clay-dark whitespace-nowrap">Black Friday guide →</span>
       </a>
+    )}
+
+    {brandSale && (
+      <section class="mt-10 scroll-mt-24" id="holiday-sale">
+        <h2 class="font-display text-2xl">{brandSale.name} {(eventStatus(brandSale).occurrence ?? { start: TODAY }).start.slice(0, 4)}</h2>
+        <p class="text-sm text-muted mt-1">{brandSale.summary}</p>
+        <div class="mt-4"><BrandSaleDeals e={brandSale} /></div>
+        {brandSale.tips && <p class="text-sm mt-3 bg-paper rounded-lg px-3 py-2 border border-line"><strong>Tip:</strong> {brandSale.tips}</p>}
+        <p class="text-sm mt-3"><a class="underline text-clay-dark" href={`/sales-calendar#${brandSale.id}`}>On the sale calendar →</a> · <a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday guide →</a></p>
+      </section>
     )}
 
     {copy && (

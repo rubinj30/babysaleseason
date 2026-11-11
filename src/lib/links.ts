@@ -22,6 +22,8 @@ function wrapFor(retailer: string, brand?: string): Wrap | undefined {
 const PAGE_CODES: Record<string, string> = {
   'first-holiday-birthday-gifts': 'gifts',
   'registry-completion-discounts': 'registry',
+  'black-friday-baby-gear': 'bf',
+  'sales-calendar': 'calendar',
 };
 export function subIdFor(w: Pick<Wrap, 'subId'>, meta: LinkMeta = {}) {
   const raw = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '');
@@ -35,7 +37,8 @@ export function subIdFor(w: Pick<Wrap, 'subId'>, meta: LinkMeta = {}) {
 export function applyWrap(url: string, w: Wrap | undefined, meta: LinkMeta = {}) {
   if (!w) return url;
   if (w.template && !isPlaceholder(w.template)) {
-    return w.template.replace(/\{url\}/g, encodeURIComponent(url)).replace(/\{subid\}/g, encodeURIComponent(subIdFor(w, meta)));
+    const lid = (meta.id && w.linkIds?.[meta.id]) || w.defaultLinkId || '';
+    return w.template.replace(/\{lid\}/g, encodeURIComponent(lid)).replace(/\{url\}/g, encodeURIComponent(url)).replace(/\{subid\}/g, encodeURIComponent(subIdFor(w, meta)));
   }
   if (w.param && !isPlaceholder(w.param)) {
     const u = new URL(url);
@@ -67,11 +70,16 @@ export function goLink(to: string, meta: LinkMeta & { store: string }) {
 
 // Retailer row / best-store CTA: /go for every store, including Amazon (untagged destination).
 export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
-  // Step2 is a live Awin program; tag those clicks s=step2 (not s=brand) so they are not mixed
-  // with other brand-site visits after the destination host becomes awin1.com.
-  const store = meta.brand === 'Step2' ? 'step2' : (meta.store ?? retailer);
+  // Live brand programs (Step2 on Awin, Stokke on CJ) tag their brand-site clicks with their own s= (s=step2, s=stokke),
+  // not s=brand, so they are not mixed with other brand-site visits once the destination host is the network's.
+  // A Stokke product's Albee/MacroBaby rows keep s=albee / s=macrobaby. (Step2 keeps s=step2 on every row, as before.)
+  const program = meta.brand ? BRANDS[meta.brand]?.store : undefined;
+  const store = program && (retailer === 'brand' || meta.brand === 'Step2') ? program : (meta.store ?? retailer);
   return goLink(retailerLink(retailer, url, meta).href, { ...meta, store });
 }
+
+// A tracked /go link to a live brand program's own site (e.g. Stokke's sale page or an untracked product in a brand sale).
+export const brandSiteLink = (brand: string, url: string, meta: LinkMeta = {}) => trackedRetailerLink('brand', url, { ...meta, brand });
 
 export function amazonSearch(query: string) {
   const u = new URL(AFFILIATES.amazon.searchUrl);
