@@ -19,8 +19,9 @@
 //     trackedRetailerLink(), so they pick up any affiliate wrap configured in src/config/affiliates.ts
 //     (CJ/Awin/Impact templates) automatically: approve a program -> set its template -> re-run this script.
 //   - Newsletter-only exception: Stokke brand-site destinations are wrapped in a CJ click URL (property PID
-//     101912541, Baby Sale Season) before /go. That wrap lives here, not in affiliates.ts, until Stokke is
-//     wired on the live site.
+//     101912541, Baby Sale Season) before /go, with s=stokke (same store label as the site's Stokke PR). That
+//     wrap lives here, not in affiliates.ts, until Stokke is wired on the live site. Drop this wrap then so
+//     affiliates.ts is the single source of link IDs.
 //   - No Amazon links (direct or via /go) in the email, and never an Amazon Associates tag (we're not in the program).
 //     Amazon links live on the site pages the email links to.
 import fs from 'node:fs';
@@ -52,11 +53,12 @@ const site = (path: string, content: string) => {
   return u.toString() + (hash ? `#${hash}` : '');
 };
 // Store link: /go click counter (absolute), affiliate-wrapped via src/config/affiliates.ts when a program is live.
-// Stokke brand-site URLs also get a newsletter-only CJ wrap (not configured in affiliates.ts yet).
+// Stokke brand-site URLs also get a newsletter-only CJ wrap (not configured in affiliates.ts yet) and s=stokke.
 const storeLink = (p: ProductView, r: ProductView['rows'][number]) => {
   if (isAmazonUrl(r.url)) throw new Error(`Amazon link for ${p.slug}: Amazon links are kept out of the email`);
-  const dest = stokkeBrandUrl(r.url) ? cjStokkeUrl(r.url, stokkeLinkId(p.slug), p.slug) : r.url;
-  const href = trackedRetailerLink(r.retailer, dest, { page: NL_PAGE, id: p.slug, brand: p.brand });
+  const stokke = stokkeBrandUrl(r.url);
+  const dest = stokke ? cjStokkeUrl(r.url, stokkeLinkId(p.slug), p.slug) : r.url;
+  const href = trackedRetailerLink(r.retailer, dest, { page: NL_PAGE, id: p.slug, brand: p.brand, ...(stokke ? { store: 'stokke' } : {}) });
   if (!href.startsWith('/go?')) throw new Error(`expected a /go link for ${p.slug}, got ${href}`);
   return SITE.url + href;
 };
@@ -68,13 +70,18 @@ const CJ_STOKKE_PID = '101912541';
 const STOKKE_SALE_URL = 'https://www.stokke.com/USA/en-us/category/sale';
 const STOKKE_SALE_START = '2026-11-19';
 const STOKKE_SALE_END = '2026-12-08';
-// Link IDs from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same ID (17384325),
-// and Steps / Flexi Bath share 17384121, so those use the sale-page ID plus the product URL instead.
+// Link IDs match the site's Stokke PR (from Stokke's Nov 10, 2026 email). YOYO³ and Sleepi Mini were given
+// the same ID (17384325), and Steps / Flexi Bath share 17384121, so those use the sale-page ID plus the
+// product URL instead (defaultLinkId 17380569).
 const STOKKE_LINK_IDS: Record<string, string> = {
   'stokke-tripp-trapp': '17384114',
   'stokke-clikk': '17384331',
   'stokke-nomi': '17384332',
-  'stokke-sale': '17380569',
+  'stokke-snoozi': '17384327',
+  'stokke-jetkids': '17384328',
+  'stokke-limas': '17384335',
+  'stokke-yoga': '17384337',
+  'stokke-sale': '17380569', // also YOYO³, Sleepi, Steps, Flexi Bath
 };
 const stokkeBrandUrl = (url: string) => {
   try { return /(^|\.)stokke\.com$/i.test(new URL(url).hostname); } catch { return false; }
@@ -86,7 +93,7 @@ const cjStokkeUrl = (destUrl: string, linkId: string, id: string) => {
 };
 const stokkeSaleHref = () => {
   const dest = cjStokkeUrl(STOKKE_SALE_URL, STOKKE_LINK_IDS['stokke-sale'], 'stokke-sale');
-  const href = trackedRetailerLink('brand', dest, { page: NL_PAGE, id: 'stokke-sale', brand: 'Stokke' });
+  const href = trackedRetailerLink('brand', dest, { page: NL_PAGE, id: 'stokke-sale', brand: 'Stokke', store: 'stokke' });
   if (!href.startsWith('/go?')) throw new Error(`expected a /go link for the Stokke sale page, got ${href}`);
   return SITE.url + href;
 };
@@ -103,9 +110,24 @@ const freshCutoff = new Date(Date.parse(lastCheckDay) - FRESH_DAYS * 864e5).toIS
 const storeName = (p: ProductView, r: ProductView['rows'][number]) => r.retailerName.replace(/ \(brand site\)$/, '');
 // Lowest in-stock price among retailers refreshed in the last FRESH_DAYS. Stale rows (e.g. a store whose scraper failed) are ignored.
 const IN_STOCK = (s: { availability: string | null }) => !s.availability || !/OutOfStock|SoldOut|Discontinued/i.test(s.availability);
+const freshRows = (p: ProductView) => p.rows.filter((r) => r.latest && r.latest.date >= freshCutoff && IN_STOCK(r.latest as any));
+const stokkeBrandRow = (p: ProductView) => freshRows(p).find((r) => r.retailer === 'brand' && stokkeBrandUrl(r.url));
+// Feature a Stokke product in "good prices" only when Stokke.com is even with or cheaper than other stores.
+// If another store is cheaper, leave it out of that section (don't feature a non-Stokke store as "Stokke").
+const stokkeTiedOrBest = (p: ProductView) => {
+  if (p.brand !== 'Stokke') return true;
+  const brand = stokkeBrandRow(p);
+  if (!brand) return false;
+  const others = freshRows(p).filter((r) => r !== brand);
+  return !others.length || brand.latest!.price <= Math.min(...others.map((r) => r.latest!.price)) + 0.005;
+};
 const freshBest = (p: ProductView) => {
-  const rows = p.rows.filter((r) => r.latest && r.latest.date >= freshCutoff && IN_STOCK(r.latest as any));
-  const r = rows.sort((a, b) => a.latest!.price - b.latest!.price)[0];
+  // When Stokke.com ties or beats other stores, feature the Stokke.com row (CJ link), not a tied retailer.
+  if (p.brand === 'Stokke' && stokkeTiedOrBest(p)) {
+    const brand = stokkeBrandRow(p);
+    if (brand) return { row: brand, price: brand.latest!.price, store: storeName(p, brand) };
+  }
+  const r = freshRows(p).sort((a, b) => a.latest!.price - b.latest!.price)[0];
   return r ? { row: r, price: r.latest!.price, store: storeName(p, r) } : null;
 };
 
@@ -139,10 +161,12 @@ const CATEGORY_KIND: Record<string, string> = { 'car-seats': 'Car seat', strolle
 const RENAMED: Record<string, { name: string; url: string }> = {
   'stokke-sleepi-mini': { name: 'Stokke Sleepi 3-in-1 Convertible Crib Bundle', url: 'https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/sleepi-complete-bundle-us.html' },
 };
-// Tracked prices that look like a deal in our data but aren't one on the store page.
-// stokke-yoyo3: the tracked Stokke URL is the YOYO³ frame alone (seat/newborn pack sold separately), now on Stokke's
-// "last chance" page at $399, which is the frame's regular price (Stokke, Nordstrom), checked 2026-10-29.
-const NOT_A_DEAL = new Set(['stokke-yoyo3']);
+// The tracked Stokke URL for stokke-yoyo3 is the YOYO³ frame alone (seat/newborn pack sold separately). $399 is the
+// frame price we tracked through Nov 2 (snapshots Oct 16–Nov 2). A $399.20 Prime Day entry in known-sale-prices.json
+// ("was $499.99") looks like a different, complete setup, so $399 at this URL is not itself a deal. Since Nov 3 the
+// same URL has been $299, 25% below that tracked frame price. Treat it as a deal only while the fresh Stokke price
+// stays meaningfully below $399.
+const YOYO_FRAME_REGULAR = 399;
 
 type Deal = { slug: string; name: string; price: number; store: string; pageHref: string; storeHref: string; note: string };
 const toDeal = (p: ProductView, note: string, slot: string): Deal | null => {
@@ -159,6 +183,8 @@ const pct = (p: ProductView, price: number) => (p.msrp ? Math.round(((p.msrp.amo
 // generic one would mislead (e.g. a discount that only applies to some colors).
 const DEAL_NOTE: Record<string, string> = {
   'stokke-nomi': '50% off select colors · final sale', // stokke.com Nomi page, "Outlet 50% discount", checked 2026-10-28
+  // Snapshots: Stokke.com frame price $399 through Nov 2, $299 from Nov 3 through Nov 11. Not the $499.99 Prime Day figure.
+  'stokke-yoyo3': '25% off the $399 we tracked through Nov 2',
 };
 
 // ---------- top deals: only fresh prices that are a real deal today ----------
@@ -186,23 +212,38 @@ const verifiedSale = (p: ProductView) => {
   const v = VERIFIED_SALE[p.slug]; const b = freshBest(p);
   return v && b && Math.abs(b.price - v.price) < 0.005 && b.price <= p.best!.price + 0.005 ? v : null;
 };
+const yoyoBelowFramePrice = (p: ProductView) => {
+  if (p.slug !== 'stokke-yoyo3') return false;
+  const b = freshBest(p);
+  // Same 3% band as the verdict "good" rule: only count YOYO when it's actually below the tracked $399 frame price.
+  return !!b && b.price <= YOYO_FRAME_REGULAR * (1 - 0.03);
+};
 const isDealToday = (p: ProductView) => {
-  if (NOT_A_DEAL.has(p.slug)) return false;
+  // Don't feature a Stokke product in "good prices" when another store is cheaper than Stokke.com.
+  if (p.brand === 'Stokke' && !stokkeTiedOrBest(p)) return false;
+  // YOYO at the $399 frame price is not a deal (see YOYO_FRAME_REGULAR). $299 is.
+  if (p.slug === 'stokke-yoyo3') return yoyoBelowFramePrice(p);
   if (verifiedSale(p)) return true;
   const b = freshBest(p);
   if (!b || (p.verdict.tone !== 'good' && p.verdict.tone !== 'fair')) return false;
   // the verdict must be about the fresh price, not a stale cheaper one
   return b.price <= p.best!.price + 0.005;
 };
-const offPct = (p: ProductView, price: number) => { const v = verifiedSale(p); return v ? Math.round(((v.was - price) / v.was) * 100) : pct(p, price); };
-const rank = (p: ProductView) => (p.verdict.tone === 'good' || verifiedSale(p) ? 1 : 0) * 1000 + offPct(p, freshBest(p)!.price);
+const offPct = (p: ProductView, price: number) => {
+  const v = verifiedSale(p);
+  if (v) return Math.round(((v.was - price) / v.was) * 100);
+  if (p.slug === 'stokke-yoyo3') return Math.round(((YOYO_FRAME_REGULAR - price) / YOYO_FRAME_REGULAR) * 100);
+  return pct(p, price);
+};
+// Verified live sales slightly ahead of a same-% "good" verdict so ties (e.g. SNOO and YOYO at 25%) stay stable.
+const rank = (p: ProductView) => (p.verdict.tone === 'good' || verifiedSale(p) ? 1 : 0) * 1000 + offPct(p, freshBest(p)!.price) * 10 + (verifiedSale(p) ? 1 : 0);
 const TOP_N = EDITION === 'weekly' ? 5 : 9;
 // Weekly: need order (car seat first). Black Friday / Cyber Monday: the biggest real discounts on registry gear go first,
 // high chairs (not needed until about 6 months) last.
 const topDeals = productViews.filter(isDealToday).sort((a, b) => rank(b) - rank(a)).slice(0, TOP_N)
   .sort((a, b) => EDITION === 'weekly' ? need(a) - need(b) || rank(b) - rank(a) : (need(a) >= 6 ? 1 : 0) - (need(b) >= 6 ? 1 : 0) || rank(b) - rank(a))
   .map((p, i) => toDeal(p, dealNote(p, freshBest(p)!.price), `deal-${i + 1}-${p.slug}`)!);
-const skippedStale = productViews.filter((p) => (p.verdict.tone === 'good' || p.verdict.tone === 'fair') && !isDealToday(p) && !NOT_A_DEAL.has(p.slug));
+const skippedStale = productViews.filter((p) => (p.verdict.tone === 'good' || p.verdict.tone === 'fair') && !isDealToday(p) && p.slug !== 'stokke-yoyo3');
 
 // ---------- worth waiting for: full price today, with last year's Black Friday price as the yardstick ----------
 const WAIT_PICKS: { slug: string; note: string }[] = [
@@ -278,10 +319,10 @@ const SUBJECT: Record<Edition, string> = {
   'cyber-monday': topDeals.length ? 'Cyber Monday baby gear deals worth it (and what\'s still full price)' : 'Cyber Monday: what\'s actually on sale in baby gear',
 };
 const subject = issue === 3 && SEND_DATE < STOKKE_SALE_START
-  ? "Stokke's Black Friday sale starts Nov 19 (and what's on sale now)"
+  ? "Black Friday deals are starting (and what's on sale now)"
   : SUBJECT[EDITION];
 // Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached. Fewer deals if it won't fit in 150.
-const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp' };
+const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp', 'stokke-yoyo3': 'Stokke YOYO³', 'miku-pro': 'Miku Pro' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
 const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ' };
 const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.' };
@@ -293,11 +334,16 @@ const PREVIEW_NONE: Record<Edition, string> = {
 const previewFor = (n: number) => `${PREVIEW_LEAD[EDITION]}${topDeals.slice(0, n).map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ')}.${PREVIEW_TAIL[EDITION]}`;
 let preview = PREVIEW_NONE[EDITION];
 for (let n = Math.min(3, topDeals.length); n >= 1; n--) { const t = previewFor(n); if (t.length <= 150) { preview = t; break; } }
-if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
-  const snoo = topDeals.find((d) => d.slug === 'happiest-baby-snoo');
-  preview = snoo
-    ? `Stokke's holiday sale starts Nov 19: Tripp Trapp from 20% off, YOYO up to 25% off, per Stokke. Plus SNOO ${fmtMoney(snoo.price)} now.`
-    : "Stokke's holiday sale starts Nov 19: Tripp Trapp from 20% off, YOYO up to 25% off, per Stokke. Plus what's on sale now.";
+if (issue === 3 && SEND_DATE < STOKKE_SALE_START && topDeals.length) {
+  // Lead with the top current deals, not the upcoming Stokke sale (that's further down in the email).
+  preview = PREVIEW_NONE[EDITION];
+  const names = (n: number) => topDeals.slice(0, n).map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ');
+  const candidates: string[] = [];
+  for (let n = Math.min(3, topDeals.length); n >= 1; n--) {
+    const lead = names(n);
+    candidates.push(`${lead}. Plus Stokke's holiday sale starting Nov 19.`, `${lead}. Stokke's sale starts Nov 19.`, previewFor(n));
+  }
+  for (const t of candidates) { if (t.length <= 150) { preview = t; break; } }
 }
 if (preview.length > 150) throw new Error(`preview text is ${preview.length} chars; Mailchimp cuts it at 150`);
 
@@ -332,7 +378,7 @@ const stokkeUpcomingDeals: Deal[] = (['stokke-tripp-trapp', 'stokke-yoyo3', 'sto
 const B: Block[] = [];
 // Intro: the longer personal intro for the first two issues, then the short 2-sentence version.
 if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
-  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). This is the third email — thanks for sticking around. **Black Friday is ${weekday(bfOcc.start)}, ${md_(bfOcc.start)}, and Cyber Monday is ${md_(bfOcc.end)}**, but some of the better brand sales start earlier. Stokke just shared its holiday timeline with us: Thursday, Nov 19 through Tuesday, Dec 8. Here's what's coming, and what's already on sale this week.` });
+  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). This is the third email — thanks for sticking around. **Black Friday is ${weekday(bfOcc.start)}, ${md_(bfOcc.start)}, and Cyber Monday is ${md_(bfOcc.end)}**, but some of the better deals are already here. Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.` });
 } else if (issue <= 2) {
   B.push({ t: 'p', text: `Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on the big gear you need before baby arrives (stroller, car seat, crib and the rest) and tells you plainly whether to **buy now or wait**.` });
   B.push({ t: 'p', text: issue === 1
@@ -347,21 +393,25 @@ if (EDITION === 'black-friday' && !(issue === 3 && SEND_DATE < STOKKE_SALE_START
   B.push({ t: 'p', text: `**Black Friday is ${weekday(bfOcc.start)}, ${md_(bfOcc.start)}, and Cyber Monday is ${md_(bfOcc.end)}.** Last year, brand sales started about a week early (around ${md_(bfLast!.start)}) and some ran into December ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. Here's what's on sale already and what to watch for.` });
 }
 
-if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
-  B.push({ t: 'h2', text: "🎄 Stokke's holiday sale starts Nov 19" });
-  B.push({ t: 'p', text: `Stokke told us their Black Friday / holiday sale runs **Thursday, Nov 19 through Tuesday, Dec 8**. The percentages below are what Stokke announced. The sale hasn't started yet, so I don't have sale prices to share — just the prices we track today, so you know where each one stands.` });
-  B.push({ t: 'deals', items: stokkeUpcomingDeals });
-  B.push({ t: 'p', text: `Also in the sale, per Stokke (we don't track these, so I don't have current prices): Steps high chair up to 20% off, Flexi Bath up to 25%, Snoozi bassinet up to 35%, JetKids up to 25%, Limas bouncer up to 30%, and the Yoga carrier up to 20%.` });
-  B.push({ t: 'p', small: true, text: `I'll check prices when it goes live and include them in a later email. [Stokke's sale page →](${stokkeSaleHref()}) · [Our Stokke page →](${site('/brands/stokke', 'stokke-brand')}) · [Black Friday guide →](${site('/black-friday-baby-gear', 'stokke-bf-guide')})` });
-}
-
 const pricesChecked = { t: 'p' as const, small: true, text: `Prices checked ${md_(lastCheckDay)}. They change, so check the store before you buy.` };
-B.push({ t: 'h2', text: EDITION === 'cyber-monday' ? '🔥 Cyber Monday deals' : '🔥 On sale right now' });
+const goodPricesHeading = issue === 3 && SEND_DATE < STOKKE_SALE_START
+  ? '🔥 Good prices right now'
+  : (EDITION === 'cyber-monday' ? '🔥 Cyber Monday deals' : '🔥 On sale right now');
+B.push({ t: 'h2', text: goodPricesHeading });
 if (topDeals.length) B.push({ t: 'deals', items: topDeals });
 else B.push({ t: 'p', text: 'Nothing clears our bar this week. That happens, and it\'s useful to know.' });
 if (liveAnnounced.length) B.push({ t: 'ul', items: liveAnnounced.map((a) => `**[${a.store}](${announcedLink(a)}):** ${a.what}, through ${md_(a.end)}`) });
 B.push(pricesChecked);
 B.push({ t: 'button', text: 'See every deal on BabySaleSeason →', href: site('/#good-deals', 'button-all-deals') });
+
+if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
+  B.push({ t: 'h2', text: "🎄 Stokke's holiday sale starts Nov 19" });
+  B.push({ t: 'p', text: `Stokke told us their Black Friday / holiday sale runs **Thursday, Nov 19 through Tuesday, Dec 8**. The percentages below are what Stokke announced. The sale hasn't started yet, so I don't have sale prices to share — just the prices we track today, so you know where each one stands.` });
+  B.push({ t: 'deals', items: stokkeUpcomingDeals });
+  // Limas is Stokke's carrier, Yoga is the bouncer (Morgane's Nov 10 email swapped the names; discounts and link IDs stay with the real products).
+  B.push({ t: 'p', text: `Also in the sale, per Stokke (we don't track these, so I don't have current prices): Steps high chair up to 20% off, Flexi Bath up to 25%, Snoozi bassinet up to 35%, JetKids up to 25%, Limas carrier up to 30%, and the Yoga bouncer up to 20%.` });
+  B.push({ t: 'p', small: true, text: `I'll check prices when it goes live and include them in a later email. [Stokke's sale page →](${stokkeSaleHref()}) · [Our Stokke page →](${site('/brands/stokke', 'stokke-brand')}) · [Black Friday guide →](${site('/black-friday-baby-gear', 'stokke-bf-guide')})` });
+}
 
 if (EDITION === 'weekly') {
   B.push({ t: 'h2', text: '⏳ Buy now or wait for Black Friday?' });

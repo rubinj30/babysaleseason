@@ -7,7 +7,7 @@ How links in the Mailchimp newsletter are built (`scripts/draft-newsletter.ts`, 
 | Link | Goes to | Built by | Counted in |
 |---|---|---|---|
 | Product name, "see every deal", calendar, plan, registry, footer | babysaleseason.com page + `utm_source=newsletter&utm_medium=email&utm_campaign=issue-N&utm_content=<slot>` | `site()` | Mailchimp click report (per URL, `html_clicks` on) |
-| Store name ("at Stokke") | `https://babysaleseason.com/go?to=<store URL>&s=<store>&id=<slug>&p=/newsletter/issue-N` | `storeLink()` → `trackedRetailerLink()` | Mailchimp click report **and** D1 `clicks` (`page = '/newsletter/issue-N'`) |
+| Store name ("at Stokke") | `https://babysaleseason.com/go?to=<store URL>&s=<store>&id=<slug>&p=/newsletter/issue-N` | `storeLink()` → `trackedRetailerLink()` | Mailchimp click report **and** D1 `clicks` (`page = '/newsletter/issue-N'`). Stokke brand-site clicks use `s=stokke`, not `s=brand`. |
 | Citations | the source page, direct | `src()` | Mailchimp only |
 
 No Amazon links (direct or via `/go`) are put in the email: the generator throws if one sneaks in. Amazon buy links live
@@ -22,7 +22,7 @@ Store links already go through `trackedRetailerLink()`, so when a brand program 
 3. Re-run `npm run newsletter -- --issue=N` and re-upload the HTML. The `/go` `to=` becomes the network deep link and
    `{subid}` becomes e.g. `stokke-nomi.newsletter_issue-1`, so network reports show the sale came from the email.
 
-**Stokke newsletter exception (issue #3):** Stokke US is approved on CJ, but the live site is not wired yet (`affiliates.ts` has no Stokke template). The newsletter generator wraps Stokke brand-site destinations in a CJ click URL itself, then sends that through `/go`. The property PID is **101912541** (Baby Sale Season promotional property on publisher account 8107809 — do not use the company CID as the click PID). Link IDs came from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same link ID, so those (and the sale page) use sale-page ID 17380569 plus the destination URL.
+**Stokke newsletter exception (issue #3):** Stokke US is approved on CJ, but the live site is not wired yet (`affiliates.ts` on main has no Stokke template). The newsletter generator wraps Stokke brand-site destinations in a CJ click URL itself, then sends that through `/go` with `s=stokke` (same store label as the site's Stokke PR). The property PID is **101912541** (Baby Sale Season promotional property on publisher account 8107809 — do not use the company CID as the click PID). Link IDs match that PR and came from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same link ID, and Steps / Flexi Bath share another, so those (and the sale page) use sale-page ID 17380569 plus the destination URL.
 
 ## Counting newsletter traffic
 
@@ -77,8 +77,11 @@ npm run newsletter:push -- --issue=3 --test=jonathan.a.rubin@gmail.com
 ```
 
 Anything on sale by then moves into the top deals on its own; the watch list only shows items still at full price.
-Issue #3 also has a hand-written upcoming Stokke section (percentages from Stokke, current prices from our snapshots
-only — no invented sale prices before Nov 19). Store-wide or code-only sales the price tracker can't see go in
+Issue #3 leads with a "Good prices right now" section (the site's good-price / lowest-price logic, ranked by real
+savings from the latest refresh). A Stokke product is featured there only when the Stokke.com price is even with or
+better than other stores, and those store links use the CJ wrap with `s=stokke`. The upcoming Stokke sale (Nov 19–
+Dec 8, percentages from Stokke, current prices from our snapshots only — no invented sale prices before Nov 19)
+sits further down; Stokke stays out of the subject line. Store-wide or code-only sales the price tracker can't see go in
 `ANNOUNCED` in `scripts/draft-newsletter.ts` (store page + date verified; they only show while live on the send date).
 `newsletter:push` only updates the draft and sends tests; it can't send or schedule to the list (the free Mailchimp
 plan can't schedule either, so the send is manual).
