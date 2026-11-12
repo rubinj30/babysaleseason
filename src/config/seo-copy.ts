@@ -75,7 +75,7 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     title: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
     metaTitle: 'UPPAbaby Sale 2026: Black Friday Dates & Past Deals',
     h1: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
-    description: "UPPAbaby rarely goes on sale. Last Black Friday took about 20% off the Vista V3 and Cruz V3. Here's when to expect the next sale, plus today's prices.",
+    description: "UPPAbaby rarely goes on sale. Last Black Friday retailers took about 20% off the Vista V3 and select Cruz V3 colors. Past deals, likely timing and today's prices.",
     answer: {
       heading: 'How UPPAbaby sales have gone',
       points: [

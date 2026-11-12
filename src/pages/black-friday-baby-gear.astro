@@ -58,7 +58,7 @@ const faqs = [
 const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: `Black Friday baby deals ${year}`, path: '/black-friday-baby-gear' }]), faqLd(faqs));
 // Year and the parenthetical date come from the next Black Friday occurrence. The product count is productViews.length.
 const metaTitle = `Black Friday Baby Deals ${year}${next ? ` (${fmtDate(next.start, { month: 'short', day: 'numeric' })})` : ''}: What Goes on Sale`;
-const metaDescription = `What SNOO, UPPAbaby, Cybex, Nuna and Stokke discounted last Black Friday, with sources, plus today's prices to beat on ${productViews.length} products, so you know a real deal when you see one.`;
+const metaDescription = `What SNOO, UPPAbaby, Cybex, Nuna and Stokke discounted in Black Friday week 2025, with sources, plus today's prices to beat on ${productViews.length} products.`;
 ---
 <Base title={metaTitle} description={metaDescription} jsonLd={jsonLd} ogType="article">
   <article class="mx-auto max-w-4xl px-5 pt-8">
