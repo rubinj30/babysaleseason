@@ -23,7 +23,15 @@ const tradeSrc = { title: 'Target: Car Seat Trade-In (official page)', url: trad
 const springPattern = springs.length ? `the last ${springs.length} spring events started ${springs.map((o) => shortDate(o.start)).join(' and ')}` : '';
 
 const title = 'When Do Car Seats Go on Sale? Black Friday & 2026 Dates';
-const description = "Yes, car seats go on sale for Black Friday (Nov 27). Target's trade-in adds a 20% bonus in April and September; registry discounts take 15%. Dates and prices.";
+// Prefer the upcoming or live Black Friday occurrence; otherwise this year's, otherwise the latest known.
+const bfMetaOcc = (bf.status.state === 'upcoming' || bf.status.state === 'live' ? bf.status.occurrence : null)
+  ?? [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.start.slice(0, 4) === year)
+  ?? [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).at(-1)
+  ?? null;
+const bfMetaDate = bfMetaOcc ? fmtDate(bfMetaOcc.start) : null;
+const description = bfMetaDate
+  ? `Yes, car seats go on sale for Black Friday (${bfMetaDate}). Target's trade-in adds a 20% bonus in April and September; registry discounts take 15%.`
+  : `Yes, car seats go on sale for Black Friday. Target's trade-in adds a 20% bonus in April and September; registry discounts take 15%.`;
 
 const short = [
   `Black Friday and Cyber Week (late November) bring the biggest brand discounts. In 2025 Cybex had up to 40% off select car seats on its US site.`,

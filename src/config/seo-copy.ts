@@ -34,6 +34,10 @@ export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-12';
 export const SNOO_SALE_VERIFIED = '2026-11-10';
 export const SNOO_SALE_PRICE = 1496.25;
 export const SNOO_SALE_COMPARE_AT = 1995;
+// Published window on Happiest Baby's Black Friday Sale page (clocks in PST). End is inclusive
+// on the America/New_York calendar date used at build time (see blackFridayMetaDescription).
+export const SNOO_SALE_START = '2026-11-09';
+export const SNOO_SALE_END = '2026-11-29';
 
 // SNOO product page read on Nov 8, 2026 (SNOO_PRICE_CHECKED): price 1995.00 USD, compareAtPrice null.
 // SNOO_PRICE_ON_CHECK is that historical observation. It stays $1,995 even when the daily snapshot moves.
@@ -75,7 +79,7 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     title: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
     metaTitle: 'UPPAbaby Sale 2026: Black Friday Dates & Past Deals',
     h1: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
-    description: "UPPAbaby rarely goes on sale. Last Black Friday retailers took about 20% off the Vista V3 and select Cruz V3 colors. Past deals, likely timing and today's prices.",
+    description: "UPPAbaby rarely goes on sale. Last Black Friday retailers took about 20% off the Vista V3 and select Cruz V3 colors. Past deals, timing and today's prices.",
     answer: {
       heading: 'How UPPAbaby sales have gone',
       points: [

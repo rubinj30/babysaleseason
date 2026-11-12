@@ -12,6 +12,7 @@ import { blackFriday, productViews, fmtMoney, fmtDate, TODAY, events, eventStatu
 import { RULE } from '../lib/verdict';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
 import { BRAND_COPY, SRC, GUIDES_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED } from '../config/seo-copy';
+import { blackFridayMetaDescription } from '../lib/bf-meta';
 const page = pagePath(Astro.url.pathname);
 // Brand-run sales with announced dates and discounts (data/sale-events.json kind 'brand-sale'), shown until they end.
 const brandSales = events.filter((x) => x.kind === 'brand-sale' && ['upcoming', 'live'].includes(eventStatus(x).state));
@@ -57,8 +58,9 @@ const faqs = [
 
 const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: `Black Friday baby deals ${year}`, path: '/black-friday-baby-gear' }]), faqLd(faqs));
 // Year and the parenthetical date come from the next Black Friday occurrence. The product count is productViews.length.
+// The current-sale clause (SNOO, Stokke) is built from sale data and drops off after each sale ends; see blackFridayMetaDescription.
 const metaTitle = `Black Friday Baby Deals ${year}${next ? ` (${fmtDate(next.start, { month: 'short', day: 'numeric' })})` : ''}: What Goes on Sale`;
-const metaDescription = `What SNOO, UPPAbaby, Cybex, Nuna and Stokke discounted in Black Friday week 2025, with sources, plus today's prices to beat on ${productViews.length} products.`;
+const metaDescription = blackFridayMetaDescription(productViews.length);
 ---
 <Base title={metaTitle} description={metaDescription} jsonLd={jsonLd} ogType="article">
   <article class="mx-auto max-w-4xl px-5 pt-8">
