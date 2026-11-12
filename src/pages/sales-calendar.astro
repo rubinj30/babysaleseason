@@ -44,7 +44,7 @@ const jsonLd = graph(
 );
 const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && o.end < TODAY && o.redeemUntil >= TODAY);
 ---
-<Base title="Baby gear sale calendar 2026: when every brand goes on sale" description="When baby gear goes on sale in 2026, month by month and brand by brand: Black Friday, Prime Day, Target's car seat trade-in, Nordstrom and registry discounts." jsonLd={jsonLd}>
+<Base title="Baby Sale Calendar 2026: Every Big Baby Gear Sale by Month" description="Every 2026 baby sale event on one calendar, including Black Friday, Prime Day, Target's car seat trade-in, Nordstrom and registry discounts, sorted by month and brand." jsonLd={jsonLd}>
   <section class="mx-auto max-w-4xl px-5 pt-10">
     <h1 class="font-display text-4xl">Baby gear sale calendar 2026: when every brand goes on sale</h1>
     <p class="text-muted mt-3 max-w-2xl">The recurring sales that matter for strollers, car seats, bassinets and monitors. Every date links to its source. If a future date isn't published, we say "typically" and show when it happened last time. Black Friday and Cyber Monday dates here are the calendar dates. We have not verified complete 2026 sale dates and terms. Where a brand has published a window, its row says so. Updated {fmtDate(TODAY)}.</p>

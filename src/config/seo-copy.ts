@@ -69,11 +69,13 @@ export const SRC = {
 
 // Brand-page overrides (keyed by brand name in data/brands.json). Everything here is sourced or comes
 // from our own price data at build time (the brand page appends the live "what we see now" facts).
-export const BRAND_COPY: Record<string, { title: string; h1: string; description: string; answer: Editorial }> = {
+// `title` is also the visible link text on the Black Friday page. `metaTitle`, when set, is the document title only.
+export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1: string; description: string; answer: Editorial }> = {
   UPPAbaby: {
     title: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
+    metaTitle: 'UPPAbaby Sale 2026: Black Friday Dates & Past Deals',
     h1: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
-    description: 'UPPAbaby rarely discounts. Past deals: about 20% off Vista V3 and Cruz V3 at Black Friday 2025, 20% off retired Jake colors in May 2026. Prices and dates.',
+    description: "UPPAbaby rarely goes on sale. Last Black Friday took about 20% off the Vista V3 and Cruz V3. Here's when to expect the next sale, plus today's prices.",
     answer: {
       heading: 'How UPPAbaby sales have gone',
       points: [

@@ -56,8 +56,11 @@ const faqs = [
 ].filter((x): x is { q: string; a: string } => !!x);
 
 const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: `Black Friday baby deals ${year}`, path: '/black-friday-baby-gear' }]), faqLd(faqs));
+// Year and the parenthetical date come from the next Black Friday occurrence. The product count is productViews.length.
+const metaTitle = `Black Friday Baby Deals ${year}${next ? ` (${fmtDate(next.start, { month: 'short', day: 'numeric' })})` : ''}: What Goes on Sale`;
+const metaDescription = `What SNOO, UPPAbaby, Cybex, Nuna and Stokke discounted last Black Friday, with sources, plus today's prices to beat on ${productViews.length} products, so you know a real deal when you see one.`;
 ---
-<Base title={`Black Friday baby deals ${year}: dates, past deals & prices`} description={`Black Friday baby deals ${year}${next ? ` (${fmtDate(next.start, { month: 'short', day: 'numeric' })})` : ''}: what SNOO, UPPAbaby, Cybex, Nuna and Stokke discounted${prevYear ? ` in ${prevYear}` : ''}, with sources, and today's prices to beat on ${productViews.length} products.`} jsonLd={jsonLd} ogType="article">
+<Base title={metaTitle} description={metaDescription} jsonLd={jsonLd} ogType="article">
   <article class="mx-auto max-w-4xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Black Friday</span></nav>
     <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links are affiliate links, and we may earn a small commission at no cost to you. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>

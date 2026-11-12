@@ -20,8 +20,11 @@ const regSrc = reg.map((d) => d.source);
 const tradeSrc = { title: 'Target: Car Seat Trade-In (official page)', url: trade.extraSources?.[0]?.url ?? 'https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu' };
 const bump = { title: 'The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)', url: 'https://www.thebump.com/a/amazon-prime-day-deals' };
 
-const title = `When do strollers go on sale? ${year} month-by-month guide`;
-const description = `Strollers go on sale for Black Friday (about 20% off UPPAbaby in 2025, up to 30% at Stokke), Target's trade-in (20%) and registry discounts. Dates and prices.`;
+// Article JSON-LD keeps the previous headline and description. Document title and meta description are separate.
+const articleTitle = `When do strollers go on sale? ${year} month-by-month guide`;
+const articleDescription = `Strollers go on sale for Black Friday (about 20% off UPPAbaby in 2025, up to 30% at Stokke), Target's trade-in (20%) and registry discounts. Dates and prices.`;
+const title = 'When Do Strollers Go on Sale? Black Friday & 2026 Dates';
+const description = "The biggest stroller sales come at Black Friday: about 20% off UPPAbaby in 2025 and up to 30% at Stokke. Target's trade-in and registry discounts are the other big chances. Here are the dates and today's prices.";
 
 const short = [
   'Black Friday and Cyber Week (late November) are the best-documented stroller sales: about 20% off UPPAbaby Vista V3 and Cruz V3 at retailers in 2025, up to 30% off Stokke sitewide, 30% off a Nuna travel system at Nordstrom.',
@@ -70,7 +73,7 @@ const faqs = [
 
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: 'When do strollers go on sale?', path }]),
-  articleLd({ headline: title, description, path, datePublished: GUIDES_UPDATED, dateModified: TODAY }),
+  articleLd({ headline: articleTitle, description: articleDescription, path, datePublished: GUIDES_UPDATED, dateModified: TODAY }),
   faqLd(faqs),
 );
 ---

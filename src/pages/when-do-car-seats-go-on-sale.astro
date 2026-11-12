@@ -22,8 +22,11 @@ const regSrc = reg.map((d) => d.source);
 const tradeSrc = { title: 'Target: Car Seat Trade-In (official page)', url: trade.extraSources?.[0]?.url ?? 'https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu' };
 const springPattern = springs.length ? `the last ${springs.length} spring events started ${springs.map((o) => shortDate(o.start)).join(' and ')}` : '';
 
-const title = `When do car seats go on sale? ${year} month-by-month guide`;
-const description = `Car seats go on sale for Black Friday, Target's Car Seat Trade-In (April & Sept, 20%) and registry discounts (15%). Dates, discount sizes and today's prices.`;
+// Article JSON-LD keeps the previous headline and description. Document title and meta description are separate.
+const articleTitle = `When do car seats go on sale? ${year} month-by-month guide`;
+const articleDescription = `Car seats go on sale for Black Friday, Target's Car Seat Trade-In (April & Sept, 20%) and registry discounts (15%). Dates, discount sizes and today's prices.`;
+const title = 'When Do Car Seats Go on Sale? Black Friday & 2026 Dates';
+const description = "Yes, car seats go on sale for Black Friday (Nov 27). Target's trade-in takes 20% off in April and September, and registry discounts take 15%. Here are the dates and today's prices.";
 
 const short = [
   `Black Friday and Cyber Week (late November) bring the biggest brand discounts. In 2025 Cybex had up to 40% off select car seats on its US site.`,
@@ -74,7 +77,7 @@ const faqs = [
 
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: 'When do car seats go on sale?', path }]),
-  articleLd({ headline: title, description, path, datePublished: GUIDES_UPDATED, dateModified: TODAY }),
+  articleLd({ headline: articleTitle, description: articleDescription, path, datePublished: GUIDES_UPDATED, dateModified: TODAY }),
   faqLd(faqs),
 );
 ---
