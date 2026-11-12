@@ -24,3 +24,4 @@
 2026-11-09 refreshed=62 failed=0 deploy=ok id=24632370 (no Nov 8 run; Nov 9 readings appended after Nov 7)
 2026-11-10 refreshed=62 failed=0 deploy=ok id=8d864ed5
 2026-11-11 refreshed=79 failed=0 deploy=ok id=793a2503
+2026-11-12 refreshed=79 failed=0 deploy=ok id=ef27f907
