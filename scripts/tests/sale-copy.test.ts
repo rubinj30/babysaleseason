@@ -1,8 +1,9 @@
 // Locks the November 8, 2026 sale-announcement corrections and the November 10, 2026 live-SNOO-sale update. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BRAND_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK } from '../../src/config/seo-copy';
+import { BRAND_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END } from '../../src/config/seo-copy';
 import { fmtDate, fmtMoney, productViews, type ProductView } from '../../src/lib/data';
+import { BF_META_HISTORY, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
 import { snooFacts, snooFaqs } from '../../src/lib/snoo';
 import { faqLd } from '../../src/lib/seo';
 
@@ -98,4 +99,22 @@ assert.equal(/fmtMoney\(f\.buy\)\} on/.test(guide), false);
 for (const desc of [BRAND_COPY.Nuna.description, BRAND_COPY['Happiest Baby'].description, PRODUCT_META['happiest-baby-snoo'].description(1995)]) {
   assert.ok(desc.length >= 70 && desc.length <= 170, `${desc.length}: ${desc}`);
 }
+
+assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby rarely goes on sale. Last Black Friday retailers took about 20% off the Vista V3 and select Cruz V3 colors. Past deals, timing and today's prices.");
+assert.ok(BRAND_COPY.UPPAbaby.description.length <= 160, `UPPAbaby desc ${BRAND_COPY.UPPAbaby.description.length}`);
+
+assert.equal(snooSalePercent(), 25);
+const n = productViews.length;
+const both = blackFridayMetaDescription(n, '2026-11-12');
+assert.equal(both, `SNOO is 25% off through Nov 29 and Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby, Cybex and Nuna cut in 2025, plus prices on the ${n} products we track.`);
+const snooOnly = blackFridayMetaDescription(n, '2026-11-30'); // day after SNOO_SALE_END
+assert.equal(snooOnly, `Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby, Cybex and Nuna cut in 2025, plus prices on the ${n} products we track.`);
+assert.equal(blackFridayMetaDescription(n, SNOO_SALE_END).startsWith('SNOO is 25% off'), true); // end date inclusive
+const after = blackFridayMetaDescription(n, '2026-12-09');
+assert.equal(after, BF_META_HISTORY(n));
+assert.equal(blackFridayMetaDescription(n, '2026-12-08').startsWith("Stokke's sale runs"), true); // Stokke end inclusive
+for (const [label, desc] of [['both', both], ['snoo-ended', snooOnly], ['fallback', after], ['history', BF_META_HISTORY(n)]] as const) {
+  assert.ok(desc.length >= 120 && desc.length <= 160, `${label} ${desc.length}: ${desc}`);
+}
+
 console.log('sale-copy: ok');

@@ -68,7 +68,7 @@ const defaultTitle = `When does ${Q} go on sale? Sale history & ${year} dates`;
 const firstSentence = b.info.pattern.split(/(?<=\.)\s/)[0];
 const tail = `${B} sale history with sources, today's prices on ${products.length} model${products.length > 1 ? 's' : ''}, the lowest we've seen, and Black Friday ${year} dates.`;
 const defaultDescription = (firstSentence + ' ' + tail).length <= 165 ? `${firstSentence} ${tail}` : tail;
-const title = copy?.title ?? defaultTitle;
+const title = copy?.metaTitle ?? copy?.title ?? defaultTitle;
 const description = copy?.description ?? defaultDescription;
 if (copy?.answer.heading.endsWith('?')) faqs.splice(1, 0, { q: copy.answer.heading, a: copy.answer.points.map((pt) => pt.text).join(' ') });
 const h1 = copy?.h1 ?? `When does ${Q} go on sale?`;

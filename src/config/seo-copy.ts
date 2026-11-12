@@ -34,6 +34,10 @@ export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-12';
 export const SNOO_SALE_VERIFIED = '2026-11-10';
 export const SNOO_SALE_PRICE = 1496.25;
 export const SNOO_SALE_COMPARE_AT = 1995;
+// Published window on Happiest Baby's Black Friday Sale page (clocks in PST). End is inclusive
+// on the America/New_York calendar date used at build time (see blackFridayMetaDescription).
+export const SNOO_SALE_START = '2026-11-09';
+export const SNOO_SALE_END = '2026-11-29';
 
 // SNOO product page read on Nov 8, 2026 (SNOO_PRICE_CHECKED): price 1995.00 USD, compareAtPrice null.
 // SNOO_PRICE_ON_CHECK is that historical observation. It stays $1,995 even when the daily snapshot moves.
@@ -69,11 +73,13 @@ export const SRC = {
 
 // Brand-page overrides (keyed by brand name in data/brands.json). Everything here is sourced or comes
 // from our own price data at build time (the brand page appends the live "what we see now" facts).
-export const BRAND_COPY: Record<string, { title: string; h1: string; description: string; answer: Editorial }> = {
+// `title` is also the visible link text on the Black Friday page. `metaTitle`, when set, is the document title only.
+export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1: string; description: string; answer: Editorial }> = {
   UPPAbaby: {
     title: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
+    metaTitle: 'UPPAbaby Sale 2026: Black Friday Dates & Past Deals',
     h1: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
-    description: 'UPPAbaby rarely discounts. Past deals: about 20% off Vista V3 and Cruz V3 at Black Friday 2025, 20% off retired Jake colors in May 2026. Prices and dates.',
+    description: "UPPAbaby rarely goes on sale. Last Black Friday retailers took about 20% off the Vista V3 and select Cruz V3 colors. Past deals, timing and today's prices.",
     answer: {
       heading: 'How UPPAbaby sales have gone',
       points: [
