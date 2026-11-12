@@ -84,14 +84,10 @@
     "lastSuccess": "2026-11-12T05:41:57.527Z"
   },
   "stokke-sleepi-mini|brand": {
-    "lastAttempt": "2026-11-12T05:41:57.527Z",
+    "lastAttempt": "2026-11-12T08:19:39.621Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2026-11-12T05:41:57.527Z",
-    "suspectLow": {
-      "price": 49,
-      "median": 1299
-    }
+    "lastSuccess": "2026-11-12T08:19:39.621Z"
   },
   "clek-liing|brand": {
     "lastAttempt": "2026-11-12T05:41:57.527Z",

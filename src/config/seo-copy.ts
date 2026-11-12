@@ -26,7 +26,9 @@ export const GUIDES_UPDATED = '2026-10-30';
 
 // America/New_York calendar date of this sale-announcement review. Not a price-check date.
 // Happiest Baby's own clocks are quoted in PST, as written on its pages, and are not converted.
-export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-10';
+export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-12';
+// Nov 12, 2026 (ET) re-review: SNOO still $1,496.25 through Nov 29, UPPAbaby's Greyson preview still undated,
+// Nuna still has no verified sale, and Stokke's Nov 19–Dec 8 window is unchanged.
 // Nov 10, 2026 (ET) re-review: Happiest Baby's Black Friday Sale page and SNOO product page now mark SNOO down.
 // SNOO_SALE_* is that observation; it is editorial and separate from the daily snapshot date.
 export const SNOO_SALE_VERIFIED = '2026-11-10';
@@ -35,7 +37,7 @@ export const SNOO_SALE_COMPARE_AT = 1995;
 
 // SNOO product page read on Nov 8, 2026 (SNOO_PRICE_CHECKED): price 1995.00 USD, compareAtPrice null.
 // SNOO_PRICE_ON_CHECK is that historical observation. It stays $1,995 even when the daily snapshot moves.
-// Distinct from SNOO_RENTAL.checked (rental fees, Oct 30) and from the daily snapshot date.
+// Distinct from SNOO_RENTAL.checked (rental fees, re-checked Nov 12) and from the daily snapshot date.
 export const SNOO_PRICE_CHECKED = '2026-11-08';
 export const SNOO_PRICE_ON_CHECK = 1995;
 
@@ -175,12 +177,13 @@ export const PRODUCT_META: Record<string, { title: string; description: (best: n
   },
 };
 
-// SNOO buy-vs-rent terms, read on happiestbaby.com on Oct 30, 2026 (rental page and SNOO product FAQ).
+// SNOO buy-vs-rent terms, read on happiestbaby.com (rental page). Fees last changed as of our Oct 30, 2026 read;
+// re-checked Nov 12, 2026: Basic $159, 6-Month Special $399 (list $599), reconditioning $99.50, return shipping $79.
 export const SNOO_RENTAL = {
-  checked: '2026-10-30',
+  checked: '2026-11-12',
   basicMonthly: 159,
   specialList: 599,
-  specialNow: 399, // shown as a "Limited Time Offer" on Oct 30, 2026
+  specialNow: 399, // still shown as a discounted 6-Month Special vs $599 on Nov 12, 2026
   reconditioning: 99.5,
   returnShipping: 79, // contiguous 48 states
   bf2025Pct: 30,

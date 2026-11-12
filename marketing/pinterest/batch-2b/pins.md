@@ -35,7 +35,7 @@ UTM: `?utm_source=pinterest&utm_medium=social&utm_campaign=batch2b`
 ## 5. Wed Nov 11, 12 PM ET — When does Nuna go on sale?
 - **Image:** `05-nuna-black-friday.png`
 - **Title:** When Does Nuna Go on Sale? Black Friday & Cyber Week Is the Window
-- **Description:** Nuna doesn't sell direct in the US, so deals come from retailers, mostly around Black Friday and Cyber Week. In 2025 Nordstrom had 30% off the PIPA urbn + MIXX next travel system. MIXX next stroller is $900 at Albee Baby and MacroBaby today (Nov 6, 2026). Heads up: Babylist's registry completion discount excludes Nuna.
+- **Description:** Nuna sells direct in the US (Nuna Direct ships to all 50 states; Alaska/Hawaii $80 flat) and through retailers. The discounts we've verified came from retailers around Black Friday and Cyber Week. In 2025 Nordstrom had 30% off the PIPA urbn + MIXX next travel system. MIXX next stroller is $900 at Albee Baby and MacroBaby today (Nov 6, 2026). Heads up: Babylist's registry completion discount excludes Nuna.
 - **URL:** https://babysaleseason.com/brands/nuna?utm_source=pinterest&utm_medium=social&utm_campaign=batch2b
 - **Board:** Stroller & Car Seat Buying Tips
 

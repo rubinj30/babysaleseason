@@ -147,7 +147,7 @@ const KIND: Record<string, string> = {
   'cybex-cloud-t': 'Infant car seat',
   'owlet-dream-duo-3': 'Sock monitor + video camera',
   'uppababy-kona': 'Full-size stroller',
-  'stokke-sleepi-mini': 'Convertible crib, mattresses included',
+  'stokke-sleepi-mini': 'Oval mini crib, mattress, drape rod and sheet included',
   'happiest-baby-snoo': 'Smart bassinet',
   'owlet-dream-sock': 'Sock baby monitor',
   'stokke-nomi': 'High chair, from about 6 months',
@@ -157,10 +157,7 @@ const KIND: Record<string, string> = {
 };
 const CATEGORY_KIND: Record<string, string> = { 'car-seats': 'Car seat', strollers: 'Stroller', sleep: 'Sleep', monitors: 'Baby monitor', carriers: 'Baby carrier', 'high-chairs': 'High chair', feeding: 'Feeding' };
 // The store page a link now lands on, when the store has moved the product (named as the page names it).
-// stokke.com redirects the Sleepi Mini Bundle URL to the Sleepi 3-in-1 Convertible Crib bundle, same $1,299 (was $1,585), checked 2026-10-29.
-const RENAMED: Record<string, { name: string; url: string }> = {
-  'stokke-sleepi-mini': { name: 'Stokke Sleepi 3-in-1 Convertible Crib Bundle', url: 'https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/sleepi-complete-bundle-us.html' },
-};
+const RENAMED: Record<string, { name: string; url: string }> = {};
 // The tracked Stokke URL for stokke-yoyo3 is the YOYO³ frame alone (seat/newborn pack sold separately). $399 is the
 // frame price we tracked through Nov 2 (snapshots Oct 16–Nov 2). A $399.20 Prime Day entry in known-sale-prices.json
 // ("was $499.99") looks like a different, complete setup, so $399 at this URL is not itself a deal. Since Nov 3 the
@@ -322,7 +319,7 @@ const subject = issue === 3 && SEND_DATE < STOKKE_SALE_START
   ? "Black Friday deals are starting (and what's on sale now)"
   : SUBJECT[EDITION];
 // Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached. Fewer deals if it won't fit in 150.
-const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi crib', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp', 'stokke-yoyo3': 'Stokke YOYO³', 'miku-pro': 'Miku Pro' };
+const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi Mini', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp', 'stokke-yoyo3': 'Stokke YOYO³', 'miku-pro': 'Miku Pro' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
 const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ' };
 const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.' };
@@ -356,7 +353,7 @@ type Block =
 const stokkeUpcomingNote: Record<string, string> = {
   'stokke-tripp-trapp': 'currently full list. Stokke says the sale starts at 20% off.',
   'stokke-yoyo3': "currently $299 on Stokke, down from $399 we tracked through Nov 2. Stokke says up to 25% off (accessories up to 35%) starting Nov 19 — I'll check then whether it goes any lower.",
-  'stokke-sleepi-mini': "currently 18% off the $1,585 bundle. Stokke's Nov 19 sale is up to 10% off Sleepi Mini only, per Stokke — the bundle deal already on the site may be the better cut.",
+  'stokke-sleepi-mini': "currently $798 on Stokke, with no marked-down list price on the Mini bundle page. Stokke's Nov 19 sale is up to 10% off Sleepi Mini only, per Stokke.",
   'stokke-clikk': "currently 21% off $189. The Nov 19 sale is up to 20% off, per Stokke — today's price already matches that.",
   'stokke-nomi': 'currently $184.50 on select colors (50% off, final sale). The Nov 19 sale is up to 20% off, per Stokke — the outlet price is already a deeper cut on those colors.',
 };

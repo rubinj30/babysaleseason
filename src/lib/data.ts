@@ -119,10 +119,15 @@ function productPhoto(p: Product): ProductPhoto | null {
 const IN_STOCK = (s: Snapshot) => !s.availability || /InStock|LowStock|LimitedAvailability|PreOrder|BackOrder|OnlineOnly/i.test(s.availability);
 
 export function productView(p: Product): ProductView {
-  // Only readings from retailer listings we still track: a dropped listing was dropped because it was a different
-  // product (e.g. Albee's chair-only Tripp Trapp at $199.20, dropped Oct 17, 2026; see the product note).
+  // Only readings from retailer listings we still track, and only from that listing's current source URL.
+  // A dropped listing was dropped because it was a different product (e.g. Albee's chair-only Tripp Trapp at
+  // $199.20, dropped Oct 17, 2026; see the product note). The same applies when we correct a listing's URL to a
+  // different product page (e.g. stokke-sleepi-mini, which until Nov 12, 2026 pointed at Stokke's Sleepi 3-in-1
+  // complete bundle). Older rows stay in data/price-snapshots.jsonl but do not count toward current, lowest-ever,
+  // or verdict figures.
   const listed = new Set(p.retailers.map((r) => r.retailer));
-  const all = snapshots.filter((s) => s.product === p.slug && listed.has(s.retailer)).sort((a, b) => a.ts.localeCompare(b.ts));
+  const currentUrls = new Set(p.retailers.map((r) => r.url));
+  const all = snapshots.filter((s) => s.product === p.slug && listed.has(s.retailer) && currentUrls.has(s.url)).sort((a, b) => a.ts.localeCompare(b.ts));
   // Obvious mis-reads (e.g. Nov 2, 2026: $105 Tripp Trapp Baby Set price read for the $349 Tripp Trapp) never
   // count toward current, lowest or historical prices or the verdict. The snapshot file itself is untouched.
   const outliers = findOutliers(all);

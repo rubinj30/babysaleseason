@@ -649,17 +649,18 @@
     "category": "sleep",
     "tagline": "Oval mini crib for small rooms",
     "msrp": {
-      "amount": 1585,
-      "source": "https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/stokke-sleepi-mini-bundle.html",
-      "basis": "Brand site's listed original price",
-      "verifiedOn": "2026-10-16"
+      "amount": 798,
+      "source": "https://www.stokke.com/USA/en-us/nursery/sleepi-mini-bundle-us.html",
+      "basis": "Brand site's listed price for the Mini Bed, Mattress, Drape rod & Sheet bundle (no compare-at price shown)",
+      "verifiedOn": "2026-11-12"
     },
     "retailers": [
       {
         "retailer": "brand",
-        "url": "https://www.stokke.com/USA/en-us/nursery/stokke-sleepi/stokke-sleepi-mini-bundle.html"
+        "url": "https://www.stokke.com/USA/en-us/nursery/sleepi-mini-bundle-us.html"
       }
-    ]
+    ],
+    "note": "Until Nov 12, 2026 this listing used a Stokke URL that now redirects to the Sleepi 3-in-1 complete bundle (about $1,299), not the Mini. We now track Stokke's US Sleepi Mini bundle page. Those earlier complete-bundle readings are not used for the current price, lowest-ever figure, or verdict."
   },
   {
     "slug": "nanit-pro",
