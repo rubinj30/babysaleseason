@@ -11,7 +11,7 @@ status: draft
 # Real baby-gear deals this week (and what to wait for)
 *Issue #3 · Black Friday · November 16, 2026*
 
-Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=intro). This is the third email — thanks for sticking around. **Black Friday is Friday, Nov 27, and Cyber Monday is Nov 30**, but some of the better deals are already here. Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.
+Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=intro). **Black Friday is 11 days away, but some of the better brand sales start earlier.** Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.
 
 ## 🔥 Good prices right now
 
@@ -31,7 +31,7 @@ Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=n
 
 ## 🎄 Stokke's holiday sale starts Nov 19
 
-Stokke told us their Black Friday / holiday sale runs **Thursday, Nov 19 through Tuesday, Dec 8**. The percentages below are what Stokke announced. The sale hasn't started yet, so I don't have sale prices to share — just the prices we track today, so you know where each one stands.
+Stokke's holiday sale runs **Thursday, Nov 19 through Tuesday, Dec 8**. The percentages below are what Stokke announced. The sale hasn't started yet, so I don't have sale prices to share — just the prices we track today, so you know where each one stands.
 
 - **[Stokke Tripp Trapp](https://babysaleseason.com/high-chairs/stokke-tripp-trapp?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=stokke-upcoming-stokke-tripp-trapp)**: **$349** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.anrdoezrs.net%2Fclick-101912541-17384114%3Fsid%3Dstokke-tripp-trapp.newsletter_issue-3%26url%3Dhttps%253A%252F%252Fwww.stokke.com%252FUSA%252Fen-us%252Fhigh-chairs%252Ftripp-trapp%252Fstokke-tripp-trapp-highchair.html&s=stokke&id=stokke-tripp-trapp&p=%2Fnewsletter%2Fissue-3) · High chair, from about 6 months · currently full list. Stokke says the sale starts at 20% off.
 - **[Stokke YOYO³](https://babysaleseason.com/strollers/stokke-yoyo3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=stokke-upcoming-stokke-yoyo3)**: **$299** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.anrdoezrs.net%2Fclick-101912541-17380569%3Fsid%3Dstokke-yoyo3.newsletter_issue-3%26url%3Dhttps%253A%252F%252Fwww.stokke.com%252FUSA%252Fen-us%252Fstrollers%252Fyoyo-strollers%252F6480.html&s=stokke&id=stokke-yoyo3&p=%2Fnewsletter%2Fissue-3) · Travel stroller (frame; seat sold separately) · currently $299 on Stokke, down from $399 we tracked through Nov 2. Stokke says up to 25% off (accessories up to 35%) starting Nov 19 — I'll check then whether it goes any lower.
