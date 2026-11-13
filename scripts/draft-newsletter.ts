@@ -18,16 +18,13 @@
 //   - Store names ("at Stokke") go through our /go click counter with p=/newsletter/issue-N, built by
 //     trackedRetailerLink(), so they pick up any affiliate wrap configured in src/config/affiliates.ts
 //     (CJ/Awin/Impact templates) automatically: approve a program -> set its template -> re-run this script.
-//   - Newsletter-only exception: Stokke brand-site destinations are wrapped in a CJ click URL (property PID
-//     101912541, Baby Sale Season) before /go, with s=stokke (same store label as the site's Stokke PR). That
-//     wrap lives here, not in affiliates.ts, until Stokke is wired on the live site. Drop this wrap then so
-//     affiliates.ts is the single source of link IDs.
+//     Stokke brand-site clicks use the CJ wrap and s=stokke from affiliates.ts.
 //   - No Amazon links (direct or via /go) in the email, and never an Amazon Associates tag (we're not in the program).
 //     Amazon links live on the site pages the email links to.
 import fs from 'node:fs';
 import { productViews, fmtMoney, fmtDate, TODAY, blackFriday, events, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
-import { trackedRetailerLink, isAmazonUrl, subIdFor } from '../src/lib/links';
+import { trackedRetailerLink, isAmazonUrl } from '../src/lib/links';
 
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const issue = Number(arg('issue') || 1);
@@ -53,47 +50,22 @@ const site = (path: string, content: string) => {
   return u.toString() + (hash ? `#${hash}` : '');
 };
 // Store link: /go click counter (absolute), affiliate-wrapped via src/config/affiliates.ts when a program is live.
-// Stokke brand-site URLs also get a newsletter-only CJ wrap (not configured in affiliates.ts yet) and s=stokke.
+// Stokke brand-site clicks get the CJ wrap and s=stokke from that config (do not wrap again here).
 const storeLink = (p: ProductView, r: ProductView['rows'][number]) => {
   if (isAmazonUrl(r.url)) throw new Error(`Amazon link for ${p.slug}: Amazon links are kept out of the email`);
-  const stokke = stokkeBrandUrl(r.url);
-  const dest = stokke ? cjStokkeUrl(r.url, stokkeLinkId(p.slug), p.slug) : r.url;
-  const href = trackedRetailerLink(r.retailer, dest, { page: NL_PAGE, id: p.slug, brand: p.brand, ...(stokke ? { store: 'stokke' } : {}) });
+  const href = trackedRetailerLink(r.retailer, r.url, { page: NL_PAGE, id: p.slug, brand: p.brand });
   if (!href.startsWith('/go?')) throw new Error(`expected a /go link for ${p.slug}, got ${href}`);
   return SITE.url + href;
 };
 
-// CJ property PID for the Baby Sale Season promotional property on publisher account 8107809.
-// Confirmed in the CJ account (property is Active); not present in Gmail. Do not use the company CID 8107809
-// in click-<PID>-<LINKID> links. Keep this out of src/config/affiliates.ts until Stokke is wired on the live site.
-const CJ_STOKKE_PID = '101912541';
 const STOKKE_SALE_URL = 'https://www.stokke.com/USA/en-us/category/sale';
 const STOKKE_SALE_START = '2026-11-19';
 const STOKKE_SALE_END = '2026-12-08';
-// Link IDs match the site's Stokke PR (from Stokke's Nov 10, 2026 email). YOYO³ and Sleepi Mini were given
-// the same ID (17384325), and Steps / Flexi Bath share 17384121, so those use the sale-page ID plus the
-// product URL instead (defaultLinkId 17380569).
-const STOKKE_LINK_IDS: Record<string, string> = {
-  'stokke-tripp-trapp': '17384114',
-  'stokke-clikk': '17384331',
-  'stokke-nomi': '17384332',
-  'stokke-snoozi': '17384327',
-  'stokke-jetkids': '17384328',
-  'stokke-limas': '17384335',
-  'stokke-yoga': '17384337',
-  'stokke-sale': '17380569', // also YOYO³, Sleepi, Steps, Flexi Bath
-};
 const stokkeBrandUrl = (url: string) => {
   try { return /(^|\.)stokke\.com$/i.test(new URL(url).hostname); } catch { return false; }
 };
-const stokkeLinkId = (slug: string) => STOKKE_LINK_IDS[slug] ?? STOKKE_LINK_IDS['stokke-sale'];
-const cjStokkeUrl = (destUrl: string, linkId: string, id: string) => {
-  const sid = subIdFor({ subId: 'product-page' }, { page: NL_PAGE, id });
-  return `https://www.anrdoezrs.net/click-${CJ_STOKKE_PID}-${linkId}?sid=${encodeURIComponent(sid)}&url=${encodeURIComponent(destUrl)}`;
-};
 const stokkeSaleHref = () => {
-  const dest = cjStokkeUrl(STOKKE_SALE_URL, STOKKE_LINK_IDS['stokke-sale'], 'stokke-sale');
-  const href = trackedRetailerLink('brand', dest, { page: NL_PAGE, id: 'stokke-sale', brand: 'Stokke', store: 'stokke' });
+  const href = trackedRetailerLink('brand', STOKKE_SALE_URL, { page: NL_PAGE, id: 'stokke-sale', brand: 'Stokke' });
   if (!href.startsWith('/go?')) throw new Error(`expected a /go link for the Stokke sale page, got ${href}`);
   return SITE.url + href;
 };
@@ -105,7 +77,8 @@ const src = (u: string, label = 'source') => {
 // ---------- data ----------
 const priced = productViews.filter((p) => p.best);
 const lastCheck = priced.map((p) => p.best!.ts).sort().pop()!;
-const lastCheckDay = lastCheck.slice(0, 10);
+// Display the check date in ET, not UTC (a 7pm ET refresh is already the next UTC day).
+const lastCheckDay = new Date(lastCheck).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 const freshCutoff = new Date(Date.parse(lastCheckDay) - FRESH_DAYS * 864e5).toISOString().slice(0, 10);
 const storeName = (p: ProductView, r: ProductView['rows'][number]) => r.retailerName.replace(/ \(brand site\)$/, '');
 // Lowest in-stock price among retailers refreshed in the last FRESH_DAYS. Stale rows (e.g. a store whose scraper failed) are ignored.
@@ -179,7 +152,8 @@ const pct = (p: ProductView, price: number) => (p.msrp ? Math.round(((p.msrp.amo
 // Verified on the store's own page (date in the comment). These replace the generic "% off MSRP" note when the
 // generic one would mislead (e.g. a discount that only applies to some colors).
 const DEAL_NOTE: Record<string, string> = {
-  'stokke-nomi': '50% off select colors · final sale', // stokke.com Nomi page, "Outlet 50% discount", checked 2026-10-28
+  // Outlet 50% off select colors ended: stokke.com Nomi JSON-LD is $369 (full list) as of 2026-11-12 evening ET, no $184.50 on the page.
+  // 'stokke-nomi': '50% off select colors · final sale',
   // Snapshots: Stokke.com frame price $399 through Nov 2, $299 from Nov 3 through Nov 11. Not the $499.99 Prime Day figure.
   'stokke-yoyo3': '25% off the $399 we tracked through Nov 2',
 };
@@ -223,6 +197,9 @@ const isDealToday = (p: ProductView) => {
   if (verifiedSale(p)) return true;
   const b = freshBest(p);
   if (!b || (p.verdict.tone !== 'good' && p.verdict.tone !== 'fair')) return false;
+  // Issue #3's "Good prices right now" section is for standout deals. Modest "fair"
+  // cuts (e.g. UPPAbaby Aria V2, 11% off since mid-October) stay out.
+  if (issue === 3 && p.verdict.tone === 'fair') return false;
   // the verdict must be about the fresh price, not a stale cheaper one
   return b.price <= p.best!.price + 0.005;
 };
@@ -355,7 +332,7 @@ const stokkeUpcomingNote: Record<string, string> = {
   'stokke-yoyo3': "currently $299 on Stokke, down from $399 we tracked through Nov 2. Stokke says up to 25% off (accessories up to 35%) starting Nov 19 — I'll check then whether it goes any lower.",
   'stokke-sleepi-mini': "currently $798 on Stokke, with no marked-down list price on the Mini bundle page. Stokke's Nov 19 sale is up to 10% off Sleepi Mini only, per Stokke.",
   'stokke-clikk': "currently 21% off $189. The Nov 19 sale is up to 20% off, per Stokke — today's price already matches that.",
-  'stokke-nomi': 'currently $184.50 on select colors (50% off, final sale). The Nov 19 sale is up to 20% off, per Stokke — the outlet price is already a deeper cut on those colors.',
+  'stokke-nomi': 'currently full list. The Nov 19 sale is up to 20% off.',
 };
 const stokkeUpcomingDeals: Deal[] = (['stokke-tripp-trapp', 'stokke-yoyo3', 'stokke-sleepi-mini', 'stokke-clikk', 'stokke-nomi'] as const)
   .map((slug) => {

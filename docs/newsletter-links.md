@@ -22,7 +22,7 @@ Store links already go through `trackedRetailerLink()`, so when a brand program 
 3. Re-run `npm run newsletter -- --issue=N` and re-upload the HTML. The `/go` `to=` becomes the network deep link and
    `{subid}` becomes e.g. `stokke-nomi.newsletter_issue-1`, so network reports show the sale came from the email.
 
-**Stokke newsletter exception (issue #3):** Stokke US is approved on CJ, but the live site is not wired yet (`affiliates.ts` on main has no Stokke template). The newsletter generator wraps Stokke brand-site destinations in a CJ click URL itself, then sends that through `/go` with `s=stokke` (same store label as the site's Stokke PR). The property PID is **101912541** (Baby Sale Season promotional property on publisher account 8107809 — do not use the company CID as the click PID). Link IDs match that PR and came from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same link ID, and Steps / Flexi Bath share another, so those (and the sale page) use sale-page ID 17380569 plus the destination URL.
+**Stokke (issue #3):** Stokke US is live on CJ in `src/config/affiliates.ts`. Newsletter store links go through `trackedRetailerLink()`, which adds the CJ wrap and `s=stokke`. The property PID is **101912541** (Baby Sale Season promotional property on publisher account 8107809 — do not use the company CID as the click PID). Link IDs are in `affiliates.ts` and came from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same link ID, and Steps / Flexi Bath share another, so those (and the sale page) use sale-page ID 17380569 plus the destination URL. Do not wrap Stokke URLs a second time in the newsletter generator.
 
 ## Counting newsletter traffic
 
@@ -66,13 +66,13 @@ Weekly cadence after issue #1 (Mon Nov 2) and issue #2 (Mon Nov 9):
 | Issue | Edition | Send | Day-before refresh | Mailchimp draft |
 |---|---|---|---|---|
 | #2 | `black-friday` | Mon Nov 9, 2026, 8:30 AM ET (sent) | Nov 8 | `612be711d8` |
-| #3 | `black-friday` (Stokke sale starts Nov 19) | Mon Nov 16, 2026, 8:30 AM ET | Nov 15, 10 AM ET | `bf32efea65` |
+| #3 | `black-friday` (Stokke sale starts Nov 19) | Fri Nov 13, 2026 (morning, pending owner approval; was Mon Nov 16) | prices rechecked Nov 12 evening | `bf32efea65` |
 
-A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh the day before issue #3:
+A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh before sending issue #3:
 
 ```
 npm run refresh:all
-npm run newsletter -- --issue=3 --send-date=2026-11-16
+npm run newsletter -- --issue=3 --send-date=2026-11-13
 npm run newsletter:push -- --issue=3 --test=jonathan.a.rubin@gmail.com
 ```
 
