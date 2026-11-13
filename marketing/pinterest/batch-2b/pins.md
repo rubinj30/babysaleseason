@@ -7,7 +7,7 @@ UTM: `?utm_source=pinterest&utm_medium=social&utm_campaign=batch2b`
 ## 1. Sat Nov 7, 12 PM ET — UPPAbaby Vista V3 Black Friday
 - **Image:** `01-uppababy-vista-v3-black-friday.png`
 - **Title:** UPPAbaby Vista V3 Black Friday 2026: The Rare Sale Window + Price to Beat
-- **Description:** UPPAbaby almost never discounts, so Black Friday is the stroller window to watch. In 2025 retailers ran about 20% off the Vista V3 and select Cruz V3 colors. Today the brand site lists 99.99–99.99 by color, MacroBaby 99.99 (Nov 6, 2026). Black Friday is Nov 27, Cyber Monday Nov 30. Backup plan: about 15% off with a registry completion discount.
+- **Description:** UPPAbaby almost never discounts, so Black Friday is the stroller window to watch. In 2025 retailers ran about 20% off the Vista V3 and select Cruz V3 colors. Today the brand site lists $899.99–$999.99 by color, MacroBaby $999.99 (Nov 6, 2026). Black Friday is Nov 27, Cyber Monday Nov 30. Backup plan: about 15% off with a registry completion discount.
 - **URL:** https://babysaleseason.com/strollers/uppababy-vista-v3?utm_source=pinterest&utm_medium=social&utm_campaign=batch2b
 - **Board:** Black Friday Baby Deals
 
