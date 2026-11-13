@@ -5,7 +5,7 @@ preview: "Cybex Aton G Swivel car seat $299.97, Bugaboo Dragonfly $769.30, Stokk
 send_date: 2026-11-13
 edition: black-friday
 prices_checked: 2026-11-13T00:01:38.375Z
-status: draft
+status: sent
 ---
 
 # Real baby-gear deals this week (and what to wait for)
