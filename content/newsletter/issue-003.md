@@ -11,7 +11,7 @@ status: draft
 # Real baby-gear deals this week (and what to wait for)
 *Issue #3 · Black Friday · November 13, 2026*
 
-Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=intro). **Black Friday is 14 days away, but some of the better brand sales start earlier.** Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.
+Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-3&utm_content=intro), issue #3 of the paternity-leave side project I started to help parents catch the real baby-gear deals. **Black Friday is 14 days away, but some of the better brand sales start earlier.** Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.
 
 ## 🔥 Good prices right now
 
