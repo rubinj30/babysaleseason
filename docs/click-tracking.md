@@ -1,7 +1,8 @@
 # Outbound click tracking (/go)
 
 Cloudflare Web Analytics counts page views but not outbound link clicks. **Every commerce link**, including
-Amazon (product pages, searches, the baby registry, and Amazon help/citation links), goes through our own
+Amazon (product pages, searches, the baby registry, and Amazon help/citation links) and Babylist, Target, and
+Walmart registry, help, and other citation links, goes through our own
 redirect so clicks are counted in D1:
 ```
 /go?to=<encoded destination URL>&s=<store>&id=<product slug or event id>&p=<source page>
@@ -24,7 +25,7 @@ legacy Amazon links (old pages, sent newsletters).
 
 Logging never blocks or breaks the redirect: with no bindings, or if a write fails, the visitor is still redirected.
 `robots.txt` has `Disallow: /go` for every user agent, and the links keep `rel="sponsored nofollow noopener"`.
-Non-Amazon citation/source links are not routed through `/go`. Amazon help/citation links are, so those clicks are counted, still untagged, and they keep `rel="noopener"` (not sponsored).
+Citation/source links for Amazon, Babylist, Target, and Walmart are routed through `/go` so those clicks are counted, still untagged, and they keep `rel="noopener"` (not sponsored). Other citation/source links stay direct.
 
 ## Where clicks are stored
 
@@ -61,9 +62,9 @@ CREATE INDEX clicks_day ON clicks(day);
 `ts` and `day` are **UTC** (`day` = `YYYY-MM-DD`). Analytics Engine blobs: `blob1` store, `blob2` product, `blob3` page,
 `blob4` destination host, `blob5` country, `blob6` referrer host, `blob7` device; `double1` = 1; `index1` = store.
 
-`store` values in new /go visits include `amazon`, `step2` (Step2 via Awin), `brand` (other brand websites; see `host`), `albee`, `macrobaby`,
-`target`, `walmart`, `nordstrom`, and `buybuybaby`. `id` is the product slug, sale-event id, `registry`, or
-a help-article slug (`help-<nodeId>`) for Amazon citation links.
+`store` values in new /go visits include `amazon`, `step2` (Step2 via Awin), `stokke` (Stokke via CJ), `brand` (other brand websites; see `host`), `albee`, `macrobaby`,
+`target`, `walmart`, `babylist`, `nordstrom`, and `buybuybaby`. `id` is the product slug, sale-event id, `registry`,
+a help-article slug (`help-<id>`), or a short path slug for other citation pages.
 
 ## How to see click counts
 

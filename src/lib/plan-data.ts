@@ -2,7 +2,14 @@
 import { PLAN_STEPS } from '../config/plan';
 import { CATEGORIES } from '../config/site';
 import { productViews, events, fmtMoney, TODAY, type Occurrence } from './data';
+import { sourceHref } from './links';
 import type { PlanData, PlanSale } from './plan-core';
+
+// Route Amazon/Babylist/Target/Walmart citation links through /go so plan-page clicks are counted.
+function trackSrc<T extends { title: string; url: string } | null | undefined>(source: T): T {
+  if (!source) return source;
+  return { ...source, url: sourceHref(source.url, { page: '/plan' }) };
+}
 
 const bySlug = new Map(productViews.map((p) => [p.slug, p]));
 
@@ -23,7 +30,7 @@ function planSales(): PlanSale[] {
   for (const e of events) {
     if (!e.occurrences.length || e.kind === 'always-on') continue;
     const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
-    for (const o of occ) if (o.end >= TODAY) out.push({ id: e.id, name: e.name, start: o.start, end: o.end, label: o.label, expected: false, source: o.sources[0] ?? null });
+    for (const o of occ) if (o.end >= TODAY) out.push({ id: e.id, name: e.name, start: o.start, end: o.end, label: o.label, expected: false, source: trackSrc(o.sources[0] ?? null) });
     // A single brand's announced sale isn't projected into future years.
     if (e.kind === 'brand-sale') continue;
     const latest: Occurrence = occ[occ.length - 1];
@@ -35,7 +42,7 @@ function planSales(): PlanSale[] {
       if (e.id === 'black-friday-cyber-monday') { start = blackFridayOf(+lastYear + n); end = addDaysIso(start, 3); }
       if (out.some((x) => x.id === e.id && Math.abs(Date.parse(x.start) - Date.parse(start)) < 40 * 86400000)) continue;
       const when = e.id === 'black-friday-cyber-monday' ? `Black Friday falls on ${fmtShort(start)} (calendar date; retailer dates not announced yet)` : `Expected around ${monthName(start)}, based on ${fmtShort(o.start)}–${fmtShort(o.end)} (not announced yet)`;
-      out.push({ id: e.id, name: e.name, start, end, label: when, expected: true, source: o.sources[0] ?? null });
+      out.push({ id: e.id, name: e.name, start, end, label: when, expected: true, source: trackSrc(o.sources[0] ?? null) });
     }
   }
   return out.filter((s) => s.end >= TODAY).sort((a, b) => a.start.localeCompare(b.start));
@@ -51,9 +58,9 @@ export function planData(): PlanData {
   return {
     pricesCheckedOn: TODAY,
     sales: planSales(),
-    registry: (reg?.details ?? []).filter((d) => REGISTRY_DAYS[d.who] != null).map((d) => ({ who: d.who, daysBefore: REGISTRY_DAYS[d.who], what: d.what, source: d.source })),
+    registry: (reg?.details ?? []).filter((d) => REGISTRY_DAYS[d.who] != null).map((d) => ({ who: d.who, daysBefore: REGISTRY_DAYS[d.who], what: d.what, source: trackSrc(d.source) })),
     steps: PLAN_STEPS.map((s) => ({
-      id: s.id, title: s.title, why: s.why, window: s.window, windowLabel: s.windowLabel, safety: s.safety, category: s.category,
+      id: s.id, title: s.title, why: s.why, window: s.window, windowLabel: s.windowLabel, safety: s.safety ? { ...s.safety, sources: s.safety.sources.map((x) => trackSrc(x)) } : s.safety, category: s.category,
       categoryName: CATEGORIES.find((c) => c.slug === s.category)?.name ?? s.category,
       groups: s.products.map((g) => ({
         take: g.take,

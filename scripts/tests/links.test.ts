@@ -16,7 +16,7 @@ const a = amazonProductLink({ brand: 'X', name: 'X Y', retailers: [{ retailer: '
 assert.equal(a.kind, 'product'); assert.equal(new URL(a.href).searchParams.get('tag'), null); assert.ok(a.href.startsWith('https://www.amazon.com/dp/B000TEST'));
 const b = amazonProductLink({ brand: 'Doona', name: 'Doona+', retailers: [{ retailer: 'brand', url: 'https://www.doona.com/x' }] });
 assert.equal(b.kind, 'search'); assert.equal(new URL(b.href).hostname, 'www.amazon.com'); assert.equal(new URL(b.href).searchParams.get('tag'), null);
-// Source links: Amazon ones lose any tracking params, others pass through untouched.
+// Source links: Amazon, Babylist, Target, and Walmart go through /go (Amazon still untagged). Other sources stay direct.
 const help = 'https://www.amazon.com/gp/help/customer/display.html?nodeId=1&tag=babysaleseaso-20';
 const helpGo = new URL(sourceHref(help, { page: '/registry-completion-discounts' }), 'https://babysaleseason.com');
 assert.equal(helpGo.pathname, '/go');
@@ -25,13 +25,29 @@ assert.equal(helpGo.searchParams.get('id'), 'help-1');
 assert.equal(helpGo.searchParams.get('p'), '/registry-completion-discounts');
 assert.equal(helpGo.searchParams.get('to'), 'https://www.amazon.com/gp/help/customer/display.html?nodeId=1');
 assert.equal(amazonSourceId(help), 'help-1');
-assert.equal(sourceHref('https://corporate.target.com/x'), 'https://corporate.target.com/x');
+function assertSourceGo(href: string, store: string, id: string, page: string, to: string) {
+  const u = new URL(href, 'https://babysaleseason.com');
+  assert.equal(u.pathname, '/go');
+  assert.equal(u.searchParams.get('s'), store);
+  assert.equal(u.searchParams.get('id'), id);
+  assert.equal(u.searchParams.get('p'), page);
+  assert.equal(u.searchParams.get('to'), to);
+}
+const regPage = '/registry-completion-discounts';
+assertSourceGo(sourceHref('https://www.babylist.com/registry-discount', { page: regPage }), 'babylist', 'registry-discount', regPage, 'https://www.babylist.com/registry-discount');
+assertSourceGo(sourceHref('https://www.target.com/help/article/000062273', { page: regPage }), 'target', 'help-000062273', regPage, 'https://www.target.com/help/article/000062273');
+assertSourceGo(sourceHref('https://www.walmart.com/cp/baby-registry/1229485', { page: regPage }), 'walmart', 'baby-registry', regPage, 'https://www.walmart.com/cp/baby-registry/1229485');
+assertSourceGo(sourceHref('https://corporate.target.com/press/fact-sheet/2026/09/target-car-seat-trade-in-fall-2026', { page: '/sales-calendar' }), 'target', 'target-car-seat-trade-in-fall-2026', '/sales-calendar', 'https://corporate.target.com/press/fact-sheet/2026/09/target-car-seat-trade-in-fall-2026');
+assertSourceGo(sourceHref('https://corporate.target.com/news-features/article/2026/04/target-car-seat-trade-in-10-years-baby-event', { page: '/plan' }), 'target', 'target-car-seat-trade-in-10-years-baby-event', '/plan', 'https://corporate.target.com/news-features/article/2026/04/target-car-seat-trade-in-10-years-baby-event');
+assertSourceGo(sourceHref('https://help.target.com/help/TargetGuestHelpArticleDetail?articleId=ka9Kd000000L7UjIAK', { page: '/target-car-seat-trade-in' }), 'target', 'help-ka9kd000000l7ujiak', '/target-car-seat-trade-in', 'https://help.target.com/help/TargetGuestHelpArticleDetail?articleId=ka9Kd000000L7UjIAK');
+assert.equal(sourceHref('https://www.aap.org/en'), 'https://www.aap.org/en');
 assert.equal(amazonPlain('https://www.amazon.com/dp/B1?tag=x-20&linkCode=ll1&ascsubtag=a&th=1'), 'https://www.amazon.com/dp/B1?th=1');
 assert.equal(amazonPlain('https://www.macrobaby.com/p?tag=keep'), 'https://www.macrobaby.com/p?tag=keep');
 console.log('links: all tests passed');
 
 // --- Store links + per-retailer affiliate wrapping ---
 import { retailerLink, applyWrap, goLink, trackedRetailerLink, brandSiteLink, trackedAmazon, subIdFor, pagePath } from '../../src/lib/links';
+import { planData } from '../../src/lib/plan-data';
 import fs from 'node:fs';
 import type { Wrap } from '../../src/config/affiliates';
 const PURL = 'https://www.macrobaby.com/products/uppababy-vista-v3?variant=1';
@@ -160,4 +176,19 @@ for (const f of ['src/layouts/Base.astro', 'src/pages/disclosure.astro', 'src/pa
   assert.equal(/don't (currently )?earn|do not earn|Amazon Associates/i.test(t), false, f);
 }
 assert.match(fs.readFileSync('src/layouts/Base.astro', 'utf8'), /Some links are affiliate links, and we may earn a small commission at no cost to you\. It never affects our picks\./);
+
+// Plan-page JSON: registry and sale sources for Amazon/Babylist/Target/Walmart are already /go links.
+{
+  const plan = planData();
+  const byWho = Object.fromEntries(plan.registry.map((r) => [r.who, new URL(r.source.url, 'https://babysaleseason.com')]));
+  assert.equal(byWho.Amazon.pathname, '/go'); assert.equal(byWho.Amazon.searchParams.get('s'), 'amazon'); assert.equal(byWho.Amazon.searchParams.get('p'), '/plan');
+  assert.equal(byWho.Target.pathname, '/go'); assert.equal(byWho.Target.searchParams.get('s'), 'target'); assert.equal(byWho.Target.searchParams.get('to'), 'https://www.target.com/help/article/000062273');
+  assert.equal(byWho.Babylist.pathname, '/go'); assert.equal(byWho.Babylist.searchParams.get('s'), 'babylist'); assert.equal(byWho.Babylist.searchParams.get('to'), 'https://www.babylist.com/registry-discount');
+  assert.ok(plan.sales.some((s) => {
+    if (!s.source?.url.startsWith('/go?')) return false;
+    const u = new URL(s.source.url, 'https://babysaleseason.com');
+    return u.searchParams.get('s') === 'target' || u.searchParams.get('s') === 'walmart';
+  }), 'plan sales include a tracked Target or Walmart source');
+  console.log('links (plan sources): all tests passed');
+}
 console.log('links (store links + wrapping): all tests passed');

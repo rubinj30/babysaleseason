@@ -7,8 +7,9 @@ export { AMAZON_TRACKING_PARAMS };
 //                   (only when it's configured, i.e. not a placeholder).
 //   goLink()        same-origin /go click counter (worker/go.ts). Amazon destinations are untagged;
 //                   /go also strips leftover Associates params on the redirect.
-// Citation/source links use sourceHref(): non-Amazon stay direct (no /go, no rel=sponsored).
-// Amazon citation/help URLs also go through /go so those clicks are counted, still untagged.
+// Citation/source links use sourceHref(): Amazon, Babylist, Target, and Walmart go through /go so those
+// clicks are counted (destinations stay untagged; no affiliate wrap until a program is approved). Other
+// sources stay direct. Templates keep rel="noopener" on these citation /go links (not sponsored).
 
 export type LinkMeta = { page?: string; id?: string; store?: string };
 
@@ -104,29 +105,54 @@ export function amazonPlain(url: string) {
   return u.toString();
 }
 
-// Slug for an Amazon citation/help URL, used as /go id= when no product id is provided.
-export function amazonSourceId(url: string) {
+// Store slug for citation/source URLs we count through /go. Subdomains (help.target.com, corporate.walmart.com) count.
+export function trackedSourceStore(url: string): 'amazon' | 'babylist' | 'target' | 'walmart' | null {
+  try {
+    const h = new URL(url).hostname.toLowerCase().replace(/\.$/, '');
+    if (/(^|\.)amazon\.com$/i.test(h)) return 'amazon';
+    if (/(^|\.)babylist\.com$/i.test(h)) return 'babylist';
+    if (/(^|\.)target\.com$/i.test(h)) return 'target';
+    if (/(^|\.)walmart\.com$/i.test(h)) return 'walmart';
+    return null;
+  } catch { return null; }
+}
+
+// Slug for a citation/help/registry URL, used as /go id= when no product id is provided.
+export function sourceId(url: string) {
   try {
     const u = new URL(url);
-    const node = u.searchParams.get('nodeId');
-    if (node) return ('help-' + node).replace(/[^a-z0-9-]/gi, '').slice(0, 80).toLowerCase();
-    const dp = u.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{8,})/i);
-    if (dp) return dp[1].toLowerCase().slice(0, 80);
-    const last = (u.pathname.split('/').filter(Boolean).pop() || 'source')
-      .replace(/[^a-z0-9-]/gi, '-')
-      .replace(/-+/g, '-')
-      .replace(/^-|-$/g, '');
-    return (last || 'source').slice(0, 80).toLowerCase();
+    if (trackedSourceStore(url) === 'amazon') {
+      const node = u.searchParams.get('nodeId');
+      if (node) return ('help-' + node).replace(/[^a-z0-9-]/gi, '').slice(0, 80).toLowerCase();
+      const dp = u.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{8,})/i);
+      if (dp) return dp[1].toLowerCase().slice(0, 80);
+    }
+    const articleId = u.searchParams.get('articleId') || u.searchParams.get('nodeId');
+    if (articleId) return ('help-' + articleId).replace(/[^a-z0-9-]/gi, '').slice(0, 80).toLowerCase();
+    const parts = u.pathname.split('/').filter(Boolean);
+    const articleIdx = parts.findIndex((p) => /^article$/i.test(p));
+    const after = articleIdx >= 0 ? parts[articleIdx + 1] : undefined;
+    // Target help is /help/article/000062273. Skip date folders like /article/2026/04/...
+    if (after && !/^\d{4}$/.test(after)) {
+      return ('help-' + after).replace(/[^a-z0-9-]/gi, '').slice(0, 80).toLowerCase();
+    }
+    const meaningful = [...parts].reverse().find((p) => /[a-z]/i.test(p) && !/^N-/i.test(p) && p.length > 1);
+    const last = meaningful || parts[parts.length - 1] || 'source';
+    return last.replace(/[^a-z0-9-]/gi, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 80).toLowerCase() || 'source';
   } catch {
     return 'source';
   }
 }
 
-// For citation/source links: non-Amazon URLs stay direct (no sponsored rel, not /go).
-// Amazon help/citation URLs go through /go untagged so those clicks are counted.
+// Kept as an alias so existing Amazon tests and callers stay valid.
+export const amazonSourceId = sourceId;
+
+// For citation/source links: Amazon, Babylist, Target, and Walmart go through /go untagged so clicks are counted.
+// Other sources stay direct (no /go, no rel=sponsored).
 export function sourceHref(url: string, meta: LinkMeta = {}) {
-  if (!isAmazonUrl(url)) return url;
-  return goLink(url, { store: 'amazon', id: meta.id || amazonSourceId(url), page: meta.page });
+  const store = trackedSourceStore(url);
+  if (!store) return url;
+  return goLink(url, { store, id: meta.id || sourceId(url), page: meta.page });
 }
 
 // Secondary Amazon option for a product: its Amazon product page if products.json has one, otherwise a plain
