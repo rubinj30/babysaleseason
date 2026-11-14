@@ -12,6 +12,7 @@ import { VERDICT_RULES } from '../../lib/verdict';
 import { amazonProductLink, sourceHref, trackedRetailerLink, trackedAmazon } from '../../lib/links';
 import ProductCard from '../../components/ProductCard.astro';
 import { graph, breadcrumbLd, productLd, faqLd, brandPath, brandQuestionName } from '../../lib/seo';
+import { brandSaleSearchPath } from '../../lib/brand-sale-search';
 
 export function getStaticPaths() { return productViews.map((p) => ({ params: { category: p.category, slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: ProductView };
@@ -52,6 +53,7 @@ const jsonLd = graph(
   ...(faqs.length ? [faqLd(faqs)] : []),
 );
 const brandHref = brandPath(p.brand);
+const saleSearchHref = brandSaleSearchPath(p.brand);
 // Internal links: other models in the same category, different brands first
 // (rotated by this product's position so links spread across the whole category rather than always the same three).
 const sameCat = productViews.filter((x) => x.category === p.category);
@@ -113,6 +115,14 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
             <summary class="cursor-pointer text-clay-dark">How we decide</summary>
             <ul class="list-disc pl-5 mt-2 space-y-1">{VERDICT_RULES.map((r) => <li>{r}</li>)}</ul>
           </details>
+          <div class="mt-4 border-t border-line pt-4">
+            <NewsletterForm
+              source="product-inline"
+              compact
+              heading="Want a heads-up when baby gear like this goes on sale?"
+              intro="Get the weekly deals email. It's our regular newsletter, not a per-product price alert."
+            />
+          </div>
         </div>
       </div>
       <aside class:list={['card p-5 text-sm space-y-3 self-start lg:col-start-3', p.photo ? 'lg:row-start-3' : 'lg:row-start-1 lg:row-span-3']}>
@@ -177,6 +187,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
           ) : (
             <p class="text-muted">We haven't verified a sale pattern for {p.brand} yet. We only publish windows we can source. Our daily tracking will show it over time.</p>
           )}
+          {saleSearchHref && <p class="mt-4"><a class="underline text-clay-dark" href={saleSearchHref}>When does {brandQuestionName(p.brand)} go on sale?</a></p>}
           {brandHref && <p class="mt-4"><a class="underline text-clay-dark" href={brandHref}>Full {p.brand} sale history and prices →</a></p>}
           {bf.status.state === 'upcoming' && <p class="mt-4 border-t border-line pt-3"><span class="font-medium">Next: Black Friday</span> is in {bf.status.daysAway} days ({bf.status.occurrence?.label}). <a class="underline" href="/black-friday-baby-gear">Black Friday baby gear guide</a> · <a class="underline" href="/sales-calendar">Full sale calendar</a></p>}
           {timingGuide && <p class="mt-3"><a class="underline text-clay-dark" href={timingGuide.href}>{timingGuide.label} Month by month →</a></p>}

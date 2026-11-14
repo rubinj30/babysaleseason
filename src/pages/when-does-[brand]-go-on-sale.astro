@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import BrandSaleSearchGuide from '../components/BrandSaleSearchGuide.astro';
+import { BRAND_SALE_SEARCH_PAGES, brandSaleSearchProps } from '../lib/brand-sale-search';
+import { graph, breadcrumbLd, faqLd, articleLd } from '../lib/seo';
+import { TODAY } from '../lib/data';
+
+export function getStaticPaths() {
+  return BRAND_SALE_SEARCH_PAGES.map((p) => ({ params: { brand: p.slug }, props: { slug: p.slug } }));
+}
+
+const { slug } = Astro.props as { slug: string };
+const props = brandSaleSearchProps(slug);
+if (!props) throw new Error(`Unknown brand sale search page: ${slug}`);
+const { page, hub, questionName, brandHref } = props;
+
+const jsonLd = graph(
+  breadcrumbLd([
+    { name: 'Home', path: '/' },
+    { name: 'Brands', path: '/brands' },
+    { name: `${page.brand} sales`, path: brandHref },
+    { name: page.h1, path: page.path },
+  ]),
+  articleLd({ headline: page.title, description: page.description, path: page.path, datePublished: '2026-11-14', dateModified: TODAY }),
+  faqLd(page.faqs),
+);
+---
+<Base title={page.title} description={page.description} jsonLd={jsonLd} ogType="article">
+  <BrandSaleSearchGuide page={page} hub={hub} questionName={questionName} brandHref={brandHref} />
+</Base>

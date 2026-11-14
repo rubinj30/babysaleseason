@@ -1,8 +1,8 @@
 ---
 import { SITE } from '../config/site';
 import { pagePath } from '../lib/links';
-interface Props { source?: string; compact?: boolean }
-const { source = 'unknown', compact = false } = Astro.props;
+interface Props { source?: string; compact?: boolean; heading?: string; intro?: string }
+const { source = 'unknown', compact = false, heading, intro } = Astro.props;
 const id = source.replace(/[^a-z0-9]/gi, '-');
 // Signup funnel tracking (worker/signup-events.ts): page path + form placement, no personal data.
 const page = pagePath(Astro.url.pathname);
@@ -13,14 +13,21 @@ const y = new Date().getUTCFullYear();
 const YEARS = [y - 2, y - 1, y, y + 1];
 ---
 <form action="/api/subscribe" method="post" class:list={['newsletter-form', compact ? '' : 'card p-6 md:p-8']} data-source={source} data-page={page} data-form-id={formId}>
-  {!compact && (
+  {compact ? (
+    (heading || intro) && (
+      <>
+        {heading && <p class="font-medium text-sm">{heading}</p>}
+        {intro && <p class="text-sm text-muted mt-1 max-w-prose">{intro}</p>}
+      </>
+    )
+  ) : (
     <>
       <p class="text-xs uppercase tracking-wide text-clay-dark font-medium">Free weekly email</p>
       <h2 class="font-display text-2xl mt-1">{SITE.newsletterName}</h2>
       <p class="text-muted mt-2 text-sm max-w-prose">One short email every week: the premium gear that's actually at a good price, what's worth holding off on, and which sales are coming. No spam, unsubscribe anytime.</p>
     </>
   )}
-  <div class="mt-4 flex flex-col sm:flex-row gap-2">
+  <div class:list={['flex flex-col sm:flex-row gap-2', compact && (heading || intro) ? 'mt-3' : 'mt-4']}>
     <label class="sr-only" for={`email-${id}`}>Email address</label>
     <input id={`email-${id}`} name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="flex-1 rounded-full border border-line bg-white px-4 py-2.5 text-ink focus-ring" />
     <input type="hidden" name="source" value={source} />
