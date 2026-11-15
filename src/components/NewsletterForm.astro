@@ -71,6 +71,7 @@ const YEARS = [y - 2, y - 1, y, y + 1];
 </form>
 <script>
   import { capture } from '../lib/analytics';
+  import { registerNewsletterTool, newsletterModelContext } from '../lib/newsletter-webmcp';
   // Progressive enhancement: submit without a page reload when JS is available,
   // and prefill the optional baby fields from the /plan page (localStorage) or the URL.
   type Plan = { stage?: string; month?: string; year?: string; date?: string };
@@ -92,6 +93,7 @@ const YEARS = [y - 2, y - 1, y, y + 1];
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting && !seen.has(en.target)) { seen.add(en.target); io!.unobserve(en.target); beacon(en.target as HTMLFormElement, 'view'); }
   }, { threshold: 0.25 }) : null;
+  let toolRegistered = false;
   document.querySelectorAll<HTMLFormElement>('form.newsletter-form').forEach((form) => {
     io?.observe(form);
     form.addEventListener('focusin', () => beacon(form, 'focus'), { once: true });
@@ -117,10 +119,11 @@ const YEARS = [y - 2, y - 1, y, y + 1];
       syncLabel();
       if (form.closest('[data-open-baby]') || new URLSearchParams(location.search).get('due')) form.querySelector('details')!.open = true;
     }
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    let submitting = false;
+    const submit = async (data: Record<string, FormDataEntryValue>) => {
+      if (submitting) return { ok: false, error: 'A signup is already in progress. Please wait.' };
+      submitting = true;
       beacon(form, 'submit');
-      const data = Object.fromEntries(new FormData(form));
       const bot = String(data.website || '').trim() !== '';
       const page_path = form.dataset.page || location.pathname;
       // Page path only. Never the email, due date, or any other field.
@@ -132,9 +135,25 @@ const YEARS = [y - 2, y - 1, y, y + 1];
         const j = await r.json();
         msg.textContent = j.ok ? j.message : j.error;
         if (j.ok === true && !bot) capture('newsletter_signup_completed', { page_path });
-        if (j.ok) form.reset();
-      } catch { msg.textContent = 'Something went wrong. Please try again.'; }
+        if (j.ok) { form.reset(); syncLabel(); }
+        return { ok: j.ok === true, message: j.message, error: j.error };
+      } catch {
+        msg.textContent = 'Something went wrong. Please try again.';
+        return { ok: false, error: msg.textContent };
+      } finally { submitting = false; }
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await submit(Object.fromEntries(new FormData(form)));
     });
+    if (!toolRegistered) {
+      toolRegistered = true;
+      void registerNewsletterTool(newsletterModelContext(), (email) => {
+        (form.elements.namedItem('email') as HTMLInputElement).value = email;
+        // Use the existing endpoint and placement, without silently sharing saved baby details.
+        return submit({ email, source: form.dataset.source || 'unknown', page: form.dataset.page || location.pathname, form_id: form.dataset.formId || '', website: (form.elements.namedItem('website') as HTMLInputElement).value });
+      });
+    }
   });
 </script>
 <style>
