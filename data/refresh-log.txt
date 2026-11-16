@@ -28,3 +28,4 @@
 2026-11-13 refreshed=79 failed=0 deploy=ok id=93fcbdb9
 2026-11-14 refreshed=79 failed=0 deploy=ok id=c4327aa7
 2026-11-15 refreshed=79 failed=0 deploy=ok id=4adf098c
+2026-11-16 refreshed=79 failed=0 deploy=failed (Cloudflare connector lacks page.write)
