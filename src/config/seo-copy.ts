@@ -123,7 +123,7 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
       heading: 'When Cybex goes on sale',
       points: [
         { text: 'Black Friday. In 2025, Cybex\'s US site advertised up to 40% off select car seats, plus stroller discounts and gifts. The sale was seen from Nov 7 to Dec 1, 2025.', sources: [SRC.shompCybex] },
-        { text: 'Cybex\'s own Black Friday page says the 2025 sale is over and points ahead to Black Friday 2026. No 2026 details yet.', sources: [SRC.cybexBf] },
+        { text: 'Cybex\'s US Black Friday page says its 2026 offers run November 9 through December 1, 2026 (Club members got Early Access from November 6), or while stocks last, including up to 30% off the Gazelle S stroller and 25% off the Callisto Select. Page reviewed November 16, 2026.', sources: [SRC.cybexBf] },
       ],
     },
   },
