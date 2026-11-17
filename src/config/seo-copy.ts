@@ -26,7 +26,7 @@ export const GUIDES_UPDATED = '2026-10-30';
 
 // America/New_York calendar date of this sale-announcement review. Not a price-check date.
 // Happiest Baby's own clocks are quoted in PST, as written on its pages, and are not converted.
-export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-12';
+export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-17';
 // Nov 12, 2026 (ET) re-review: SNOO still $1,496.25 through Nov 29, UPPAbaby's Greyson preview still undated,
 // Nuna still has no verified sale, and Stokke's Nov 19–Dec 8 window is unchanged.
 // Nov 10, 2026 (ET) re-review: Happiest Baby's Black Friday Sale page and SNOO product page now mark SNOO down.
