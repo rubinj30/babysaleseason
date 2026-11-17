@@ -7,10 +7,11 @@ import RegistryCTA from '../components/RegistryCTA.astro';
 import { SITE, CATEGORIES, isCoreCategory, FIRST_GIFTS } from '../config/site';
 import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY } from '../lib/data';
 import { brandPages, brandQuestionName } from '../lib/seo';
+import { compareDealDiscount } from '../lib/preferred-affiliates';
 const saleBrands = [...brandPages].sort((a, b) => Number(a.products.every((p) => !isCoreCategory(p.category))) - Number(b.products.every((p) => !isCoreCategory(p.category))) || a.brand.localeCompare(b.brand));
 
 const core = productViews.filter((p) => isCoreCategory(p.category));
-const good = core.filter((p) => p.verdict.tone === 'good').sort((a, b) => (b.pctBelowMsrp ?? 0) - (a.pctBelowMsrp ?? 0));
+const good = core.filter((p) => p.verdict.tone === 'good').sort(compareDealDiscount);
 const wait = core.filter((p) => p.verdict.tone === 'wait').sort((a, b) => (b.best?.price ?? 0) - (a.best?.price ?? 0)).slice(0, 6);
 const upcoming = calendarOrder().slice(0, 4);
 const bf = blackFriday();

@@ -5,6 +5,9 @@
 // in Step2's October 28, 2026 welcome email, which also gave the default cread.php tracking link.
 // Stokke US on CJ is live: advertiser CID 5389032, property PID 101912541, approved Nov 10, 2026. The per-product
 // link IDs come from Stokke's Nov 10, 2026 Black Friday / Holiday email (see BRANDS.Stokke below).
+// Nanit on CJ was approved Nov 16, 2026 (Alex Neumann at Nanit wrote that we should be all set). No official
+// CJ welcome email with an advertiser CID or link IDs has arrived, so Nanit brand-site links stay unwrapped
+// until we have a confirmed link ID. Same publisher 8107809 / property PID 101912541 as Stokke.
 // Amazon Associates declined the application on Nov 9, 2026 (store ID closed), so Amazon
 // links are plain and untagged. Everything else is still a PLACEHOLDER;
 // placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
@@ -62,7 +65,9 @@ export const AFFILIATES = {
 };
 
 // Brand-site programs, keyed by the brand name as written in data/products.json ("UPPAbaby", "Baby Brezza", ...).
-// Example once approved: 'Nanit': { param: null, template: 'https://nanit.sjv.io/c/<PUB>/<AD>/<CAMP>?subId1={subid}&u={url}', subId: 'product-page' }
+// Nanit is approved on CJ (Nov 16, 2026) but is not listed here yet: we still need a confirmed CJ link ID
+// before wrapping nanit.com URLs. Do not invent one. Stokke and Nanit also share preferred-affiliate
+// list priority in src/lib/preferred-affiliates.ts (Stokke first on a discount tie).
 export const BRANDS: Record<string, Wrap> = {
   // Confirmed Oct 28, 2026 welcome email: http://www.awin1.com/cread.php?awinmid=85105&awinaffid=3135721
   // Deep links add clickref (sub-id) and ued (encoded Step2 product URL). HTTPS matches the rest of our templates.

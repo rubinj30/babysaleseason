@@ -19,12 +19,15 @@
 //     trackedRetailerLink(), so they pick up any affiliate wrap configured in src/config/affiliates.ts
 //     (CJ/Awin/Impact templates) automatically: approve a program -> set its template -> re-run this script.
 //     Stokke brand-site clicks use the CJ wrap and s=stokke from affiliates.ts.
+//     Preferred-affiliate brands (Stokke, then Nanit) rank first on a same-percentage discount tie,
+//     and are featured in "good prices" only when the brand site ties or beats other stores.
 //   - No Amazon links (direct or via /go) in the email, and never an Amazon Associates tag (we're not in the program).
 //     Amazon links live on the site pages the email links to.
 import fs from 'node:fs';
 import { productViews, fmtMoney, fmtDate, TODAY, blackFriday, events, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
 import { trackedRetailerLink, isAmazonUrl } from '../src/lib/links';
+import { brandSiteTiedOrBest, isPreferredAffiliateBrand, isPreferredBrandSiteUrl, preferredAffiliateRank } from '../src/lib/preferred-affiliates';
 
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const issue = Number(arg('issue') || 1);
@@ -61,9 +64,6 @@ const storeLink = (p: ProductView, r: ProductView['rows'][number]) => {
 const STOKKE_SALE_URL = 'https://www.stokke.com/USA/en-us/category/sale';
 const STOKKE_SALE_START = '2026-11-19';
 const STOKKE_SALE_END = '2026-12-08';
-const stokkeBrandUrl = (url: string) => {
-  try { return /(^|\.)stokke\.com$/i.test(new URL(url).hostname); } catch { return false; }
-};
 const stokkeSaleHref = () => {
   const href = trackedRetailerLink('brand', STOKKE_SALE_URL, { page: NL_PAGE, id: 'stokke-sale', brand: 'Stokke' });
   if (!href.startsWith('/go?')) throw new Error(`expected a /go link for the Stokke sale page, got ${href}`);
@@ -84,20 +84,22 @@ const storeName = (p: ProductView, r: ProductView['rows'][number]) => r.retailer
 // Lowest in-stock price among retailers refreshed in the last FRESH_DAYS. Stale rows (e.g. a store whose scraper failed) are ignored.
 const IN_STOCK = (s: { availability: string | null }) => !s.availability || !/OutOfStock|SoldOut|Discontinued/i.test(s.availability);
 const freshRows = (p: ProductView) => p.rows.filter((r) => r.latest && r.latest.date >= freshCutoff && IN_STOCK(r.latest as any));
-const stokkeBrandRow = (p: ProductView) => freshRows(p).find((r) => r.retailer === 'brand' && stokkeBrandUrl(r.url));
-// Feature a Stokke product in "good prices" only when Stokke.com is even with or cheaper than other stores.
-// If another store is cheaper, leave it out of that section (don't feature a non-Stokke store as "Stokke").
-const stokkeTiedOrBest = (p: ProductView) => {
-  if (p.brand !== 'Stokke') return true;
-  const brand = stokkeBrandRow(p);
-  if (!brand) return false;
-  const others = freshRows(p).filter((r) => r !== brand);
-  return !others.length || brand.latest!.price <= Math.min(...others.map((r) => r.latest!.price)) + 0.005;
+const preferredBrandRow = (p: ProductView) => freshRows(p).find((r) => r.retailer === 'brand' && isPreferredBrandSiteUrl(p.brand, r.url));
+// Feature a preferred-affiliate product (Stokke, then Nanit) in "good prices" only when the brand site
+// is even with or cheaper than other stores. If another store is cheaper, leave it out of that section
+// (don't feature a non-brand store as if it were the brand site). Stokke behavior is unchanged.
+const preferredTiedOrBest = (p: ProductView) => {
+  const brand = preferredBrandRow(p);
+  return brandSiteTiedOrBest({
+    brand: p.brand,
+    brandSitePrice: brand?.latest?.price,
+    otherPrices: brand ? freshRows(p).filter((r) => r !== brand).map((r) => r.latest!.price) : [],
+  });
 };
 const freshBest = (p: ProductView) => {
-  // When Stokke.com ties or beats other stores, feature the Stokke.com row (CJ link), not a tied retailer.
-  if (p.brand === 'Stokke' && stokkeTiedOrBest(p)) {
-    const brand = stokkeBrandRow(p);
+  // When a preferred brand's site ties or beats other stores, feature that row (CJ link for Stokke), not a tied retailer.
+  if (preferredTiedOrBest(p)) {
+    const brand = preferredBrandRow(p);
     if (brand) return { row: brand, price: brand.latest!.price, store: storeName(p, brand) };
   }
   const r = freshRows(p).sort((a, b) => a.latest!.price - b.latest!.price)[0];
@@ -190,8 +192,8 @@ const yoyoBelowFramePrice = (p: ProductView) => {
   return !!b && b.price <= YOYO_FRAME_REGULAR * (1 - 0.03);
 };
 const isDealToday = (p: ProductView) => {
-  // Don't feature a Stokke product in "good prices" when another store is cheaper than Stokke.com.
-  if (p.brand === 'Stokke' && !stokkeTiedOrBest(p)) return false;
+  // Don't feature a preferred-affiliate product in "good prices" when another store is cheaper than the brand site.
+  if (isPreferredAffiliateBrand(p.brand) && !preferredTiedOrBest(p)) return false;
   // YOYO at the $399 frame price is not a deal (see YOYO_FRAME_REGULAR). $299 is.
   if (p.slug === 'stokke-yoyo3') return yoyoBelowFramePrice(p);
   if (verifiedSale(p)) return true;
@@ -209,8 +211,9 @@ const offPct = (p: ProductView, price: number) => {
   if (p.slug === 'stokke-yoyo3') return Math.round(((YOYO_FRAME_REGULAR - price) / YOYO_FRAME_REGULAR) * 100);
   return pct(p, price);
 };
-// On a same-percentage tie, Stokke ranks ahead of other brands (e.g. YOYO³ ahead of SNOO at 25% off).
-const rank = (p: ProductView) => (p.verdict.tone === 'good' || verifiedSale(p) ? 1 : 0) * 1000 + offPct(p, freshBest(p)!.price) * 10 + (p.brand === 'Stokke' ? 1 : 0);
+// On a same-percentage tie, preferred affiliates rank first: Stokke, then Nanit, then everyone else
+// (e.g. YOYO³ ahead of SNOO at 25% off; Stokke ahead of Nanit if both are 25% off).
+const rank = (p: ProductView) => (p.verdict.tone === 'good' || verifiedSale(p) ? 1 : 0) * 1000 + offPct(p, freshBest(p)!.price) * 10 + preferredAffiliateRank(p.brand);
 const TOP_N = EDITION === 'weekly' ? 5 : 9;
 // Weekly: need order (car seat first). Black Friday / Cyber Monday: the biggest real discounts on registry gear go first,
 // high chairs (not needed until about 6 months) last.
