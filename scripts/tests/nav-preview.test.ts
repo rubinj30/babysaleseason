@@ -98,7 +98,9 @@ assert.match(currentHeader, /href="\/newsletter"[^>]*>Weekly email<\/a>/);
 assert.match(currentHeader, /aria-label="Main mobile"/);
 assert.match(currentHeader, /href=\{FIRST_GIFTS\.path\}[^>]*>Growing with baby<\/a>/);
 const mobileNav = currentHeader.slice(currentHeader.indexOf('aria-label="Main mobile"'));
-assert.match(mobileNav, /Black Friday<\/a>\s*<a href=\{FIRST_GIFTS\.path\}[\s\S]*?>Growing with baby<\/a>\s*<a href="\/brands"/, 'gifts link sits after Black Friday and before Brands in the mobile scroll nav');
+assert.match(mobileNav, /CATEGORIES\.map[\s\S]*?Growing with baby<\/a>/, 'gifts link sits after the category links at the end of the mobile scroll nav');
+const deskNav = currentHeader.slice(currentHeader.indexOf('aria-label="Main"'), currentHeader.indexOf('aria-label="Main mobile"'));
+assert.match(deskNav, /href="\/brands"[\s\S]*?>Brands<\/a>\s*<a href=\{FIRST_GIFTS\.path\}[\s\S]*?>Growing with baby<\/a>/, 'gifts link sits after Brands and before Shop by category in the desktop nav');
 
 assert.doesNotMatch(currentHeader, /nav-preview-toggle|All \{CATEGORIES/);
 assert.match(previewHeader, /href="\/newsletter"[^>]*>Weekly email<\/a>/);

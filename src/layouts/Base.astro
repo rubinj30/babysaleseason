@@ -72,8 +72,8 @@ const cfBeacon = import.meta.env.PROD
           <a href="/plan" class:list={['hover:text-ink', path.startsWith('/plan') && 'text-ink font-medium']}>Plan</a>
           <a href="/sales-calendar" class:list={['hover:text-ink', path.startsWith('/sales-calendar') && 'text-ink font-medium']}>Sale calendar</a>
           <a href="/black-friday-baby-gear" class:list={['hover:text-ink', path.startsWith('/black-friday') && 'text-ink font-medium']}>Black Friday</a>
-          <a href={FIRST_GIFTS.path} class:list={['hover:text-ink', giftsActive && 'text-ink font-medium']}>Growing with baby</a>
           <a href="/brands" class:list={['hover:text-ink', path.startsWith('/brands') && 'text-ink font-medium']}>Brands</a>
+          <a href={FIRST_GIFTS.path} class:list={['hover:text-ink', giftsActive && 'text-ink font-medium']}>Growing with baby</a>
           <!-- Desktop-only "Shop by category" disclosure. Links are plain <a>s in the HTML, so they crawl and work without JS
                (CSS :hover/:focus-within opens the panel until the script below enhances it). Shown from lg up: between md and lg it would wrap the row.
                Mobile lists categories inline below. -->
@@ -104,9 +104,9 @@ const cfBeacon = import.meta.env.PROD
         <a href="/plan" class:list={['whitespace-nowrap', path.startsWith('/plan') && 'text-ink font-medium']}>Plan</a>
         <a href="/sales-calendar" class:list={['whitespace-nowrap', path.startsWith('/sales-calendar') && 'text-ink font-medium']}>Calendar</a>
         <a href="/black-friday-baby-gear" class:list={['whitespace-nowrap', path.startsWith('/black-friday') && 'text-ink font-medium']}>Black Friday</a>
-        <a href={FIRST_GIFTS.path} class:list={['whitespace-nowrap', giftsActive && 'text-ink font-medium']}>Growing with baby</a>
         <a href="/brands" class:list={['whitespace-nowrap', path.startsWith('/brands') && 'text-ink font-medium']}>Brands</a>
         {CATEGORIES.map((c) => <a href={`/${c.slug}`} class:list={['whitespace-nowrap', currentCategory === c.slug && 'text-ink font-medium']}>{c.name}</a>)}
+        <a href={FIRST_GIFTS.path} class:list={['whitespace-nowrap', giftsActive && 'text-ink font-medium']}>Growing with baby</a>
       </nav>
     </header>
     <!-- Proposed nav. Hidden unless html.nav-preview (set only for ?nav_preview=new). Mobile only; desktop keeps .nav-current. Same URLs as the current nav. -->
