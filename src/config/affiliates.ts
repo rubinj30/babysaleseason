@@ -5,9 +5,10 @@
 // in Step2's October 28, 2026 welcome email, which also gave the default cread.php tracking link.
 // Stokke US on CJ is live: advertiser CID 5389032, property PID 101912541, approved Nov 10, 2026. The per-product
 // link IDs come from Stokke's Nov 10, 2026 Black Friday / Holiday email (see BRANDS.Stokke below).
-// Nanit on CJ was approved Nov 16, 2026 (Alex Neumann at Nanit wrote that we should be all set). No official
-// CJ welcome email with an advertiser CID or link IDs has arrived, so Nanit brand-site links stay unwrapped
-// until we have a confirmed link ID. Same publisher 8107809 / property PID 101912541 as Stokke.
+// Nanit on CJ is live: advertiser CID 7812250, property PID 101912541, approved Nov 16, 2026 (offer accepted
+// in the CJ dashboard the same day). Same publisher 8107809 / property PID as Stokke. Default wrap is evergreen
+// homepage link ID 17318628, with url= deep-linking to the product page. Promo link IDs are recorded on BRANDS.Nanit
+// but are not used: they expire, and Stokke does not swap in sale-period IDs either.
 // Amazon Associates declined the application on Nov 9, 2026 (store ID closed), so Amazon
 // links are plain and untagged. Everything else is still a PLACEHOLDER;
 // placeholders are deliberately not real-looking IDs so no commission can route to a stranger.
@@ -65,9 +66,8 @@ export const AFFILIATES = {
 };
 
 // Brand-site programs, keyed by the brand name as written in data/products.json ("UPPAbaby", "Baby Brezza", ...).
-// Nanit is approved on CJ (Nov 16, 2026) but is not listed here yet: we still need a confirmed CJ link ID
-// before wrapping nanit.com URLs. Do not invent one. Stokke and Nanit also share preferred-affiliate
-// list priority in src/lib/preferred-affiliates.ts (Stokke first on a discount tie).
+// Stokke and Nanit also share preferred-affiliate list priority in src/lib/preferred-affiliates.ts
+// (Stokke first on a discount tie).
 export const BRANDS: Record<string, Wrap> = {
   // Confirmed Oct 28, 2026 welcome email: http://www.awin1.com/cread.php?awinmid=85105&awinaffid=3135721
   // Deep links add clickref (sub-id) and ued (encoded Step2 product URL). HTTPS matches the rest of our templates.
@@ -97,6 +97,25 @@ export const BRANDS: Record<string, Wrap> = {
       'stokke-yoga': '17384337',
       // stokke-yoyo3, stokke-sleepi-mini, stokke-steps, stokke-flexi-bath, stokke-sale: defaultLinkId (see above)
     },
+  },
+  // CJ deep link, same PID and template as Stokke. Link IDs from the CJ dashboard Nov 16, 2026.
+  // Evergreen homepage link 17318628 is the default (also available: general homepage text link 17316959, unused).
+  // Deep links use url= to the nanit.com product or page URL. Offer: 5% / 30-day cookie, US only.
+  // No branded search ads. Email and paid social promos need Nanit's approval; newsletter store links still
+  // go through trackedRetailerLink() the same way Stokke's do (CJ wrap inside /go).
+  // Time-limited promo IDs, all pointing at https://www.nanit.com/products/smart-baby-monitor — recorded, not used:
+  //   17382710 20% off system, code EARLY20, Nov 13–20, 2026
+  //   17382711 30% off Pro Cam + Wall Mount, Nov 20–Dec 7, 2026
+  //   17382712 25% off Pro Cam + Floor Stand, Nov 20–Dec 7, 2026
+  //   17382713 30% off Pro Cam + Flex Stand, Nov 20–Dec 7, 2026
+  //   17382714 25% off Bundles, Nov 20–Dec 7, 2026
+  //   17382715 20% off Systems, Nov 20–Dec 7, 2026
+  Nanit: {
+    param: null,
+    template: 'https://www.anrdoezrs.net/click-101912541-{lid}?sid={subid}&url={url}',
+    subId: 'product-page',
+    store: 'nanit',
+    defaultLinkId: '17318628', // evergreen homepage; url= carries the destination
   },
 };
 

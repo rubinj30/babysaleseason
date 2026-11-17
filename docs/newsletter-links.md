@@ -7,7 +7,7 @@ How links in the Mailchimp newsletter are built (`scripts/draft-newsletter.ts`, 
 | Link | Goes to | Built by | Counted in |
 |---|---|---|---|
 | Product name, "see every deal", calendar, plan, registry, footer | babysaleseason.com page + `utm_source=newsletter&utm_medium=email&utm_campaign=issue-N&utm_content=<slot>` | `site()` | Mailchimp click report (per URL, `html_clicks` on) |
-| Store name ("at Stokke") | `https://babysaleseason.com/go?to=<store URL>&s=<store>&id=<slug>&p=/newsletter/issue-N` | `storeLink()` → `trackedRetailerLink()` | Mailchimp click report **and** D1 `clicks` (`page = '/newsletter/issue-N'`). Stokke brand-site clicks use `s=stokke`, not `s=brand`. |
+| Store name ("at Stokke") | `https://babysaleseason.com/go?to=<store URL>&s=<store>&id=<slug>&p=/newsletter/issue-N` | `storeLink()` → `trackedRetailerLink()` | Mailchimp click report **and** D1 `clicks` (`page = '/newsletter/issue-N'`). Stokke and Nanit brand-site clicks use `s=stokke` / `s=nanit`, not `s=brand`. |
 | Citations | the source page, direct | `src()` | Mailchimp only |
 
 No Amazon links (direct or via `/go`) are put in the email: the generator throws if one sneaks in. Amazon buy links live
@@ -23,6 +23,8 @@ Store links already go through `trackedRetailerLink()`, so when a brand program 
    `{subid}` becomes e.g. `stokke-nomi.newsletter_issue-1`, so network reports show the sale came from the email.
 
 **Stokke (issue #3):** Stokke US is live on CJ in `src/config/affiliates.ts`. Newsletter store links go through `trackedRetailerLink()`, which adds the CJ wrap and `s=stokke`. The property PID is **101912541** (Baby Sale Season promotional property on publisher account 8107809 — do not use the company CID as the click PID). Link IDs are in `affiliates.ts` and came from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same link ID, and Steps / Flexi Bath share another, so those (and the sale page) use sale-page ID 17380569 plus the destination URL. Do not wrap Stokke URLs a second time in the newsletter generator.
+
+**Nanit:** Nanit is live on CJ (CID 7812250, same property PID **101912541**). Newsletter store links also go through `trackedRetailerLink()`, which adds the CJ wrap (evergreen link ID 17318628, `url=` deep link) and `s=nanit`. Nanit's offer terms say email and paid social promos need Nanit's approval; the generator still mirrors Stokke and wraps those links. Do not wrap Nanit URLs a second time in the newsletter generator.
 
 ## Counting newsletter traffic
 

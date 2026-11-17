@@ -170,17 +170,22 @@ assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy
   // Step2 still logs s=step2 with Awin.
   assert.equal(new URL(trackedRetailerLink('brand', 'https://www.step2.com/products/x', { page: '/p', id: 'step2-x', brand: 'Step2' }), 'https://x.test').searchParams.get('s'), 'step2');
 }
-// Nanit was approved on CJ Nov 16, 2026, but no official link ID has arrived, so nanit.com stays a plain /go link.
+// Nanit (CJ, PID 101912541): evergreen homepage link ID 17318628, url= deep link to the product page.
 {
-  assert.equal('Nanit' in BRANDS, false, 'no Nanit CJ wrap until a confirmed link ID is in hand');
+  assert.equal(BRANDS.Nanit.defaultLinkId, '17318628');
   const products = JSON.parse(fs.readFileSync('data/products.json', 'utf8'));
   const nanit = products.find((p: any) => p.slug === 'nanit-pro');
   const url = nanit.retailers.find((r: any) => r.retailer === 'brand').url;
-  const go = new URL(trackedRetailerLink('brand', url, { page: '/monitors/nanit-pro', id: 'nanit-pro', brand: 'Nanit' }), 'https://x.test');
-  assert.equal(go.pathname, '/go');
-  assert.equal(go.searchParams.get('s'), 'brand');
-  assert.equal(go.searchParams.get('to'), url);
   assert.equal(new URL(url).hostname, 'www.nanit.com');
+  const go = new URL(trackedRetailerLink('brand', url, { page: '/monitors/nanit-pro', id: 'nanit-pro', brand: 'Nanit' }), 'https://x.test');
+  const to = new URL(go.searchParams.get('to') || '');
+  assert.equal(go.pathname, '/go');
+  assert.equal(go.searchParams.get('s'), 'nanit', 'Nanit brand-site clicks log as s=nanit');
+  assert.equal(go.searchParams.get('id'), 'nanit-pro');
+  assert.equal(to.origin + to.pathname, 'https://www.anrdoezrs.net/click-101912541-17318628');
+  assert.equal(to.searchParams.get('url'), url, 'url= is the Nanit product page');
+  assert.equal(to.searchParams.get('sid'), 'nanit-pro.monitors_nanit-pro');
+  // A Nanit Amazon/retailer row would stay unwrapped; we only track a brand-site row today.
 }
 // Disclosure: nothing on the site says we don't earn from links.
 for (const f of ['src/layouts/Base.astro', 'src/pages/disclosure.astro', 'src/pages/about.astro', 'src/components/RegistryCTA.astro', 'src/pages/black-friday-baby-gear.astro', 'src/pages/brands/[brand].astro', 'src/pages/[category]/[slug].astro', 'src/pages/first-holiday-birthday-gifts.astro', 'src/pages/registry-completion-discounts.astro', 'src/pages/privacy.astro']) {

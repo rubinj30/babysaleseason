@@ -74,9 +74,10 @@ export function goLink(to: string, meta: LinkMeta & { store: string }) {
 
 // Retailer row / best-store CTA: /go for every store, including Amazon (untagged destination).
 export function trackedRetailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
-  // Live brand programs (Step2 on Awin, Stokke on CJ) tag their brand-site clicks with their own s= (s=step2, s=stokke),
-  // not s=brand, so they are not mixed with other brand-site visits once the destination host is the network's.
-  // A Stokke product's Albee/MacroBaby rows keep s=albee / s=macrobaby. (Step2 keeps s=step2 on every row, as before.)
+  // Live brand programs (Step2 on Awin, Stokke and Nanit on CJ) tag their brand-site clicks with their own s=
+  // (s=step2, s=stokke, s=nanit), not s=brand, so they are not mixed with other brand-site visits once the
+  // destination host is the network's. A Stokke product's Albee/MacroBaby rows keep s=albee / s=macrobaby.
+  // (Step2 keeps s=step2 on every row, as before.)
   const program = meta.brand ? BRANDS[meta.brand]?.store : undefined;
   const store = program && (retailer === 'brand' || meta.brand === 'Step2') ? program : (meta.store ?? retailer);
   return goLink(retailerLink(retailer, url, meta).href, { ...meta, store });

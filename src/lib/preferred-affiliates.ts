@@ -2,8 +2,8 @@
 // On a same-percentage discount tie in newsletters and deal lists, earlier entries rank first.
 // In newsletter "good prices," a preferred brand is featured only when its own site is even with
 // or cheaper than other stores, and that brand-site row is the one we link (not a tied retailer).
-// Stokke stays first; Nanit is next. Approved Nov 16, 2026 (Alex Neumann at Nanit), but Nanit
-// brand-site links are not CJ-wrapped yet: no official welcome email with a link ID has arrived.
+// Stokke stays first; Nanit is next. Approved Nov 16, 2026 (Alex Neumann at Nanit).
+// Nanit brand-site links are CJ-wrapped in src/config/affiliates.ts (evergreen link ID 17318628).
 export const PREFERRED_AFFILIATE_BRANDS = ['Stokke', 'Nanit'] as const;
 
 const BRAND_SITE_HOST: Record<string, RegExp> = {
