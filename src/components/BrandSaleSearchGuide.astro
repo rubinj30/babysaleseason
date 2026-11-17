@@ -4,7 +4,7 @@
 import NewsletterForm from './NewsletterForm.astro';
 import BrandSaleDeals from './BrandSaleDeals.astro';
 import ProductCard from './ProductCard.astro';
-import { sourceHref, trackedAmazon, amazonSearch } from '../lib/links';
+import { sourceHref, sourceRel, trackedAmazon, amazonSearch } from '../lib/links';
 import { blackFriday, events, eventStatus, fmtDate, fmtMoney, TODAY, type ProductView } from '../lib/data';
 import { SRC, SALE_ANNOUNCEMENTS_REVIEWED, SNOO_SALE_START, SNOO_SALE_END, SNOO_SALE_VERIFIED, SNOO_SALE_PRICE, SNOO_SALE_COMPARE_AT } from '../config/seo-copy';
 import type { BrandSaleSearchPage } from '../lib/brand-sale-search';
@@ -58,7 +58,7 @@ const snooSaleLive = B === 'Happiest Baby' && TODAY >= SNOO_SALE_START && TODAY 
       <h2 class="font-display text-2xl">SNOO Black Friday Sale 2026</h2>
       <div class="card p-5 mt-4 text-sm">
         <p>On now through {fmtDate(SNOO_SALE_END)}. Happiest Baby's Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for US delivery, on select products as marked, while supplies last, and subject to change.</p>
-        <p class="mt-3">Reviewed {fmtDate(SNOO_SALE_VERIFIED)}: the new SNOO was {fmtMoney(SNOO_SALE_PRICE)}, down from {fmtMoney(SNOO_SALE_COMPARE_AT)} (25% off). Certified Pre-Loved SNOO was $1,046.25, down from $1,395. That is less off than the 30% of 2024 and 2025. <a class="underline" href={sourceHref(SRC.hbBf.url, { page: path })} rel="noopener" target="_blank">{SRC.hbBf.title}</a></p>
+        <p class="mt-3">Reviewed {fmtDate(SNOO_SALE_VERIFIED)}: the new SNOO was {fmtMoney(SNOO_SALE_PRICE)}, down from {fmtMoney(SNOO_SALE_COMPARE_AT)} (25% off). Certified Pre-Loved SNOO was $1,046.25, down from $1,395. That is less off than the 30% of 2024 and 2025. <a class="underline" href={sourceHref(SRC.hbBf.url, { page: path })} rel={sourceRel(SRC.hbBf.url)} target="_blank">{SRC.hbBf.title}</a></p>
         <p class="mt-3"><a class="underline text-clay-dark" href="/sleep/happiest-baby-snoo">SNOO price, buy vs rent, and history →</a> · <a class="underline text-clay-dark" href="/sales-calendar">Sale calendar →</a></p>
       </div>
     </section>
@@ -68,7 +68,7 @@ const snooSaleLive = B === 'Happiest Baby' && TODAY >= SNOO_SALE_START && TODAY 
     <h2 class="font-display text-2xl">Verified {Q} sale windows</h2>
     <ul class="card mt-4 divide-y divide-line">
       {hub.info.windows.map((w) => (
-        <li class="p-4 text-sm"><p class="font-medium">{w.when}</p><p class="text-muted mt-1">{w.detail} <a class="underline" href={sourceHref(w.source.url, { page: path })} rel="noopener" target="_blank">{w.source.title}</a></p></li>
+        <li class="p-4 text-sm"><p class="font-medium">{w.when}</p><p class="text-muted mt-1">{w.detail} <a class="underline" href={sourceHref(w.source.url, { page: path })} rel={sourceRel(w.source.url)} target="_blank">{w.source.title}</a></p></li>
       ))}
     </ul>
   </section>
@@ -81,7 +81,7 @@ const snooSaleLive = B === 'Happiest Baby' && TODAY >= SNOO_SALE_START && TODAY 
           <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Product</th><th class="p-3 font-medium">Sale price</th><th class="p-3 font-medium">Event</th><th class="p-3 font-medium hidden sm:table-cell">Source</th></tr></thead>
           <tbody>
             {known.map(({ p, k }) => (
-              <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3 font-medium">{fmtMoney(k.price)}</td><td class="p-3 text-muted">{k.event}, {fmtDate(k.date)}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={sourceHref(k.source.url, { page: path })} rel="noopener" target="_blank">{k.source.title}</a></td></tr>
+              <tr class="border-b border-line last:border-0"><td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td><td class="p-3 font-medium">{fmtMoney(k.price)}</td><td class="p-3 text-muted">{k.event}, {fmtDate(k.date)}</td><td class="p-3 hidden sm:table-cell"><a class="underline text-muted" href={sourceHref(k.source.url, { page: path })} rel={sourceRel(k.source.url)} target="_blank">{k.source.title}</a></td></tr>
             ))}
           </tbody>
         </table>
@@ -103,7 +103,7 @@ const snooSaleLive = B === 'Happiest Baby' && TODAY >= SNOO_SALE_START && TODAY 
         {page.faqs.map((f) => (
           <details class="card p-4" open>
             <summary class="font-medium cursor-pointer">{f.q}</summary>
-            <p class="text-sm text-muted mt-2">{f.a}{f.q.includes('Black Friday sale') && B === 'UPPAbaby' && <> <a class="underline" href={sourceHref(SRC.uppaBf.url, { page: path })} rel="noopener" target="_blank">{SRC.uppaBf.title}</a></>}</p>
+            <p class="text-sm text-muted mt-2">{f.a}{f.q.includes('Black Friday sale') && B === 'UPPAbaby' && <> <a class="underline" href={sourceHref(SRC.uppaBf.url, { page: path })} rel={sourceRel(SRC.uppaBf.url)} target="_blank">{SRC.uppaBf.title}</a></>}</p>
           </details>
         ))}
       </div>

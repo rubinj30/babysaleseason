@@ -5,7 +5,7 @@ import VerdictBadge from './VerdictBadge.astro';
 import NewsletterForm from './NewsletterForm.astro';
 import RegistryCTA from './RegistryCTA.astro';
 import { fmtMoney, fmtDate, TODAY, type Source } from '../lib/data';
-import { sourceHref, pagePath } from '../lib/links';
+import { sourceHref, sourceRel, pagePath } from '../lib/links';
 import { brandPath } from '../lib/seo';
 import { timeline, productRows, belowMsrp, brandRows, shortDate, type GuideCat } from '../lib/sale-timing';
 import { GUIDES_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED } from '../config/seo-copy';
@@ -52,7 +52,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
           <p class="font-medium text-clay-dark">{r.when}</p>
           <div class="sm:col-span-3">
             <p class="font-medium">{r.title}{r.dates && <span class="text-muted font-normal"> · {r.dates}</span>}</p>
-            <p class="mt-1">{r.text} {S(r.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url, { page })} rel="noopener" target="_blank">{s.title}</a></>)}</p>
+            <p class="mt-1">{r.text} {S(r.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url, { page })} rel={sourceRel(s.url)} target="_blank">{s.title}</a></>)}</p>
             {r.href && <a class="inline-block mt-1 underline text-clay-dark" href={r.href.url}>{r.href.label} →</a>}
           </div>
         </li>
@@ -72,7 +72,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
             <tr class="border-b border-line last:border-0 align-top">
               <td class="p-3 font-medium">{d.deal}</td>
               <td class="p-3">{d.size}</td>
-              <td class="p-3 hidden md:table-cell text-muted">{d.notes} {S(d.sources).map((s) => <> <a class="underline" href={sourceHref(s.url, { page })} rel="noopener" target="_blank">Source</a></>)}</td>
+              <td class="p-3 hidden md:table-cell text-muted">{d.notes} {S(d.sources).map((s) => <> <a class="underline" href={sourceHref(s.url, { page })} rel={sourceRel(s.url)} target="_blank">Source</a></>)}</td>
             </tr>
           ))}
         </tbody>
@@ -86,7 +86,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
     <div class="card mt-4 overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">If you're due…</th><th class="p-3 font-medium">Our advice</th></tr></thead>
-        <tbody>{dueRows.map((r) => <tr class="border-b border-line last:border-0 align-top"><td class="p-3 font-medium whitespace-nowrap">{r.due}</td><td class="p-3">{r.advice} {S(r.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url, { page })} rel="noopener" target="_blank">{s.title}</a></>)}</td></tr>)}</tbody>
+        <tbody>{dueRows.map((r) => <tr class="border-b border-line last:border-0 align-top"><td class="p-3 font-medium whitespace-nowrap">{r.due}</td><td class="p-3">{r.advice} {S(r.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url, { page })} rel={sourceRel(s.url)} target="_blank">{s.title}</a></>)}</td></tr>)}</tbody>
       </table>
     </div>
     <p class="text-sm mt-3"><a class="underline text-clay-dark" href="/plan">Get a buy-by date for every item from your due date →</a></p>
@@ -99,8 +99,8 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
         <div class="card p-5 text-sm">
           <h3 class="font-display text-lg">{href ? <a class="hover:text-clay-dark" href={href}>{b.brand}</a> : b.brand}</h3>
           {b.info ? <p class="text-muted mt-1">{b.info.pattern}</p> : <p class="text-muted mt-1">We haven't verified a {b.brand} sale pattern yet. We only publish windows we can source.</p>}
-          {b.info && <ul class="mt-2 space-y-1">{b.info.windows.map((w) => <li><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={sourceHref(w.source.url, { page })} rel="noopener" target="_blank">Source</a></li>)}</ul>}
-          {note && <p class="mt-2">{note.text} {S(note.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url, { page })} rel="noopener" target="_blank">Source</a></>)}</p>}
+          {b.info && <ul class="mt-2 space-y-1">{b.info.windows.map((w) => <li><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={sourceHref(w.source.url, { page })} rel={sourceRel(w.source.url)} target="_blank">Source</a></li>)}</ul>}
+          {note && <p class="mt-2">{note.text} {S(note.sources).map((s) => <> <a class="underline text-muted" href={sourceHref(s.url, { page })} rel={sourceRel(s.url)} target="_blank">Source</a></>)}</p>}
           <p class="mt-2 text-muted">Today: {b.products.map((p, i) => <>{i > 0 && ' · '}<a class="underline text-ink" href={p.path}>{p.name.replace(`${b.brand} `, '')}</a> {p.best ? fmtMoney(p.best.price) : '(no price yet)'}</>)}</p>
         </div>
       ); })}
@@ -121,7 +121,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
               <td class="p-3"><a class="underline" href={p.path}>{p.name}</a></td>
               <td class="p-3">{p.best ? <>{fmtMoney(p.best.price)}<span class="block text-xs text-muted">{p.rows.find((r) => r.latest === p.best)?.retailerName.replace(' (brand site)', '')}{p.best.date !== TODAY ? `, ${shortDate(p.best.date)}` : ''}</span></> : <span class="text-muted">—</span>}</td>
               <td class="p-3 hidden sm:table-cell">{p.lowestSeen ? fmtMoney(p.lowestSeen.price) : '—'}</td>
-              <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url, { page })} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
+              <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url, { page })} rel={sourceRel(k.source.url)} target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
               <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
             </tr>
           ))}

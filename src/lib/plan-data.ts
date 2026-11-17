@@ -2,13 +2,13 @@
 import { PLAN_STEPS } from '../config/plan';
 import { CATEGORIES } from '../config/site';
 import { productViews, events, fmtMoney, TODAY, type Occurrence } from './data';
-import { sourceHref } from './links';
+import { sourceHref, sourceSponsored } from './links';
 import type { PlanData, PlanSale } from './plan-core';
 
-// Route Amazon/Babylist/Target/Walmart citation links through /go so plan-page clicks are counted.
+// Route citation links through /go (and CJ/Awin for live program brands) so plan-page clicks are counted.
 function trackSrc<T extends { title: string; url: string } | null | undefined>(source: T): T {
   if (!source) return source;
-  return { ...source, url: sourceHref(source.url, { page: '/plan' }) };
+  return { ...source, url: sourceHref(source.url, { page: '/plan' }), sponsored: sourceSponsored(source.url) };
 }
 
 const bySlug = new Map(productViews.map((p) => [p.slug, p]));

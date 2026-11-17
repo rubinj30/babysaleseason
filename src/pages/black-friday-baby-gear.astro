@@ -1,6 +1,6 @@
 ---
 import ProductThumb from '../components/ProductThumb.astro';
-import { sourceHref, pagePath } from '../lib/links';
+import { sourceHref, sourceRel, pagePath } from '../lib/links';
 // Black Friday hub. Evergreen URL; the year in the title comes from the next (or last) occurrence in data/sale-events.json.
 import Base from '../layouts/Base.astro';
 import VerdictBadge from '../components/VerdictBadge.astro';
@@ -78,7 +78,7 @@ const metaDescription = blackFridayMetaDescription(productViews.length);
           {guideNote && <p class="text-sm text-muted mt-2">{guideNote}</p>}
         </>
       ) : prev && <p class="font-display text-2xl mt-1">Last time: {prev.label}</p>}
-      <p class="text-xs text-muted mt-3">Sources: {occ.flatMap((o) => o.sources).map((s, i) => <>{i > 0 && ' · '}<a class="underline" href={sourceHref(s.url, { page })} rel="noopener" target="_blank">{s.title}</a></>)}</p>
+      <p class="text-xs text-muted mt-3">Sources: {occ.flatMap((o) => o.sources).map((s, i) => <>{i > 0 && ' · '}<a class="underline" href={sourceHref(s.url, { page })} rel={sourceRel(s.url)} target="_blank">{s.title}</a></>)}</p>
     </section>
 
     {e.babyGear && (
@@ -101,8 +101,8 @@ const metaDescription = blackFridayMetaDescription(productViews.length);
               {bfBrands.map((b) => { const st = status2026[b.brand]; return (
                 <tr class="border-b border-line last:border-0 align-top">
                   <td class="p-3 font-medium"><a class="underline" href={b.path}>{b.brand}</a><span class="block text-xs text-muted font-normal mt-1">{b.info.pattern.split(/(?<=\.)\s/)[0]}</span></td>
-                  <td class="p-3">{b.w.map((w, i) => <p class:list={[i > 0 && 'mt-1']}><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={sourceHref(w.source.url, { page })} rel="noopener" target="_blank">Source</a></p>)}</td>
-                  <td class="p-3 text-muted">{st ? <>{st.text} {st.source && <a class="underline" href={sourceHref(st.source.url, { page })} rel="noopener" target="_blank">Source</a>}{st.also && <> · <a class="underline" href={st.also.href}>{st.also.label}</a></>}</> : `Nothing announced that we've verified (as of ${fmtDate(GUIDES_UPDATED)}).`}</td>
+                  <td class="p-3">{b.w.map((w, i) => <p class:list={[i > 0 && 'mt-1']}><span class="font-medium">{w.when}:</span> {w.detail} <a class="underline text-muted" href={sourceHref(w.source.url, { page })} rel={sourceRel(w.source.url)} target="_blank">Source</a></p>)}</td>
+                  <td class="p-3 text-muted">{st ? <>{st.text} {st.source && <a class="underline" href={sourceHref(st.source.url, { page })} rel={sourceRel(st.source.url)} target="_blank">Source</a>}{st.also && <> · <a class="underline" href={st.also.href}>{st.also.label}</a></>}</> : `Nothing announced that we've verified (as of ${fmtDate(GUIDES_UPDATED)}).`}</td>
                 </tr>
               ); })}
             </tbody>
@@ -145,7 +145,7 @@ const metaDescription = blackFridayMetaDescription(productViews.length);
                     <td class="p-3"><span class="flex items-center gap-2.5"><span class="hidden sm:block shrink-0"><ProductThumb p={p} class="w-9 h-9 rounded-lg" sizes="36px" loading={eagerThumbs.has(p.slug) ? 'eager' : 'lazy'} /></span><a class="underline" href={p.path}>{p.name}</a></span></td>
                     <td class="p-3">{p.best ? fmtMoney(p.best.price) : <span class="text-muted">—</span>}</td>
                     <td class="p-3 hidden sm:table-cell">{p.lowestSeen ? fmtMoney(p.lowestSeen.price) : '—'}</td>
-                    <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url, { page })} rel="noopener" target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
+                    <td class="p-3 hidden md:table-cell">{k ? <span>{fmtMoney(k.price)} <span class="text-xs text-muted">({k.event}) <a class="underline" href={sourceHref(k.source.url, { page })} rel={sourceRel(k.source.url)} target="_blank">source</a></span></span> : <span class="text-muted">—</span>}</td>
                     <td class="p-3"><VerdictBadge verdict={p.verdict} /></td>
                   </tr>
                 ); })}

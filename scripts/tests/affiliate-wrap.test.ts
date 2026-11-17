@@ -1,11 +1,15 @@
-// Every commerce link to a CJ or Awin brand's own site must be wrapped in that network's tracking link.
+// Every link to a CJ or Awin brand's own site — shop buttons and editorial citations — must be wrapped
+// in that network's tracking link. Citations also carry a cite- id so Traffic Tracker can tell them apart.
 // Run: npm test. Source-data checks always run; the built-HTML checks run when dist/ exists (npm run build first).
+// JSON-LD Offer.url and FAQ answer text may still mention the plain brand URL; wrapping those would put
+// affiliate redirects into structured data, so they stay unwrapped and are not checked here (<a> tags only).
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { BRANDS } from '../../src/config/affiliates';
-import { trackedRetailerLink, brandSiteLink } from '../../src/lib/links';
+import { trackedRetailerLink, brandSiteLink, sourceHref, sourceRel, SOURCE_REL_SPONSORED } from '../../src/lib/links';
 import { safeDestination } from '../../src/config/outbound';
+import { SRC } from '../../src/config/seo-copy';
 
 const PID = '101912541';
 const CJ_HOSTS = /^www\.(anrdoezrs|dpbolvw|jdoqocy|kqzyfj|tkqlhce)\.(net|com)$/;
@@ -62,7 +66,41 @@ function assertWrapped(brand: string, to: URL, dest: string, where: string) {
   }
 }
 
-// 2. Built pages: no commerce (rel=sponsored) link and no /go link points at a program brand's own site unwrapped.
+// 1b. Citation/source URLs in data and editorial copy come out of sourceHref() wrapped, with s=<program> and a cite- id.
+{
+  const urls = new Set<string>();
+  const add = (u: unknown) => { if (typeof u === 'string' && /^https?:/i.test(u)) urls.add(u); };
+  const walk = (v: unknown) => {
+    if (!v || typeof v !== 'object') return;
+    if (Array.isArray(v)) { v.forEach(walk); return; }
+    const o = v as Record<string, unknown>;
+    if (typeof o.source === 'string') add(o.source);
+    if (o.source && typeof o.source === 'object') add((o.source as { url?: string }).url);
+    // Editorial Source objects have title+url and are not retailer rows.
+    if (typeof o.url === 'string' && typeof o.title === 'string' && !('retailer' in o)) add(o.url);
+    Object.values(o).forEach(walk);
+  };
+  walk(JSON.parse(fs.readFileSync('data/products.json', 'utf8')));
+  walk(JSON.parse(fs.readFileSync('data/brands.json', 'utf8')));
+  walk(JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8')));
+  for (const s of Object.values(SRC)) add(s.url);
+  let n = 0;
+  for (const url of urls) {
+    if (!isProgramHost(new URL(url).hostname)) continue;
+    const brand = Object.keys(SITE).find((b) => SITE[b].test(new URL(url).hostname))!;
+    const go = new URL(sourceHref(url, { page: '/brands/' + BRANDS[brand].store }), 'https://x.test');
+    assert.equal(go.pathname, '/go', `${url}: citation goes through /go`);
+    assert.equal(go.searchParams.get('s'), BRANDS[brand].store, `${url}: s= is the program store`);
+    const id = go.searchParams.get('id') || '';
+    assert.match(id, /^cite-/, `${url}: citation id starts with cite-`);
+    assertWrapped(brand, new URL(go.searchParams.get('to')!), url, 'cite ' + url);
+    assert.equal(sourceRel(url), SOURCE_REL_SPONSORED, `${url}: citation rel is sponsored`);
+    n++;
+  }
+  assert.ok(n >= 20, 'found program-brand citation URLs in source data, got ' + n);
+}
+
+// 2. Built pages: no <a> href points at a program brand's own site unwrapped, including citations.
 if (fs.existsSync('dist')) {
   const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   const dec = (s: string) => s.replace(/&#38;|&amp;/g, '&');
@@ -81,12 +119,14 @@ if (fs.existsSync('dist')) {
           assert.ok(brand, `${f}: network link points at a program brand site (${dest.hostname})`);
           assertWrapped(brand!, to, dest.toString(), f + ' ' + href.slice(0, 80));
           assert.match(tag, /rel="sponsored nofollow noopener"/, `${f}: affiliate link is rel=sponsored`);
+          const id = new URL(href, 'https://x.test').searchParams.get('id') || '';
+          const isCite = !/data-retailer|data-product/.test(tag);
+          if (isCite) assert.match(id, /^cite-/, `${f}: citation /go id starts with cite- (${href.slice(0, 80)})`);
+          else assert.doesNotMatch(id, /^cite-/, `${f}: commerce /go id should not use the cite- prefix (${href.slice(0, 80)})`);
           wrapped++;
         }
       } else if (/^https?:/.test(href) && isProgramHost(new URL(href).hostname)) {
-        // Only editorial citations may link straight to a program brand's site, and never as a sponsored link.
-        assert.doesNotMatch(tag, /sponsored/, `${f}: unwrapped brand-site link is marked sponsored: ${href}`);
-        assert.doesNotMatch(tag, /data-retailer|data-product/, `${f}: unwrapped commerce link to ${href}`);
+        assert.fail(`${f}: unwrapped program-brand <a> href ${href}`);
       }
     }
   }

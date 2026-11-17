@@ -1,6 +1,6 @@
 // Run: npm test   (no Amazon Associates tag anywhere; Amazon links go through /go untagged; store wrapping still works)
 import assert from 'node:assert/strict';
-import { amazonSearch, amazonRegistry, targetSearch, amazonProductLink, amazonQuery, sourceHref, amazonPlain, amazonSourceId } from '../../src/lib/links';
+import { amazonSearch, amazonRegistry, targetSearch, amazonProductLink, amazonQuery, sourceHref, sourceRel, SOURCE_REL_SPONSORED, amazonPlain, amazonSourceId } from '../../src/lib/links';
 import { AFFILIATES, BRANDS, isPlaceholder } from '../../src/config/affiliates';
 assert.equal('tag' in AFFILIATES.amazon, false, 'no Amazon Associates tag configured');
 const s = new URL(amazonSearch('UPPAbaby Vista V3'));
@@ -16,7 +16,7 @@ const a = amazonProductLink({ brand: 'X', name: 'X Y', retailers: [{ retailer: '
 assert.equal(a.kind, 'product'); assert.equal(new URL(a.href).searchParams.get('tag'), null); assert.ok(a.href.startsWith('https://www.amazon.com/dp/B000TEST'));
 const b = amazonProductLink({ brand: 'Doona', name: 'Doona+', retailers: [{ retailer: 'brand', url: 'https://www.doona.com/x' }] });
 assert.equal(b.kind, 'search'); assert.equal(new URL(b.href).hostname, 'www.amazon.com'); assert.equal(new URL(b.href).searchParams.get('tag'), null);
-// Source links: Amazon, Babylist, Target, and Walmart go through /go (Amazon still untagged). Other sources stay direct.
+// Source links: Amazon, Babylist, Target, and Walmart go through /go (Amazon still untagged). Other non-program sources stay direct.
 const help = 'https://www.amazon.com/gp/help/customer/display.html?nodeId=1&tag=babysaleseaso-20';
 const helpGo = new URL(sourceHref(help, { page: '/registry-completion-discounts' }), 'https://babysaleseason.com');
 assert.equal(helpGo.pathname, '/go');
@@ -41,6 +41,56 @@ assertSourceGo(sourceHref('https://corporate.target.com/press/fact-sheet/2026/09
 assertSourceGo(sourceHref('https://corporate.target.com/news-features/article/2026/04/target-car-seat-trade-in-10-years-baby-event', { page: '/plan' }), 'target', 'target-car-seat-trade-in-10-years-baby-event', '/plan', 'https://corporate.target.com/news-features/article/2026/04/target-car-seat-trade-in-10-years-baby-event');
 assertSourceGo(sourceHref('https://help.target.com/help/TargetGuestHelpArticleDetail?articleId=ka9Kd000000L7UjIAK', { page: '/target-car-seat-trade-in' }), 'target', 'help-ka9kd000000l7ujiak', '/target-car-seat-trade-in', 'https://help.target.com/help/TargetGuestHelpArticleDetail?articleId=ka9Kd000000L7UjIAK');
 assert.equal(sourceHref('https://www.aap.org/en'), 'https://www.aap.org/en');
+assert.equal(sourceRel('https://www.aap.org/en'), 'noopener');
+assert.equal(sourceRel('https://www.target.com/help/article/000062273'), 'noopener');
+// Program-brand citations go through /go with the CJ/Awin wrap, s=<program>, a cite- id, and rel=sponsored.
+{
+  const stokkeSale = 'https://www.stokke.com/USA/en-us/category/sale';
+  const go = new URL(sourceHref(stokkeSale, { page: '/brands/stokke' }), 'https://babysaleseason.com');
+  const to = new URL(go.searchParams.get('to') || '');
+  assert.equal(go.pathname, '/go');
+  assert.equal(go.searchParams.get('s'), 'stokke');
+  assert.equal(go.searchParams.get('id'), 'cite-sale');
+  assert.equal(go.searchParams.get('p'), '/brands/stokke');
+  assert.equal(to.origin + to.pathname, 'https://www.anrdoezrs.net/click-101912541-17380569');
+  assert.equal(to.searchParams.get('url'), stokkeSale);
+  assert.equal(to.searchParams.get('sid'), 'cite-sale.brands_stokke');
+  assert.match(go.searchParams.get('to') || '', /sid=cite-sale%2Ebrands_stokke/);
+  assert.equal(sourceRel(stokkeSale), SOURCE_REL_SPONSORED);
+  // cite- prefix is not doubled if the caller already passed one; product link IDs are not used.
+  assert.equal(new URL(sourceHref(stokkeSale, { id: 'cite-sale', page: '/brands/stokke' }), 'https://babysaleseason.com').searchParams.get('id'), 'cite-sale');
+  const productCite = new URL(sourceHref('https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html', { page: '/high-chairs/stokke-tripp-trapp', id: 'stokke-tripp-trapp' }), 'https://babysaleseason.com');
+  const productTo = new URL(productCite.searchParams.get('to') || '');
+  assert.equal(productCite.searchParams.get('id'), 'cite-stokke-tripp-trapp');
+  assert.equal(productTo.origin + productTo.pathname, 'https://www.anrdoezrs.net/click-101912541-17380569', 'citations use the default Stokke link ID, not the product ID');
+}
+{
+  const nanit = 'https://www.nanit.com/products/smart-baby-monitor';
+  const go = new URL(sourceHref(nanit, { page: '/brands/nanit' }), 'https://babysaleseason.com');
+  const to = new URL(go.searchParams.get('to') || '');
+  assert.equal(go.searchParams.get('s'), 'nanit');
+  assert.equal(go.searchParams.get('id'), 'cite-smart-baby-monitor');
+  assert.equal(to.origin + to.pathname, 'https://www.anrdoezrs.net/click-101912541-17318628');
+  assert.equal(to.searchParams.get('url'), nanit);
+  assert.equal(to.searchParams.get('sid'), 'cite-smart-baby-monitor.brands_nanit');
+  assert.match(go.searchParams.get('to') || '', /sid=cite-smart-baby-monitor%2Ebrands_nanit/);
+  assert.equal(sourceRel(nanit), SOURCE_REL_SPONSORED);
+}
+{
+  const step2 = 'https://www.step2.com/collections/black-friday-sale';
+  const go = new URL(sourceHref(step2, { page: '/brands/step2' }), 'https://babysaleseason.com');
+  const to = new URL(go.searchParams.get('to') || '');
+  assert.equal(go.searchParams.get('s'), 'step2');
+  assert.equal(go.searchParams.get('id'), 'cite-black-friday-sale');
+  assert.equal(to.hostname, 'www.awin1.com');
+  assert.equal(to.searchParams.get('awinmid'), '85105');
+  assert.equal(to.searchParams.get('awinaffid'), '3135721');
+  assert.equal(to.searchParams.get('ued'), step2);
+  assert.equal(to.searchParams.get('clickref'), 'cite-black-friday-sale.brands_step2');
+  assert.ok((to.searchParams.get('clickref') || '').length <= 50);
+  assert.equal(sourceRel(step2), SOURCE_REL_SPONSORED);
+}
+
 assert.equal(amazonPlain('https://www.amazon.com/dp/B1?tag=x-20&linkCode=ll1&ascsubtag=a&th=1'), 'https://www.amazon.com/dp/B1?th=1');
 assert.equal(amazonPlain('https://www.macrobaby.com/p?tag=keep'), 'https://www.macrobaby.com/p?tag=keep');
 console.log('links: all tests passed');
@@ -208,6 +258,14 @@ assert.match(fs.readFileSync('src/layouts/Base.astro', 'utf8'), /Some links are 
     const u = new URL(s.source.url, 'https://babysaleseason.com');
     return u.searchParams.get('s') === 'target' || u.searchParams.get('s') === 'walmart';
   }), 'plan sales include a tracked Target or Walmart source');
+  const stokkeSale = plan.sales.find((s) => s.source && new URL(s.source.url, 'https://babysaleseason.com').searchParams.get('s') === 'stokke');
+  if (stokkeSale?.source) {
+    const u = new URL(stokkeSale.source.url, 'https://babysaleseason.com');
+    assert.equal(stokkeSale.source.sponsored, true);
+    assert.match(u.searchParams.get('id') || '', /^cite-/);
+    assert.match(u.searchParams.get('to') || '', /anrdoezrs\.net\/click-101912541-/);
+  }
+
   console.log('links (plan sources): all tests passed');
 }
 console.log('links (store links + wrapping): all tests passed');

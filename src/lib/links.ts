@@ -7,9 +7,13 @@ export { AMAZON_TRACKING_PARAMS };
 //                   (only when it's configured, i.e. not a placeholder).
 //   goLink()        same-origin /go click counter (worker/go.ts). Amazon destinations are untagged;
 //                   /go also strips leftover Associates params on the redirect.
-// Citation/source links use sourceHref(): Amazon, Babylist, Target, and Walmart go through /go so those
-// clicks are counted (destinations stay untagged; no affiliate wrap until a program is approved). Other
-// sources stay direct. Templates keep rel="noopener" on these citation /go links (not sponsored).
+// Citation/source links use sourceHref() and sourceRel():
+//   Amazon, Babylist, Target, and Walmart go through /go untagged so clicks are counted (no affiliate
+//   wrap until a program is approved). Templates keep rel="noopener" on those.
+//   Live program brand sites (Stokke, Nanit, Step2) go through /go with the same CJ/Awin wrap as shop
+//   buttons, rel="sponsored nofollow noopener", s=<program> (stokke/nanit/step2), and a cite- prefix
+//   on id= and the network sub-id so Traffic Tracker can tell citation clicks from commerce clicks.
+//   Other sources stay direct.
 
 export type LinkMeta = { page?: string; id?: string; store?: string };
 
@@ -116,7 +120,8 @@ export function amazonPlain(url: string) {
   return u.toString();
 }
 
-// Store slug for citation/source URLs we count through /go. Subdomains (help.target.com, corporate.walmart.com) count.
+// Store slug for untagged citation/source URLs we count through /go. Subdomains (help.target.com, corporate.walmart.com) count.
+// Live program brands are handled by programBrandFor() / sourceHref(), not this list.
 export function trackedSourceStore(url: string): 'amazon' | 'babylist' | 'target' | 'walmart' | null {
   try {
     const h = new URL(url).hostname.toLowerCase().replace(/\.$/, '');
@@ -158,9 +163,41 @@ export function sourceId(url: string) {
 // Kept as an alias so existing Amazon tests and callers stay valid.
 export const amazonSourceId = sourceId;
 
+// Live affiliate program whose own site this URL belongs to, or null. Hosts follow BRANDS[brand].store + ".com"
+// (stokke.com, nanit.com, step2.com), including subdomains.
+export function programBrandFor(url: string): string | null {
+  try {
+    const h = new URL(url).hostname.toLowerCase().replace(/\.$/, '');
+    for (const [brand, w] of Object.entries(BRANDS)) {
+      if (!w.store || !w.template || isPlaceholder(w.template)) continue;
+      if (h === `${w.store}.com` || h.endsWith(`.${w.store}.com`)) return brand;
+    }
+    return null;
+  } catch { return null; }
+}
+
+export const SOURCE_REL = 'noopener';
+export const SOURCE_REL_SPONSORED = 'sponsored nofollow noopener';
+export const sourceSponsored = (url: string) => programBrandFor(url) != null;
+export const sourceRel = (url: string) => sourceSponsored(url) ? SOURCE_REL_SPONSORED : SOURCE_REL;
+
+// Citation click id= / network sub-id: cite- prefix so logs and CJ/Awin reports stay distinct from shop buttons.
+export function citationId(url: string, id?: string) {
+  const raw = (id && id.startsWith('cite-') ? id.slice(5) : id) || sourceId(url);
+  return ('cite-' + raw).slice(0, 80);
+}
+
 // For citation/source links: Amazon, Babylist, Target, and Walmart go through /go untagged so clicks are counted.
+// Live program brand sites go through /go with the CJ/Awin wrap (same templates as shop buttons) and a cite- id.
 // Other sources stay direct (no /go, no rel=sponsored).
 export function sourceHref(url: string, meta: LinkMeta = {}) {
+  const brand = programBrandFor(url);
+  if (brand) {
+    const w = BRANDS[brand];
+    const id = citationId(url, meta.id);
+    // cite- id also keeps applyWrap from picking a per-product CJ link ID; citations use the default link ID.
+    return goLink(applyWrap(url, w, { ...meta, id }), { ...meta, store: w.store!, id });
+  }
   const store = trackedSourceStore(url);
   if (!store) return url;
   return goLink(url, { store, id: meta.id || sourceId(url), page: meta.page });

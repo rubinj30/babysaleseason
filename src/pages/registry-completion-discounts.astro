@@ -1,5 +1,5 @@
 ---
-import { sourceHref, pagePath, trackedRetailerLink } from '../lib/links';
+import { sourceHref, sourceRel, pagePath, trackedRetailerLink } from '../lib/links';
 // Registry completion discount guide, from the "registry-completion-discounts" entry in data/sale-events.json.
 import Base from '../layouts/Base.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
@@ -58,7 +58,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
           <tbody>
             {stores.map((r) => (
               <tr class="border-b border-line last:border-0 align-top">
-                <td class="p-3 font-medium">{r.who}<a class="block text-xs underline text-muted font-normal mt-1" href={sourceHref(r.source.url, { page })} rel="noopener" target="_blank">Source</a></td>
+                <td class="p-3 font-medium">{r.who}<a class="block text-xs underline text-muted font-normal mt-1" href={sourceHref(r.source.url, { page })} rel={sourceRel(r.source.url)} target="_blank">Source</a></td>
                 <td class="p-3">{r.discount}</td><td class="p-3">{r.cap}</td><td class="p-3">{r.when}</td>
                 <td class="p-3 hidden md:table-cell">{r.active}</td><td class="p-3 hidden lg:table-cell">{r.who2}</td><td class="p-3 hidden md:table-cell text-muted">{r.rules}</td>
               </tr>
@@ -66,7 +66,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
           </tbody>
         </table>
       </div>
-      <p class="text-sm mt-3"><strong>Walmart:</strong> its baby registry page doesn't list a completion discount (checked {fmtDate(GUIDES_UPDATED)}). It offers a free welcome box once your registry has been active 7 days, has 20+ items and over $25 of purchases, plus free 1-year returns and free shipping over $35. <a class="underline text-muted" href={sourceHref(walmart.url, { page })} rel="noopener" target="_blank">{walmart.title}</a></p>
+      <p class="text-sm mt-3"><strong>Walmart:</strong> its baby registry page doesn't list a completion discount (checked {fmtDate(GUIDES_UPDATED)}). It offers a free welcome box once your registry has been active 7 days, has 20+ items and over $25 of purchases, plus free 1-year returns and free shipping over $35. <a class="underline text-muted" href={sourceHref(walmart.url, { page })} rel={sourceRel(walmart.url)} target="_blank">{walmart.title}</a></p>
       <p class="text-xs text-muted mt-2">We left out stores whose current completion-discount terms we couldn't verify on their own site (including buybuy BABY).</p>
     </section>
 
@@ -79,7 +79,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
         <li><span class="font-medium">How to use it:</span> join Target Circle (free), save the offer, then check out online, or in store with your Target app Wallet, your phone number or the offers barcode.</li>
         <li><span class="font-medium">Have an old car seat?</span> Target's Car Seat Trade-In is a separate 20% Target Circle bonus on car seats, strollers and select gear, in spring and fall. <a class="underline" href="/target-car-seat-trade-in">Dates and rules</a></li>
       </ul>
-      <p class="text-xs text-muted mt-2">From <a class="underline" href={sourceHref(src.Target.url, { page })} rel="noopener" target="_blank">Target's help page</a>, checked {fmtDate(GUIDES_UPDATED)}.</p>
+      <p class="text-xs text-muted mt-2">From <a class="underline" href={sourceHref(src.Target.url, { page })} rel={sourceRel(src.Target.url)} target="_blank">Target's help page</a>, checked {fmtDate(GUIDES_UPDATED)}.</p>
     </section>
 
     {picks.length > 0 && (

@@ -1,12 +1,13 @@
 // Pure timeline math for /plan. Runs in the browser (and in unit tests). No storage, no network.
 export type PlanProduct = { slug: string; name: string; brand: string; path: string; price: number | null; priceText: string; verdict: string; tone: string };
-export type PlanSale = { id: string; name: string; start: string; end: string; label: string; expected: boolean; source: { title: string; url: string } | null };
+export type PlanSource = { title: string; url: string; sponsored?: boolean };
+export type PlanSale = { id: string; name: string; start: string; end: string; label: string; expected: boolean; source: PlanSource | null };
 export type PlanStepData = {
   id: string; title: string; why: string; window: [number, number]; windowLabel: string;
   safety?: { text: string; sources: { title: string; url: string }[] };
   groups: { products: PlanProduct[]; take: number }[]; category: string; categoryName: string;
 };
-export type RegistryPerk = { who: string; daysBefore: number; what: string; source: { title: string; url: string } };
+export type RegistryPerk = { who: string; daysBefore: number; what: string; source: PlanSource };
 export type PlanData = { steps: PlanStepData[]; sales: PlanSale[]; registry: RegistryPerk[]; pricesCheckedOn: string };
 
 export type PlanInput = { stage: 'expecting' | 'born'; month?: number; year?: number; date?: string };
