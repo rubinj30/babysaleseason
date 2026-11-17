@@ -15,6 +15,7 @@ const isHome = cleanPath === '/';
 const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 65 ? title : `${title} · ${SITE.name}`;
 const path = Astro.url.pathname;
 const currentCategory = CATEGORIES.find((c) => path.split('/')[1]?.replace(/\.html$/, '') === c.slug)?.slug; // category index or product page
+const giftsActive = cleanPath === FIRST_GIFTS.path || cleanPath === `/${FIRST_GIFTS.slug}` || cleanPath.startsWith(`/${FIRST_GIFTS.slug}/`);
 // Cloudflare Web Analytics (cookieless RUM). Site tag b90bb0e19264490bb8d075e25c54d248; the token is public by design.
 // Production builds only, and loaded only on the production host so preview deployments
 // (*.babysaleseason.pages.dev) and local previews never send beacons. See docs/analytics.md.
@@ -71,6 +72,7 @@ const cfBeacon = import.meta.env.PROD
           <a href="/plan" class:list={['hover:text-ink', path.startsWith('/plan') && 'text-ink font-medium']}>Plan</a>
           <a href="/sales-calendar" class:list={['hover:text-ink', path.startsWith('/sales-calendar') && 'text-ink font-medium']}>Sale calendar</a>
           <a href="/black-friday-baby-gear" class:list={['hover:text-ink', path.startsWith('/black-friday') && 'text-ink font-medium']}>Black Friday</a>
+          <a href={FIRST_GIFTS.path} class:list={['hover:text-ink', giftsActive && 'text-ink font-medium']}>Growing with baby</a>
           <a href="/brands" class:list={['hover:text-ink', path.startsWith('/brands') && 'text-ink font-medium']}>Brands</a>
           <!-- Desktop-only "Shop by category" disclosure. Links are plain <a>s in the HTML, so they crawl and work without JS
                (CSS :hover/:focus-within opens the panel until the script below enhances it). Shown from lg up: between md and lg it would wrap the row.
@@ -99,11 +101,12 @@ const cfBeacon = import.meta.env.PROD
         <a href="/newsletter" class="ml-auto text-sm rounded-full bg-ink text-cream px-4 py-1.5 hover:bg-clay-dark focus-ring">Weekly email</a>
       </div>
       <nav class="md:hidden flex gap-4 overflow-x-auto px-5 pb-2 text-sm text-muted" aria-label="Main mobile">
-        <a href="/plan" class="whitespace-nowrap">Plan</a>
-        <a href="/sales-calendar" class="whitespace-nowrap">Calendar</a>
-        <a href="/black-friday-baby-gear" class="whitespace-nowrap">Black Friday</a>
-        <a href="/brands" class="whitespace-nowrap">Brands</a>
-        {CATEGORIES.map((c) => <a href={`/${c.slug}`} class="whitespace-nowrap">{c.name}</a>)}
+        <a href="/plan" class:list={['whitespace-nowrap', path.startsWith('/plan') && 'text-ink font-medium']}>Plan</a>
+        <a href="/sales-calendar" class:list={['whitespace-nowrap', path.startsWith('/sales-calendar') && 'text-ink font-medium']}>Calendar</a>
+        <a href="/black-friday-baby-gear" class:list={['whitespace-nowrap', path.startsWith('/black-friday') && 'text-ink font-medium']}>Black Friday</a>
+        <a href={FIRST_GIFTS.path} class:list={['whitespace-nowrap', giftsActive && 'text-ink font-medium']}>Growing with baby</a>
+        <a href="/brands" class:list={['whitespace-nowrap', path.startsWith('/brands') && 'text-ink font-medium']}>Brands</a>
+        {CATEGORIES.map((c) => <a href={`/${c.slug}`} class:list={['whitespace-nowrap', currentCategory === c.slug && 'text-ink font-medium']}>{c.name}</a>)}
       </nav>
     </header>
     <!-- Proposed nav. Hidden unless html.nav-preview (set only for ?nav_preview=new). Mobile only; desktop keeps .nav-current. Same URLs as the current nav. -->

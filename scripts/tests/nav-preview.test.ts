@@ -96,6 +96,10 @@ const currentHeader = base.slice(base.indexOf('<header class="nav-current'), bas
 const previewHeader = base.slice(base.indexOf('<header class="nav-preview-header'), base.indexOf('</header>', base.indexOf('nav-preview-header')) + '</header>'.length);
 assert.match(currentHeader, /href="\/newsletter"[^>]*>Weekly email<\/a>/);
 assert.match(currentHeader, /aria-label="Main mobile"/);
+assert.match(currentHeader, /href=\{FIRST_GIFTS\.path\}[^>]*>Growing with baby<\/a>/);
+const mobileNav = currentHeader.slice(currentHeader.indexOf('aria-label="Main mobile"'));
+assert.match(mobileNav, /Black Friday<\/a>\s*<a href=\{FIRST_GIFTS\.path\}[\s\S]*?>Growing with baby<\/a>\s*<a href="\/brands"/, 'gifts link sits after Black Friday and before Brands in the mobile scroll nav');
+
 assert.doesNotMatch(currentHeader, /nav-preview-toggle|All \{CATEGORIES/);
 assert.match(previewHeader, /href="\/newsletter"[^>]*>Weekly email<\/a>/);
 assert.match(previewHeader, /id="nav-preview-toggle"/);
