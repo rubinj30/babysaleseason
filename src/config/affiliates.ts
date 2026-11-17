@@ -32,6 +32,8 @@
 export type Wrap = {
   param: string | null; template: string | null; subId?: 'product' | 'page' | 'product-page';
   linkIds?: Record<string, string>; defaultLinkId?: string; store?: string;
+  // maxSubId: network limit for {subid} (Awin clickref 50, CJ sid 64; default 64). encodeDots: CJ needs '.' in the sid sent as %2E.
+  maxSubId?: number; encodeDots?: boolean;
 };
 
 export const AFFILIATES = {
@@ -75,6 +77,7 @@ export const BRANDS: Record<string, Wrap> = {
     param: null,
     template: 'https://www.awin1.com/cread.php?awinmid=85105&awinaffid=3135721&clickref={subid}&ued={url}',
     subId: 'product-page',
+    maxSubId: 50, // Awin's Click References report only shows the first 50 characters
     store: 'step2',
   },
   // CJ deep link: https://www.anrdoezrs.net/click-<PID>-<LINK ID>?sid=<slug>.<placement>&url=<encoded stokke.com URL>
@@ -85,6 +88,7 @@ export const BRANDS: Record<string, Wrap> = {
     param: null,
     template: 'https://www.anrdoezrs.net/click-101912541-{lid}?sid={subid}&url={url}',
     subId: 'product-page',
+    encodeDots: true,
     store: 'stokke',
     defaultLinkId: '17380569', // US sale page
     linkIds: {
@@ -114,6 +118,7 @@ export const BRANDS: Record<string, Wrap> = {
     param: null,
     template: 'https://www.anrdoezrs.net/click-101912541-{lid}?sid={subid}&url={url}',
     subId: 'product-page',
+    encodeDots: true,
     store: 'nanit',
     defaultLinkId: '17318628', // evergreen homepage; url= carries the destination
   },

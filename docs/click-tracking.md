@@ -127,7 +127,10 @@ Preview pageviews are already absent from Cloudflare Web Analytics (the beacon d
 
 Amazon needs none (we are not in Associates; destinations stay untagged). For other programs, set `template` (or `param`) in `src/config/affiliates.ts`;
 `{subid}` is filled with the product slug and/or page (`subId: 'product' | 'page' | 'product-page'`) at build time,
-so network reports show which product/page earned the sale. Add the network's click host to
+so network reports show which product/page earned the sale. Network limits are enforced in code: CJ `sid` max 64 chars with `.` sent as `%2E`
+(`encodeDots`), Awin `clickref` max 50 (`maxSubId`). On a product's own page the page part drops the repeated slug
+(`stokke-clikk.high-chairs`, not `...high-chairs_stokke-clikk`). `scripts/tests/affiliate-wrap.test.ts` fails the build if any
+Stokke, Nanit or Step2 commerce link bypasses its CJ/Awin wrap (editorial citation links to the brand site stay direct, not sponsored). Add the network's click host to
 `NETWORK_HOSTS` in `src/config/outbound.ts` if it isn't there yet.
 
 # Newsletter signup funnel (`signup_events`)

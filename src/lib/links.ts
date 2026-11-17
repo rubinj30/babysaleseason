@@ -29,20 +29,27 @@ const PAGE_CODES: Record<string, string> = {
   'when-does-snoo-go-on-sale': 'snoo-q',
   'when-does-uppababy-go-on-sale': 'uppa-q',
 };
-export function subIdFor(w: Pick<Wrap, 'subId'>, meta: LinkMeta = {}) {
+export function subIdFor(w: Pick<Wrap, 'subId' | 'maxSubId'>, meta: LinkMeta = {}) {
   const raw = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '');
-  const page = PAGE_CODES[raw] ?? (raw.replace(/\//g, '_') || 'home');
   const id = (meta.id || '').replace(/[^a-z0-9-]/gi, '');
+  let page = PAGE_CODES[raw] ?? (raw.replace(/\//g, '_') || 'home');
+  // A product's own page ("high-chairs_stokke-clikk") repeats the product slug already in the sub-ID: keep just the category.
+  if (w.subId === 'page' || w.subId === 'product') { /* only one part is used */ }
+  else if (id && page === id) page = 'home';
+  else if (id && page.endsWith('_' + id)) page = page.slice(0, -(id.length + 1));
   const v = w.subId === 'page' ? page : w.subId === 'product' ? id || page : [id, page].filter(Boolean).join('.');
-  return v.slice(0, 64);
+  return v.slice(0, w.maxSubId ?? 64);
 }
+
+// CJ wants periods in the sid URL-encoded (%2E); encodeURIComponent leaves them alone.
+const encodeSubId = (v: string, w: Pick<Wrap, 'encodeDots'>) => { const e = encodeURIComponent(v); return w.encodeDots ? e.replace(/\./g, '%2E') : e; };
 
 // Apply a per-retailer wrap (param or deep-link template) to a URL. Placeholders leave the URL untouched.
 export function applyWrap(url: string, w: Wrap | undefined, meta: LinkMeta = {}) {
   if (!w) return url;
   if (w.template && !isPlaceholder(w.template)) {
     const lid = (meta.id && w.linkIds?.[meta.id]) || w.defaultLinkId || '';
-    return w.template.replace(/\{lid\}/g, encodeURIComponent(lid)).replace(/\{url\}/g, encodeURIComponent(url)).replace(/\{subid\}/g, encodeURIComponent(subIdFor(w, meta)));
+    return w.template.replace(/\{lid\}/g, encodeURIComponent(lid)).replace(/\{url\}/g, encodeURIComponent(url)).replace(/\{subid\}/g, () => encodeSubId(subIdFor(w, meta), w));
   }
   if (w.param && !isPlaceholder(w.param)) {
     const u = new URL(url);

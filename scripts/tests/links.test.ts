@@ -64,7 +64,7 @@ assert.equal(pw.searchParams.get('ref'), 'bss123'); assert.equal(pw.searchParams
 const meta = { page: '/strollers/uppababy-vista-v3', id: 'uppababy-vista-v3' };
 const W: Wrap = { param: null, template: 'https://classic.avantlink.com/click.php?tt=cl&mi=111&pw=222&ctc={subid}&url={url}', subId: 'product-page' };
 const t = new URL(applyWrap(PURL, W, meta));
-assert.equal(t.hostname, 'classic.avantlink.com'); assert.equal(t.searchParams.get('url'), PURL); assert.equal(t.searchParams.get('ctc'), 'uppababy-vista-v3.strollers_uppababy-vista-v3');
+assert.equal(t.hostname, 'classic.avantlink.com'); assert.equal(t.searchParams.get('url'), PURL); assert.equal(t.searchParams.get('ctc'), 'uppababy-vista-v3.strollers');
 // Impact goto-style template and Awin
 const imp = new URL(applyWrap(PURL, { param: null, template: 'https://brand.sjv.io/c/1/2/3?subId1={subid}&u={url}', subId: 'product' }, meta));
 assert.equal(imp.searchParams.get('u'), PURL); assert.equal(imp.searchParams.get('subId1'), 'uppababy-vista-v3');
@@ -146,7 +146,8 @@ assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy
     assert.equal(go.searchParams.get('id'), slug);
     assert.equal(to.origin + to.pathname, `https://www.anrdoezrs.net/click-101912541-${lid}`, slug);
     assert.equal(to.searchParams.get('url'), stokkeUrl(slug), 'url= is the Stokke product page');
-    assert.equal(to.searchParams.get('sid'), `${slug}.x_${slug}`);
+    assert.equal(to.searchParams.get('sid'), `${slug}.x`, 'a product page does not repeat its slug in the sid');
+    assert.match(go.searchParams.get('to') || '', new RegExp(`sid=${slug}%2Ex&`), 'CJ sid has the period URL-encoded');
     assert.ok((to.searchParams.get('sid') || '').length <= 64);
   }
   assert.equal(cj('stokke-tripp-trapp', '/black-friday-baby-gear').to.searchParams.get('sid'), 'stokke-tripp-trapp.bf');
@@ -184,7 +185,8 @@ assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy
   assert.equal(go.searchParams.get('id'), 'nanit-pro');
   assert.equal(to.origin + to.pathname, 'https://www.anrdoezrs.net/click-101912541-17318628');
   assert.equal(to.searchParams.get('url'), url, 'url= is the Nanit product page');
-  assert.equal(to.searchParams.get('sid'), 'nanit-pro.monitors_nanit-pro');
+  assert.equal(to.searchParams.get('sid'), 'nanit-pro.monitors');
+  assert.match(go.searchParams.get('to') || '', /sid=nanit-pro%2Emonitors&/);
   // A Nanit Amazon/retailer row would stay unwrapped; we only track a brand-site row today.
 }
 // Disclosure: nothing on the site says we don't earn from links.
