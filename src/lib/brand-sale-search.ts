@@ -21,7 +21,7 @@ export type BrandSaleSearchPage = {
 // UPPAbaby's official Black Friday page previews 20% off starting November 23 but does not state a year.
 // Keep this wording aligned with the brand page: it is not a verified 2026 offer.
 const UPPA_BF_PREVIEW =
-  "UPPAbaby's official Black Friday page previews 20% off starting November 23, featuring Greyson products. The announcement does not state the year, so we have not verified it as a 2026 offer. Check UPPAbaby's announcement for current products and terms before planning a purchase. Announcement checked November 17, 2026.";
+  "UPPAbaby's official Black Friday page previews 20% off starting November 23, featuring Greyson products. The announcement does not state the year, so we have not verified it as a 2026 offer. Check UPPAbaby's announcement for current products and terms before planning a purchase. Announcement checked November 18, 2026.";
 
 const snooChecked = fmtDate(SNOO_SALE_VERIFIED);
 

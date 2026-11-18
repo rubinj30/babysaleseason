@@ -26,7 +26,8 @@ export const GUIDES_UPDATED = '2026-10-30';
 
 // America/New_York calendar date of this sale-announcement review. Not a price-check date.
 // Happiest Baby's own clocks are quoted in PST, as written on its pages, and are not converted.
-export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-17';
+export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-18';
+// Nov 18, 2026 (ET) re-review: SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby Greyson preview still undated, Babyletto terms unchanged, Cybex Nov 9-Dec 1 unchanged, Stokke shows BF Early Access sign-up ahead of Nov 19.
 // Nov 12, 2026 (ET) re-review: SNOO still $1,496.25 through Nov 29, UPPAbaby's Greyson preview still undated,
 // Nuna still has no verified sale, and Stokke's Nov 19–Dec 8 window is unchanged.
 // Nov 10, 2026 (ET) re-review: Happiest Baby's Black Friday Sale page and SNOO product page now mark SNOO down.
