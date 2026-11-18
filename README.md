@@ -71,12 +71,13 @@ All tags live in `src/config/affiliates.ts`. They are placeholders (`TODO_...`) 
 npx wrangler login     # once (or set CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
 SITE_URL=https://babysaleseason.com npm run deploy
 ```
+**Default deploy path (agents/routines, incl. the nightly price refresh): `npm run deploy`** with `CLOUDFLARE_API_TOKEN` in the environment (a custom token with Account > Cloudflare Pages > Edit; never print, log or commit it) and `CLOUDFLARE_ACCOUNT_ID=43bb1fa24b0724245b187b21603e8fc0` (not secret). Run `npm run build`, `npm test`, `npm run check` and `npm run seo:check` first. Bindings (D1 `CLICKS_DB`, `MAILCHIMP_*`) live on the Pages project, so they carry over. Verify live afterwards (/, a product page, a `/go` link returns 302, `/e` and `/api/subscribe` respond, an image returns 200). First wrangler production deploy: 2026-11-18, deployment c5d771d4. **Only if wrangler fails** (token missing/expired, API outage), fall back to the MCP embedded path below. It is capped at 4 MiB and had ~38 KB headroom.
 `npm run deploy` = `npm run build && wrangler pages deploy --project-name babysaleseason --branch main`.
 - `SITE_URL` (build time): canonical URLs, sitemap and robots.txt. Use the custom domain once one is attached. Default: https://babysaleseason.com.
 - `MAILCHIMP_API_KEY` (Pages secret) + `MAILCHIMP_LIST_ID` (Pages variable), runtime: enable real signups. Optional `MAILCHIMP_TAG` (default `website`).
 - Daily refresh + deploy: `.github/workflows/daily-refresh.yml` (inactive until the secrets, variable and schedule described in the file are set).
 - Preview deployments: `npx wrangler pages deploy --project-name babysaleseason --branch <name>` (any branch except `main`) gives `https://<name>.babysaleseason.pages.dev`. Preview has no Mailchimp vars, so signups show the fallback.
-- `scripts/make-embedded-worker.mjs` (set `BRANCH=<name>` for a preview) is a fallback used for deploys through the Cloudflare API connector (it packs all pages into the Worker as gzip+Z85 so the execute payload stays under the 4 MiB request limit). Prefer `npm run deploy`. Its uploaded assets replace the embedded ones.
+- `scripts/make-embedded-worker.mjs` (set `BRANCH=<name>` for a preview) is a fallback used for deploys through the Cloudflare API connector (it packs all pages into the Worker as gzip+Z85 so the execute payload stays under the 4 MiB request limit). Use `npm run deploy` first; use this only if wrangler fails. Its uploaded assets replace the embedded ones. Run it with `node scripts/make-embedded-worker.mjs`, then pass `.deploy/payload-embedded.js` as the code to the Cloudflare MCP `execute` tool.
 
 ## TODO (owner)
 Affiliate tags (Amazon done; Target and others pending), legal review of Privacy/Disclosure, Mailchimp audience settings (see below), custom domain, analytics (none installed).
