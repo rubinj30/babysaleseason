@@ -26,7 +26,8 @@ export const GUIDES_UPDATED = '2026-10-30';
 
 // America/New_York calendar date of this sale-announcement review. Not a price-check date.
 // Happiest Baby's own clocks are quoted in PST, as written on its pages, and are not converted.
-export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-18';
+export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-19';
+// Nov 19, 2026 (ET, ~12:45 AM) re-review: SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby Greyson preview still undated (Nov 23), Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex Nov 9-Dec 1 unchanged, Stokke sale page still shows a BF Early Access sign-up gate, but by ~1:10 AM ET product pages showed sale prices (Tripp Trapp $265 from $349, Clikk $119.20 from $149, Sleepi Mini bundle $712.10 from $798; Nomi not marked down). Nanit and Owlet sites returned 403 (dates kept at Nov 18 / Nov 17).
 // Nov 18, 2026 (ET) re-review: SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby Greyson preview still undated, Babyletto terms unchanged, Cybex Nov 9-Dec 1 unchanged, Stokke shows BF Early Access sign-up ahead of Nov 19.
 // Nov 12, 2026 (ET) re-review: SNOO still $1,496.25 through Nov 29, UPPAbaby's Greyson preview still undated,
 // Nuna still has no verified sale, and Stokke's Nov 19–Dec 8 window is unchanged.

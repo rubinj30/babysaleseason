@@ -15,9 +15,9 @@ Hi all, I'm a dad of two (our youngest was born this July). Buying the big stuff
 - **Black Friday is Nov 27 and Cyber Monday is Nov 30.** Last year a lot of baby brands started their sales around Nov 20.
 - **UPPAbaby barely ever discounts.** Last Black Friday was a rare ~20% off the Vista V3 and some Cruz V3 colors. Otherwise, the registry completion discount (about 15% at Amazon, Target and Babylist) is usually your best bet.
 - **Doona+ is $550 everywhere I checked right now.** That's the same price it was on sale for last Black Friday, so it's not a "deal," it's just the new normal.
-- **Stokke is actually on sale on its own site right now** (Tripp Trapp, Clikk, Nomi, Sleepi Mini).
+- **Stokke's own Black Friday and holiday sale runs Nov 19 to Dec 8.** Per Stokke: Tripp Trapp starting at 20% off, YOYO³ up to 25% off, Clikk and Nomi up to 20% off.
 
-I put all of it in a free site, BabySaleSeason (https://babysaleseason.com): price checks on about 60 premium items, a sale calendar with a source for every date, and a due-date planner that tells you what to buy when (https://babysaleseason.com/plan).
+I put all of it in a free site, BabySaleSeason (https://babysaleseason.com): price checks on about 80 premium items, a sale calendar with a source for every date, and a due-date planner that tells you what to buy when (https://babysaleseason.com/plan).
 
 Full disclosure: I made it, and some links are affiliate links (including Amazon), so I may earn a small commission if you buy through them. It doesn't change the buy/wait calls. Happy to answer questions here, no need to click anything.
 

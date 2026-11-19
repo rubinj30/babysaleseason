@@ -140,6 +140,14 @@
     "pattern": "Stokke runs sales on its own site fairly often, plus a sitewide Cyber Week sale. For 2026, Stokke says its Black Friday and holiday sale runs Nov 19 to Dec 8.",
     "windows": [
       {
+        "when": "Black Friday & Holiday 2026 (live Nov 19 – Dec 8)",
+        "detail": "Live on Stokke's US site when we checked around 1 AM ET on November 19, 2026: Tripp Trapp $265 (was $349), Clikk $119.20 (was $149) and the Sleepi Mini bundle $712.10 (was $798); the Nomi was not marked down yet. Stokke says the sale runs through December 8, 2026; \"up to\" discounts don't cover every color or bundle.",
+        "source": {
+          "title": "Stokke US: Tripp Trapp",
+          "url": "https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html"
+        }
+      },
+      {
         "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
         "detail": "Prime Big Deal Days 2026: YOYO\u00b3 $399.20 (was $499.99) on Amazon.",
         "source": {

@@ -798,10 +798,10 @@
     "category": "high-chairs",
     "tagline": "Light, tool-free high chair",
     "msrp": {
-      "amount": 189,
+      "amount": 149,
       "source": "https://www.stokke.com/USA/en-us/high-chairs/clikk-highchairs/5521.html",
-      "basis": "Brand site's listed original price",
-      "verifiedOn": "2026-10-16"
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-11-19"
     },
     "retailers": [
       {
