@@ -24,7 +24,7 @@ Store links already go through `trackedRetailerLink()`, so when a brand program 
 
 **Stokke (issue #3):** Stokke US is live on CJ in `src/config/affiliates.ts`. Newsletter store links go through `trackedRetailerLink()`, which adds the CJ wrap and `s=stokke`. The property PID is **101912541** (Baby Sale Season promotional property on publisher account 8107809 — do not use the company CID as the click PID). Link IDs are in `affiliates.ts` and came from Stokke's Nov 10, 2026 email. YOYO³ and Sleepi Mini were given the same link ID, and Steps / Flexi Bath share another, so those (and the sale page) use sale-page ID 17380569 plus the destination URL. Do not wrap Stokke URLs a second time in the newsletter generator.
 
-**Nanit:** Nanit is live on CJ (CID 7812250, same property PID **101912541**). Newsletter store links also go through `trackedRetailerLink()`, which adds the CJ wrap (evergreen link ID 17318628, `url=` deep link) and `s=nanit`. Nanit's offer terms say email and paid social promos need Nanit's approval; the generator still mirrors Stokke and wraps those links. Do not wrap Nanit URLs a second time in the newsletter generator.
+**Nanit:** Nanit is live on CJ (CID 7812250, same property PID **101912541**) on the site, with the evergreen link ID 17318628. Nanit's offer terms say email and paid social promos need Nanit's approval, which we do not have. The newsletter generator therefore does **not** CJ-wrap Nanit links: if a Nanit item belongs in an issue, it uses a plain `/go` link (`s=nanit`, no network wrap) or is left out. Do not add a CJ wrap by hand in the newsletter HTML.
 
 ## Counting newsletter traffic
 
@@ -67,23 +67,24 @@ Weekly cadence after issue #1 (Mon Nov 2) and issue #2 (Mon Nov 9):
 
 | Issue | Edition | Send | Day-before refresh | Mailchimp draft |
 |---|---|---|---|---|
-| #2 | `black-friday` | Mon Nov 9, 2026, 8:30 AM ET (sent) | Nov 8 | `612be711d8` |
-| #3 | `black-friday` (Stokke sale starts Nov 19) | Fri Nov 13, 2026 (morning, pending owner approval; was Mon Nov 16) | prices rechecked Nov 12 evening | `bf32efea65` |
+| #2 | `black-friday` | Mon Nov 9, 2026, 12:32 PM ET (sent, 25 recipients) | Nov 8 | `612be711d8` |
+| #3 | `black-friday` (Stokke sale starts Nov 19) | Fri Nov 13, 2026, 8:33 AM ET (sent, 26 recipients) | prices rechecked Nov 12 evening | `bf32efea65` |
+| #4 | `black-friday` (Stokke sale live Nov 19–Dec 8) | Fri Nov 20, 2026 (morning, pending owner approval) | regenerate after the Nov 20 ~1 AM ET refresh, before send | `e380dd176d` |
 
-A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh before sending issue #3:
+A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh before sending issue #4:
 
 ```
 npm run refresh:all
-npm run newsletter -- --issue=3 --send-date=2026-11-13
-npm run newsletter:push -- --issue=3 --test=jonathan.a.rubin@gmail.com
+npm run newsletter -- --issue=4 --send-date=2026-11-20
+npm run newsletter:push -- --issue=4 --test=jonathan.a.rubin@gmail.com
 ```
 
-Anything on sale by then moves into the top deals on its own; the watch list only shows items still at full price.
-Issue #3 leads with a "Good prices right now" section (the site's good-price / lowest-price logic, ranked by real
-savings from the latest refresh). A Stokke product is featured there only when the Stokke.com price is even with or
-better than other stores, and those store links use the CJ wrap with `s=stokke`. The upcoming Stokke sale (Nov 19–
-Dec 8, percentages from Stokke, current prices from our snapshots only — no invented sale prices before Nov 19)
-sits further down; Stokke stays out of the subject line. Store-wide or code-only sales the price tracker can't see go in
-`ANNOUNCED` in `scripts/draft-newsletter.ts` (store page + date verified; they only show while live on the send date).
-`newsletter:push` only updates the draft and sends tests; it can't send or schedule to the list (the free Mailchimp
-plan can't schedule either, so the send is manual).
+Anything on sale by then moves into the top deals on its own; the watch list only shows items still at full price
+(including everyday list prices the site may call "good" because that list is also our historical low).
+Issue #4 leads with a "Good prices right now" section (standout deals, ranked by real savings from the latest
+refresh). A Stokke product is featured there only when the Stokke.com price is even with or better than other
+stores, and those store links use the CJ wrap with `s=stokke` and `rel="sponsored"`. The live Stokke sale (Nov 19–
+Dec 8) sits further down, with current tracked prices only — no invented sale prices. Store-wide or code-only sales
+the price tracker can't see go in `ANNOUNCED` in `scripts/draft-newsletter.ts` (store page + date verified; they only
+show while live on the send date). `newsletter:push` only updates the draft and sends tests; it can't send or
+schedule to the list (the free Mailchimp plan can't schedule either, so the send is manual).
