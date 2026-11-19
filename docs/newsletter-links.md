@@ -81,7 +81,11 @@ npm run newsletter:push -- --issue=4 --test=jonathan.a.rubin@gmail.com
 
 Anything on sale by then moves into the top deals on its own; the watch list only shows items still at full price
 (including everyday list prices the site may call "good" because that list is also our historical low).
-Issue #4 leads with a "Good prices right now" section (standout deals, ranked by real savings from the latest
+Issue #4 subject lines follow Jonathan's two-vs-many rule, computed from official live brand sales in
+`OFFICIAL_BF_SALES` (`scripts/draft-newsletter.ts`): if exactly two email-eligible brands are live, the subject
+names both; if more, it is "See which brands have started their Black Friday sales." Nanit is never counted or
+linked in the email (email promos need Nanit's approval). A rebuild must use that rule rather than a hardcoded
+Stokke-only subject. Issue #4 leads with a live-sales list, then a "Good prices right now" section (standout deals, ranked by real savings from the latest
 refresh). A Stokke product is featured there only when the Stokke.com price is even with or better than other
 stores, and those store links use the CJ wrap with `s=stokke` and `rel="sponsored"`. The live Stokke sale (Nov 19–
 Dec 8) sits further down, with current tracked prices only — no invented sale prices. Store-wide or code-only sales

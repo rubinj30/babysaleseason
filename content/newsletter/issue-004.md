@@ -1,7 +1,7 @@
 ---
 title: "Real baby-gear deals this week (and what to wait for): Issue #4"
-subject: "Stokke's Black Friday sale is live (plus today's best prices)"
-preview: "Stokke Tripp Trapp $265, Stokke Clikk $119.20, Cybex Aton G Swivel car seat $299.97. Stokke's holiday sale is live through Dec 8."
+subject: "See which brands have started their Black Friday sales"
+preview: "Stokke Tripp Trapp $265, Bugaboo Giraffe $335.20, SNOO $1,496.25. Official sales are also live at Cybex, Cradlewise, and more."
 send_date: 2026-11-20
 edition: black-friday
 prices_checked: 2026-11-19T06:12:35.118Z
@@ -11,7 +11,18 @@ status: draft
 # Real baby-gear deals this week (and what to wait for)
 *Issue #4 · Black Friday · November 20, 2026*
 
-Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=intro). **Stokke's Black Friday and holiday sale is live through Tuesday, Dec 8**, and Black Friday itself is 7 days away. Here are the best prices we're seeing right now — including new lows on the Tripp Trapp and Clikk — then what to watch for this week.
+Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=intro). **Black Friday is 7 days away, and several official brand sales are already live** — including Stokke's, through Tuesday, Dec 8. Here's which sales have started, then the best prices we're seeing right now (including new lows on the Tripp Trapp and Clikk).
+
+## 🛍️ Black Friday sales that are live
+
+- **[Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.anrdoezrs.net%2Fclick-101912541-17380569%3Fsid%3Dstokke-sale%252Enewsletter_issue-4%26url%3Dhttps%253A%252F%252Fwww.stokke.com%252FUSA%252Fen-us%252Fcategory%252Fsale&s=stokke&id=stokke-sale&p=%2Fnewsletter%2Fissue-4):** Nov 19 to Dec 8, including new lows on the Tripp Trapp and Clikk
+- **[Bugaboo](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.bugaboo.com%2Fus-en%2Fblack-friday-terms-and-conditions%2F&s=brand&id=bugaboo-sale&p=%2Fnewsletter%2Fissue-4):** official US sale Nov 19 to Dec 1. 20% off Kangaroo and select accessories, 15% off Fox 5 Renew, Donkey 6 and bundles, 10% off Butterfly 2 Plus and Dragonfly Plus
+- **[Cybex](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.cybex-online.com%2Fen%2Fus%2Fblack-friday-deals-sales.html&s=brand&id=cybex-sale&p=%2Fnewsletter%2Fissue-4):** shop sale through Dec 1. 20% off Cloud G Pro, Aton G Swivel and Solution G2; 25% off Callisto Select
+- **[Happiest Baby](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.happiestbaby.com%2Fcollections%2Fblack-friday-sale&s=brand&id=happiest-baby-sale&p=%2Fnewsletter%2Fissue-4):** through Nov 29, SNOO 25% off
+- **[Cradlewise](https://babysaleseason.com/go?to=https%3A%2F%2Fcradlewise.com%2Fen-US%2Fproduct%2Fsmart-crib&s=brand&id=cradlewise-sale&p=%2Fnewsletter%2Fissue-4):** through Nov 30, Smart Crib, savings vary by delivery window
+- **[Owlet](https://babysaleseason.com/go?to=https%3A%2F%2Fowletcare.com%2F&s=brand&id=owlet-sale&p=%2Fnewsletter%2Fissue-4):** Black Friday sale is live on Owlet's site (free swaddle with select purchases). I don't have confirmed prices on our tracker yet.
+
+*[Babyletto's general sale starts Nov 20](https://babysaleseason.com/go?to=https%3A%2F%2Fbabyletto.com%2Fpages%2Fpromotion-terms-and-conditions&s=brand&id=babyletto-sale&p=%2Fnewsletter%2Fissue-4). Amazon's Black Friday deals are live.*
 
 ## 🔥 Good prices right now
 
@@ -45,10 +56,8 @@ Also in the sale, per Stokke (we don't track these, so I don't have current pric
 Still full price as of Nov 19, but each had a real deal last Black Friday. If one's on your registry, it may be worth holding off. (Due before then? Get the car seat now. You need it to bring baby home.)
 
 - **[Cybex Cloud T SensorSafe](https://babysaleseason.com/car-seats/cybex-cloud-t?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-cybex-cloud-t)**: **$649.95** at [Cybex](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.cybex-online.com%2Fen%2Fus%2Fp%2Fcs-pl-cloud-t-sensorsafe-3.html&s=brand&id=cybex-cloud-t&p=%2Fnewsletter%2Fissue-4) · Infant car seat · last Black Friday: up to 40% off select Cybex car seats
-- **[UPPAbaby Vista V3](https://babysaleseason.com/strollers/uppababy-vista-v3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-uppababy-vista-v3)**: **$899.99** at [UPPAbaby](https://babysaleseason.com/go?to=https%3A%2F%2Fuppababy.com%2Fstrollers%2Ffull-size%2Fvista-v3%2F&s=brand&id=uppababy-vista-v3&p=%2Fnewsletter%2Fissue-4) · Full-size stroller · price varies by color · last Black Friday: about 20% off at retailers
-- **[UPPAbaby Cruz V3](https://babysaleseason.com/strollers/uppababy-cruz-v3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-uppababy-cruz-v3)**: **$899.99** at [UPPAbaby](https://babysaleseason.com/go?to=https%3A%2F%2Fuppababy.com%2Fstrollers%2Ffull-size%2Fcruz-v3%2F&s=brand&id=uppababy-cruz-v3&p=%2Fnewsletter%2Fissue-4) · Full-size stroller · last Black Friday: about 20% off select colors
-- **[Owlet Dream Sock](https://babysaleseason.com/monitors/owlet-dream-sock?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-owlet-dream-sock)**: **$299.99** at [Owlet](https://babysaleseason.com/go?to=https%3A%2F%2Fowletcare.com%2Fproducts%2Fowlet-dream-sock&s=brand&id=owlet-dream-sock&p=%2Fnewsletter%2Fissue-4) · Sock baby monitor · last Black Friday: $100 off
-- **[Owlet Dream Duo (Gen 3)](https://babysaleseason.com/monitors/owlet-dream-duo-3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-owlet-dream-duo-3)**: **$379.99** at [Owlet](https://babysaleseason.com/go?to=https%3A%2F%2Fowletcare.com%2Fproducts%2Fdream-duo-3&s=brand&id=owlet-dream-duo-3&p=%2Fnewsletter%2Fissue-4) · Sock monitor + video camera · last Black Friday: $110 off
+- **[UPPAbaby Vista V3](https://babysaleseason.com/strollers/uppababy-vista-v3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-uppababy-vista-v3)**: **$899.99** at [UPPAbaby](https://babysaleseason.com/go?to=https%3A%2F%2Fuppababy.com%2Fstrollers%2Ffull-size%2Fvista-v3%2F&s=brand&id=uppababy-vista-v3&p=%2Fnewsletter%2Fissue-4) · Full-size stroller · price varies by color · official sale starts Nov 23 · last Black Friday: about 20% off at retailers
+- **[UPPAbaby Cruz V3](https://babysaleseason.com/strollers/uppababy-cruz-v3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-uppababy-cruz-v3)**: **$899.99** at [UPPAbaby](https://babysaleseason.com/go?to=https%3A%2F%2Fuppababy.com%2Fstrollers%2Ffull-size%2Fcruz-v3%2F&s=brand&id=uppababy-cruz-v3&p=%2Fnewsletter%2Fissue-4) · Full-size stroller · official sale starts Nov 23 · last Black Friday: about 20% off select colors
 - **[Ergobaby Omni Classic](https://babysaleseason.com/carriers/ergobaby-omni-classic?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=watch-ergobaby-omni-classic)**: **$179** at [Ergobaby](https://babysaleseason.com/go?to=https%3A%2F%2Fergobaby.com%2Fproducts%2Fomni-classic-baby-carrier&s=brand&id=ergobaby-omni-classic&p=%2Fnewsletter%2Fissue-4) · Baby carrier · last Black Friday: up to 40% off select Ergobaby carriers
 
 *[Last year's Black Friday deals and today's prices to beat →](https://babysaleseason.com/black-friday-baby-gear?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=bf-guide) · [Full sale calendar →](https://babysaleseason.com/sales-calendar?utm_source=newsletter&utm_medium=email&utm_campaign=issue-4&utm_content=calendar)*
