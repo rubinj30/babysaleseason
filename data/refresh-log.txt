@@ -34,3 +34,4 @@
 2026-11-18 refreshed=79 failed=0 deploy=ok id=b2eba1b1
 2026-11-18 manual BF page update deploy=ok id=e91fd4d2
 2026-11-19 refreshed=79 failed=0 deploy=ok id=5482abe6 (wrangler; 2 UPPAbaby brand 503s retried OK; Stokke re-read ~1:12 AM ET after its sale went live)
+2026-11-20 refreshed=79 failed=0 deploy=ok id=7af68a02 (wrangler; 127/127 retailer prices; BF guide Nanit/Owlet/Babyletto/UPPAbaby rechecked Nov 20, Stokke Nomi now 20% off)

@@ -42,9 +42,9 @@ assert.match(note, /November 27, 2026/);
 assert.equal(note.includes('Nov 26'), false);
 
 // Merged UPPAbaby wording stays an unverified, undated preview.
-assert.match(bf, /The announcement's year is unstated; applicability to 2026 remains unverified\. Checked November 19, 2026\./);
+assert.match(bf, /The announcement's year is unstated; applicability to 2026 remains unverified\. Checked November 20, 2026\./);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-19'/);
+assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-20'/);
 assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-10'/);
 assert.match(src, /SNOO_SALE_PRICE = 1496\.25/);
 assert.match(src, /SNOO_PRICE_CHECKED = '2026-11-08'/);
