@@ -12,7 +12,7 @@ export const RETAILER_DOMAINS = [
 export const BRAND_DOMAINS = [
   'uppababy.com', 'nunababy.com', 'stokke.com', 'cybex-online.com', 'doona.com', 'babybrezza.com', 'bugaboo.com',
   'nanit.com', 'owletcare.com', 'ergobaby.com', 'happiestbaby.com', 'clekinc.com', 'thule.com', 'cradlewise.com',
-  'babybjorn.com', 'halosleep.com', '4moms.com', 'mikucare.com', 'step2.com',
+  'babyletto.com', 'babybjorn.com', 'halosleep.com', '4moms.com', 'mikucare.com', 'step2.com',
 ];
 
 // Affiliate network click/redirect hosts, used once a program in src/config/affiliates.ts has a template.
