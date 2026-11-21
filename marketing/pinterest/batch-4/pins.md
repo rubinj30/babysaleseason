@@ -2,7 +2,7 @@
 
 Fourteen 1000x1500 pins, two a day, numbered in posting order. Rendered by `render.mjs` (same style as batches 1/2/2b/3; run from the repo root with `node marketing/pinterest/batch-4/render.mjs`, then `python3 contact-sheet.py` and `python3 check-pins.py` in this folder). Every price, discount and date comes from the site's own data (`data/products.json`, `price-snapshots.jsonl`, `notable-drops.jsonl`, `brands.json`, `sale-events.json`, `src/pages/black-friday-baby-gear.astro`) as published on the linked page after the Nov 20, 2026 refresh; numbers marked "calculated" are derived from list vs sale price. No Amazon prices. No page gets two pins on the same day. All 14 destination URLs returned HTTP 200 on Nov 20, 2026.
 
-Prices are as of Nov 20; pins say "(Nov 20)" where it matters. Stokke "up to" discounts are Stokke's announced ones; Nanit's Dec 7 end date is from Nanit's CJ promo listing (Nanit.com states none). Owlet's $199.99 homepage price is unconfirmed at checkout, so it's flagged as such. Format leans on the Black Friday overview style (pins 01, 09, 13), which drew the most impressions so far. Stokke and Nanit are listed first on ties.
+Prices are as of Nov 20, except pins 10 and 11, which were updated from the Nov 21 refresh. Stokke "up to" discounts are Stokke's announced ones; Nanit's Dec 7 end date is from Nanit's CJ promo listing (Nanit.com states none). Owlet prices are the automatic cart discounts, confirmed in a guest cart (list prices on the product page are still higher). Format leans on the Black Friday overview style (pins 01, 09, 13), which drew the most impressions so far. Stokke and Nanit are listed first on ties.
 
 UTM: `?utm_source=pinterest&utm_medium=social&utm_campaign=batch4`
 
@@ -73,15 +73,15 @@ Boards: Black Friday Baby Deals, Baby Gear Sales Calendar, Stroller & Car Seat B
 
 ## 10. Wed Nov 25, 8 PM ET
 - **Image:** `10-clek-foonf-liing-new-lows.png`
-- **Title:** Clek Foonf & Liing Car Seat Deals: Both $549.99, the Lowest We've Tracked
-- **Description:** Clek car seat deals on Nov 20: the Foonf convertible was $549.99 at Albee Baby (list $649.99, Clek.com $599.99), $100 or 15% off. The Liing infant seat was $549.99 on Clek.com, down from $599.99, $50 or 8% off. Savings calculated from list vs sale price. Both are the lowest prices we've tracked since Oct 16. No verified Clek sale pattern yet, so we check daily.
+- **Title:** Clek Foonf & Liing Car Seat Deals: $549.99 and $499.99, New Lows
+- **Description:** Clek car seat deals on Nov 21: the Foonf convertible is $549.99 at Albee Baby (list $649.99, Clek.com $599.99), $100 or 15% off. The Liing infant seat is $499.99 at Albee Baby (list $599.99, Clek.com $549.99), $100 or 17% off. Savings calculated from list vs sale price. Both are the lowest prices we've tracked since Oct 16. No verified Clek sale pattern yet, so we check daily.
 - **URL:** https://babysaleseason.com/car-seats/clek-foonf?utm_source=pinterest&utm_medium=social&utm_campaign=batch4
 - **Board:** Stroller & Car Seat Buying Tips
 
 ## 11. Thu Nov 26, 12 PM ET
 - **Image:** `11-baby-monitor-deals-black-friday.png`
-- **Title:** Baby Monitor Black Friday Deals: Nanit $202.99, Miku Pro $100, Owlet Prices
-- **Description:** Baby monitor prices to beat (Nov 20): Nanit Smart Baby Monitor from $202.99 in Nanit's Black Friday sale (regular $289.99), Miku Pro $100 (list $130) and Owlet Dream Sight $99.99, all rated Good price. Owlet Dream Sock is $299.99 on its product page (Wait); Owlet's homepage listed $199.99 the same day, but we haven't confirmed that checkout price.
+- **Title:** Baby Monitor Black Friday Deals: Nanit $202.99, Owlet Dream Sock $199.99
+- **Description:** Baby monitor prices to beat (Nov 21): Nanit Smart Baby Monitor from $202.99 in Nanit's Black Friday sale (regular $289.99), Miku Pro $100 (list $130), Owlet Dream Sock $199.99 (was $299.99) and Owlet Dream Sight $69.99 (was $99.99), all rated Good price. Sock and Sight discounts apply automatically in Owlet's cart, no code; the sale runs Nov 15 to Dec 1. Dream Duo 3 is $269.99 (was $379.99), also a new low.
 - **URL:** https://babysaleseason.com/monitors?utm_source=pinterest&utm_medium=social&utm_campaign=batch4
 - **Board:** Black Friday Baby Deals
 

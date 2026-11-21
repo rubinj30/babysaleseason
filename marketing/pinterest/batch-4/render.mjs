@@ -157,13 +157,13 @@ ${row('Nov 29', 'SNOO ends first', '25% off, until 11:59 PM PST')}
 
 '10-clek-foonf-liing-new-lows': shell(`
 <div class="kicker">New lows</div>
-<h1 style="font-size:84px">Clek car seats: <em>both at $549.99</em></h1>
-<p class="sub">Two Clek seats hit the lowest prices we’ve tracked on Nov 20.</p>
+<h1 style="font-size:84px">Clek car seats: <em>new lows</em></h1>
+<p class="sub">Two Clek seats hit the lowest prices we’ve tracked, checked Nov 21.</p>
 <div class="rows" style="gap:14px">
 ${row('Foonf', '$549.99 at Albee Baby', 'Clek.com $599.99 · list $649.99')}
 ${row('You save', '$100 · 15% off', 'Calculated from list vs sale price')}
-${row('Liing', '$549.99 at Clek.com', 'Was $599.99 · infant seat')}
-${row('You save', '$50 · 8% off', 'Calculated from list vs sale price')}
+${row('Liing', '$499.99 at Albee Baby', 'Clek.com $549.99 · list $599.99')}
+${row('You save', '$100 · 17% off', 'Calculated from list vs sale price')}
 </div>
 <div class="tip"><b>Good to know:</b> we haven’t verified a Clek sale pattern, so we track it daily.</div>
 `, 'Clek Foonf tracker', C.roseSoft),
@@ -171,14 +171,14 @@ ${row('You save', '$50 · 8% off', 'Calculated from list vs sale price')}
 '11-baby-monitor-deals-black-friday': shell(`
 <div class="kicker">Monitor deals</div>
 <h1 style="font-size:84px">Baby monitor deals <em>to beat</em></h1>
-<p class="sub">What 4 popular monitors cost on Nov 20, and our call on each.</p>
+<p class="sub">What 4 popular monitors cost on Nov 21, and our call on each.</p>
 <div class="rows" style="gap:14px">
 ${row('Good price', 'Nanit from $202.99', 'Nanit.com Black Friday sale, reg. $289.99')}
 ${row('Good price', 'Miku Pro $100', 'List $130 · lowest we’ve tracked, since Nov 2')}
-${row('Good price', 'Owlet Dream Sight $99.99', 'HD video camera')}
-${row('Wait', 'Owlet Dream Sock $299.99', 'Full price on Owlet’s product page')}
+${row('Good price', 'Owlet Dream Sight $69.99', 'Was $99.99 · automatic cart discount')}
+${row('Good price', 'Owlet Dream Sock $199.99', 'Was $299.99 · confirmed in cart, no code')}
 </div>
-<div class="tip"><b>Owlet:</b> its homepage listed the Sock at $199.99 on Nov 20; we haven’t confirmed checkout.</div>
+<div class="tip"><b>Owlet:</b> Black Friday sale Nov 15 to Dec 1. Dream Duo 3 is $269.99 (was $379.99), also a new low.</div>
 `, 'Monitor prices', C.skySoft),
 
 '12-registry-grows-with-baby': shell(`
