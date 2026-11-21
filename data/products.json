@@ -992,8 +992,8 @@
     "msrp": {
       "amount": 179,
       "source": "https://ergobaby.com/products/aerloom-baby-carrier",
-      "basis": "Brand site's everyday price (no sale marked)",
-      "verifiedOn": "2026-10-16"
+      "basis": "Brand site's everyday selling price (Ergobaby's store lists a $249 \"regular\" price, but sold the carrier at $179 every day we checked from Oct 16 through Nov 19, 2026, so we compare against $179)",
+      "verifiedOn": "2026-11-21"
     },
     "retailers": [
       {
