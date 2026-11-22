@@ -1,42 +1,49 @@
-// Locks facts and uniqueness for the "When does [brand] go on sale?" search pages.
+// The "When does [brand] go on sale?" pages were merged into the brand pages (Nov 22, 2026) and 301'd there.
+// Locks the carried-over FAQs, the redirects, and the UPPAbaby 2026 wording (start per UPPAbaby, end per Car and Driver).
 import assert from 'node:assert/strict';
-import { BRAND_COPY } from '../../src/config/seo-copy';
-import { BRAND_SALE_SEARCH_PAGES, brandSaleSearchPath, brandSaleSearchProps } from '../../src/lib/brand-sale-search';
+import fs from 'node:fs';
+import { BRAND_COPY, UPPA_BF_2026 } from '../../src/config/seo-copy';
+import { BRAND_EXTRA_FAQS } from '../../src/lib/brand-sale-search';
 import { brandPages } from '../../src/lib/seo';
+import { RETIRED_PATHS, isNoindexPath } from '../../src/config/indexing.mjs';
 
-const titles = BRAND_SALE_SEARCH_PAGES.map((p) => p.title);
-assert.equal(new Set(titles).size, titles.length, 'search page titles must be unique');
-for (const p of BRAND_SALE_SEARCH_PAGES) {
-  assert.ok(p.title.length <= 75, `${p.slug} title is ${p.title.length} chars`);
-  assert.ok(p.description.length >= 70 && p.description.length <= 170, `${p.slug} description is ${p.description.length} chars`);
-  assert.equal(p.path, `/when-does-${p.slug}-go-on-sale`);
-  assert.ok(brandPages.some((b) => b.brand === p.brand), `${p.brand} must have a brand hub page`);
-  assert.ok(brandSaleSearchProps(p.slug), `props missing for ${p.slug}`);
-  assert.equal(brandSaleSearchPath(p.brand), p.path);
-  const hubTitle = BRAND_COPY[p.brand]?.metaTitle ?? BRAND_COPY[p.brand]?.title;
-  if (hubTitle) assert.notEqual(p.title, hubTitle, `${p.slug} title duplicates the brand page`);
-  const text = [p.title, p.description, p.h1, ...p.faqs.map((f) => f.q + ' ' + f.a)].join('\n');
-  assert.equal(/guaranteed|usually \d+%|typically \d+% off every/i.test(text), false, `${p.slug} sounds invented`);
+for (const [brand, faqs] of Object.entries(BRAND_EXTRA_FAQS)) {
+  assert.ok(brandPages.some((b) => b.brand === brand), `${brand} must have a brand page`);
+  for (const f of faqs) assert.equal(/guaranteed|usually \d+%|typically \d+% off every/i.test(f.q + f.a), false, `${brand} FAQ sounds invented`);
+}
+assert.match(BRAND_EXTRA_FAQS.Stokke.map((f) => f.a).join(' '), /up to 30% off sitewide/);
+assert.match(BRAND_EXTRA_FAQS['Happiest Baby'].map((f) => f.a).join(' '), /\$1,496\.25/);
+assert.match(BRAND_EXTRA_FAQS.UPPAbaby.map((f) => f.a).join(' '), /about 20%/);
+
+// 301s: every retired path redirects to an existing brand page.
+const redirects = Object.fromEntries(fs.readFileSync('public/_redirects', 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => { const [from, to, code] = l.trim().split(/\s+/); return [from, { to, code }]; }));
+const expected: Record<string, string> = { '/when-does-uppababy-go-on-sale': '/brands/uppababy', '/when-does-stokke-go-on-sale': '/brands/stokke', '/when-does-snoo-go-on-sale': '/brands/happiest-baby' };
+for (const p of RETIRED_PATHS) {
+  assert.equal(redirects[p]?.to, expected[p], `${p} must 301 to ${expected[p]}`);
+  assert.equal(redirects[p]?.code, '301');
+  assert.ok(brandPages.some((b) => b.path === expected[p]));
 }
 
-const stokke = BRAND_SALE_SEARCH_PAGES.find((p) => p.slug === 'stokke')!;
-assert.match(stokke.faqs.map((f) => f.a).join(' '), /November 19 to December 8/);
-assert.match(stokke.faqs.map((f) => f.a).join(' '), /up to 30% off sitewide/);
-assert.match(stokke.faqs.map((f) => f.a).join(' '), /announcement/);
+// UPPAbaby 2026: the end date is attributed to Car and Driver, the start quoted from UPPAbaby.
+assert.match(UPPA_BF_2026, /beginning November 23rd/);
+assert.match(UPPA_BF_2026, /Car and Driver \(November 19, 2026\) reports the sale runs November 23 through November 30/);
+assert.match(UPPA_BF_2026, /Greyson colorway only/);
+const uppa = BRAND_COPY.UPPAbaby;
+assert.ok((uppa.metaTitle ?? uppa.title).length <= 60, 'UPPAbaby title too long');
+for (const b of ['UPPAbaby', 'Nuna', 'Doona']) {
+  const c = BRAND_COPY[b];
+  assert.ok(c, `${b} copy`);
+  assert.ok(c.description.length <= 160, `${b} description is ${c.description.length} chars`);
+  assert.ok(c.answerBox && c.answerBox.sources.length > 0, `${b} answer box needs sources`);
+}
+assert.equal(BRAND_COPY.Nuna.metaTitle, 'Does Nuna Go on Sale? Black Friday 2026 & Past Deals');
+assert.equal(BRAND_COPY.Doona.metaTitle, 'Doona Black Friday 2026: Sale Dates, Past Deals & Prices');
+assert.match(BRAND_COPY.Doona.answerBox!.text, /2026 US sale is not announced/);
 
-const snoo = BRAND_SALE_SEARCH_PAGES.find((p) => p.slug === 'snoo')!;
-assert.equal(snoo.brand, 'Happiest Baby');
-assert.match(snoo.faqs.map((f) => f.a).join(' '), /25% off/);
-assert.match(snoo.faqs.map((f) => f.a).join(' '), /\$1,496\.25/);
-assert.match(snoo.faqs.map((f) => f.a).join(' '), /November 9/);
-assert.match(snoo.faqs.map((f) => f.a).join(' '), /November 29/);
-assert.match(snoo.faqs.map((f) => f.a).join(' '), /30% off/);
+// Step2 pages stay up but are noindexed.
+assert.ok(isNoindexPath('/brands/step2'));
+assert.ok(isNoindexPath('/first-gifts/step2-charming-cottage'));
+assert.ok(!isNoindexPath('/first-holiday-birthday-gifts'));
+assert.ok(!isNoindexPath('/brands/stokke'));
 
-const uppa = BRAND_SALE_SEARCH_PAGES.find((p) => p.slug === 'uppababy')!;
-const uppaText = uppa.faqs.map((f) => f.a).join(' ');
-assert.match(uppaText, /does not state the year/);
-assert.match(uppaText, /have not verified it as a 2026 offer/);
-assert.equal(/UPPAbaby's 2026 Black Friday sale (is|starts|runs)/i.test(uppaText), false);
-assert.match(uppaText, /about 20%/);
-
-console.log(`brand-sale-search: ${BRAND_SALE_SEARCH_PAGES.length} pages ok`);
+console.log(`brand-sale-search: ${Object.keys(BRAND_EXTRA_FAQS).length} brands, ${RETIRED_PATHS.length} redirects ok`);

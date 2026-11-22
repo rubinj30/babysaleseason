@@ -41,9 +41,11 @@ assert.match(note, /We have not verified complete 2026 sale dates and terms/);
 assert.match(note, /November 27, 2026/);
 assert.equal(note.includes('Nov 26'), false);
 
-// UPPAbaby: announced (not live) Greyson 20% off Nov 23-30, 2026, per official page plus Car and Driver.
+// UPPAbaby: announced (not live) Greyson 20% off from Nov 23, 2026 (UPPAbaby); through Nov 30 per Car and Driver.
+// The shared wording lives in seo-copy (UPPA_BF_2026) and the BF guide uses it.
 assert.match(bf, /Announced, not live yet: UPPAbaby/);
-assert.match(bf, /November 23 through November 30, 2026/);
+assert.match(bf, /UPPA_BF_2026/);
+assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
 assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-22'/);
 assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-10'/);
@@ -101,7 +103,7 @@ for (const desc of [BRAND_COPY.Nuna.description, BRAND_COPY['Happiest Baby'].des
   assert.ok(desc.length >= 70 && desc.length <= 170, `${desc.length}: ${desc}`);
 }
 
-assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby rarely goes on sale. Last Black Friday retailers took about 20% off the Vista V3 and select Cruz V3 colors. Past deals, timing and today's prices.");
+assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby takes 20% off its Greyson colorway from Nov 23, 2026; Car and Driver says through Nov 30. Only Greyson. Past UPPAbaby deals and today's prices.");
 assert.ok(BRAND_COPY.UPPAbaby.description.length <= 160, `UPPAbaby desc ${BRAND_COPY.UPPAbaby.description.length}`);
 
 assert.equal(snooSalePercent(), 25);

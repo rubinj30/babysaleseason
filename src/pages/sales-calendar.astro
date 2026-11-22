@@ -4,8 +4,7 @@ import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { events, calendarOrder, eventStatus, fmtDate, TODAY } from '../lib/data';
-import { graph, breadcrumbLd, itemListLd, faqLd, brandPages, brandQuestionName } from '../lib/seo';
-import { brandSaleSearchPath, BRAND_SALE_SEARCH_PAGES } from '../lib/brand-sale-search';
+import { graph, breadcrumbLd, itemListLd, faqLd, brandPages } from '../lib/seo';
 const page = pagePath(Astro.url.pathname);
 const ordered = calendarOrder();
 const upcoming = ordered.filter((e) => ['live', 'upcoming'].includes(eventStatus(e).state));
@@ -96,7 +95,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
       </table>
     </div>
     <p class="text-sm mt-3">By category: <a class="underline text-clay-dark" href="/when-do-car-seats-go-on-sale">When do car seats go on sale?</a> · <a class="underline text-clay-dark" href="/when-do-strollers-go-on-sale">When do strollers go on sale?</a> · <a class="underline text-clay-dark" href="/sleep/happiest-baby-snoo#black-friday">SNOO Black Friday sale</a></p>
-    <p class="text-sm mt-2">By brand: {BRAND_SALE_SEARCH_PAGES.map((g, i) => <>{i > 0 && ' · '}<a class="underline text-clay-dark" href={g.path}>{g.h1}</a></>)}</p>
+    <p class="text-sm mt-2">By brand: <a class="underline text-clay-dark" href="/brands/stokke">When does Stokke go on sale?</a> · <a class="underline text-clay-dark" href="/brands/happiest-baby">When does the SNOO go on sale?</a> · <a class="underline text-clay-dark" href="/brands/uppababy">When does UPPAbaby go on sale?</a></p>
 
     <h2 id="by-brand" class="font-display text-2xl mt-12 scroll-mt-24">When each brand goes on sale</h2>
     <div class="card mt-4 overflow-x-auto">
@@ -104,7 +103,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
         <thead class="text-left text-muted border-b border-line"><tr><th class="p-3 font-medium">Brand</th><th class="p-3 font-medium">Pattern we've verified</th></tr></thead>
         <tbody>
           {brandPages.map((b) => (
-            <tr class="border-b border-line last:border-0 align-top"><td class="p-3 font-medium whitespace-nowrap"><a class="underline" href={b.path}>{b.brand}</a>{brandSaleSearchPath(b.brand) && <span class="block text-xs font-normal mt-1"><a class="underline text-clay-dark" href={brandSaleSearchPath(b.brand)!}>When does {brandQuestionName(b.brand)} go on sale?</a></span>}</td><td class="p-3">{b.info.pattern} <span class="text-muted">({b.info.windows.map((w) => w.when).join(' · ')})</span></td></tr>
+            <tr class="border-b border-line last:border-0 align-top"><td class="p-3 font-medium whitespace-nowrap"><a class="underline" href={b.path}>{b.brand}</a></td><td class="p-3">{b.info.pattern} <span class="text-muted">({b.info.windows.map((w) => w.when).join(' · ')})</span></td></tr>
           ))}
         </tbody>
       </table>

@@ -1,2 +1,6 @@
 # Retired products -> their replacement (301). Used by Cloudflare Pages and by the embedded worker (scripts/make-embedded-worker.mjs).
 /car-seats/cybex-sirona-s /car-seats/cybex-callisto-g-360 301
+# Nov 22, 2026: the short "When does <brand> go on sale?" pages were merged into their brand pages (301).
+/when-does-uppababy-go-on-sale /brands/uppababy 301
+/when-does-stokke-go-on-sale /brands/stokke 301
+/when-does-snoo-go-on-sale /brands/happiest-baby 301

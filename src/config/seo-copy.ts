@@ -58,6 +58,13 @@ export const SRC = {
   uppaPriceCut: { title: 'UPPAbaby: Our same premium baby gear, now at lower prices (Sept 12, 2025)', url: 'https://uppababy.com/blog/our-same-premium-baby-gear-now-at-lower-prices/' },
   // Official Black Friday page. The visible copy says 20% off starting November 23 and features Greyson; it does not state a sale year. Do not treat the copyright line or a media filename as the sale year.
   uppaBf: { title: 'UPPAbaby: Black Friday', url: 'https://uppababy.com/black-friday-cyber-monday/' },
+  // Homepage banner read Nov 22, 2026: "Save 20% on the Greyson collection, beginning November 23rd." (no end date).
+  uppaHome: { title: 'UPPAbaby homepage: Black Friday Event (checked Nov 22, 2026)', url: 'https://uppababy.com/' },
+  // Car and Driver, published Nov 19, 2026: 20% off the Greyson colorway "starting November 23 and running through November 30".
+  cdUppa: { title: 'Car and Driver: UPPAbaby Black Friday 2026, 20% off Greyson (Nov 19, 2026)', url: 'https://www.caranddriver.com/car-accessories/a74443388/uppababy-car-seats-and-strollers-black-friday/' },
+  // Doona US Black Friday page, rendered Nov 22, 2026: products at regular prices (Doona+ $550), no sale dates or discounts.
+  doonaBf: { title: 'Doona US: Black Friday page (checked Nov 22, 2026)', url: 'https://www.doona.com/en-us/black-friday' },
+  doonaAlbee2025: { title: 'Smarter Savings: Doona+ $550 at Albee Baby (Nov 29, 2025)', url: 'https://smartersavings.net/2025/11/doona-infant-car-seat-stroller-for-only-550-shipped-was-650.html' },
   stokkeSale: { title: 'Stokke US: Sale', url: 'https://www.stokke.com/USA/en-us/category/sale' },
   bumpCyber: { title: 'The Bump: Cyber Week baby deals 2025', url: 'https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals' },
   nordAnniv: { title: 'Nordstrom via PR Newswire: Anniversary Sale July 18 – Aug 9, 2026', url: 'https://www.prnewswire.com/news-releases/youre-invited-to-the-party-of-the-year-the-nordstrom-anniversary-sale-302818511.html' },
@@ -79,12 +86,25 @@ export const SRC = {
 // Brand-page overrides (keyed by brand name in data/brands.json). Everything here is sourced or comes
 // from our own price data at build time (the brand page appends the live "what we see now" facts).
 // `title` is also the visible link text on the Black Friday page. `metaTitle`, when set, is the document title only.
-export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1: string; description: string; answer: Editorial }> = {
+// UPPAbaby Black Friday 2026, verified Nov 22, 2026. UPPAbaby's pages give the start (Nov 23) but no end date;
+// the end date (Nov 30) is Car and Driver's (published Nov 19, 2026), so it's attributed to them.
+export const UPPA_BF_2026 =
+  'UPPAbaby\'s homepage says "Save 20% on the Greyson collection, beginning November 23rd," and its Black Friday page lists Greyson strollers, car seats and accessories (Vista V3, Cruz V3, Minu V3, Mesa V3, Aria V2, Rove, Alta V2 and more). UPPAbaby doesn\'t give an end date; Car and Driver (November 19, 2026) reports the sale runs November 23 through November 30, 2026. The 20% applies to the Greyson colorway only. Checked November 22, 2026.';
+
+// `answerBox`, when set, is a short dated answer shown right under the page header (the question searchers ask, answered first).
+export type AnswerBox = { heading: string; text: string; checked: string; sources: Source[] };
+export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1: string; description: string; answerBox?: AnswerBox; answer: Editorial }> = {
   UPPAbaby: {
-    title: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
-    metaTitle: 'UPPAbaby Sale 2026: Black Friday Dates & Past Deals',
-    h1: 'UPPAbaby Black Friday 2026: dates, past deals & when it goes on sale',
-    description: "UPPAbaby rarely goes on sale. Last Black Friday retailers took about 20% off the Vista V3 and select Cruz V3 colors. Past deals, timing and today's prices.",
+    title: 'UPPAbaby Black Friday 2026: 20% off Greyson, Nov 23–30',
+    metaTitle: 'UPPAbaby Black Friday 2026: 20% Off Greyson Nov 23–30',
+    h1: 'UPPAbaby Black Friday 2026: 20% off Greyson, past deals & when it goes on sale',
+    description: 'UPPAbaby takes 20% off its Greyson colorway from Nov 23, 2026; Car and Driver says through Nov 30. Only Greyson. Past UPPAbaby deals and today\'s prices.',
+    answerBox: {
+      heading: 'UPPAbaby Black Friday 2026: 20% off Greyson',
+      text: UPPA_BF_2026.replace(/ Checked [^.]*\.$/, ''),
+      checked: '2026-11-22',
+      sources: [SRC.uppaHome, SRC.uppaBf, SRC.cdUppa],
+    },
     answer: {
       heading: 'How UPPAbaby sales have gone',
       points: [
@@ -95,13 +115,20 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   Nuna: {
-    title: 'Does Nuna go on sale? Black Friday 2026, Nordstrom & sale history',
-    h1: 'Does Nuna go on sale? Black Friday 2026, Nordstrom & sale history',
-    description: 'Nuna sells direct in the US and through authorized retailers. Cyber Week 2025: 30% off the PIPA urbn + MIXX next at Nordstrom. Today\'s prices and dates.',
+    title: 'Does Nuna go on sale? Black Friday 2026 & past deals',
+    metaTitle: 'Does Nuna Go on Sale? Black Friday 2026 & Past Deals',
+    h1: 'Does Nuna go on sale? Black Friday 2026 & past deals',
+    description: 'Rarely. Nuna seldom discounts; the exception we can source is 30% off the PIPA urbn + MIXX next at Nordstrom in Cyber Week 2025. Today\'s Nuna prices.',
+    answerBox: {
+      heading: 'Short answer: rarely',
+      text: 'Nuna rarely discounts. We have not verified a sale on Nuna Direct, and Nuna\'s US site showed no sale when we checked on November 22, 2026. The exception we can source was at a retailer: during Cyber Week 2025, Nordstrom had 30% off the PIPA urbn + MIXX next travel system, per The Bump. We have not seen a Nuna Black Friday 2026 discount announced.',
+      checked: '2026-11-22',
+      sources: [SRC.bumpCyber, SRC.nunaShop],
+    },
     answer: {
       heading: 'Does Nuna go on sale?',
       points: [
-        { text: 'Yes, but not often. Nuna sells in the US two ways: direct, and through authorized retailers. Its US shop links to a Shipping & Tax page that describes orders on Nuna Direct. That page says standard shipping is free except Alaska and Hawaii, where it is a flat $80, and that Nuna ships to all 50 states. It also says Nuna will not ship to US territories, international addresses, P.O. boxes, or APO/AE addresses. The shop has a separate authorized-dealer finder. We have not verified a Nuna Direct discount, current stock, or that a direct price is the lowest.', sources: [SRC.nunaShip, SRC.nunaShop] },
+        { text: 'Not often. Nuna sells in the US two ways: direct, and through authorized retailers. Its US shop links to a Shipping & Tax page that describes orders on Nuna Direct. That page says standard shipping is free except Alaska and Hawaii, where it is a flat $80, and that Nuna ships to all 50 states. It also says Nuna will not ship to US territories, international addresses, P.O. boxes, or APO/AE addresses. The shop has a separate authorized-dealer finder. We have not verified a Nuna Direct discount, current stock, or that a direct price is the lowest.', sources: [SRC.nunaShip, SRC.nunaShop] },
         { text: 'The biggest discount we\'ve verified was at a retailer, not on Nuna Direct: 30% off the PIPA urbn + MIXX next travel system at Nordstrom during Cyber Week 2025.', sources: [SRC.bumpCyber] },
         { text: 'Nordstrom carries Nuna, so its Anniversary Sale (July 18 – Aug 9 in 2026) is worth a look. We haven\'t verified which Nuna items were in it.', sources: [SRC.nordAnniv] },
       ],
@@ -146,6 +173,25 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
       ],
     },
   },
+  Doona: {
+    title: 'Doona Black Friday 2026: sale dates, past deals & prices',
+    metaTitle: 'Doona Black Friday 2026: Sale Dates, Past Deals & Prices',
+    h1: 'Doona Black Friday 2026: sale dates, past deals & prices',
+    description: 'Doona hasn\'t announced a 2026 US Black Friday sale yet. On Nov 29, 2025, Albee Baby had the Doona+ for $550 (was $650). Past deals and today\'s prices.',
+    answerBox: {
+      heading: 'Is Doona on sale for Black Friday 2026?',
+      text: 'Not announced yet. Doona\'s US Black Friday page listed the Doona+ at its regular $550, with no sale dates or discounts, when we checked on November 22, 2026, so the 2026 US sale is not announced. Last year: on November 29, 2025, Smarter Savings reported the Doona+ at $550 shipped (was $650) at Albee Baby. That $550 is now Doona\'s regular price.',
+      checked: '2026-11-22',
+      sources: [SRC.doonaBf, SRC.doonaAlbee2025],
+    },
+    answer: {
+      heading: 'When Doona goes on sale',
+      points: [
+        { text: 'Retailer discounts around Black Friday. The one we can date: Albee Baby had the Doona+ for $550 (was $650) on November 29, 2025, per Smarter Savings.', sources: [SRC.doonaAlbee2025] },
+        { text: 'Doona\'s own US site lists the Doona+ at $550 now, the same price it was on sale for at Black Friday 2025. Each dated price, with its source, is under Doona sale history below.', sources: [SRC.doonaBf] },
+      ],
+    },
+  },
   Step2: {
     title: 'When does Step2 go on sale? Black Friday history & 2026 dates',
     h1: 'When does Step2 go on sale?',
@@ -166,7 +212,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
     points: [
       { text: 'List price is $999.99. UPPAbaby cut it from $1,199.99 on Sept 12, 2025, so older "deals" quoted against $1,199.99 overstate the savings.', sources: [SRC.uppaPriceCut] },
       { text: 'Real sales have been about 20% off: retailers at Black Friday 2025, and Jake-color Vista V3s when UPPAbaby retired Jake in May 2026. 20% off $999.99 is about $800.', sources: [SRC.parentsUppa, SRC.uppaJake] },
-      { text: 'Our take: around $800 (20% off) is a good price, and it\'s where the last two real sales landed. Near $999.99 is full price. If you can wait, Black Friday is the likeliest time for 20% off again (not guaranteed), or use a 15% registry completion discount.' },
+      { text: 'Our take: around $800 (20% off) is a good price, and it\'s where the last two real sales landed. Near $999.99 is full price. For Black Friday 2026, UPPAbaby says 20% off the Greyson collection starts November 23 (Car and Driver reports it runs through November 30). That covers the Greyson Vista V3 only; other colors aren\'t included. Otherwise, use a 15% registry completion discount.', sources: [SRC.uppaHome, SRC.cdUppa] },
     ],
   },
   'nuna-rava-next': {

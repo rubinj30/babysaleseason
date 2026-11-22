@@ -5,12 +5,15 @@ import { graph, organizationLd, websiteLd } from '../lib/seo';
 import NavPreviewPanel from '../components/NavPreviewPanel.astro';
 import Analytics from '../components/Analytics.astro';
 import { canonicalUrl, clientScript, previewCriticalCss } from '../lib/nav-preview';
+import { isNoindexPath } from '../config/indexing.mjs';
 interface Props { title: string; description?: string; canonical?: string; jsonLd?: object | object[]; noindex?: boolean; ogType?: 'website' | 'article' }
 const { title, description = SITE.description, jsonLd, noindex, ogType = 'website' } = Astro.props;
 const siteLd = graph(organizationLd(), websiteLd()); // entity markup on every page, so the name and description stay consistent
 const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/'; // build.format 'file' gives /about.html; the public URL is /about
 const canonical = Astro.props.canonical ?? canonicalUrl(Astro.url.pathname, Astro.site ?? SITE.url);
 const isHome = cleanPath === '/';
+// Kept online but out of search (see src/config/indexing.mjs): links on the page are still followed.
+const noindexFollow = !noindex && isNoindexPath(cleanPath);
 // Brand suffix only when it fits in what Google shows (~65 chars); long, keyword-first titles go without it.
 const fullTitle = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 65 ? title : `${title} · ${SITE.name}`;
 const path = Astro.url.pathname;
@@ -56,6 +59,7 @@ const cfBeacon = import.meta.env.PROD
     {/* Pinterest domain verification (claims babysaleseason.com for the Pinterest business account) */}
     <meta name="p:domain_verify" content="a7663a1ba5321796f42f6d19ea76c609"/>
     {noindex && <meta name="robots" content="noindex" />}
+    {noindexFollow && <meta name="robots" content="noindex,follow" />}
     <script type="application/ld+json" set:html={JSON.stringify(siteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {cfBeacon && <script is:inline set:html={cfBeacon} />}
@@ -160,6 +164,7 @@ const cfBeacon = import.meta.env.PROD
             <li><a class="hover:text-ink" href="/brands/happiest-baby">SNOO sales</a></li>
             <li><a class="hover:text-ink" href="/brands/stokke">Stokke sales</a></li>
             <li><a class="hover:text-ink" href="/brands/doona">Doona sales</a></li>
+            <li><a class="hover:text-ink" href="/brands/nuna">Nuna sales</a></li>
           </ul>
         </div>
         <div>

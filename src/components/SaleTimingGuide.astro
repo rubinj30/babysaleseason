@@ -14,7 +14,7 @@ const page = pagePath(Astro.url.pathname);
 type Note = { text: string; sources?: Source[] };
 interface Props {
   cat: GuideCat; noun: string; h1: string; intro: string; short: string[];
-  discounts: { deal: string; size: string; notes: string; sources: Source[] }[];
+  discounts: { deal: string; size: string; notes: string; sources: Source[]; href?: { url: string; label: string } }[];
   dueRows: { due: string; advice: string; sources?: Source[] }[]; dueIntro: string;
   brandNotes: Record<string, Note>; faqs: { q: string; a: string }[];
   related: { href: string; label: string }[];
@@ -72,7 +72,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
             <tr class="border-b border-line last:border-0 align-top">
               <td class="p-3 font-medium">{d.deal}</td>
               <td class="p-3">{d.size}</td>
-              <td class="p-3 hidden md:table-cell text-muted">{d.notes} {S(d.sources).map((s) => <> <a class="underline" href={sourceHref(s.url, { page })} rel={sourceRel(s.url)} target="_blank">Source</a></>)}</td>
+              <td class="p-3 hidden md:table-cell text-muted">{d.notes} {S(d.sources).map((s) => <> <a class="underline" href={sourceHref(s.url, { page })} rel={sourceRel(s.url)} target="_blank">Source</a></>)}{d.href && <> · <a class="underline text-clay-dark" href={d.href.url}>{d.href.label}</a></>}</td>
             </tr>
           ))}
         </tbody>

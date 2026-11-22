@@ -29,9 +29,6 @@ const PAGE_CODES: Record<string, string> = {
   'registry-completion-discounts': 'registry',
   'black-friday-baby-gear': 'bf',
   'sales-calendar': 'calendar',
-  'when-does-stokke-go-on-sale': 'stokke-q',
-  'when-does-snoo-go-on-sale': 'snoo-q',
-  'when-does-uppababy-go-on-sale': 'uppa-q',
 };
 export function subIdFor(w: Pick<Wrap, 'subId' | 'maxSubId'>, meta: LinkMeta = {}) {
   const raw = (meta.page || '').replace(/^\/+/, '').replace(/[^a-z0-9/-]/gi, '');

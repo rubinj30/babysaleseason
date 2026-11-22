@@ -2,6 +2,7 @@
 // a canonical URL, valid JSON-LD (parses, has @context/@type, required Product/Offer/FAQ fields),
 // and no accidental noindex. Run: npm run build && node scripts/check-seo.mjs
 import fs from 'node:fs'; import path from 'node:path';
+import { isNoindexPath, RETIRED_PATHS } from '../src/config/indexing.mjs';
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const pages = walk('dist').filter((f) => f.endsWith('.html'));
 const errors = []; const warn = []; const types = {};
@@ -28,7 +29,10 @@ for (const f of pages) {
   const rel = '/' + path.relative('dist', f).replace(/\.html$/, '').replace(/(^|\/)index$/, '');
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
   const is404 = rel === '/404';
-  if (noindex && !is404 && !rel.includes('/newsletter/thanks')) errors.push(`${rel}: unexpected noindex`);
+  const wantNoindex = isNoindexPath(rel);
+  if (noindex && !is404 && !rel.includes('/newsletter/thanks') && !wantNoindex) errors.push(`${rel}: unexpected noindex`);
+  if (wantNoindex && !/<meta name="robots" content="noindex,follow"/.test(html)) errors.push(`${rel}: should have noindex,follow`);
+  if (RETIRED_PATHS.includes(rel)) errors.push(`${rel}: retired page still built (it should only 301)`);
   const title = dec((html.match(/<title>(.*?)<\/title>/) || [])[1] || '');
   const desc = dec((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
   const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
@@ -51,6 +55,12 @@ for (const f of pages) {
     errors.push(`${rel}: direct Amazon href ${m[2]}`);
   }
 }
+// Sitemap: no noindexed or retired URLs, and lastmod must not be the same date on every URL.
+const sm = fs.existsSync('dist/sitemap-0.xml') ? fs.readFileSync('dist/sitemap-0.xml', 'utf8') : '';
+const smUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+for (const u of smUrls) if (isNoindexPath(u) || RETIRED_PATHS.includes(u)) errors.push(`sitemap lists ${u}`);
+const lastmods = new Set([...sm.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]));
+if (smUrls.length > 10 && lastmods.size < 3) errors.push(`sitemap lastmod has only ${lastmods.size} distinct dates`);
 console.log(`${pages.length} pages checked. JSON-LD types:`, types);
 warn.forEach((w) => console.log('warn:', w));
 if (errors.length) { errors.forEach((e) => console.error('ERROR:', e)); process.exit(1); }

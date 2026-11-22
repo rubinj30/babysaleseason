@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import { productViews, fmtDate, TODAY } from '../../lib/data';
 import { isCoreCategory } from '../../config/site';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, itemListLd } from '../../lib/seo';
-import { brandSaleSearchPath } from '../../lib/brand-sale-search';
 const pages = [...brandPages].sort((a, b) => b.products.length - a.products.length || a.brand.localeCompare(b.brand));
 const isToysAndGifts = (b: (typeof pages)[number]) => b.products.every((p) => !isCoreCategory(p.category));
 const gearPages = pages.filter((b) => !isToysAndGifts(b));
@@ -20,7 +19,6 @@ const jsonLd = graph(
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <span>Brands</span></nav>
     <h1 class="font-display text-4xl mt-2">When do premium baby brands go on sale?</h1>
     <p class="text-muted mt-3 max-w-2xl">Some brands discount every few weeks. Others almost never do. Here's what we've verified for each brand, with sources, plus today's prices from our daily tracking. Updated {fmtDate(TODAY)}.</p>
-    <p class="text-sm mt-3">Short guides: {brandPages.map((p) => ({ p, href: brandSaleSearchPath(p.brand) })).filter((x) => x.href).map((x, i) => <>{i > 0 && ' · '}<a class="underline text-clay-dark" href={x.href}>When does {brandQuestionName(x.p.brand)} go on sale?</a></>)}</p>
     <div class="grid md:grid-cols-2 gap-4 mt-8">
       {gearPages.map((p) => (
         <a href={p.path} class="card p-5 hover:border-clay/50 focus-ring block">
