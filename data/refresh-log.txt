@@ -37,3 +37,4 @@
 2026-11-20 refreshed=79 failed=0 deploy=ok id=7af68a02 (wrangler; 127/127 retailer prices; BF guide Nanit/Owlet/Babyletto/UPPAbaby rechecked Nov 20, Stokke Nomi now 20% off)
 2026-11-21 refreshed=79 failed=0 deploy=ok id=5030c982 (wrangler; 127/127 retailer prices; Owlet Sock/Duo/Sight corrected to cart-verified BFCM 2026 prices; Aerloom MSRP basis note clarified; BF guide Owlet/UPPAbaby/Cybex/Babyletto rechecked Nov 21)
 2026-11-21 BF guide midday: Target BF event Nov 22-29 (official release) added; deploy=ok id=fd617c6b
+2026-11-22 refreshed=79 failed=0 deploy=ok id=220b9aba (wrangler; 127/127 retailer prices; Owlet Sock/Duo/Sight corrected readings re-appended after cart.js re-verify (JSON-LD still list price); BF guide UPPAbaby/Cybex/Babyletto/Nanit/Owlet/Stokke/SNOO rechecked Nov 22, no changes; GitHub push blocked: token 401)
