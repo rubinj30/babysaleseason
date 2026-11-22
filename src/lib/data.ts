@@ -7,7 +7,7 @@ import eventsJson from '../../data/sale-events.json';
 import brandsJson from '../../data/brands.json';
 import knownJson from '../../data/known-sale-prices.json';
 import imagesJson from '../../data/product-images.json';
-import { computeVerdict, type Verdict } from './verdict';
+import { comparableKnownSale, computeVerdict, type Verdict } from './verdict';
 import { findOutliers } from './outliers';
 
 export type Source = { title: string; url: string };
@@ -26,7 +26,7 @@ export type Product = {
   brandPriceRange?: { low: number; high: number; source: string; verifiedOn: string; note: string };
   retailers: { retailer: string; url: string }[];
 };
-export type KnownSale = { price: number; event: string; date: string; source: Source };
+export type KnownSale = { price: number; event: string; date: string; source: Source; listPrice?: number; listSource?: Source };
 export type Occurrence = { start: string; end: string; label: string; announced?: boolean | string; note?: string; redeemUntil?: string; sources: Source[] };
 export type SaleEvent = {
   id: string; name: string; retailer: string; kind: string; summary: string; occurrences: Occurrence[];
@@ -148,7 +148,11 @@ export function productView(p: Product): ProductView {
   const knownSales = known[p.slug] ?? [];
   const compareAt = p.msrp ? (best?.listPrice && best.listPrice > best.price && best.listPrice < p.msrp.amount ? best.listPrice : p.msrp.amount) : null;
   const pctBelowMsrp = best && compareAt ? (compareAt - best.price) / compareAt : null;
-  const verdict = computeVerdict({ best: best?.price ?? null, lowestSeen: lowestSeen?.price ?? null, knownSale: knownSales.length ? Math.min(...knownSales.map((k) => k.price)) : null, msrp: p.msrp?.amount ?? null, daysTracked, nextBigSale: nextBigSaleDays(), brandRange: p.brandPriceRange ? [p.brandPriceRange.low, p.brandPriceRange.high] : null });
+  const msrp = p.msrp?.amount ?? null;
+  const knownRefs = knownSales.map((k) => comparableKnownSale(k.price, k.listPrice, msrp));
+  const knownSale = knownRefs.length ? Math.min(...knownRefs.map((r) => r.ref)) : null;
+  const knownSaleAdjusted = knownRefs.some((r) => r.adjusted && r.ref === knownSale);
+  const verdict = computeVerdict({ best: best?.price ?? null, lowestSeen: lowestSeen?.price ?? null, knownSale, knownSaleAdjusted, msrp, daysTracked, nextBigSale: nextBigSaleDays(), brandRange: p.brandPriceRange ? [p.brandPriceRange.low, p.brandPriceRange.high] : null });
   return { ...p, path: `/${p.category}/${p.slug}`, rows, history, ignored, best, staleBest, lowestSeen, trackingSince, daysTracked, knownSales, verdict, compareAt, pctBelowMsrp, photo: productPhoto(p) };
 }
 

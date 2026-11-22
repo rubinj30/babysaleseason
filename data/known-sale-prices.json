@@ -2,11 +2,16 @@
   "happiest-baby-snoo": [
     {
       "price": 1186.5,
-      "event": "Black Friday 2025 (30% off at Happiest Baby)",
+      "listPrice": 1695,
+      "event": "Black Friday 2025 (30% off the $1,695 list at Happiest Baby)",
       "date": "2025-11-28",
       "source": {
         "title": "SheKnows: SNOO Black Friday 2025",
         "url": "https://www.sheknows.com/parenting/articles/2895257/snoo-sale/"
+      },
+      "listSource": {
+        "title": "Forbes: SNOO Black Friday sale, 30% off (Nov 18, 2025)",
+        "url": "https://www.forbes.com/sites/forbes-personal-shopper/2025/11/18/snoo-black-friday-sale/"
       }
     }
   ],

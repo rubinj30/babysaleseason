@@ -146,4 +146,17 @@ assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /3:00 a\.m\. ET/
 assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /2:59 a\.m\. ET on November 30/);
 assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET on November 9/);
 
+
+assert.equal(BRAND_COPY['Happiest Baby'].title.includes('will it be 30% off again'), false);
+assert.match(BRAND_COPY['Happiest Baby'].title, /25% off Nov 9–29/);
+assert.match(BRAND_COPY['Happiest Baby'].h1, /25% off, Nov 9–29/);
+assert.match(BRAND_COPY['Happiest Baby'].description, /25% off at Happiest Baby through Nov 29, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
+
+const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;
+assert.equal(liveSnoo.verdict.label, 'Fair');
+assert.match(liveSnoo.verdict.reason, /7% above the best verified past sale, adjusted for the list-price change since then/);
+assert.equal(liveSnoo.knownSales[0].price, 1186.5); // displayed 2025 dollar price is unchanged
+assert.equal(liveSnoo.knownSales[0].listPrice, 1695);
+
 console.log('sale-copy: ok');

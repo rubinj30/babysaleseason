@@ -12,13 +12,24 @@ export const RULE = {
 
 export const VERDICT_RULES = [
   `Once we have ${RULE.minDaysForHistory}+ days of history, or a verified past sale price: within ${RULE.goodWithinPct * 100}% of the lowest price we know of = Good price. Within ${RULE.fairWithinPct * 100}% = Fair. More than that = Wait.`,
+  `If a verified past sale was against a different list price, we apply that sale's discount to today's list instead of using the old dollar price.`,
   `Before that, we compare to MSRP: ${RULE.msrpGoodPct * 100}%+ off = Good price. ${RULE.msrpFairPct * 100}–${RULE.msrpGoodPct * 100}% off = Fair. Less than ${RULE.msrpFairPct * 100}% off = Wait if Black Friday is within ${RULE.bigSaleWindowDays} days, otherwise Fair.`,
   `No verified MSRP and no history yet = Too early to call. We never guess.`,
 ];
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
-export function computeVerdict(i: { best: number | null; lowestSeen: number | null; knownSale: number | null; msrp: number | null; daysTracked: number; nextBigSale: number | null; brandRange?: [number, number] | null }): Verdict {
+// When a past sale was against a documented list price that differs from today's MSRP,
+// compare against that sale's discount applied to today's list. 30% off a $1,695 SNOO
+// in 2025 is $1,186.50; the comparable floor on today's $1,995 list is $1,396.50.
+export function comparableKnownSale(price: number, listPrice: number | null | undefined, msrp: number | null): { ref: number; adjusted: boolean } {
+  if (listPrice != null && listPrice > 0 && msrp != null && Math.abs(msrp - listPrice) / listPrice > 0.005) {
+    return { ref: price * (msrp / listPrice), adjusted: true };
+  }
+  return { ref: price, adjusted: false };
+}
+
+export function computeVerdict(i: { best: number | null; lowestSeen: number | null; knownSale: number | null; knownSaleAdjusted?: boolean; msrp: number | null; daysTracked: number; nextBigSale: number | null; brandRange?: [number, number] | null }): Verdict {
   const { best, msrp } = i;
   if (best == null) return { label: 'Too early to call', tone: 'neutral', reason: 'We could not verify a current price yet.', basis: 'none' };
   // A past "sale" price that is now the brand's everyday price (within 3% of MSRP) is no longer a sale, so ignore it.
@@ -27,7 +38,10 @@ export function computeVerdict(i: { best: number | null; lowestSeen: number | nu
   if (refs.length) {
     const ref = Math.min(...refs);
     const over = (best - ref) / ref;
-    const what = knownSale != null && ref === knownSale ? 'the best verified past sale price' : 'the lowest price we have seen';
+    const usedKnown = knownSale != null && ref === knownSale;
+    const what = usedKnown
+      ? (i.knownSaleAdjusted ? 'the best verified past sale, adjusted for the list-price change since then' : 'the best verified past sale price')
+      : 'the lowest price we have seen';
     if (over <= RULE.goodWithinPct) return { label: 'Good price', tone: 'good', reason: `Today's best price is ${over <= 0 ? 'at or below' : 'within ' + pct(over) + ' of'} ${what}.`, basis: 'history' };
     if (over <= RULE.fairWithinPct) return { label: 'Fair', tone: 'fair', reason: `Today's best price is ${pct(over)} above ${what}.`, basis: 'history' };
     return { label: 'Wait', tone: 'wait', reason: `Today's best price is ${pct(over)} above ${what}.${i.nextBigSale != null && i.nextBigSale <= RULE.bigSaleWindowDays ? ` Black Friday is ${i.nextBigSale} days away.` : ''}`, basis: 'history' };

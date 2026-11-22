@@ -141,11 +141,11 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   'Happiest Baby': {
-    title: 'SNOO Black Friday 2026: will it be 30% off again? Price history',
-    h1: 'SNOO Black Friday 2026: will it be 30% off again?',
-    description: 'SNOO was 30% off for Black Friday 2024 and 2025. On November 10, 2026 Happiest Baby marked it $1,496.25, down from $1,995, in its Nov 9–29 (PST) sale.',
+    title: 'SNOO Black Friday 2026: 25% off Nov 9–29, price history',
+    h1: 'SNOO Black Friday 2026: 25% off, Nov 9–29',
+    description: 'SNOO is 25% off at Happiest Baby through Nov 29, 2026: $1,496.25, down from $1,995. It was 30% off in 2024 and 2025.',
     answer: {
-      heading: 'Will SNOO be 30% off again?',
+      heading: 'Is SNOO 30% off again?',
       points: [
         { text: 'It was in 2024 and 2025. For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned, from about $1,695 to about $1,186, and the same discount showed up on Amazon. Forbes saw that sale live by November 18, 2025, running through December 1, and says it matched the 2024 Black Friday offer. Both years are history. They are not a 2026 price.', sources: [SRC.sheknowsSnoo, SRC.forbesSnoo] },
         { text: 'For 2026, SNOO is marked down in Happiest Baby\'s Black Friday Sale. The sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30), only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change; it can\'t be combined with other promotions. Sale page reviewed November 10, 2026: the new SNOO Smart Sleeper Bassinet showed $1,995 struck through and $1,496.25 (25% off), Certified Pre-Loved SNOO $1,395 struck through and $1,046.25, and SNOO rental $159–$599 struck through and $159–$399. The SNOO product page the same day listed $1,496.25 with a $1,995 compare-at price. On November 8, before the sale started, SNOO was $1,995 with no struck-through price. That is less off than the 30% of 2024 and 2025.', sources: [SRC.hbBf] },
