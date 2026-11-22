@@ -29,16 +29,8 @@
     ]
   },
   "Nuna": {
-    "pattern": "Nuna sells direct in the US through Nuna Direct, which ships to all 50 states, and through authorized retailers. Discounts we've verified have been at retailers around Black Friday and Cyber Week. We have not verified a Nuna Direct sale price.",
+    "pattern": "Nuna sells direct in the US through Nuna Direct, which ships to all 50 states, and through authorized retailers. Nuna rarely discounts. We have not verified a Nuna sale price on Nuna Direct or at a retailer.",
     "windows": [
-      {
-        "when": "Cyber Week",
-        "detail": "In 2025: 30% off the PIPA urbn + MIXX next travel system at Nordstrom.",
-        "source": {
-          "title": "The Bump: Cyber Week baby deals 2025",
-          "url": "https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals"
-        }
-      },
       {
         "when": "New-model launches",
         "detail": "RAVA next launched January 2026.",

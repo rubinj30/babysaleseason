@@ -18,7 +18,7 @@ const bf = fs.readFileSync('src/pages/black-friday-baby-gear.astro', 'utf8');
 assert.equal(nuna.includes("doesn't sell direct"), false);
 assert.match(nuna, /Nuna Direct/);
 assert.match(nuna, /all 50 states/);
-assert.match(nuna, /have not verified a Nuna Direct sale price/);
+assert.match(nuna, /have not verified a Nuna sale price on Nuna Direct/);
 assert.equal(BRAND_COPY.Nuna.answer.points[0].text.includes("doesn't sell direct"), false);
 assert.ok(BRAND_COPY.Nuna.answer.points[0].sources?.some((s) => s.url === SRC.nunaShip.url));
 
@@ -109,9 +109,9 @@ assert.ok(BRAND_COPY.UPPAbaby.description.length <= 160, `UPPAbaby desc ${BRAND_
 assert.equal(snooSalePercent(), 25);
 const n = productViews.length;
 const both = blackFridayMetaDescription(n, '2026-11-12');
-assert.equal(both, `SNOO is 25% off through Nov 29 and Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby, Cybex and Nuna cut in 2025, plus prices on the ${n} products we track.`);
+assert.equal(both, `SNOO is 25% off through Nov 29 and Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${n} products we track.`);
 const snooOnly = blackFridayMetaDescription(n, '2026-11-30'); // day after SNOO_SALE_END
-assert.equal(snooOnly, `Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby, Cybex and Nuna cut in 2025, plus prices on the ${n} products we track.`);
+assert.equal(snooOnly, `Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${n} products we track.`);
 assert.equal(blackFridayMetaDescription(n, SNOO_SALE_END).startsWith('SNOO is 25% off'), true); // end date inclusive
 const after = blackFridayMetaDescription(n, '2026-12-09');
 assert.equal(after, BF_META_HISTORY(n));

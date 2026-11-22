@@ -12,7 +12,7 @@ import { SNOO_SALE_COMPARE_AT, SNOO_SALE_END, SNOO_SALE_PRICE } from '../config/
 const shortDate = (iso: string) => fmtDate(iso, { month: 'short', day: 'numeric' });
 
 export const BF_META_HISTORY = (n: number) =>
-  `What SNOO, UPPAbaby, Cybex, Nuna and Stokke discounted in Black Friday and Cyber Week 2025, with sources, plus today's prices on the ${n} products we track.`;
+  `What SNOO, UPPAbaby, Cybex and Stokke discounted in Black Friday and Cyber Week 2025, with sources, plus today's prices on the ${n} products we track.`;
 
 export function snooSalePercent(price = SNOO_SALE_PRICE, compareAt = SNOO_SALE_COMPARE_AT) {
   return Math.round((1 - price / compareAt) * 100);
@@ -38,6 +38,6 @@ export function blackFridayMetaDescription(productCount: number, today = TODAY, 
     clauses.push(`Stokke's sale runs ${shortDate(stokke.start)}–${shortDate(stokke.end)}`);
   }
   return clauses.length
-    ? `${clauses.join(' and ')}. See what UPPAbaby, Cybex and Nuna cut in 2025, plus prices on the ${productCount} products we track.`
+    ? `${clauses.join(' and ')}. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${productCount} products we track.`
     : BF_META_HISTORY(productCount);
 }

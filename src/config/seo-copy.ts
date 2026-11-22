@@ -118,18 +118,17 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     title: 'Does Nuna go on sale? Black Friday 2026 & past deals',
     metaTitle: 'Does Nuna Go on Sale? Black Friday 2026 & Past Deals',
     h1: 'Does Nuna go on sale? Black Friday 2026 & past deals',
-    description: 'Rarely. Nuna seldom discounts; the exception we can source is 30% off the PIPA urbn + MIXX next at Nordstrom in Cyber Week 2025. Today\'s Nuna prices.',
+    description: 'Rarely. Nuna seldom discounts, and we haven\'t verified a Nuna sale on Nuna Direct or at a retailer. Nuna Black Friday 2026 status and today\'s Nuna prices.',
     answerBox: {
       heading: 'Short answer: rarely',
-      text: 'Nuna rarely discounts. We have not verified a sale on Nuna Direct, and Nuna\'s US site showed no sale when we checked on November 22, 2026. The exception we can source was at a retailer: during Cyber Week 2025, Nordstrom had 30% off the PIPA urbn + MIXX next travel system, per The Bump. We have not seen a Nuna Black Friday 2026 discount announced.',
+      text: 'Nuna rarely discounts. We have not verified a sale on Nuna Direct, and Nuna\'s US site showed no sale when we checked on November 22, 2026. We have not seen a Nuna Black Friday 2026 discount announced.',
       checked: '2026-11-22',
-      sources: [SRC.bumpCyber, SRC.nunaShop],
+      sources: [SRC.nunaShop],
     },
     answer: {
       heading: 'Does Nuna go on sale?',
       points: [
         { text: 'Not often. Nuna sells in the US two ways: direct, and through authorized retailers. Its US shop links to a Shipping & Tax page that describes orders on Nuna Direct. That page says standard shipping is free except Alaska and Hawaii, where it is a flat $80, and that Nuna ships to all 50 states. It also says Nuna will not ship to US territories, international addresses, P.O. boxes, or APO/AE addresses. The shop has a separate authorized-dealer finder. We have not verified a Nuna Direct discount, current stock, or that a direct price is the lowest.', sources: [SRC.nunaShip, SRC.nunaShop] },
-        { text: 'The biggest discount we\'ve verified was at a retailer, not on Nuna Direct: 30% off the PIPA urbn + MIXX next travel system at Nordstrom during Cyber Week 2025.', sources: [SRC.bumpCyber] },
         { text: 'Nordstrom carries Nuna, so its Anniversary Sale (July 18 – Aug 9 in 2026) is worth a look. We haven\'t verified which Nuna items were in it.', sources: [SRC.nordAnniv] },
       ],
     },
@@ -219,7 +218,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
     heading: 'When does the Nuna RAVA next go on sale?',
     points: [
       { text: 'It\'s new: Nuna launched the RAVA next on Jan 7, 2026, replacing the RAVA, so there\'s no Black Friday history for this model yet.', sources: [SRC.ravaLaunch] },
-      { text: 'Nuna also sells direct in the US. Discounts we\'ve verified came through retailers around Black Friday and Cyber Week. The biggest: 30% off the PIPA urbn + MIXX next travel system at Nordstrom in Cyber Week 2025. We haven\'t verified a RAVA next discount on Nuna Direct or at a retailer.', sources: [SRC.bumpCyber, SRC.nunaShip] },
+      { text: 'Nuna also sells direct in the US, and it rarely discounts. We haven\'t verified a Nuna sale price, including a RAVA next discount, on Nuna Direct or at a retailer.', sources: [SRC.nunaShip] },
       { text: 'Registry heads-up: Babylist\'s 15% completion discount excludes Nuna (checked Oct 30, 2026). Amazon and Target apply their own eligibility rules, so check the RAVA next qualifies before you count on 15% there.', sources: [SRC.babylistReg] },
       { text: 'Our take: a convertible seat is usually the second seat, needed around 9 to 12 months or when your baby nears the infant seat\'s limits (the AAP says to switch at those limits). If that\'s you, you have time to wait for Black Friday or a registry discount. If you plan to use it from birth, buy it in time to install before your due date.', sources: [SRC.aapCar] },
     ],
