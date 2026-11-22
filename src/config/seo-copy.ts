@@ -25,8 +25,14 @@ export const EDITORIAL_UPDATED = '2026-10-23';
 export const GUIDES_UPDATED = '2026-10-30';
 
 // America/New_York calendar date of this sale-announcement review. Not a price-check date.
-// Happiest Baby's own clocks are quoted in PST, as written on its pages, and are not converted.
+// Happiest Baby's own clocks are quoted in PST, as written on its pages. We also give the ET
+// equivalent: in mid-November, PST is UTC-8 and ET is EST (UTC-5), so add 3 hours. The published
+// 11:59 p.m. PST end on November 29 is 2:59 a.m. ET on November 30.
 export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-22';
+export const HB_BF_WINDOW =
+  'from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30)';
+export const HB_VIP_WINDOW =
+  'from 12:00 a.m. PST on November 6, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 8, 2026 (2:59 a.m. ET on November 9)';
 // Nov 22, 2026 (ET, ~1:00 AM) re-review: SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby page still "Coming Soon: 20% Off, Black Friday Sale Starts November 23" (Greyson only, no year/end date), Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex Nov 9-Dec 1, 2026 unchanged, Stokke sale page still "Black Friday is live" (up to 30% off, Tripp Trapp $265 from $349), Nanit still up to 30% off (Smart Baby Monitor $202.99, Best Sellers Bundle $276.75, Sound + Light $63.99), Owlet BFCM 2026 terms unchanged and cart.js still applies $100/$110/$30 off, Nuna homepage shows no sale. Target release not re-checked (FAQ keeps its Nov 21 date).
 // Nov 21, 2026 (ET, ~12:50 AM) re-review: SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby page now visibly says 20% off Greyson, starts Nov 23 (still no year/end date; Car and Driver gives Nov 23-30, 2026), Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex Nov 9-Dec 1, 2026 offers unchanged, Stokke sale page still "Black Friday is live" (up to 30% off), Nanit still up to 30% off (Smart Baby Monitor $202.99), Owlet BFCM 2026 promo terms found (Nov 15-Dec 1, 2026; $100 Dream Sock / $110 Dream Duo 3 / $30 Dream Sight, automatic in cart, verified via cart.js), Nuna homepage shows no sale.
 // Nov 20, 2026 (ET, ~12:50 AM) re-review: SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby Greyson preview still undated (Nov 23), Babyletto terms unchanged (Nov 20-Dec 1 PT), Stokke sale page now says "Black Friday is live" (up to 30% off; Nomi now 20% off, $295.20), Nanit now up to 30% off (Smart Baby Monitor from $202.99), Owlet homepage Dream Sock $199.99 (product-page data still $299.99), Nuna homepage shows no sale.
@@ -71,6 +77,7 @@ export const SRC = {
   sheknowsSnoo: { title: 'SheKnows: SNOO Black Friday 2025', url: 'https://www.sheknows.com/parenting/articles/2895257/snoo-sale/' },
   shompCybex: { title: 'Shomp: Cybex Black Friday sale history (2025)', url: 'https://shomp.com/cybex/sales-history/black-friday' },
   cybexBf: { title: 'Cybex US: Black Friday deals', url: 'https://www.cybex-online.com/en/us/black-friday-deals-sales.html' },
+  cybexCallistoSelect: { title: 'Cybex US: Callisto G 360 Select', url: 'https://www.cybex-online.com/en/us/p/cs-go-callisto-g-360-select.html' },
   forbesSnoo: { title: 'Forbes: SNOO Black Friday sale, 30% off (Nov 18, 2025)', url: 'https://www.forbes.com/sites/forbes-personal-shopper/2025/11/18/snoo-black-friday-sale/' },
   hbSnoo: { title: 'Happiest Baby: SNOO Smart Sleeper (price and FAQ)', url: 'https://www.happiestbaby.com/products/snoo-smart-bassinet' },
   hbRental: { title: 'Happiest Baby: SNOO rental plans and fees', url: 'https://www.happiestbaby.com/products/snoo-rental' },
@@ -141,20 +148,20 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
       heading: 'Will SNOO be 30% off again?',
       points: [
         { text: 'It was in 2024 and 2025. For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned, from about $1,695 to about $1,186, and the same discount showed up on Amazon. Forbes saw that sale live by November 18, 2025, running through December 1, and says it matched the 2024 Black Friday offer. Both years are history. They are not a 2026 price.', sources: [SRC.sheknowsSnoo, SRC.forbesSnoo] },
-        { text: 'For 2026, SNOO is marked down in Happiest Baby\'s Black Friday Sale. The sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 through 11:59 p.m. PST on November 29, 2026, only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change; it can\'t be combined with other promotions. Sale page reviewed November 10, 2026: the new SNOO Smart Sleeper Bassinet showed $1,995 struck through and $1,496.25 (25% off), Certified Pre-Loved SNOO $1,395 struck through and $1,046.25, and SNOO rental $159–$599 struck through and $159–$399. The SNOO product page the same day listed $1,496.25 with a $1,995 compare-at price. On November 8, before the sale started, SNOO was $1,995 with no struck-through price. That is less off than the 30% of 2024 and 2025.', sources: [SRC.hbBf] },
-        { text: 'A separate Early Access VIP page says its offer, with code VIP, runs from 12:00 a.m. PST on November 6, 2026 through 11:59 p.m. PST on November 8, 2026, on the same site and delivery limits. On November 8 the new SNOO was $1,995 there too, with no struck-through price. No product card on that page showed a struck-through price. We did not test code VIP, so we are not calling any VIP-page item a verified discount.', sources: [SRC.hbEarly] },
+        { text: 'For 2026, SNOO is marked down in Happiest Baby\'s Black Friday Sale. The sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30), only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change; it can\'t be combined with other promotions. Sale page reviewed November 10, 2026: the new SNOO Smart Sleeper Bassinet showed $1,995 struck through and $1,496.25 (25% off), Certified Pre-Loved SNOO $1,395 struck through and $1,046.25, and SNOO rental $159–$599 struck through and $159–$399. The SNOO product page the same day listed $1,496.25 with a $1,995 compare-at price. On November 8, before the sale started, SNOO was $1,995 with no struck-through price. That is less off than the 30% of 2024 and 2025.', sources: [SRC.hbBf] },
+        { text: 'A separate Early Access VIP page says its offer, with code VIP, runs from 12:00 a.m. PST on November 6, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 8, 2026 (2:59 a.m. ET on November 9), on the same site and delivery limits. On November 8 the new SNOO was $1,995 there too, with no struck-through price. No product card on that page showed a struck-through price. We did not test code VIP, so we are not calling any VIP-page item a verified discount.', sources: [SRC.hbEarly] },
       ],
     },
   },
   Cybex: {
     title: 'When does Cybex go on sale? Black Friday 2026 & sale history',
     h1: 'When does Cybex go on sale? Black Friday 2026 & sale history',
-    description: 'Cybex runs a Black Friday sale on its own site (up to 40% off select car seats in 2025). Today\'s prices on the Cybex Callisto G 360, Cloud T, Aton G and Eos.',
+    description: 'Cybex\'s US Black Friday sale runs Nov 9–Dec 1, 2026: up to 30% off Gazelle S and 25% off Callisto Select. Prices on the Callisto G 360 and more.',
     answer: {
       heading: 'When Cybex goes on sale',
       points: [
         { text: 'Black Friday. In 2025, Cybex\'s US site advertised up to 40% off select car seats, plus stroller discounts and gifts. The sale was seen from Nov 7 to Dec 1, 2025.', sources: [SRC.shompCybex] },
-        { text: 'Cybex\'s US Black Friday page says its 2026 offers run November 9 through December 1, 2026 (Club members got Early Access from November 6), or while stocks last, including up to 30% off the Gazelle S stroller and 25% off the Callisto Select. Page reviewed November 16, 2026.', sources: [SRC.cybexBf] },
+        { text: 'Cybex\'s US Black Friday page says its 2026 offers run November 9 through December 1, 2026 (Club members got Early Access from November 6), or while stocks last: up to 30% off the Gazelle S stroller and Seat Unit (up to 25% off the e-Gazelle S and Gazelle S Select), 25% off the Callisto G 360 Select, and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. Reviewed November 22, 2026: the Callisto G 360 Select product page showed $487.46, was $649.95. The Callisto G 360 SensorSafe we track was still $699.95 with no markdown on Cybex\'s product page that day.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect] },
       ],
     },
   },
@@ -221,6 +228,13 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
       { text: 'Nuna also sells direct in the US, and it rarely discounts. We haven\'t verified a Nuna sale price, including a RAVA next discount, on Nuna Direct or at a retailer.', sources: [SRC.nunaShip] },
       { text: 'Registry heads-up: Babylist\'s 15% completion discount excludes Nuna (checked Oct 30, 2026). Amazon and Target apply their own eligibility rules, so check the RAVA next qualifies before you count on 15% there.', sources: [SRC.babylistReg] },
       { text: 'Our take: a convertible seat is usually the second seat, needed around 9 to 12 months or when your baby nears the infant seat\'s limits (the AAP says to switch at those limits). If that\'s you, you have time to wait for Black Friday or a registry discount. If you plan to use it from birth, buy it in time to install before your due date.', sources: [SRC.aapCar] },
+    ],
+  },
+  'cybex-callisto-g-360': {
+    heading: 'Is the Callisto G 360 on sale for Black Friday 2026?',
+    points: [
+      { text: 'Cybex\'s US Black Friday sale, November 9 through December 1, 2026, includes 25% off the Callisto G 360 Select. On November 22, 2026, Cybex\'s Select product page showed $487.46, was $649.95, and a Black Friday offer of 25% off.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect] },
+      { text: 'The Callisto G 360 SensorSafe we track is a different model. On November 22, 2026, its Cybex product page still listed $699.95 with no markdown. The price table and Good price / Wait rating on this page are for the SensorSafe model, not the Select.', sources: [SRC.cybexBf] },
     ],
   },
 };

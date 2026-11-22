@@ -166,6 +166,70 @@
     ]
   },
   {
+    "id": "cybex-black-friday-2026",
+    "name": "Cybex Black Friday 2026",
+    "retailer": "Cybex (cybex-online.com)",
+    "kind": "brand-sale",
+    "brand": "Cybex",
+    "summary": "Cybex's own Black Friday sale in the Cybex Online Shop US. The dates and discounts here are what Cybex published on its US Black Friday page. The Callisto G 360 Select sale price was also verified on that product page. The Callisto G 360 SensorSafe we track is a different model and was not marked down when we checked.",
+    "occurrences": [
+      {
+        "start": "2026-11-09",
+        "end": "2026-12-01",
+        "label": "Monday, Nov 9 – Tuesday, Dec 1, 2026",
+        "announced": true,
+        "note": "Dates and discounts per Cybex's US Black Friday page, reviewed November 22, 2026. Club members got Early Access from November 6. Offers run while stocks last. \"Up to\" means not every Gazelle S model gets 30% off.",
+        "sources": [
+          {
+            "title": "Cybex US: Black Friday deals",
+            "url": "https://www.cybex-online.com/en/us/black-friday-deals-sales.html"
+          }
+        ]
+      }
+    ],
+    "announcedDeals": [
+      {
+        "id": "cybex-callisto-g-360-select",
+        "name": "Callisto G 360 Select",
+        "discount": "25% off ($487.46, was $649.95, verified Nov 22, 2026)",
+        "url": "https://www.cybex-online.com/en/us/p/cs-go-callisto-g-360-select.html",
+        "note": "This is not the Callisto G 360 SensorSafe we track, which was still $699.95 on Cybex's product page on November 22, 2026."
+      },
+      {
+        "id": "cybex-gazelle-s-line",
+        "name": "Gazelle S line",
+        "discount": "up to 30% off the Gazelle S stroller and Seat Unit; up to 25% off the e-Gazelle S and Gazelle S Select",
+        "url": "https://www.cybex-online.com/en/us/black-friday-gazelle-s-line.html"
+      },
+      {
+        "id": "cybex-gold-car-seats",
+        "name": "Cloud G Pro, Aton G Swivel and Solution G2",
+        "discount": "20% off",
+        "url": "https://www.cybex-online.com/en/us/black-friday-deals-sales.html"
+      },
+      {
+        "id": "cybex-libelle",
+        "name": "Libelle lightweight stroller",
+        "discount": "20% off",
+        "url": "https://www.cybex-online.com/en/us/p/st-go-libelle-6.html"
+      },
+      {
+        "id": "cybex-amya",
+        "name": "Amya Baby Carrier",
+        "discount": "20% off",
+        "url": "https://www.cybex-online.com/en/us/p/ca-go-amya.html"
+      }
+    ],
+    "tips": "The Callisto G 360 SensorSafe we track is a different model from the Callisto G 360 Select in this sale. On November 22, 2026, Cybex's SensorSafe product page was still $699.95 with no markdown.",
+    "shopLinks": [
+      {
+        "store": "cybex",
+        "url": "https://www.cybex-online.com/en/us/black-friday-deals-sales.html",
+        "label": "Cybex Black Friday deals"
+      }
+    ]
+  },
+  {
     "id": "prime-big-deal-days",
     "name": "Amazon Prime Big Deal Days",
     "retailer": "Amazon",

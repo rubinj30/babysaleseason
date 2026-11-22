@@ -1,7 +1,7 @@
 // Locks the November 8, 2026 sale-announcement corrections and the November 10, 2026 live-SNOO-sale update. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BRAND_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END } from '../../src/config/seo-copy';
+import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END } from '../../src/config/seo-copy';
 import { fmtDate, fmtMoney, productViews, type ProductView } from '../../src/lib/data';
 import { BF_META_HISTORY, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
 import { snooFacts, snooFaqs } from '../../src/lib/snoo';
@@ -119,5 +119,31 @@ assert.equal(blackFridayMetaDescription(n, '2026-12-08').startsWith("Stokke's sa
 for (const [label, desc] of [['both', both], ['snoo-ended', snooOnly], ['fallback', after], ['history', BF_META_HISTORY(n)]] as const) {
   assert.ok(desc.length >= 120 && desc.length <= 160, `${label} ${desc.length}: ${desc}`);
 }
+
+
+// Cybex Black Friday 2026 is live; no surface may still say details aren't out.
+const cybex2026 = (brands.Cybex.windows as { when: string; detail: string }[]).find((w) => /Black Friday 2026/.test(w.when));
+assert.ok(cybex2026, 'Cybex has a Black Friday 2026 window');
+assert.equal(/No 2026 details yet|points ahead to Black Friday 2026/.test(JSON.stringify(brands.Cybex)), false);
+assert.match(cybex2026.detail, /November 9 through December 1, 2026/);
+assert.match(cybex2026.detail, /Callisto G 360 Select/);
+assert.match(cybex2026.detail, /\$487\.46/);
+assert.match(cybex2026.detail, /\$649\.95/);
+assert.match(cybex2026.detail, /SensorSafe/);
+assert.match(cybex2026.detail, /\$699\.95/);
+assert.equal(/No 2026 details yet/.test(BRAND_COPY.Cybex.answer.points.map((p) => p.text).join(' ')), false);
+assert.match(BRAND_COPY.Cybex.answer.points[1].text, /December 1, 2026/);
+assert.match(BRAND_COPY.Cybex.answer.points[1].text, /\$487\.46/);
+assert.ok(PRODUCT_COPY['cybex-callisto-g-360']);
+assert.match(PRODUCT_COPY['cybex-callisto-g-360'].points.map((p) => p.text).join(' '), /SensorSafe we track is a different model/);
+const cybexEvent = events.find((e: { id: string }) => e.id === 'cybex-black-friday-2026');
+assert.ok(cybexEvent);
+assert.equal(cybexEvent.occurrences[0].start, '2026-11-09');
+assert.equal(cybexEvent.occurrences[0].end, '2026-12-01');
+
+// Happiest Baby official clocks stay in PST, with ET equivalents added.
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /3:00 a\.m\. ET/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /2:59 a\.m\. ET on November 30/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET on November 9/);
 
 console.log('sale-copy: ok');
