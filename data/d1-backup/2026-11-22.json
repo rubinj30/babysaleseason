@@ -1,7 +1,7 @@
 {
  "database": "babysaleseason-clicks",
  "database_id": "bfae9cf0-c5e1-42e9-9a2e-2cb878b891b9",
- "exported_at": "2026-11-22T07:15:12.298Z",
+ "exported_at": "2026-11-22T12:06:07.345Z",
  "tables": {
   "clicks": {
    "columns": [
@@ -16,7 +16,7 @@
     "device"
    ],
    "dropped_columns": [],
-   "row_count": 1690,
+   "row_count": 1691,
    "rows": [
     {
      "ts": "2026-10-24T01:35:11.320Z",
@@ -18607,8 +18607,25 @@
      "country": "US",
      "ref": "babysaleseason.com",
      "device": "desktop"
+    },
+    {
+     "ts": "2026-11-22T09:51:24.788Z",
+     "day": "2026-11-22",
+     "store": "stokke",
+     "product": "stokke-tripp-trapp",
+     "page": "/high-chairs/stokke-tripp-trapp",
+     "host": "www.anrdoezrs.net",
+     "country": "US",
+     "ref": "babysaleseason.com",
+     "device": "desktop"
     }
    ]
+  },
+  "price_alerts": {
+   "columns": [],
+   "dropped_columns": [],
+   "row_count": 0,
+   "rows": []
   },
   "signup_events": {
    "columns": [
@@ -18623,7 +18640,7 @@
     "country"
    ],
    "dropped_columns": [],
-   "row_count": 1089,
+   "row_count": 1099,
    "rows": [
     {
      "ts": "2026-10-24T07:46:21.246Z",
@@ -30600,6 +30617,116 @@
      "error_code": "",
      "page": "/black-friday-baby-gear",
      "form_id": "black-friday",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T08:56:47.605Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/first-gifts/step2-rain-showers-splash-pond-water-table",
+     "form_id": "product-inline",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T08:56:49.026Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/first-gifts/step2-rain-showers-splash-pond-water-table",
+     "form_id": "product-step2-rain-showers-splash-pond-water-table",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T08:58:13.535Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/when-does-snoo-go-on-sale",
+     "form_id": "guide-when-does-snoo",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T09:28:39.387Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/black-friday-baby-gear",
+     "form_id": "black-friday",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T09:51:20.842Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/high-chairs/stokke-tripp-trapp",
+     "form_id": "product-inline",
+     "referrer_host": "babysaleseason.com",
+     "device": "desktop",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T10:12:37.629Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/strollers/nuna-trvl-lx",
+     "form_id": "product-inline",
+     "referrer_host": "babysaleseason.com",
+     "device": "mobile",
+     "country": "PH"
+    },
+    {
+     "ts": "2026-11-22T10:36:38.151Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/registry-completion-discounts",
+     "form_id": "registry-guide",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T10:36:42.326Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/when-do-strollers-go-on-sale",
+     "form_id": "guide-strollers",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T11:20:43.138Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/",
+     "form_id": "home",
+     "referrer_host": "babysaleseason.com",
+     "device": "bot",
+     "country": "US"
+    },
+    {
+     "ts": "2026-11-22T11:22:29.136Z",
+     "day": "2026-11-22",
+     "event": "view",
+     "error_code": "",
+     "page": "/",
+     "form_id": "home",
      "referrer_host": "babysaleseason.com",
      "device": "bot",
      "country": "US"
