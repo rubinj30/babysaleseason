@@ -41,13 +41,13 @@ assert.match(note, /We have not verified complete 2026 sale dates and terms/);
 assert.match(note, /November 27, 2026/);
 assert.equal(note.includes('Nov 26'), false);
 
-// UPPAbaby: announced (not live) Greyson 20% off from Nov 23, 2026 (UPPAbaby); through Nov 30 per Car and Driver.
+// UPPAbaby: Greyson 20% off live from Nov 23, 2026 (verified Nov 23) (UPPAbaby); through Nov 30 per Car and Driver.
 // The shared wording lives in seo-copy (UPPA_BF_2026) and the BF guide uses it.
-assert.match(bf, /Announced, not live yet: UPPAbaby/);
+assert.match(bf, /Live now: UPPAbaby/);
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-22'/);
+assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-23'/);
 assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-10'/);
 assert.match(src, /SNOO_SALE_PRICE = 1496\.25/);
 assert.match(src, /SNOO_PRICE_CHECKED = '2026-11-08'/);

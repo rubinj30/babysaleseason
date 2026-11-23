@@ -51,7 +51,7 @@ const brandSaleLine = brandSale && brandSaleOcc ? `${B} says its ${brandSaleOcc.
 const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
 
 const bfDates = bfOcc ? `${bf.event.name} ${year}: ${bfOcc.label}.` : '';
-// UPPAbaby's 2026 Black Friday answer (verified Nov 22, 2026; end date attributed to Car and Driver) replaces the shared calendar note for this brand.
+// UPPAbaby's 2026 Black Friday answer (verified live Nov 23, 2026; end date attributed to Car and Driver) replaces the shared calendar note for this brand.
 const uppaBfFaq = `${UPPA_BF_2026} In 2025, retailers took about 20% off the Vista V3 and select Cruz V3 colors.`;
 type Faq = { q: string; a: string; link?: { phrase: string; href: string } };
 const faqs: Faq[] = [

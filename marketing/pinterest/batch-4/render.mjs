@@ -92,13 +92,13 @@ ${row('2 yrs+', 'Up & Down Roller Coaster', '$139.99 · Platinum Edition ride-on
 
 '05-uppababy-greyson-black-friday': shell(`
 <div class="kicker">Rare sale</div>
-<h1 style="font-size:84px">UPPAbaby Black Friday: <em>Greyson from Nov 23</em></h1>
-<p class="sub">UPPAbaby barely discounts. Its Black Friday page previews 20% off Greyson products.</p>
+<h1 style="font-size:84px">UPPAbaby Black Friday: <em>20% off Greyson now</em></h1>
+<p class="sub">UPPAbaby barely discounts. Its Greyson sale went live Nov 23.</p>
 <div class="rows" style="gap:14px">
-${row('Nov 23', '20% off preview', 'Greyson colorway only, per UPPAbaby')}
+${row('Live', '20% off Greyson', 'Greyson colorway only, per UPPAbaby')}
 ${row('BF 2025', 'About 20% off', 'Vista V3 + select Cruz V3 colors, at retailers')}
-${row('Nov 20', 'Vista V3 $899.99', 'Cruz V3 $899.99 · Kona $649.99')}
-${row('Fallback', '15% registry discount', 'About $135 off a Vista V3 (calculated)')}
+${row('Nov 23', 'Greyson Vista V3 $799.99', 'Most other colors $999.99 · Greyson Cruz V3 $719.99')}
+${row('Fallback', '15% registry discount', 'About $150 off a $999.99 Vista V3 (calculated)')}
 </div>
 <div class="tip"><b>Not your color?</b> A registry completion discount is often the surest money off UPPAbaby.</div>
 `, 'UPPAbaby sale guide', C.honeySoft),

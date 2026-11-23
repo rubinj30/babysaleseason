@@ -38,9 +38,10 @@ Boards: Black Friday Baby Deals, Baby Gear Sales Calendar, Stroller & Car Seat B
 
 ## 05. Mon Nov 23, 12 PM ET
 - **Image:** `05-uppababy-greyson-black-friday.png`
-- **Title:** UPPAbaby Black Friday 2026: 20% Off Greyson Preview From Nov 23
-- **Description:** UPPAbaby rarely goes on sale. Its Black Friday page previews 20% off Greyson colorway products starting Nov 23. In 2025, retailers took about 20% off the Vista V3 and select Cruz V3 colors. On Nov 20 the Vista V3 and Cruz V3 were $899.99 and the Kona $649.99. Not your color? A 15% registry completion discount is about $135 off a Vista V3 (calculated).
-- **URL:** https://babysaleseason.com/when-does-uppababy-go-on-sale?utm_source=pinterest&utm_medium=social&utm_campaign=batch4
+- **Title:** UPPAbaby Black Friday 2026: 20% Off Greyson, Live Since Nov 23
+- **Description:** UPPAbaby rarely goes on sale. Its 20% off Greyson colorway sale went live Nov 23: on UPPAbaby.com the Greyson Vista V3 was $799.99 (most other colors $999.99) and the Greyson Cruz V3 $719.99 (others $899.99). UPPAbaby gives no end date; Car and Driver reports Nov 30. In 2025, retailers took about 20% off the Vista V3 and select Cruz V3 colors. Not your color? A 15% registry completion discount is about $150 off a $999.99 Vista V3 (calculated). Checked Nov 23.
+- **URL:** https://babysaleseason.com/brands/uppababy?utm_source=pinterest&utm_medium=social&utm_campaign=batch4
+- **Note:** Updated Nov 23, 2026 (~1 AM ET) after the sale went live (was "Preview From Nov 23"; old URL 301s to /brands/uppababy). If this pin was already scheduled in Pinterest with the old text/image, edit it there before 12 PM ET.
 - **Board:** Baby Gear Sales Calendar
 
 ## 06. Mon Nov 23, 8 PM ET
