@@ -51,10 +51,10 @@ export function timeline(cat: GuideCat): TimelineRow[] {
       text: car
         ? `For 2026, Cybex's US Black Friday page says offers run November 9 through December 1, including 25% off the Callisto G 360 Select and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. ${bfPrev ? `In ${bfPrev.start.slice(0, 4)}: ` : ''}Cybex's US site had up to 40% off select car seats (seen Nov 7 – Dec 1, 2025), and the Doona+ was $550 (was $650) at Albee Baby.`
         : `For 2026, Cybex's US Black Friday page says offers run November 9 through December 1, including up to 30% off the Gazelle S stroller. ${bfPrev ? `In ${bfPrev.start.slice(0, 4)}: ` : ''}about 20% off UPPAbaby Vista V3 and select Cruz V3 colors at retailers, up to 30% off Stokke sitewide, and stroller discounts on Cybex's US site. Bugaboo runs a Black Friday page too.`,
-      sources: car ? [SRC.cybexBf, SRC.shompCybex, brands.Doona.windows[0].source] : [SRC.cybexBf, SRC.parentsUppa, SRC.bumpCyber, SRC.shompCybex, brands.Bugaboo.windows[0].source],
+      sources: car ? [SRC.cybexBf, SRC.shompCybex, brands.Doona.windows[0].source] : [SRC.cybexBf, SRC.parentsUppa, SRC.bumpCyberStokke2025, SRC.shompCybex, brands.Bugaboo.windows[0].source],
       href: { url: '/black-friday-baby-gear', label: 'Black Friday baby deals guide' },
     },
-    !car ? { when: 'December', title: 'Holiday sales that run long', text: 'In 2025, Stokke\'s sitewide sale ran through Dec 8, and Ergobaby had up to 40% off select carriers, strollers and swaddles through Dec 31.', sources: [SRC.bumpCyber] } : null,
+    !car ? { when: 'December', title: 'Holiday sales that run long', text: 'In 2025, Stokke\'s sitewide sale ran through Dec 8, and Ergobaby had up to 40% off select carriers, strollers and swaddles through Dec 31.', sources: [SRC.bumpCyberStokke2025, SRC.bumpCyber] } : null,
     { when: 'Any month, near your due date', title: 'Registry completion discount', text: '15% off what\'s left on your registry: Amazon and Babylist from 60 days before your arrival date, Target from 8 weeks before. Caps, eligibility and exclusions apply (Babylist excludes Nuna).', sources: ev('registry-completion-discounts').details!.map((d) => d.source), href: { url: '/registry-completion-discounts', label: 'Compare completion discounts' } },
   ];
   return rows.filter((r): r is TimelineRow => !!r);

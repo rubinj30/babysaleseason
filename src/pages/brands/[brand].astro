@@ -145,7 +145,7 @@ const jsonLd = graph(
             {multiRetailer > 0 && allSameAcrossRetailers && <> Where we track more than one retailer, they charge the same price.</>}
           </li>
         </ul>
-        <p class="text-xs text-muted mt-2">{B === 'Nuna' || B === 'Happiest Baby' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. Prices below keep their own check dates.</> : <>Last updated {fmtDate(lastCheck ?? EDITORIAL_UPDATED)}.</>}</p>
+        <p class="text-xs text-muted mt-2">{B === 'Nuna' ? <>Last updated {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. Prices below keep their own check dates.</> : B === 'Happiest Baby' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. Prices below keep their own check dates.</> : <>Last updated {fmtDate(lastCheck ?? EDITORIAL_UPDATED)}.</>}</p>
         {(B === 'Nuna' || B === 'Happiest Baby') && (
           <p class="text-sm mt-3">
             <a class="underline text-clay-dark" href="/sales-calendar#black-friday-cyber-monday">Sale calendar</a>

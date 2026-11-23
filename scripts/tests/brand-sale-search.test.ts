@@ -36,7 +36,8 @@ for (const b of ['UPPAbaby', 'Nuna', 'Doona']) {
   assert.ok(c.description.length <= 160, `${b} description is ${c.description.length} chars`);
   assert.ok(c.answerBox && c.answerBox.sources.length > 0, `${b} answer box needs sources`);
 }
-assert.equal(BRAND_COPY.Nuna.metaTitle, 'Does Nuna Go on Sale? Black Friday 2026 & Past Deals');
+assert.equal(BRAND_COPY.Nuna.metaTitle, 'Nuna Black Friday 2026: Does Nuna Go on Sale?');
+assert.match(BRAND_COPY.Stokke.answer.points.map((pt) => pt.sources?.map((s) => s.url).join(' ') ?? '').join(' '), /web\.archive\.org\/web\/20251213004425/);
 assert.equal(BRAND_COPY.Doona.metaTitle, 'Doona Black Friday 2026: Sale Dates, Past Deals & Prices');
 assert.match(BRAND_COPY.Doona.answerBox!.text, /2026 US sale is not announced/);
 

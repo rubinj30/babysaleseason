@@ -5,10 +5,11 @@ import EventCard from '../components/EventCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
 import { SITE, CATEGORIES, isCoreCategory, FIRST_GIFTS } from '../config/site';
+import { isNoindexPath } from '../config/indexing.mjs';
 import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY } from '../lib/data';
 import { brandPages, brandQuestionName } from '../lib/seo';
 import { compareDealDiscount } from '../lib/preferred-affiliates';
-const saleBrands = [...brandPages].sort((a, b) => Number(a.products.every((p) => !isCoreCategory(p.category))) - Number(b.products.every((p) => !isCoreCategory(p.category))) || a.brand.localeCompare(b.brand));
+const saleBrands = [...brandPages].filter((b) => !isNoindexPath(b.path)).sort((a, b) => Number(a.products.every((p) => !isCoreCategory(p.category))) - Number(b.products.every((p) => !isCoreCategory(p.category))) || a.brand.localeCompare(b.brand));
 
 const core = productViews.filter((p) => isCoreCategory(p.category));
 const good = core.filter((p) => p.verdict.tone === 'good').sort(compareDealDiscount);
@@ -72,7 +73,7 @@ const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
   </section>
 
   <section class="mx-auto max-w-6xl px-5 py-8">
-    <div class="flex items-end justify-between"><h2 class="font-display text-3xl">Upcoming sales</h2><a href="/sales-calendar" class="text-sm underline text-clay-dark">Full calendar →</a></div>
+    <div class="flex items-end justify-between gap-4"><h2 class="font-display text-3xl">Upcoming sales</h2><p class="text-sm text-right"><a href="/sales-calendar" class="underline text-clay-dark">Full calendar →</a><span class="text-muted"> · </span><a href="/target-car-seat-trade-in" class="underline text-clay-dark">Target Car Seat Trade-In →</a></p></div>
     <div class="grid md:grid-cols-2 gap-4 mt-6">{upcoming.map((e) => <EventCard e={e} compact />)}</div>
   </section>
 

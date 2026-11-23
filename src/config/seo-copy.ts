@@ -75,6 +75,9 @@ export const SRC = {
   doonaAlbee2025: { title: 'Smarter Savings: Doona+ $550 at Albee Baby (Nov 29, 2025)', url: 'https://smartersavings.net/2025/11/doona-infant-car-seat-stroller-for-only-550-shipped-was-650.html' },
   stokkeSale: { title: 'Stokke US: Sale', url: 'https://www.stokke.com/USA/en-us/category/sale' },
   bumpCyber: { title: 'The Bump: Cyber Week baby deals 2025', url: 'https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals' },
+  // Live The Bump URL no longer shows the 2025 Stokke claim (the article was updated for 2026).
+  // Wayback Dec 13, 2025: "up to 30% off sitewide ... now live until Dec. 8"
+  bumpCyberStokke2025: { title: 'The Bump (archived Dec 13, 2025): Stokke up to 30% off sitewide through Dec. 8', url: 'https://web.archive.org/web/20251213004425/https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals' },
   nordAnniv: { title: 'Nordstrom via PR Newswire: Anniversary Sale July 18 – Aug 9, 2026', url: 'https://www.prnewswire.com/news-releases/youre-invited-to-the-party-of-the-year-the-nordstrom-anniversary-sale-302818511.html' },
   sheknowsSnoo: { title: 'SheKnows: SNOO Black Friday 2025', url: 'https://www.sheknows.com/parenting/articles/2895257/snoo-sale/' },
   shompCybex: { title: 'Shomp: Cybex Black Friday sale history (2025)', url: 'https://shomp.com/cybex/sales-history/black-friday' },
@@ -124,9 +127,9 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   Nuna: {
-    title: 'Does Nuna go on sale? Black Friday 2026 & past deals',
-    metaTitle: 'Does Nuna Go on Sale? Black Friday 2026 & Past Deals',
-    h1: 'Does Nuna go on sale? Black Friday 2026 & past deals',
+    title: 'Nuna Black Friday 2026: Does Nuna go on sale?',
+    metaTitle: 'Nuna Black Friday 2026: Does Nuna Go on Sale?',
+    h1: 'Nuna Black Friday 2026: Does Nuna go on sale?',
     description: 'Rarely. Nuna seldom discounts, and we haven\'t verified a Nuna sale on Nuna Direct or at a retailer. Nuna Black Friday 2026 status and today\'s Nuna prices.',
     answerBox: {
       heading: 'Short answer: rarely',
@@ -176,7 +179,7 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
       heading: 'When Stokke goes on sale',
       points: [
         { text: 'Black Friday and Cyber Week. Stokke says its 2026 Black Friday and holiday sale runs Thursday, Nov 19 through Tuesday, Dec 8, with the Tripp Trapp starting at 20% off and the YOYO³ stroller up to 25% off (accessories up to 35%), per Stokke. The full item list is in the holiday sale section below.', sources: [SRC.stokkeSale] },
-        { text: 'In 2025, Stokke had up to 30% off sitewide through Dec 8, 2025.', sources: [SRC.bumpCyber] },
+        { text: 'In 2025, Stokke had up to 30% off sitewide through Dec 8, 2025.', sources: [SRC.bumpCyberStokke2025] },
         { text: 'Stokke also runs shorter sales on its own site during the year, like the "up to 20% off" sale that ended Oct 23, 2026. Each dated sale, with its source, is under Stokke sale history below.' },
       ],
     },

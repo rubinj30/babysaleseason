@@ -55,6 +55,15 @@ for (const f of pages) {
     errors.push(`${rel}: direct Amazon href ${m[2]}`);
   }
 }
+// Homepage should not point searchers at noindexed pages, and should link the trade-in guide.
+const home = fs.existsSync('dist/index.html') ? fs.readFileSync('dist/index.html', 'utf8') : '';
+for (const m of home.matchAll(/\bhref=(["'])([^"']+)\1/g)) {
+  const raw = m[2];
+  let path;
+  try { path = raw.startsWith('http') ? new URL(raw).pathname : raw.split('?')[0].split('#')[0]; } catch { continue; }
+  if (isNoindexPath(path)) errors.push(`homepage links to noindexed ${path}`);
+}
+if (home && !/href=(["'])\/target-car-seat-trade-in\1/.test(home)) errors.push('homepage missing link to /target-car-seat-trade-in');
 // Sitemap: no noindexed or retired URLs, and lastmod must not be the same date on every URL.
 const sm = fs.existsSync('dist/sitemap-0.xml') ? fs.readFileSync('dist/sitemap-0.xml', 'utf8') : '';
 const smUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
