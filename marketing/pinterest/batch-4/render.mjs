@@ -156,14 +156,14 @@ ${row('Nov 29', 'SNOO ends first', '25% off, until 11:59 PM PST')}
 `, 'Black Friday guide', C.skySoft),
 
 '10-clek-foonf-liing-new-lows': shell(`
-<div class="kicker">New lows</div>
-<h1 style="font-size:84px">Clek car seats: <em>new lows</em></h1>
-<p class="sub">Two Clek seats hit the lowest prices we’ve tracked, checked Nov 21.</p>
+<div class="kicker">Prices to beat</div>
+<h1 style="font-size:84px">Clek car seats: <em>prices to beat</em></h1>
+<p class="sub">Albee Baby and Clek.com prices, checked Nov 24.</p>
 <div class="rows" style="gap:14px">
 ${row('Foonf', '$549.99 at Albee Baby', 'Clek.com $599.99 · list $649.99')}
 ${row('You save', '$100 · 15% off', 'Calculated from list vs sale price')}
-${row('Liing', '$499.99 at Albee Baby', 'Clek.com $549.99 · list $599.99')}
-${row('You save', '$100 · 17% off', 'Calculated from list vs sale price')}
+${row('Liing', '$549.99 at Albee Baby', 'Same as Clek.com on Nov 24')}
+${row('Low to beat', 'Liing $499.99', 'Albee Baby, Nov 21–22 (now ended)')}
 </div>
 <div class="tip"><b>Good to know:</b> we haven’t verified a Clek sale pattern, so we track it daily.</div>
 `, 'Clek Foonf tracker', C.roseSoft),
@@ -171,14 +171,14 @@ ${row('You save', '$100 · 17% off', 'Calculated from list vs sale price')}
 '11-baby-monitor-deals-black-friday': shell(`
 <div class="kicker">Monitor deals</div>
 <h1 style="font-size:84px">Baby monitor deals <em>to beat</em></h1>
-<p class="sub">What 4 popular monitors cost on Nov 21, and our call on each.</p>
+<p class="sub">What 4 popular monitors cost on Nov 24, and our call on each.</p>
 <div class="rows" style="gap:14px">
-${row('Good price', 'Nanit from $202.99', 'Nanit.com Black Friday sale, reg. $289.99')}
+${row('Good price', 'Nanit from $199.99', 'Nanit.com Black Friday sale, reg. $289.99')}
 ${row('Good price', 'Miku Pro $100', 'List $130 · lowest we’ve tracked, since Nov 2')}
 ${row('Good price', 'Owlet Dream Sight $69.99', 'Was $99.99 · automatic cart discount')}
 ${row('Good price', 'Owlet Dream Sock $199.99', 'Was $299.99 · confirmed in cart, no code')}
 </div>
-<div class="tip"><b>Owlet:</b> Black Friday sale Nov 15 to Dec 1. Dream Duo 3 is $269.99 (was $379.99), also a new low.</div>
+<div class="tip"><b>Owlet:</b> Black Friday sale Nov 15 to Dec 1. Dream Duo 3 is $269.99 (was $379.99), our lowest tracked.</div>
 `, 'Monitor prices', C.skySoft),
 
 '12-registry-grows-with-baby': shell(`
@@ -197,14 +197,14 @@ ${row('Plus', '15% completion discount', 'Amazon, Target, Babylist (caps vary)')
 '13-black-friday-biggest-markdowns': shell(`
 <div class="kicker">Black Friday is here</div>
 <h1 style="font-size:80px">Baby gear’s <em>biggest markdowns</em> right now</h1>
-<p class="sub">Some of the deepest cuts we track (Nov 20, % calculated from list vs sale price).</p>
+<p class="sub">Some of the deepest cuts we track (Nov 24, % calculated from list vs sale price).</p>
 <div class="rows" style="gap:12px">
-${row('30% off', 'Nanit Smart Baby Monitor', 'From $202.99 (regular $289.99)')}
+${row('31% off', 'Nanit Smart Baby Monitor', 'From $199.99 (regular $289.99)')}
 ${row('24% off', 'Stokke Tripp Trapp', '$265 (list $349)')}
 ${row('20% off', 'Stokke Clikk', '$119.20 (list $149)')}
 ${row('20% off', 'Thule Urban Glide 3', '$639.96 (list $799.95)')}
 </div>
-<div class="tip"><b>On Nov 20,</b> 49 of the 79 products we track were rated Good price and 8 were Wait.</div>
+<div class="tip"><b>On Nov 24,</b> 51 of the 79 products we track were rated Good price and 4 were Wait.</div>
 `, 'Prices to beat', C.roseSoft),
 
 '14-when-does-stokke-go-on-sale': shell(`

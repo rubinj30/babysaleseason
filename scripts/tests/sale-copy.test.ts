@@ -47,7 +47,7 @@ assert.match(bf, /Live now: UPPAbaby/);
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-23'/);
+assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-24'/);
 assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-10'/);
 assert.match(src, /SNOO_SALE_PRICE = 1496\.25/);
 assert.match(src, /SNOO_PRICE_CHECKED = '2026-11-08'/);
