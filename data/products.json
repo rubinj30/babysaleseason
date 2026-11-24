@@ -372,6 +372,7 @@
     "brand": "Doona",
     "category": "car-seats",
     "tagline": "Infant car seat with built-in wheels",
+    "note": "Black Friday prices of $450 are for Grey Hound and Ocean Blue; other colors are still $550.",
     "msrp": {
       "amount": 550,
       "source": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black",
@@ -381,11 +382,11 @@
     "retailers": [
       {
         "retailer": "brand",
-        "url": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black"
+        "url": "https://www.us.doona.com/products/doona-grey-hound"
       },
       {
         "retailer": "albee",
-        "url": "https://www.albeebaby.com/products/doona-infant-car-seat-stroller-nitro-black"
+        "url": "https://www.albeebaby.com/products/doona-infant-car-seat-stroller-grey-hound"
       },
       {
         "retailer": "macrobaby",
@@ -1286,11 +1287,16 @@
     "brand": "Doona",
     "category": "strollers",
     "tagline": "Simpler folding trike",
+    "note": "Black Friday price of $230 is for Grey Hound; other colors we checked are still $280.",
     "msrp": null,
     "retailers": [
       {
+        "retailer": "brand",
+        "url": "https://www.us.doona.com/products/s3-grey-hound"
+      },
+      {
         "retailer": "albee",
-        "url": "https://www.albeebaby.com/products/doona-liki-trike-s3-desert-green"
+        "url": "https://www.albeebaby.com/products/doona-liki-trike-s3-grey-hound"
       },
       {
         "retailer": "macrobaby",

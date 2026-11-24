@@ -195,7 +195,7 @@
     ]
   },
   "Doona": {
-    "pattern": "Retailer discounts around Black Friday. Heads up: Doona+ is now $550 on doona.com, the same price it was on sale for at Black Friday 2025.",
+    "pattern": "Black Friday discounts on select colors. Doona's US store has the Doona+ in Grey Hound and Ocean Blue at $450 (was $550); other colors stay $550.",
     "windows": [
       {
         "when": "Black Friday 2025",
@@ -206,11 +206,11 @@
         }
       },
       {
-        "when": "Now",
-        "detail": "doona.com lists Doona+ at $550 and Doona X at $850 (checked Oct 23, 2026).",
+        "when": "Black Friday 2026 (live, select colors)",
+        "detail": "Live on Doona's US store when we checked November 24, 2026: Doona+ in Grey Hound and Ocean Blue $450 (was $550), Liki Trike S3 in Grey Hound $230 (was $280), and SensAlert $60 (was $99). Other Doona+ colors, including Sahara Sand and Deep Blue, were still $550, and Doona X was still $850. The Doona+ and SensAlert bundle was $600 (was $649). Doona's pages do not state an end date (doona.com says limited time only, while stock lasts). Retailers including Albee Baby say the promo ends December 1, 2026.",
         "source": {
-          "title": "Doona US: Doona+ Nitro Black",
-          "url": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black"
+          "title": "Doona US: Black Friday collection (checked Nov 24, 2026)",
+          "url": "https://www.us.doona.com/collections/black-friday"
         }
       }
     ]

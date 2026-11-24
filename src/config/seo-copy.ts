@@ -33,6 +33,7 @@ export const HB_BF_WINDOW =
   'from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30)';
 export const HB_VIP_WINDOW =
   'from 12:00 a.m. PST on November 6, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 8, 2026 (2:59 a.m. ET on November 9)';
+// Nov 24, 2026 (ET, afternoon): Doona US store sale is live (us.doona.com/collections/black-friday): Doona+ Grey Hound and Ocean Blue $450 (was $550), Liki S3 Grey Hound $230 (was $280), SensAlert $60 (was $99); other Doona+ colors still $550; bundle $600 (was $649). Doona states no end date; Albee Baby says Dec 1, 2026. Target not re-checked.
 // Nov 24, 2026 (ET, ~1:00 AM) re-review: Nanit Smart Baby Monitor now from $199.99 (was $202.99; homepage "UP TO $90 OFF", cart.js shows Wall Mount camera-only $289.99 -> $199.99 with "$90 off"); Best Sellers Bundle $276.75 and Sound + Light $63.99 unchanged. SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby homepage/BF page still "Save 20% Off Greyson" (no end date), Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex Nov 9-Dec 1, 2026 unchanged (Callisto product prices not re-checked), Stokke still "Black Friday is live" (up to 30% off, up to $150 off Tripp Trapp + free gift), Owlet BFCM 2026 terms unchanged and cart.js still applies $100/$110/$30 off, Nuna homepage HTML shows no sale. Doona (JS-rendered prices) and Target not re-checked.
 // Nov 23, 2026 (ET, ~12:45 AM) re-review: UPPAbaby Greyson 20% sale is now LIVE (homepage "Save 20% Off Greyson", "limited time, limited inventory"; Vista V3 Charcoal Mélange/Greyson $799.99 vs $999.99, Cruz V3 low $719.99, Minu V3 $399.99, Mesa V3 $279.99, Aria V2 $319.99, Rove $399.99 in JSON-LD; still no end date on UPPAbaby's pages). SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex Nov 9-Dec 1, 2026 unchanged, Stokke still "Black Friday is live" (up to 30% off; Tripp Trapp $265 from $349; new banner "Up to $150 off Tripp Trapp + free gift" on bundles, e.g. with Newborn Set $379 from $499), Nanit unchanged (up to 30% off; $202.99 / $276.75 / $63.99), Owlet BFCM 2026 terms unchanged and cart.js still applies $100/$110/$30 off, Nuna homepage shows no sale. Doona and Target not re-checked (Doona page needs JS rendering; copy keeps its Nov 22 date).
 // Nov 22, 2026 (ET, ~1:00 AM) re-review: SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby page still "Coming Soon: 20% Off, Black Friday Sale Starts November 23" (Greyson only, no year/end date), Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex Nov 9-Dec 1, 2026 unchanged, Stokke sale page still "Black Friday is live" (up to 30% off, Tripp Trapp $265 from $349), Nanit still up to 30% off (Smart Baby Monitor $202.99, Best Sellers Bundle $276.75, Sound + Light $63.99), Owlet BFCM 2026 terms unchanged and cart.js still applies $100/$110/$30 off, Nuna homepage shows no sale. Target release not re-checked (FAQ keeps its Nov 21 date).
@@ -71,9 +72,12 @@ export const SRC = {
   uppaHome: { title: 'UPPAbaby homepage: Black Friday Event (checked Nov 23, 2026)', url: 'https://uppababy.com/' },
   // Car and Driver, published Nov 19, 2026: 20% off the Greyson colorway "starting November 23 and running through November 30".
   cdUppa: { title: 'Car and Driver: UPPAbaby Black Friday 2026, 20% off Greyson (Nov 19, 2026)', url: 'https://www.caranddriver.com/car-accessories/a74443388/uppababy-car-seats-and-strollers-black-friday/' },
-  // Doona US Black Friday page, rendered Nov 22, 2026: products at regular prices (Doona+ $550), no sale dates or discounts.
-  doonaBf: { title: 'Doona US: Black Friday page (checked Nov 22, 2026)', url: 'https://www.doona.com/en-us/black-friday' },
+  // Doona US Black Friday collection, checked Nov 24, 2026: Grey Hound and Ocean Blue Doona+ $450 (was $550),
+  // Liki Trike S3 Grey Hound $230 (was $280), SensAlert $60 (was $99). No end date on Doona's own pages
+  // (doona.com says "limited time only, while stock lasts"). The old /en-us/black-friday URL now redirects to the homepage.
+  doonaBf: { title: 'Doona US: Black Friday collection (checked Nov 24, 2026)', url: 'https://www.us.doona.com/collections/black-friday' },
   doonaAlbee2025: { title: 'Smarter Savings: Doona+ $550 at Albee Baby (Nov 29, 2025)', url: 'https://smartersavings.net/2025/11/doona-infant-car-seat-stroller-for-only-550-shipped-was-650.html' },
+  doonaAlbeeBf2026: { title: 'Albee Baby: Doona+ Grey Hound (promo ends Dec 1, 2026)', url: 'https://www.albeebaby.com/products/doona-infant-car-seat-stroller-grey-hound' },
   stokkeSale: { title: 'Stokke US: Sale', url: 'https://www.stokke.com/USA/en-us/category/sale' },
   bumpCyber: { title: 'The Bump: Cyber Week baby deals 2025', url: 'https://www.thebump.com/a/best-black-friday-cyber-monday-baby-deals' },
   // Live The Bump URL no longer shows the 2025 Stokke claim (the article was updated for 2026).
@@ -189,18 +193,18 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     title: 'Doona Black Friday 2026: sale dates, past deals & prices',
     metaTitle: 'Doona Black Friday 2026: Sale Dates, Past Deals & Prices',
     h1: 'Doona Black Friday 2026: sale dates, past deals & prices',
-    description: 'Doona hasn\'t announced a 2026 US Black Friday sale yet. On Nov 29, 2025, Albee Baby had the Doona+ for $550 (was $650). Past deals and today\'s prices.',
+    description: 'Doona\'s US store has the Doona+ in Grey Hound and Ocean Blue at $450 (was $550). Other colors stay $550. Past deals and today\'s prices.',
     answerBox: {
       heading: 'Is Doona on sale for Black Friday 2026?',
-      text: 'Not announced yet. Doona\'s US Black Friday page listed the Doona+ at its regular $550, with no sale dates or discounts, when we checked on November 22, 2026, so the 2026 US sale is not announced. Last year: on November 29, 2025, Smarter Savings reported the Doona+ at $550 shipped (was $650) at Albee Baby. That $550 is now Doona\'s regular price.',
-      checked: '2026-11-22',
-      sources: [SRC.doonaBf, SRC.doonaAlbee2025],
+      text: 'Yes, on select colors. On November 24, 2026, Doona\'s US store listed Black Friday prices of $450 (was $550) on the Doona+ in Grey Hound and Ocean Blue, $230 (was $280) on the Liki Trike S3 in Grey Hound, and $60 (was $99) on SensAlert. Other Doona+ colors, including Sahara Sand and Deep Blue, were still $550, and Doona X was still $850. The Doona+ and SensAlert bundle was $600 (was $649). Doona does not state an end date; doona.com says "limited time only, while stock lasts." Retailers including Albee Baby say the promo ends December 1, 2026. Last year: on November 29, 2025, Smarter Savings reported the Doona+ at $550 shipped (was $650) at Albee Baby. That $550 is now the regular price on non-sale colors.',
+      checked: '2026-11-24',
+      sources: [SRC.doonaBf, SRC.doonaAlbeeBf2026, SRC.doonaAlbee2025],
     },
     answer: {
       heading: 'When Doona goes on sale',
       points: [
-        { text: 'Retailer discounts around Black Friday. The one we can date: Albee Baby had the Doona+ for $550 (was $650) on November 29, 2025, per Smarter Savings.', sources: [SRC.doonaAlbee2025] },
-        { text: 'Doona\'s own US site lists the Doona+ at $550 now, the same price it was on sale for at Black Friday 2025. Each dated price, with its source, is under Doona sale history below.', sources: [SRC.doonaBf] },
+        { text: 'For 2026, Doona\'s US store has a live Black Friday sale on select colors: Doona+ in Grey Hound and Ocean Blue at $450 (was $550), Liki Trike S3 in Grey Hound at $230 (was $280), and SensAlert at $60 (was $99). Other Doona+ colors stay $550. Doona does not state an end date; Albee Baby says the promo ends December 1, 2026. Each dated price, with its source, is under Doona sale history below.', sources: [SRC.doonaBf, SRC.doonaAlbeeBf2026] },
+        { text: 'In 2025, Albee Baby had the Doona+ for $550 (was $650) on November 29, per Smarter Savings. That $550 is now the regular price on non-sale colors.', sources: [SRC.doonaAlbee2025] },
       ],
     },
   },

@@ -270,10 +270,10 @@
     "lastSuccess": "2026-11-24T05:40:07.862Z"
   },
   "doona-plus|macrobaby": {
-    "lastAttempt": "2026-11-24T05:40:07.862Z",
+    "lastAttempt": "2026-11-24T19:45:53.822Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2026-11-24T05:40:07.862Z"
+    "lastSuccess": "2026-11-24T19:45:53.822Z"
   },
   "doona-x|macrobaby": {
     "lastAttempt": "2026-11-24T05:40:07.862Z",
@@ -318,10 +318,10 @@
     "lastSuccess": "2026-11-24T05:40:07.862Z"
   },
   "doona-plus|albee": {
-    "lastAttempt": "2026-11-24T05:40:07.862Z",
+    "lastAttempt": "2026-11-24T19:45:53.822Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2026-11-24T05:40:07.862Z"
+    "lastSuccess": "2026-11-24T19:45:53.822Z"
   },
   "uppababy-remi|macrobaby": {
     "lastAttempt": "2026-11-24T05:40:07.862Z",
@@ -552,10 +552,10 @@
     "lastSuccess": "2026-11-24T05:40:07.862Z"
   },
   "doona-liki-trike-s3|albee": {
-    "lastAttempt": "2026-11-24T05:40:07.862Z",
+    "lastAttempt": "2026-11-24T19:45:53.822Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2026-11-24T05:40:07.862Z"
+    "lastSuccess": "2026-11-24T19:45:53.822Z"
   },
   "baby-brezza-sterilizer-dryer-advanced|macrobaby": {
     "lastAttempt": "2026-11-24T05:40:07.862Z",
@@ -594,16 +594,16 @@
     "lastSuccess": "2026-11-24T05:40:07.862Z"
   },
   "doona-liki-trike-s3|macrobaby": {
-    "lastAttempt": "2026-11-24T05:40:07.862Z",
+    "lastAttempt": "2026-11-24T19:45:53.822Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2026-11-24T05:40:07.862Z"
+    "lastSuccess": "2026-11-24T19:45:53.822Z"
   },
   "doona-plus|brand": {
-    "lastAttempt": "2026-11-24T05:40:07.862Z",
+    "lastAttempt": "2026-11-24T19:45:53.822Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2026-11-24T05:40:07.862Z"
+    "lastSuccess": "2026-11-24T19:45:53.822Z"
   },
   "doona-x|brand": {
     "lastAttempt": "2026-11-24T05:40:07.862Z",
@@ -778,5 +778,11 @@
     "ok": true,
     "error": null,
     "lastSuccess": "2026-11-24T05:40:07.862Z"
+  },
+  "doona-liki-trike-s3|brand": {
+    "lastAttempt": "2026-11-24T19:45:53.822Z",
+    "ok": true,
+    "error": null,
+    "lastSuccess": "2026-11-24T19:45:53.822Z"
   }
 }
