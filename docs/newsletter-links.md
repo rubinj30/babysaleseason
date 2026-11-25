@@ -69,23 +69,24 @@ Weekly cadence after issue #1 (Mon Nov 2) and issue #2 (Mon Nov 9):
 |---|---|---|---|---|
 | #2 | `black-friday` | Mon Nov 9, 2026, 12:32 PM ET (sent, 25 recipients) | Nov 8 | `612be711d8` |
 | #3 | `black-friday` (Stokke sale starts Nov 19) | Fri Nov 13, 2026, 8:33 AM ET (sent, 26 recipients) | prices rechecked Nov 12 evening | `bf32efea65` |
-| #4 | `black-friday` (Stokke, UPPAbaby Greyson, Doona and other official sales live) | Fri Nov 27, 2026 (morning, pending owner approval) | regenerated from the Nov 25 refresh before send | `e380dd176d` |
+| #4 | `black-friday` (Stokke sale live Nov 19–Dec 8) | Fri Nov 20, 2026, 8:00 AM ET (sent, 30 recipients; 6-person resend Nov 21) | Nov 20 refresh | `e380dd176d` |
+| #5 | `black-friday` (Stokke, UPPAbaby Greyson, Doona and other official sales live) | Fri Nov 27, 2026 (morning, pending owner approval) | regenerated from the Nov 25 refresh before send | `90331f57eb` |
 
-A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh before sending issue #4:
+A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh before sending issue #5:
 
 ```
 npm run refresh:all
-npm run newsletter -- --issue=4 --send-date=2026-11-27
-npm run newsletter:push -- --issue=4 --test=jonathan.a.rubin@gmail.com
+npm run newsletter -- --issue=5 --send-date=2026-11-27
+npm run newsletter:push -- --issue=5 --test=jonathan.a.rubin@gmail.com
 ```
 
 Anything on sale by then moves into the top deals on its own; the watch list only shows items still at full price
 (including everyday list prices the site may call "good" because that list is also our historical low).
-Issue #4 subject lines follow Jonathan's two-vs-many rule, computed from official live brand sales in
+Black Friday issue subject lines follow Jonathan's two-vs-many rule, computed from official live brand sales in
 `OFFICIAL_BF_SALES` (`scripts/draft-newsletter.ts`): if exactly two email-eligible brands are live, the subject
 names both; if more, it is "See which brands have started their Black Friday sales." Nanit is never counted or
 linked in the email (email promos need Nanit's approval). A rebuild must use that rule rather than a hardcoded
-Stokke-only subject. Issue #4 leads with a live-sales list, then a "Good prices right now" section (standout deals, ranked by real savings from the latest
+Stokke-only subject. Issue #5 leads with a live-sales list, then a "Good prices right now" section (standout deals, ranked by real savings from the latest
 refresh). A Stokke product is featured there only when the Stokke.com price is even with or better than other
 stores, and those store links use the CJ wrap with `s=stokke` and `rel="sponsored"`. The live Stokke sale (Nov 19–
 Dec 8) sits further down, with current tracked prices only — no invented sale prices. Store-wide or code-only sales

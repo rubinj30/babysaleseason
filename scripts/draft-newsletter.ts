@@ -38,7 +38,7 @@ const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.sp
 const issue = Number(arg('issue') || 1);
 const SEND_DATE = arg('send-date') || TODAY; // the day the email goes out (display + "days to Black Friday")
 type Edition = 'weekly' | 'black-friday' | 'cyber-monday';
-const EDITION = (arg('edition') || ({ 2: 'black-friday', 3: 'black-friday', 4: 'black-friday' } as Record<number, string>)[issue] || 'weekly') as Edition;
+const EDITION = (arg('edition') || ({ 2: 'black-friday', 3: 'black-friday', 4: 'black-friday', 5: 'black-friday' } as Record<number, string>)[issue] || 'weekly') as Edition;
 if (!['weekly', 'black-friday', 'cyber-monday'].includes(EDITION)) throw new Error(`unknown --edition=${EDITION}`);
 const EDITION_LABEL: Record<Edition, string> = { weekly: '', 'black-friday': 'Black Friday', 'cyber-monday': 'Cyber Monday' };
 const sendDateLong = fmtDate(SEND_DATE, { month: 'long', day: 'numeric', year: 'numeric' });
