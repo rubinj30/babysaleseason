@@ -151,6 +151,7 @@ const KIND: Record<string, string> = {
   'stokke-tripp-trapp': 'High chair, from about 6 months',
   'stokke-clikk': 'High chair',
   'stokke-yoyo3': 'Travel stroller (frame; seat sold separately)',
+  'doona-liki-trike-s3': 'Folding trike',
 };
 const CATEGORY_KIND: Record<string, string> = { 'car-seats': 'Car seat', strollers: 'Stroller', sleep: 'Sleep', monitors: 'Baby monitor', carriers: 'Baby carrier', 'high-chairs': 'High chair', feeding: 'Feeding' };
 // The store page a link now lands on, when the store has moved the product (named as the page names it).
@@ -181,6 +182,13 @@ const DEAL_NOTE: Record<string, string> = {
   // Snapshots: Stokke.com frame price $399 through Nov 2, $299 from Nov 3 through Nov 19. Not the $499.99 Prime Day figure.
   // The Nov 19 sale did not take the frame any lower than $299.
   'stokke-yoyo3': '25% off the $399 we tracked through Nov 2 · unchanged since Nov 3',
+  // UPPAbaby Greyson sale is 20% off that colorway only. Don't compute % off the Oct 16 Aria V2
+  // $449.99 MSRP (20% off $449.99 would be $359.99, but the tracker shows $319.99).
+  'uppababy-cruz-v3': '20% off the Greyson colorway only',
+  'uppababy-minu-v3': '20% off the Greyson colorway only',
+  'uppababy-mesa-v3': '20% off the Greyson colorway only',
+  'uppababy-rove': '20% off the Greyson colorway only',
+  'uppababy-aria-v2': 'Greyson colorway only',
 };
 // Extra clause appended to the computed "% off MSRP" note when that price is still current.
 const DEAL_EXTRA: Record<string, string> = {
@@ -212,6 +220,14 @@ const VERIFIED_SALE: Record<string, { price: number; was: number; note: string; 
   'cybex-aton-g-swivel': { price: 299.97, was: 499.95, note: '40% off $499.95 · Beach Blue color', checked: '2026-11-09' },
   // albeebaby.com product JSON: Black/Midnight Black complete $769.30, compare-at $1,099, in stock. Checked 2026-11-09.
   'bugaboo-dragonfly': { price: 769.3, was: 1099, note: '30% off $1,099 · black', checked: '2026-11-09' },
+  // uppababy.com Vista V3: Greyson (Charcoal Mélange) $799.99 vs $999.99 for most other colors.
+  // Rechecked Nov 25, 2026, still $799.99. 20% applies to the Greyson colorway only.
+  'uppababy-vista-v3': { price: 799.99, was: 999.99, note: '20% off Greyson (Charcoal Mélange) only · other colors still $999.99', checked: '2026-11-25' },
+  // us.doona.com / Albee: Doona+ Grey Hound and Ocean Blue $450, was $550. Other colors still $550.
+  // Doona colors last checked Nov 24; Nov 25 refresh still showed $450 on the tracked Grey Hound URL.
+  'doona-plus': { price: 450, was: 550, note: '18% off $550 · Grey Hound and Ocean Blue only; other colors still $550', checked: '2026-11-24' },
+  // us.doona.com / Albee: Liki Trike S3 Grey Hound $230, was $280. Other colors we checked were still $280. Checked Nov 24.
+  'doona-liki-trike-s3': { price: 230, was: 280, note: 'Grey Hound only; other colors we checked were still $280', checked: '2026-11-24' },
 };
 const verifiedSale = (p: ProductView) => {
   const v = VERIFIED_SALE[p.slug]; const b = freshBest(p);
@@ -224,6 +240,8 @@ const yoyoBelowFramePrice = (p: ProductView) => {
   return !!b && b.price <= YOYO_FRAME_REGULAR * (1 - 0.03);
 };
 const isDealToday = (p: ProductView) => {
+  // Nanit email promos need approval we don't have: leave every Nanit product out of the email.
+  if (p.brand === 'Nanit') return false;
   // Don't feature a preferred-affiliate product in "good prices" when another store is cheaper than the brand site.
   if (isPreferredAffiliateBrand(p.brand) && !preferredTiedOrBest(p)) return false;
   // YOYO at the $399 frame price is not a deal (see YOYO_FRAME_REGULAR). $299 is.
@@ -231,13 +249,12 @@ const isDealToday = (p: ProductView) => {
   if (verifiedSale(p)) return true;
   const b = freshBest(p);
   if (!b || (p.verdict.tone !== 'good' && p.verdict.tone !== 'fair')) return false;
-  // "Good prices right now" is for standout deals. Modest "fair" cuts
-  // (e.g. UPPAbaby Aria V2, 11% off since mid-October; Sleepi Mini, 11% off) stay out.
-  if ((issue >= 3 || EDITION === 'black-friday') && p.verdict.tone === 'fair') return false;
   // the verdict must be about the fresh price, not a stale cheaper one
   if (b.price > p.best!.price + 0.005) return false;
-  // A "good" verdict at everyday list (the list price is also our historical low) is not a sale.
-  // 15% is the bar that keeps Fox 5 Renew (15% off) in and Aria / Sleepi (11%) out.
+  // "Good prices right now" is for standout deals. A "good" verdict at everyday list
+  // (the list price is also our historical low) is not a sale.
+  // 15% is the bar that keeps Fox 5 Renew (15% off) and Ergobaby (25% off, "fair" vs last year's 40%)
+  // in, and Aria / Sleepi (11% off) out.
   return offPct(p, b.price) >= 15;
 };
 const offPct = (p: ProductView, price: number) => {
@@ -272,8 +289,8 @@ const WAIT_PICKS: { slug: string; note: string }[] = [
 // instead (isDealToday), and anything without a fresh price (scraper failing) is left out.
 const BF_WATCH: { slug: string; note: string }[] = [
   { slug: 'cybex-cloud-t', note: 'last Black Friday: up to 40% off select Cybex car seats' },
-  { slug: 'uppababy-vista-v3', note: 'price varies by color · official sale starts Nov 23 · last Black Friday: about 20% off at retailers' },
-  { slug: 'uppababy-cruz-v3', note: 'official sale starts Nov 23 · last Black Friday: about 20% off select colors' },
+  { slug: 'uppababy-vista-v3', note: 'price varies by color · last Black Friday: about 20% off at retailers' },
+  { slug: 'uppababy-cruz-v3', note: 'last Black Friday: about 20% off select colors' },
   // SNOO now lists at $1,995 (it was about $1,695 last year), so say the % rather than last year's dollar price.
   { slug: 'happiest-baby-snoo', note: 'last Black Friday: 30% off, two years running' },
   { slug: 'owlet-dream-sock', note: 'last Black Friday: $100 off' },
@@ -339,38 +356,49 @@ type OfficialBfSale = {
   verifiedOn: string;
 };
 const OFFICIAL_BF_SALES: OfficialBfSale[] = [
-  // stokke.com/USA/en-us/category/sale: "Black Friday is live!" Sale window from Stokke's Nov 10 announcement.
+  // stokke.com/USA/en-us/category/sale: "Black Friday is live!" Sale window from Stokke's Nov 10 announcement. Rechecked Nov 25.
   { store: 'Stokke', brand: 'Stokke', start: '2026-11-19', end: '2026-12-08',
-    what: 'Nov 19 to Dec 8, including new lows on the Tripp Trapp and Clikk',
-    url: STOKKE_SALE_URL, id: 'stokke-sale', email: true, inSection: 'list', verifiedOn: '2026-11-19' },
-  // bugaboo.com/us-en/black-friday-terms-and-conditions/: "available from November 19th 2026, 12:00AM EST to December 1 2026, 11:59PM EST."
+    what: 'Nov 19 to Dec 8, including the Tripp Trapp at $265 and Clikk at $119.20',
+    url: STOKKE_SALE_URL, id: 'stokke-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
+  // uppababy.com / uppababy.com/black-friday-cyber-monday/: Greyson sale started Nov 23. UPPAbaby gives no end date;
+  // Car and Driver (Nov 19, 2026) reports through Nov 30. Rechecked Nov 25, still live.
+  { store: 'UPPAbaby', start: '2026-11-23', end: '2026-11-30',
+    what: '20% off the Greyson colorway only, started Nov 23. UPPAbaby doesn\'t give an end date; Car and Driver says through Nov 30. Vista V3 Greyson $799.99, Cruz V3 $719.99, Mesa V3 $279.99, and more',
+    url: 'https://uppababy.com/black-friday-cyber-monday/', id: 'uppababy-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
+  // us.doona.com/collections/black-friday, checked Nov 24: Doona+ Grey Hound and Ocean Blue $450 (was $550),
+  // Liki S3 Grey Hound $230 (was $280), SensAlert $60 (was $99). Doona states no end date; Albee says Dec 1.
+  // Nov 25 refresh still showed Doona+ $450 and Liki S3 $230; other colors/SensAlert were not re-checked that morning.
+  { store: 'Doona', start: '2026-11-24', end: null,
+    what: 'Doona+ Grey Hound and Ocean Blue $450 (was $550), Liki S3 Grey Hound $230 (was $280), SensAlert $60 (was $99). Doona doesn\'t state an end date; retailers say Dec 1',
+    url: 'https://www.us.doona.com/collections/black-friday', id: 'doona-sale', email: true, inSection: 'list', verifiedOn: '2026-11-24' },
+  // bugaboo.com/us-en/black-friday-terms-and-conditions/: "available from November 19th 2026, 12:00AM EST to December 1 2026, 11:59PM EST." Rechecked Nov 25.
   { store: 'Bugaboo', start: '2026-11-19', end: '2026-12-01',
     what: 'official US sale Nov 19 to Dec 1. 20% off Kangaroo and select accessories, 15% off Fox 5 Renew, Donkey 6 and bundles, 10% off Butterfly 2 Plus and Dragonfly Plus',
-    url: 'https://www.bugaboo.com/us-en/black-friday-terms-and-conditions/', id: 'bugaboo-sale', email: true, inSection: 'list', verifiedOn: '2026-11-19' },
-  // cybex-online.com/en/us/black-friday-deals-sales.html FAQ: offers start Nov 9 (Nov 6 for Club) and run until Dec 1, 2026.
+    url: 'https://www.bugaboo.com/us-en/black-friday-terms-and-conditions/', id: 'bugaboo-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
+  // cybex-online.com/en/us/black-friday-deals-sales.html FAQ: offers start Nov 9 (Nov 6 for Club) and run until Dec 1, 2026. Rechecked Nov 25.
   { store: 'Cybex', start: '2026-11-09', end: '2026-12-01',
     what: 'shop sale through Dec 1. 20% off Cloud G Pro, Aton G Swivel and Solution G2; 25% off Callisto Select',
-    url: 'https://www.cybex-online.com/en/us/black-friday-deals-sales.html', id: 'cybex-sale', email: true, inSection: 'list', verifiedOn: '2026-11-19' },
-  // happiestbaby.com/collections/black-friday-sale: "valid from 12:00am PST on 11/9/26 to 11:59pm PST on 11/29/26"; new SNOO $1,496.25 / $1,995.
+    url: 'https://www.cybex-online.com/en/us/black-friday-deals-sales.html', id: 'cybex-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
+  // happiestbaby.com/collections/black-friday-sale: "valid from 12:00am PST on 11/9/26 to 11:59pm PST on 11/29/26"; new SNOO $1,496.25 / $1,995. Rechecked Nov 25.
   { store: 'Happiest Baby', start: '2026-11-09', end: '2026-11-29',
-    what: 'through Nov 29, SNOO 25% off',
-    url: 'https://www.happiestbaby.com/collections/black-friday-sale', id: 'happiest-baby-sale', email: true, inSection: 'list', verifiedOn: '2026-11-19' },
-  // cradlewise.com product page terms: "Black Friday starts from 11/12/2026 at 12 AM PT to 11/30/2026 at 11:59 PM PT. Offer valid only on Cradlewise Smart Crib." Savings vary by delivery window.
+    what: 'through Sunday, Nov 29, SNOO 25% off',
+    url: 'https://www.happiestbaby.com/collections/black-friday-sale', id: 'happiest-baby-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
+  // cradlewise.com product page terms, rechecked Nov 25: "Black Friday starts from 11/12/2026 at 12 AM PT to 11/30/2026 at 11:59 PM PT." Savings vary by delivery window.
   { store: 'Cradlewise', start: '2026-11-12', end: '2026-11-30',
     what: 'through Nov 30, Smart Crib, savings vary by delivery window',
-    url: 'https://cradlewise.com/en-US/product/smart-crib', id: 'cradlewise-sale', email: true, inSection: 'list', verifiedOn: '2026-11-19' },
-  // owletcare.com homepage, checked Nov 19: "LIMITED-TIME Black Friday: Our Best Sale of the Year." No official end date on the page.
-  // Do not quote dollar prices until our tracker refresh confirms them (hideInPreview; prices stay out of the subject/preview).
-  { store: 'Owlet', start: '2026-11-19', end: null,
-    what: "Black Friday sale is live on Owlet's site (free swaddle with select purchases). I don't have confirmed prices on our tracker yet.",
-    url: 'https://owletcare.com/', id: 'owlet-sale', email: true, inSection: 'list', hideInPreview: true, verifiedOn: '2026-11-19' },
+    url: 'https://cradlewise.com/en-US/product/smart-crib', id: 'cradlewise-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
+  // owletcare.com/pages/black-friday-cyber-monday-2026-promo-terms: Nov 15 through Dec 1, 2026. Cart-verified Nov 25.
+  // hideInPreview: keep Owlet out of the subject/preview even when prices are confirmed.
+  { store: 'Owlet', start: '2026-11-15', end: '2026-12-01',
+    what: "Black Friday sale is live on Owlet's site (free swaddle with select purchases).",
+    url: 'https://owletcare.com/pages/black-friday-cyber-monday-2026-promo-terms', id: 'owlet-sale', email: true, inSection: 'list', hideInPreview: true, verifiedOn: '2026-11-25' },
   // Live official sale, but email promos need Nanit's approval — never put it in the email or subject count.
   { store: 'Nanit', brand: 'Nanit', start: '2026-11-13', end: '2026-12-07',
-    what: '', url: null, id: 'nanit-sale', email: false, inSection: 'none', hideInPreview: true, verifiedOn: '2026-11-18' },
-  // babyletto.com/pages/promotion-terms-and-conditions: BFCM valid 11/20/26 12:00 am PT through 12/1/26 12:00 am PT.
+    what: '', url: null, id: 'nanit-sale', email: false, inSection: 'none', hideInPreview: true, verifiedOn: '2026-11-25' },
+  // babyletto.com/pages/promotion-terms-and-conditions: BFCM valid 11/20/26 12:00 am PT through 12/1/26 12:00 am PT. Rechecked Nov 25.
   { store: 'Babyletto', start: '2026-11-20', end: '2026-11-30',
-    what: "Babyletto's general sale starts Nov 20",
-    url: 'https://babyletto.com/pages/promotion-terms-and-conditions', id: 'babyletto-sale', email: true, inSection: 'oneliner', hideInPreview: true, verifiedOn: '2026-11-19' },
+    what: "Babyletto's sale is live through Nov 30: 15% off at $1,500+, 20% off at $2,000+",
+    url: 'https://babyletto.com/pages/promotion-terms-and-conditions', id: 'babyletto-sale', email: true, inSection: 'oneliner', hideInPreview: true, verifiedOn: '2026-11-25' },
 ];
 const officialLiveOn = (s: OfficialBfSale) => s.start <= SEND_DATE && (s.end == null || s.end >= SEND_DATE);
 // Email-eligible official brand sales that belong in the live list (not Nanit, not one-liners). This is the
@@ -388,14 +416,14 @@ const officialSaleHref = (s: OfficialBfSale) => {
 // Quote Owlet prices only when our fresh snapshots confirm a markdown. Otherwise keep the no-price wording.
 const owletListWhat = () => {
   const parts: string[] = [];
-  for (const slug of ['owlet-dream-sock', 'owlet-dream-duo-3'] as const) {
+  for (const slug of ['owlet-dream-sock', 'owlet-dream-duo-3', 'owlet-dream-sight'] as const) {
     const p = productViews.find((x) => x.slug === slug);
     const b = p ? freshBest(p) : null;
     if (!p || !b || !p.msrp || b.price > p.msrp.amount * (1 - 0.03)) continue;
     parts.push(`${p.name.replace(/^Owlet /, '')} ${fmtMoney(b.price)}`);
   }
-  if (!parts.length) return "Black Friday sale is live on Owlet's site (free swaddle with select purchases). I don't have confirmed prices on our tracker yet.";
-  return `Black Friday sale is live: ${parts.join(', ')}`;
+  if (!parts.length) return "Black Friday sale is live through Dec 1 (free swaddle with select purchases). I don't have confirmed prices on our tracker yet.";
+  return `through Dec 1: ${parts.join(', ')}, plus a free swaddle with select purchases`;
 };
 
 const bf = blackFriday();
@@ -403,6 +431,7 @@ const bf = blackFriday();
 const bfOcc = [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.end >= SEND_DATE) ?? bf.status.occurrence!;
 const bfLast = bf.event.occurrences.filter((o) => o.end < bfOcc.start).pop();
 const daysToBf = daysBetween(SEND_DATE, bfOcc.start);
+const bfWhen = daysToBf <= 0 ? 'today' : daysToBf === 1 ? 'tomorrow' : `${daysToBf} days away`;
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
 const md_ = (iso: string) => fmtDate(iso, { month: 'short', day: 'numeric' });
 const weekday = (iso: string) => fmtDate(iso, { weekday: 'long' });
@@ -426,7 +455,7 @@ const subject = issue === 3 && SEND_DATE < STOKKE_SALE_START
         ? `${liveBfList[0].store}'s Black Friday sale is live (plus today's best prices)`
         : SUBJECT[EDITION];
 // Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached. Fewer deals if it won't fit in 150.
-const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi Mini', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp', 'stokke-yoyo3': 'Stokke YOYO³', 'stokke-clikk': 'Stokke Clikk', 'bugaboo-giraffe': 'Bugaboo Giraffe', 'bugaboo-fox-5-renew': 'Bugaboo Fox 5 Renew', 'miku-pro': 'Miku Pro' };
+const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi Mini', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp', 'stokke-yoyo3': 'Stokke YOYO³', 'stokke-clikk': 'Stokke Clikk', 'bugaboo-giraffe': 'Bugaboo Giraffe', 'bugaboo-fox-5-renew': 'Bugaboo Fox 5 Renew', 'miku-pro': 'Miku Pro', 'doona-plus': 'Doona+', 'doona-liki-trike-s3': 'Doona Liki S3', 'ergobaby-omni-classic': 'Ergobaby Omni Classic', 'uppababy-mesa-v3': 'UPPAbaby Mesa V3', 'uppababy-minu-v3': 'UPPAbaby Minu V3' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
 const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ' };
 const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.' };
@@ -452,13 +481,15 @@ if (issue === 3 && SEND_DATE < STOKKE_SALE_START && topDeals.length) {
 if (liveBfList.length >= 2 && topDeals.length) {
   // Lead with standout priced deals (Stokke / Bugaboo / SNOO first). Keep Nanit and Owlet out of the preview.
   const bySlug = new Map(topDeals.map((d) => [d.slug, d]));
-  const featured = ['stokke-tripp-trapp', 'bugaboo-giraffe', 'happiest-baby-snoo', 'stokke-clikk', 'cybex-aton-g-swivel', 'stokke-yoyo3']
+  const featured = ['stokke-tripp-trapp', 'doona-plus', 'happiest-baby-snoo', 'stokke-clikk', 'cybex-aton-g-swivel', 'stokke-yoyo3', 'uppababy-vista-v3', 'bugaboo-giraffe']
     .map((slug) => bySlug.get(slug)).filter((d): d is Deal => !!d);
   const names = (n: number) => featured.slice(0, n).map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ');
   const previewBrand = (slug: string) => ({
     'stokke-tripp-trapp': 'Stokke', 'stokke-clikk': 'Stokke', 'stokke-yoyo3': 'Stokke',
     'bugaboo-giraffe': 'Bugaboo', 'bugaboo-fox-5-renew': 'Bugaboo', 'bugaboo-dragonfly': 'Bugaboo',
     'happiest-baby-snoo': 'Happiest Baby', 'cybex-aton-g-swivel': 'Cybex',
+    'doona-plus': 'Doona', 'doona-liki-trike-s3': 'Doona',
+    'uppababy-vista-v3': 'UPPAbaby', 'uppababy-cruz-v3': 'UPPAbaby',
   }[slug]);
   const named = new Set(featured.slice(0, 3).map((d) => previewBrand(d.slug)).filter(Boolean) as string[]);
   const also = liveBfList.filter((s) => !s.hideInPreview && !named.has(s.store)).map((s) => s.store);
@@ -507,13 +538,13 @@ const stokkeUpcomingDeals: Deal[] = (['stokke-tripp-trapp', 'stokke-yoyo3', 'sto
 const B: Block[] = [];
 // Intro: the longer personal intro for the first two issues, then the short 2-sentence version.
 if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
-  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}), issue #3 of the paternity-leave side project I started to help parents catch the real baby-gear deals. **Black Friday is ${daysToBf} days away, but some of the better brand sales start earlier.** Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.` });
+  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}), issue #3 of the paternity-leave side project I started to help parents catch the real baby-gear deals. **Black Friday is ${bfWhen}, but some of the better brand sales start earlier.** Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.` });
 } else if (liveBfList.length >= 3) {
-  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **Black Friday is ${daysToBf} days away, and several official brand sales are already live** — including Stokke's, through Tuesday, Dec 8. Here's which sales have started, then the best prices we're seeing right now (including new lows on the Tripp Trapp and Clikk).` });
+  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **Black Friday is ${bfWhen}, and several official brand sales are already live** — including Stokke's, through Tuesday, Dec 8, plus UPPAbaby's Greyson sale and Doona's US store sale. Here's which sales have started, then the best prices we're seeing right now.` });
 } else if (liveBfList.length === 2) {
-  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **${liveBfList[0].store} and ${liveBfList[1].store} have started their Black Friday sales**, and Black Friday itself is ${daysToBf} days away. Here are the best prices we're seeing right now, then what to watch for this week.` });
+  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **${liveBfList[0].store} and ${liveBfList[1].store} have started their Black Friday sales**, and Black Friday itself is ${bfWhen}. Here are the best prices we're seeing right now, then what to watch for this week.` });
 } else if (liveBfList.length === 1 || stokkeLive) {
-  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **${(liveBfList[0]?.store ?? 'Stokke')}'s Black Friday and holiday sale is live${stokkeLive ? ' through Tuesday, Dec 8' : ''}**, and Black Friday itself is ${daysToBf} days away. Here are the best prices we're seeing right now — including new lows on the Tripp Trapp and Clikk — then what to watch for this week.` });
+  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **${(liveBfList[0]?.store ?? 'Stokke')}'s Black Friday and holiday sale is live${stokkeLive ? ' through Tuesday, Dec 8' : ''}**, and Black Friday itself is ${bfWhen}. Here are the best prices we're seeing right now — including new lows on the Tripp Trapp and Clikk — then what to watch for this week.` });
 } else if (issue <= 2) {
   B.push({ t: 'p', text: `Hi, I'm Jonathan. I have two little kids (our youngest arrived this July), and every time we needed a big piece of gear I asked the same question: buy it now, or wait for a sale? So I built the thing I wanted: a site that checks prices on the big gear you need before baby arrives (stroller, car seat, crib and the rest) and tells you plainly whether to **buy now or wait**.` });
   B.push({ t: 'p', text: issue === 1
@@ -535,11 +566,7 @@ if (liveBfList.length) {
     return `**[${s.store}](${officialSaleHref(s)}):** ${what}`;
   }) });
   const onelinerBits = liveBfOneliners.map((s) => {
-    const label = SEND_DATE === s.start && s.store === 'Babyletto'
-      ? "Babyletto's general sale starts Nov 20"
-      : s.store === 'Babyletto' && officialLiveOn(s)
-        ? `Babyletto's general sale is live through ${md_(s.end ?? s.start)}`
-        : s.what;
+    const label = s.what;
     return s.url ? `[${label}](${officialSaleHref(s)})` : label;
   });
   // Amazon is a retailer event, not a brand sale: mention it with no link and no prices (Associates links stay out of the email).
@@ -584,9 +611,13 @@ if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
       const off = p.msrp ? Math.round(((p.msrp.amount - b.price) / p.msrp.amount) * 100) : 0;
       const liveNote = slug === 'stokke-sleepi-mini' && off >= 1 && p.msrp
         ? `currently ${off}% off ${fmtMoney(p.msrp.amount)}, in line with Stokke's announced "up to 10% off" for Sleepi Mini only`
-        : slug === 'stokke-nomi'
-          ? `currently full list. Stokke announced up to 20% off, but it was not marked down when we checked ${md_(lastCheckDay)}`
-          : undefined;
+        : slug === 'stokke-nomi' && off >= 1 && p.msrp
+          ? `currently ${off}% off ${fmtMoney(p.msrp.amount)}, in line with Stokke's announced "up to 20% off"`
+          : slug === 'stokke-nomi'
+            ? `currently full list. Stokke announced up to 20% off, but it was not marked down when we checked ${md_(lastCheckDay)}`
+            : off >= 1 && p.msrp
+              ? `currently ${off}% off ${fmtMoney(p.msrp.amount)}`
+              : undefined;
       const note = [kind, liveNote].filter(Boolean).join(' · ');
       return { slug: p.slug, name: p.name, price: b.price, store: b.store, pageHref: site(p.path, `stokke-live-${p.slug}`), storeHref: storeLink(p, b.row), note };
     })
@@ -601,7 +632,7 @@ if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
 
 if (EDITION === 'weekly') {
   B.push({ t: 'h2', text: '⏳ Buy now or wait for Black Friday?' });
-  B.push({ t: 'p', text: `**Black Friday ${md_(bfOcc.start)} · Cyber Monday ${md_(bfOcc.end)}.** Last year, brand sales started about a week early (around ${md_(bfLast!.start)}) ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. If baby is due before then, get the car seat now: you need it to bring baby home. Otherwise, these are full price today, ${daysToBf} days out, and worth holding off on:` });
+  B.push({ t: 'p', text: `**Black Friday ${md_(bfOcc.start)} · Cyber Monday ${md_(bfOcc.end)}.** Last year, brand sales started about a week early (around ${md_(bfLast!.start)}) ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. If baby is due before then, get the car seat now: you need it to bring baby home. Otherwise, these are full price today, with Black Friday ${bfWhen}, and worth holding off on:` });
   B.push({ t: 'deals', items: waitDeals });
   B.push({ t: 'p', small: true, text: `[Last year's Black Friday prices, with sources →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
 } else if (EDITION === 'black-friday' && waitDeals.length) {
@@ -756,6 +787,9 @@ for (const href of [...doc.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) {
   if (/anrdoezrs\.net|awin1\.com/i.test(decoded) && /nanit\.com/i.test(decoded)) {
     throw new Error('CJ-wrapped Nanit link found in the email HTML; email promos are not approved');
   }
+}
+if (/\bNanit\b|nanit\.com/i.test(doc) || /\bNanit\b|nanit\.com/i.test(md)) {
+  throw new Error('Nanit must stay out of the email; email promos are not approved');
 }
 if (/babysaleseaso-20|href="[^"]*amzn\.|href="[^"]*amazon\.[^"]*[?&](tag|ascsubtag|linkCode)=/i.test(doc) || /\bto=https?%3A%2F%2F(www\.)?amazon\.[^"&]*(%3F|%26)(tag|ascsubtag)%3D/i.test(doc)) {
   throw new Error('Tagged Amazon link found in the email HTML');

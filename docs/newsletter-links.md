@@ -69,13 +69,13 @@ Weekly cadence after issue #1 (Mon Nov 2) and issue #2 (Mon Nov 9):
 |---|---|---|---|---|
 | #2 | `black-friday` | Mon Nov 9, 2026, 12:32 PM ET (sent, 25 recipients) | Nov 8 | `612be711d8` |
 | #3 | `black-friday` (Stokke sale starts Nov 19) | Fri Nov 13, 2026, 8:33 AM ET (sent, 26 recipients) | prices rechecked Nov 12 evening | `bf32efea65` |
-| #4 | `black-friday` (Stokke sale live Nov 19–Dec 8) | Fri Nov 20, 2026 (morning, pending owner approval) | regenerate after the Nov 20 ~1 AM ET refresh, before send | `e380dd176d` |
+| #4 | `black-friday` (Stokke, UPPAbaby Greyson, Doona and other official sales live) | Fri Nov 27, 2026 (morning, pending owner approval) | regenerated from the Nov 25 refresh before send | `e380dd176d` |
 
 A later Cyber Monday issue (Mon Nov 30) can be generated with `--edition=cyber-monday`. Campaign IDs are in `content/newsletter/campaigns.json`. Refresh before sending issue #4:
 
 ```
 npm run refresh:all
-npm run newsletter -- --issue=4 --send-date=2026-11-20
+npm run newsletter -- --issue=4 --send-date=2026-11-27
 npm run newsletter:push -- --issue=4 --test=jonathan.a.rubin@gmail.com
 ```
 
