@@ -47,13 +47,14 @@ assert.match(bf, /Live now: UPPAbaby/);
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-25'/);
+assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-26'/);
 assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-10'/);
 assert.match(src, /SNOO_SALE_PRICE = 1496\.25/);
 assert.match(src, /SNOO_PRICE_CHECKED = '2026-11-08'/);
 assert.match(src, /SNOO_PRICE_ON_CHECK = 1995/);
 assert.equal(SNOO_PRICE_ON_CHECK, 1995);
-assert.match(src, /checked: '2026-11-12'/);
+assert.match(src, /checked: '2026-11-26'/);
+assert.match(src, /specialNow: 599,/); // Nov 26, 2026: 6-Month Special back to $599 (no limited-time offer)
 
 // A later snapshot must not be described as the Nov 8 product-page reading, in the FAQ or its JSON-LD.
 const snoo = productViews.find((p) => p.slug === 'happiest-baby-snoo');

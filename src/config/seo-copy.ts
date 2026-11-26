@@ -28,11 +28,12 @@ export const GUIDES_UPDATED = '2026-10-30';
 // Happiest Baby's own clocks are quoted in PST, as written on its pages. We also give the ET
 // equivalent: in mid-November, PST is UTC-8 and ET is EST (UTC-5), so add 3 hours. The published
 // 11:59 p.m. PST end on November 29 is 2:59 a.m. ET on November 30.
-export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-25';
+export const SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-26';
 export const HB_BF_WINDOW =
   'from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30)';
 export const HB_VIP_WINDOW =
   'from 12:00 a.m. PST on November 6, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 8, 2026 (2:59 a.m. ET on November 9)';
+// Nov 26, 2026 (ET, ~1:00 AM) re-review: SNOO rental 6-Month Special is now $599 (no discount; was $399 limited-time offer through at least Nov 12), so SNOO_RENTAL updated (see below); the $399 JSON-LD offer is a hidden "Pfizer" variant. SNOO still $1,496.25 (Pre-Loved $1,046.25, was $1,395) through 11:59pm PST 11/29/26 per the BF sale banner. UPPAbaby homepage still "Save 20% off Greyson" (no end date; nav "Holiday Sale" links to the BF page). Babyletto terms unchanged (11/20/26-12/1/26 PT). Cybex still Nov 9-Dec 1, 2026. Stokke still "Black Friday is live" (up to 30% off; up to $150 off Tripp Trapp + free gift). Nanit homepage still up to 30% off (Smart Baby Monitor from $199.99, Best Sellers Bundle $276.75, Sound + Light $63.99; cart not re-tested, so Nanit copy keeps Nov 25). Owlet BFCM 2026 terms unchanged (Nov 15-Dec 1, 2026) and cart.js still applies $100/$110/$30 off. Nuna homepage HTML shows no sale. Doona BF collection still the same 4 items (Doona+ Grey Hound/Ocean Blue $450, Liki S3 Grey Hound $230, SensAlert $60); other colors not re-checked, so Doona copy keeps Nov 24. Target not re-checked.
 // Nov 25, 2026 (ET, ~12:45 AM) re-review: no changes. SNOO still $1,496.25 (Pre-Loved $1,046.25) through Nov 29 PST per the BF collection banner (rental card now shows only $159 - $599 with no struck-through range, but the rental page's JSON-LD still lists a $399 offer, so rental copy is unchanged), UPPAbaby homepage/BF page still "Save 20% Off Greyson" (no end date; Vista V3 brand low $799.99), Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex FAQ still Nov 9-Dec 1, 2026, Stokke still "Black Friday is live" (up to 30% off; Tripp Trapp $265 from $349; up to $150 off Tripp Trapp/YOYO3 + free gift), Nanit up to 30% off (cart.js Wall Mount camera-only $199.99, "$90 off"; Best Sellers Bundle $276.75, Sound + Light $63.99), Owlet BFCM 2026 terms unchanged and cart.js still applies $100/$110/$30 off, Nuna homepage HTML shows no sale. Doona: refresh JSON-LD still Doona+ $450 (was $550) and Liki S3 $230, but colors/SensAlert not re-checked, so Doona copy keeps Nov 24. Target not re-checked.
 // Nov 24, 2026 (ET, afternoon): Doona US store sale is live (us.doona.com/collections/black-friday): Doona+ Grey Hound and Ocean Blue $450 (was $550), Liki S3 Grey Hound $230 (was $280), SensAlert $60 (was $99); other Doona+ colors still $550; bundle $600 (was $649). Doona states no end date; Albee Baby says Dec 1, 2026. Target not re-checked.
 // Nov 24, 2026 (ET, ~1:00 AM) re-review: Nanit Smart Baby Monitor now from $199.99 (was $202.99; homepage "UP TO $90 OFF", cart.js shows Wall Mount camera-only $289.99 -> $199.99 with "$90 off"); Best Sellers Bundle $276.75 and Sound + Light $63.99 unchanged. SNOO still $1,496.25 (Pre-Loved $1,046.25, rental $159-$399) through Nov 29 PST, UPPAbaby homepage/BF page still "Save 20% Off Greyson" (no end date), Babyletto terms unchanged (Nov 20-Dec 1 PT), Cybex Nov 9-Dec 1, 2026 unchanged (Callisto product prices not re-checked), Stokke still "Black Friday is live" (up to 30% off, up to $150 off Tripp Trapp + free gift), Owlet BFCM 2026 terms unchanged and cart.js still applies $100/$110/$30 off, Nuna homepage HTML shows no sale. Doona (JS-rendered prices) and Target not re-checked.
@@ -260,11 +261,13 @@ export const PRODUCT_META: Record<string, { title: string; description: (best: n
 
 // SNOO buy-vs-rent terms, read on happiestbaby.com (rental page). Fees last changed as of our Oct 30, 2026 read;
 // re-checked Nov 12, 2026: Basic $159, 6-Month Special $399 (list $599), reconditioning $99.50, return shipping $79.
+// Nov 26, 2026 (ET, ~1 AM): 6-Month Special is back to $599 (variant price $599, no compare-at; page text "$159 for Basic,
+// $599 for 6-Month Special"; no "Limited Time Offer" label). The $399 offer still in the page JSON-LD is a hidden "Pfizer" variant, not public.
 export const SNOO_RENTAL = {
-  checked: '2026-11-12',
+  checked: '2026-11-26',
   basicMonthly: 159,
   specialList: 599,
-  specialNow: 399, // still shown as a discounted 6-Month Special vs $599 on Nov 12, 2026
+  specialNow: 599, // $399 limited-time offer through at least Nov 12, 2026; back to $599 on Nov 26, 2026
   reconditioning: 99.5,
   returnShipping: 79, // contiguous 48 states
   bf2025Pct: 30,
