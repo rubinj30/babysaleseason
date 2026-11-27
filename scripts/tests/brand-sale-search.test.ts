@@ -12,7 +12,7 @@ for (const [brand, faqs] of Object.entries(BRAND_EXTRA_FAQS)) {
   for (const f of faqs) assert.equal(/guaranteed|usually \d+%|typically \d+% off every/i.test(f.q + f.a), false, `${brand} FAQ sounds invented`);
 }
 assert.match(BRAND_EXTRA_FAQS.Stokke.map((f) => f.a).join(' '), /up to 30% off sitewide/);
-assert.match(BRAND_EXTRA_FAQS['Happiest Baby'].map((f) => f.a).join(' '), /\$1,496\.25/);
+assert.match(BRAND_EXTRA_FAQS['Happiest Baby'].map((f) => f.a).join(' '), /\$1,396\.50/);
 assert.match(BRAND_EXTRA_FAQS.UPPAbaby.map((f) => f.a).join(' '), /about 20%/);
 
 // 301s: every retired path redirects to an existing brand page.

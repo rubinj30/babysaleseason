@@ -24,14 +24,16 @@ assert.ok(BRAND_COPY.Nuna.answer.points[0].sources?.some((s) => s.url === SRC.nu
 
 assert.match(hb, /2024 and 2025/);
 assert.match(hb, /\$1,995/);
-assert.match(hb, /\$1,496\.25/);
-assert.match(hb, /25% off/);
-assert.match(hb, /November 10, 2026/);
+assert.match(hb, /\$1,396\.50/);
+assert.match(hb, /30% off/);
+assert.match(hb, /November 27, 2026/);
+assert.match(hb, /\$1,496\.25/); // earlier 25% phase kept as history
+assert.match(hb, /November 10/);
 assert.equal(/only SNOO Black Friday we've verified/.test(BRAND_COPY['Happiest Baby'].answer.points.map((p) => p.text).join(' ')), false);
 assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /12:00 a\.m\. PST on November 9, 2026/);
 assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /11:59 p\.m\. PST on November 29, 2026/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /\$1,995 struck through and \$1,496\.25 \(25% off\)/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /reviewed November 10, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /\$1,995 struck through and \$1,396\.50 \(30% off\)/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /reviewed November 27, 2026/);
 // No surface may still say the 2026 SNOO sale is unverified.
 for (const t of [JSON.stringify(brands['Happiest Baby']), BRAND_COPY['Happiest Baby'].answer.points.map((p) => p.text).join(' '), bf, fs.readFileSync('src/components/SnooGuide.astro', 'utf8'), fs.readFileSync('src/lib/snoo.ts', 'utf8')]) {
   assert.equal(/not a verified SNOO discount|not calling SNOO discounted|No verified 2026 SNOO discount|not verified a 2026 discount on the new SNOO/.test(t), false);
@@ -47,13 +49,13 @@ assert.match(bf, /Live now: UPPAbaby/);
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-26'/);
-assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-10'/);
-assert.match(src, /SNOO_SALE_PRICE = 1496\.25/);
+assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-27'/);
+assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-27'/);
+assert.match(src, /SNOO_SALE_PRICE = 1396\.5/);
 assert.match(src, /SNOO_PRICE_CHECKED = '2026-11-08'/);
 assert.match(src, /SNOO_PRICE_ON_CHECK = 1995/);
 assert.equal(SNOO_PRICE_ON_CHECK, 1995);
-assert.match(src, /checked: '2026-11-26'/);
+assert.match(src, /checked: '2026-11-27'/);
 assert.match(src, /specialNow: 599,/); // Nov 26, 2026: 6-Month Special back to $599 (no limited-time offer)
 
 // A later snapshot must not be described as the Nov 8 product-page reading, in the FAQ or its JSON-LD.
@@ -88,7 +90,7 @@ assert.equal(aroundNov8.includes(moved), false);
 const live = snooFaqs(snoo);
 const onSale = live.find((f) => f.q === 'Does SNOO go on sale for Black Friday?');
 assert.ok(onSale);
-assert.match(onSale.a, /\$1,995 struck through and \$1,496\.25/);
+assert.match(onSale.a, /\$1,995 struck through and \$1,396\.50/);
 assert.equal(faqLd(live).mainEntity.find((q) => q.name === onSale.q)?.acceptedAnswer.text, onSale.a);
 // 30% off is computed on the $1,995 list price, never on an already-discounted price.
 assert.equal(snooFacts(snoo).repeatBase, 1995);
@@ -107,13 +109,13 @@ for (const desc of [BRAND_COPY.Nuna.description, BRAND_COPY['Happiest Baby'].des
 assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby takes 20% off its Greyson colorway from Nov 23, 2026; Car and Driver says through Nov 30. Only Greyson. Past UPPAbaby deals and today's prices.");
 assert.ok(BRAND_COPY.UPPAbaby.description.length <= 160, `UPPAbaby desc ${BRAND_COPY.UPPAbaby.description.length}`);
 
-assert.equal(snooSalePercent(), 25);
+assert.equal(snooSalePercent(), 30);
 const n = productViews.length;
 const both = blackFridayMetaDescription(n, '2026-11-12');
-assert.equal(both, `SNOO is 25% off through Nov 29 and Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${n} products we track.`);
+assert.equal(both, `SNOO is 30% off through Nov 29 and Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${n} products we track.`);
 const snooOnly = blackFridayMetaDescription(n, '2026-11-30'); // day after SNOO_SALE_END
 assert.equal(snooOnly, `Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${n} products we track.`);
-assert.equal(blackFridayMetaDescription(n, SNOO_SALE_END).startsWith('SNOO is 25% off'), true); // end date inclusive
+assert.equal(blackFridayMetaDescription(n, SNOO_SALE_END).startsWith('SNOO is 30% off'), true); // end date inclusive
 const after = blackFridayMetaDescription(n, '2026-12-09');
 assert.equal(after, BF_META_HISTORY(n));
 assert.equal(blackFridayMetaDescription(n, '2026-12-08').startsWith("Stokke's sale runs"), true); // Stokke end inclusive
@@ -149,14 +151,14 @@ assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET 
 
 
 assert.equal(BRAND_COPY['Happiest Baby'].title.includes('will it be 30% off again'), false);
-assert.match(BRAND_COPY['Happiest Baby'].title, /25% off Nov 9–29/);
-assert.match(BRAND_COPY['Happiest Baby'].h1, /25% off, Nov 9–29/);
-assert.match(BRAND_COPY['Happiest Baby'].description, /25% off at Happiest Baby through Nov 29, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].title, /now 30% off through Nov 29/);
+assert.match(BRAND_COPY['Happiest Baby'].h1, /now 30% off, through Nov 29/);
+assert.match(BRAND_COPY['Happiest Baby'].description, /30% off at Happiest Baby through Nov 29, 2026/);
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
 
 const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;
-assert.equal(liveSnoo.verdict.label, 'Fair');
-assert.match(liveSnoo.verdict.reason, /7% above the best verified past sale, adjusted for the list-price change since then/);
+assert.equal(liveSnoo.verdict.label, 'Good price'); // Nov 27, 2026: $1,396.50 = 30% off $1,995
+assert.match(liveSnoo.verdict.reason, /at or below the best verified past sale, adjusted for the list-price change since then/);
 assert.equal(liveSnoo.knownSales[0].price, 1186.5); // displayed 2025 dollar price is unchanged
 assert.equal(liveSnoo.knownSales[0].listPrice, 1695);
 
