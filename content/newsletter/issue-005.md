@@ -1,5 +1,5 @@
 ---
-title: "Real baby-gear deals this week (and what to wait for): Issue #5"
+title: "Black Friday baby gear sales are live: Issue #5"
 subject: "See which brands have started their Black Friday sales"
 preview: "SNOO $1,396.50, Cybex Aton G Swivel car seat $299.97, Stokke YOYO³ $299. Official sales are also live at UPPAbaby, Doona, and more."
 send_date: 2026-11-27
@@ -8,7 +8,7 @@ prices_checked: 2026-11-27T05:46:19.000Z
 status: draft
 ---
 
-# Real baby-gear deals this week (and what to wait for)
+# Black Friday baby gear sales are live
 *Issue #5 · Black Friday · November 27, 2026*
 
 Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-5&utm_content=intro). **Black Friday is today, and several official brand sales are already live** — including Stokke's, through Tuesday, Dec 8, plus UPPAbaby's Greyson sale and Doona's US store sale. Here's which sales have started, then the best prices we're seeing right now.
@@ -26,7 +26,7 @@ Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=n
 
 *[Babyletto's sale is live through Nov 30: 15% off at $1,500+, 20% off at $2,000+](https://babysaleseason.com/go?to=https%3A%2F%2Fbabyletto.com%2Fpages%2Fpromotion-terms-and-conditions&s=brand&id=babyletto-sale&p=%2Fnewsletter%2Fissue-5). Amazon's Black Friday deals are live.*
 
-## 🔥 Good prices right now
+## 🔥 Best Black Friday prices right now
 
 - **[Happiest Baby SNOO Smart Sleeper](https://babysaleseason.com/sleep/happiest-baby-snoo?utm_source=newsletter&utm_medium=email&utm_campaign=issue-5&utm_content=deal-1-happiest-baby-snoo)**: **$1,396.50** at [Happiest Baby](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.happiestbaby.com%2Fproducts%2Fsnoo-smart-bassinet&s=brand&id=happiest-baby-snoo&p=%2Fnewsletter%2Fissue-5) · Smart bassinet · 30% off $1,995 · Black Friday sale through Nov 29 · Certified Pre-Loved $976.50 (was $1,395)
 - **[Cybex Aton G Swivel](https://babysaleseason.com/car-seats/cybex-aton-g-swivel?utm_source=newsletter&utm_medium=email&utm_campaign=issue-5&utm_content=deal-2-cybex-aton-g-swivel)**: **$299.97** at [Albee Baby](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.albeebaby.com%2Fproducts%2Fcybex-aton-g-swivel-sensorsafe-infant-car-seat-beach-blue-1&s=albee&id=cybex-aton-g-swivel&p=%2Fnewsletter%2Fissue-5) · Rotating infant car seat · 40% off $499.95 · Beach Blue color
@@ -55,9 +55,9 @@ Also in the sale, per Stokke (we don't track these, so I don't have current pric
 
 *[Stokke's sale page →](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.anrdoezrs.net%2Fclick-101912541-17380569%3Fsid%3Dstokke-sale%252Enewsletter_issue-5%26url%3Dhttps%253A%252F%252Fwww.stokke.com%252FUSA%252Fen-us%252Fcategory%252Fsale&s=stokke&id=stokke-sale&p=%2Fnewsletter%2Fissue-5) · [Our Stokke page →](https://babysaleseason.com/brands/stokke?utm_source=newsletter&utm_medium=email&utm_campaign=issue-5&utm_content=stokke-brand) · [Black Friday guide →](https://babysaleseason.com/black-friday-baby-gear?utm_source=newsletter&utm_medium=email&utm_campaign=issue-5&utm_content=stokke-bf-guide)*
 
-## 👀 Watch for these this week
+## 👀 Still full price
 
-Still full price as of Nov 27, but each had a real deal last Black Friday. If one's on your registry, it may be worth holding off. (Due before then? Get the car seat now. You need it to bring baby home.)
+Still full price as of Nov 27, even with sales going on. This one had a real deal last Black Friday. (Due soon? Get the car seat now. You need it to bring baby home.)
 
 - **[Cybex Cloud T SensorSafe](https://babysaleseason.com/car-seats/cybex-cloud-t?utm_source=newsletter&utm_medium=email&utm_campaign=issue-5&utm_content=watch-cybex-cloud-t)**: **$649.95** at [Cybex](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.cybex-online.com%2Fen%2Fus%2Fp%2Fcs-pl-cloud-t-sensorsafe-3.html&s=brand&id=cybex-cloud-t&p=%2Fnewsletter%2Fissue-5) · Infant car seat · last Black Friday: up to 40% off select Cybex car seats
 

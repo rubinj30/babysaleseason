@@ -586,9 +586,13 @@ if (liveBfList.length) {
 }
 
 const pricesChecked = { t: 'p' as const, small: true, text: `Prices checked ${md_(lastCheckDay)}. They change, so check the store before you buy.` };
-const goodPricesHeading = (issue === 3 && SEND_DATE < STOKKE_SALE_START) || stokkeLive
-  ? '🔥 Good prices right now'
-  : (EDITION === 'cyber-monday' ? '🔥 Cyber Monday deals' : '🔥 On sale right now');
+const goodPricesHeading = EDITION === 'cyber-monday'
+  ? '🔥 Cyber Monday deals'
+  : EDITION === 'black-friday' && (stokkeLive || liveBfList.length)
+    ? '🔥 Best Black Friday prices right now'
+    : (issue === 3 && SEND_DATE < STOKKE_SALE_START) || stokkeLive
+      ? '🔥 Good prices right now'
+      : '🔥 On sale right now';
 B.push({ t: 'h2', text: goodPricesHeading });
 if (topDeals.length) B.push({ t: 'deals', items: topDeals });
 else B.push({ t: 'p', text: 'Nothing clears our bar this week. That happens, and it\'s useful to know.' });
@@ -646,8 +650,8 @@ if (EDITION === 'weekly') {
   // If Owlet's official sale is in the live section, don't also list its products at stale full prices.
   const owletLive = liveBfList.some((s) => s.store === 'Owlet');
   const watchItems = owletLive ? waitDeals.filter((d) => !d.slug.startsWith('owlet-')) : waitDeals;
-  B.push({ t: 'h2', text: '👀 Watch for these this week' });
-  B.push({ t: 'p', text: `Still full price as of ${md_(lastCheckDay)}, but each had a real deal last Black Friday. If one's on your registry, it may be worth holding off. (Due before then? Get the car seat now. You need it to bring baby home.)` });
+  B.push({ t: 'h2', text: '👀 Still full price' });
+  B.push({ t: 'p', text: `Still full price as of ${md_(lastCheckDay)}, even with sales going on. ${watchItems.length === 1 ? "This one" : "Each"} had a real deal last Black Friday. (Due soon? Get the car seat now. You need it to bring baby home.)` });
   if (watchItems.length) B.push({ t: 'deals', items: watchItems });
   B.push({ t: 'p', small: true, text: `[Last year's Black Friday deals and today's prices to beat →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
 } else if (EDITION === 'cyber-monday' && waitDeals.length) {
@@ -690,6 +694,11 @@ B.push({ t: 'p', small: true, text: `Some links are affiliate links, and I may e
 B.push({ t: 'raw', md: `*You're getting this because you signed up at babysaleseason.com. [Unsubscribe](*|UNSUB|*) · [Update your preferences](*|UPDATE_PROFILE|*)*\n*|LIST:ADDRESSLINE|*`, html: '' });
 
 const issueLine = [`Issue #${issue}`, EDITION_LABEL[EDITION], sendDateLong].filter(Boolean).join(' · ');
+// The site signup form still uses SITE.newsletterName ("...and what to wait for").
+// On a live Black Friday issue, the email H1 should say the sales are on, not that you should wait.
+const headline = EDITION === 'black-friday' && (stokkeLive || liveBfList.length)
+  ? 'Black Friday baby gear sales are live'
+  : SITE.newsletterName;
 
 // ---------- markdown ----------
 const dealMd = (d: Deal) => `- **[${d.name}](${d.pageHref})**: **${fmtMoney(d.price)}** at [${d.store}](${d.storeHref})${d.note ? ` · ${d.note}` : ''}`;
@@ -705,7 +714,7 @@ const mdBody = B.map((b) => {
   }
 }).join('\n\n');
 const md = `---
-title: "${SITE.newsletterName}: Issue #${issue}"
+title: "${headline}: Issue #${issue}"
 subject: "${subject}"
 preview: "${preview}"
 send_date: ${SEND_DATE}
@@ -713,7 +722,7 @@ ${EDITION === 'weekly' ? '' : `edition: ${EDITION}\n`}prices_checked: ${lastChec
 status: draft
 ---
 
-# ${SITE.newsletterName}
+# ${headline}
 *${issueLine}*
 
 ${mdBody}
@@ -777,7 +786,7 @@ const doc = `<!DOCTYPE html>
 <tr><td style="padding:0 8px 12px;${FONT}font-size:14px;font-weight:bold;"><a href="${site('/', 'header')}" style="color:${C.accent};text-decoration:none;">BabySaleSeason</a></td>
 <td align="right" style="padding:0 8px 12px;${FONT}font-size:12px;"><a class="lnk" href="*|ARCHIVE|*" style="color:${C.muted};">View in browser</a></td></tr>
 <tr><td colspan="2" class="card" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:10px;padding:26px 26px 18px;">
-<h1 class="ink" style="margin:0 0 4px;${FONT}font-size:24px;line-height:1.25;color:${C.ink};">${esc(SITE.newsletterName)}</h1>
+<h1 class="ink" style="margin:0 0 4px;${FONT}font-size:24px;line-height:1.25;color:${C.ink};">${esc(headline)}</h1>
 <p class="muted" style="margin:0 0 18px;${FONT}font-size:13px;color:${C.muted};">${esc(issueLine)}</p>
 ${html}
 </td></tr>
