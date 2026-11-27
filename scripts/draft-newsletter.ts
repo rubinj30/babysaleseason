@@ -197,6 +197,7 @@ const DEAL_EXTRA: Record<string, string> = {
   'bugaboo-giraffe': 'new low',
   // Fox 5 Renew is back at the Nov 7 low, not a first-time low.
   'bugaboo-fox-5-renew': 'ties the Nov 7 low',
+  'ergobaby-omni-classic': 'new low',
 };
 
 // ---------- top deals: only fresh prices that are a real deal today ----------
@@ -213,9 +214,9 @@ const dealNote = (p: ProductView, price: number) => {
 // MSRP yet, or last year's sale was deeper). Each one only counts while today's fresh best price still equals
 // `price` at `store` (so an ended sale drops out on the next refresh). `was` is the store's own regular price.
 const VERIFIED_SALE: Record<string, { price: number; was: number; note: string; checked: string }> = {
-  // happiestbaby.com SNOO page: sale $1,496.25, regular $1,995, "Our Black Friday Sale is here!"; sale page terms
-  // Nov 9 12:00 a.m. PST through Nov 29 11:59 p.m. PST. Checked 2026-11-09.
-  'happiest-baby-snoo': { price: 1496.25, was: 1995, note: '25% off $1,995 · Black Friday sale through Nov 29 (last year it hit 30% off)', checked: '2026-11-09' },
+  // happiestbaby.com SNOO and BF collection, reviewed Nov 27, 2026: new SNOO $1,396.50 (was $1,995, 30% off);
+  // Certified Pre-Loved $976.50 (was $1,395). Sale terms still through Nov 29 11:59 p.m. PST. It was $1,496.25 (25% off) Nov 10–26.
+  'happiest-baby-snoo': { price: 1396.5, was: 1995, note: '30% off $1,995 · Black Friday sale through Nov 29 · Certified Pre-Loved $976.50 (was $1,395)', checked: '2026-11-27' },
   // albeebaby.com product JSON: Beach Blue $299.97, compare-at $499.95 (MacroBaby $499.95 same day), in stock. Checked 2026-11-09.
   'cybex-aton-g-swivel': { price: 299.97, was: 499.95, note: '40% off $499.95 · Beach Blue color', checked: '2026-11-09' },
   // albeebaby.com product JSON: Black/Midnight Black complete $769.30, compare-at $1,099, in stock. Checked 2026-11-09.
@@ -270,7 +271,12 @@ const TOP_N = EDITION === 'weekly' ? 5 : 9;
 // Weekly: need order (car seat first). Black Friday / Cyber Monday: the biggest real discounts on registry gear go first,
 // high chairs (not needed until about 6 months) last.
 const topDeals = productViews.filter(isDealToday).sort((a, b) => rank(b) - rank(a)).slice(0, TOP_N)
-  .sort((a, b) => EDITION === 'weekly' ? need(a) - need(b) || rank(b) - rank(a) : (need(a) >= 6 ? 1 : 0) - (need(b) >= 6 ? 1 : 0) || rank(b) - rank(a))
+  .sort((a, b) => {
+    if (EDITION === 'weekly') return need(a) - need(b) || rank(b) - rank(a);
+    // Today's deeper SNOO cut is the lead Black Friday deal; then biggest discounts, high chairs last.
+    const snoo = (p: ProductView) => p.slug === 'happiest-baby-snoo' ? 0 : 1;
+    return snoo(a) - snoo(b) || (need(a) >= 6 ? 1 : 0) - (need(b) >= 6 ? 1 : 0) || rank(b) - rank(a);
+  })
   .map((p, i) => toDeal(p, dealNote(p, freshBest(p)!.price), `deal-${i + 1}-${p.slug}`)!);
 const skippedStale = productViews.filter((p) => (p.verdict.tone === 'good' || p.verdict.tone === 'fair') && !isDealToday(p) && p.slug !== 'stokke-yoyo3');
 
@@ -379,10 +385,11 @@ const OFFICIAL_BF_SALES: OfficialBfSale[] = [
   { store: 'Cybex', start: '2026-11-09', end: '2026-12-01',
     what: 'shop sale through Dec 1. 20% off Cloud G Pro, Aton G Swivel and Solution G2; 25% off Callisto Select',
     url: 'https://www.cybex-online.com/en/us/black-friday-deals-sales.html', id: 'cybex-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
-  // happiestbaby.com/collections/black-friday-sale: "valid from 12:00am PST on 11/9/26 to 11:59pm PST on 11/29/26"; new SNOO $1,496.25 / $1,995. Rechecked Nov 25.
+  // happiestbaby.com/collections/black-friday-sale: still 12:00am PST 11/9/26 through 11:59pm PST 11/29/26.
+  // Reviewed Nov 27: new SNOO $1,396.50 / $1,995 (30% off); Certified Pre-Loved $976.50 / $1,395. It was 25% off Nov 10–26.
   { store: 'Happiest Baby', start: '2026-11-09', end: '2026-11-29',
-    what: 'through Sunday, Nov 29, SNOO 25% off',
-    url: 'https://www.happiestbaby.com/collections/black-friday-sale', id: 'happiest-baby-sale', email: true, inSection: 'list', verifiedOn: '2026-11-25' },
+    what: 'through Sunday, Nov 29, SNOO 30% off at $1,396.50; Certified Pre-Loved $976.50 (was $1,395)',
+    url: 'https://www.happiestbaby.com/collections/black-friday-sale', id: 'happiest-baby-sale', email: true, inSection: 'list', verifiedOn: '2026-11-27' },
   // cradlewise.com product page terms, rechecked Nov 25: "Black Friday starts from 11/12/2026 at 12 AM PT to 11/30/2026 at 11:59 PM PT." Savings vary by delivery window.
   { store: 'Cradlewise', start: '2026-11-12', end: '2026-11-30',
     what: 'through Nov 30, Smart Crib, savings vary by delivery window',
@@ -481,7 +488,7 @@ if (issue === 3 && SEND_DATE < STOKKE_SALE_START && topDeals.length) {
 if (liveBfList.length >= 2 && topDeals.length) {
   // Lead with standout priced deals (Stokke / Bugaboo / SNOO first). Keep Nanit and Owlet out of the preview.
   const bySlug = new Map(topDeals.map((d) => [d.slug, d]));
-  const featured = ['stokke-tripp-trapp', 'doona-plus', 'happiest-baby-snoo', 'stokke-clikk', 'cybex-aton-g-swivel', 'stokke-yoyo3', 'uppababy-vista-v3', 'bugaboo-giraffe']
+  const featured = ['happiest-baby-snoo', 'cybex-aton-g-swivel', 'stokke-yoyo3', 'ergobaby-omni-classic', 'stokke-tripp-trapp', 'doona-plus', 'stokke-clikk', 'uppababy-vista-v3', 'bugaboo-giraffe']
     .map((slug) => bySlug.get(slug)).filter((d): d is Deal => !!d);
   const names = (n: number) => featured.slice(0, n).map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ');
   const previewBrand = (slug: string) => ({
