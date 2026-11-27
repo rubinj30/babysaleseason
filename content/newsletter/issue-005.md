@@ -5,7 +5,7 @@ preview: "SNOO $1,396.50, Cybex Aton G Swivel car seat $299.97, Stokke YOYO³ $2
 send_date: 2026-11-27
 edition: black-friday
 prices_checked: 2026-11-27T05:46:19.000Z
-status: draft
+status: sent
 ---
 
 # Black Friday baby gear sales are live
