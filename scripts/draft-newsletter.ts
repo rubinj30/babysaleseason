@@ -739,11 +739,13 @@ function inline(s: string, linkColor = C.accent) {
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => links[Number(i)].replace(/>([^<]*)</, (m, t) => '>' + t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '<'));
 }
 const pH = (t: string, small = false) => `<p class="${small ? 'muted' : 'ink'}" style="margin:0 0 14px;${FONT}font-size:${small ? 13 : 16}px;line-height:1.55;color:${small ? C.muted : C.ink};">${inline(t)}</p>`;
-const dealRow = (d: Deal) => `<tr><td class="deal" style="padding:12px 14px;background:${C.deal};border:1px solid ${C.line};border-radius:8px;" bgcolor="${C.deal}">
+// Unique per-row ids so Gmail iOS doesn't treat successive deal cards (or earlier test
+// sends) as repeated quoted content and hide them behind a "..." trim marker.
+const dealRow = (d: Deal) => `<tr><td class="deal" id="deal-${esc(d.slug)}" style="padding:12px 14px;background:${C.deal};border:1px solid ${C.line};border-radius:8px;" bgcolor="${C.deal}">
 <p class="ink" style="margin:0;${FONT}font-size:16px;line-height:1.4;color:${C.ink};"><a class="lnk" href="${d.pageHref}" style="color:${C.ink};text-decoration:none;font-weight:bold;">${esc(d.name)}</a>: <strong class="price" style="color:${C.price};">${fmtMoney(d.price)}</strong> at <a class="lnk" href="${d.storeHref}"${isSponsoredHref(d.storeHref) ? ' rel="sponsored nofollow noopener"' : ''} style="color:${C.accent};text-decoration:underline;">${esc(d.store)}</a></p>
 ${d.note ? `<p class="muted" style="margin:2px 0 0;${FONT}font-size:13px;line-height:1.4;color:${C.muted};">${esc(d.note)}</p>` : ''}
-</td></tr><tr><td height="8" style="font-size:0;line-height:0;">&nbsp;</td></tr>`;
-const html = B.map((b) => {
+</td></tr><tr><td height="8" id="gap-${esc(d.slug)}" style="font-size:0;line-height:0;">&nbsp;</td></tr>`;
+const renderBlock = (b: Block): string => {
   switch (b.t) {
     case 'h2': return `<h2 class="ink" style="margin:28px 0 12px;${FONT}font-size:19px;line-height:1.3;color:${C.ink};">${inline(b.text)}</h2>`;
     case 'p': return pH(b.text, b.small);
@@ -753,7 +755,31 @@ const html = B.map((b) => {
     case 'hr': return `<hr style="border:0;border-top:1px solid ${C.line};margin:24px 0;">`;
     case 'raw': return `<p class="muted" style="margin:0 0 6px;${FONT}font-size:12px;line-height:1.5;color:${C.muted};">You're getting this because you signed up at babysaleseason.com. <a class="lnk" href="*|UNSUB|*" style="color:${C.muted};">Unsubscribe</a> · <a class="lnk" href="*|UPDATE_PROFILE|*" style="color:${C.muted};">Update your preferences</a></p><p class="muted" style="margin:0;${FONT}font-size:12px;line-height:1.5;color:${C.muted};">*|HTML:LIST_ADDRESS_HTML|*</p>`;
   }
-}).join('\n');
+};
+// Keep each heading with the blocks that belong to it in one table. Gmail iOS often
+// trims at a heading/table boundary when the following cards look like earlier emails.
+const htmlParts: string[] = [];
+for (let i = 0; i < B.length; ) {
+  const b = B[i];
+  if (b.t === 'h2') {
+    const start = i;
+    i += 1;
+    while (i < B.length && B[i].t !== 'h2' && B[i].t !== 'hr' && B[i].t !== 'raw') i += 1;
+    const group = B.slice(start, i);
+    const rows = group.map((block) => {
+      if (block.t === 'h2') {
+        return `<tr><td style="padding:28px 0 12px;"><h2 class="ink" style="margin:0;${FONT}font-size:19px;line-height:1.3;color:${C.ink};">${inline(block.text)}</h2><!-- ${CAMPAIGN}-sec --></td></tr>`;
+      }
+      if (block.t === 'deals') return block.items.map(dealRow).join('\n');
+      return `<tr><td>${renderBlock(block)}</td></tr>`;
+    }).join('\n');
+    htmlParts.push(`<table role="presentation" class="sec" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;">${rows}</table>`);
+    continue;
+  }
+  htmlParts.push(renderBlock(b)!);
+  i += 1;
+}
+const html = htmlParts.join('\n');
 
 const doc = `<!DOCTYPE html>
 <html lang="en">
@@ -780,6 +806,7 @@ const doc = `<!DOCTYPE html>
 </head>
 <body class="bg" style="margin:0;padding:0;background:${C.bg};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preview)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<!-- ${CAMPAIGN} ${SEND_DATE} ${lastCheckDay} -->
 <table role="presentation" class="bg" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="background:${C.bg};">
 <tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">

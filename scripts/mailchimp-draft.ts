@@ -12,6 +12,7 @@ const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.sl
 const issue = Number(arg('issue'));
 if (!issue) throw new Error('--issue=N is required');
 const testTo = arg('test')?.split(',').map((s) => s.trim()).filter(Boolean) ?? [];
+const testSubject = arg('test-subject');
 
 const LIST_ID = '1d93ecc0ac';
 const FROM_NAME = 'Jonathan at BabySaleSeason';
@@ -85,6 +86,16 @@ const chk = await mc('GET', `/campaigns/${id}/send-checklist`);
 console.log('checklist ready:', chk.is_ready, (chk.items || []).filter((i: any) => i.type !== 'success').map((i: any) => `${i.type}: ${i.heading} ${i.details}`).join(' | '));
 
 if (testTo.length) {
+  // Mailchimp tests use the campaign subject. Optionally send under a temporary
+  // subject (e.g. "… [test 4]") so Gmail doesn't thread/trim against earlier tests,
+  // then restore the real subject so the draft is unchanged for the list send.
+  if (testSubject) {
+    await mc('PATCH', `/campaigns/${id}`, { settings: { ...settings, subject_line: testSubject } });
+  }
   await mc('POST', `/campaigns/${id}/actions/test`, { test_emails: testTo, send_type: 'html' });
-  console.log('test sent to', testTo.join(', '));
+  console.log('test sent to', testTo.join(', '), testSubject ? `subject: ${testSubject}` : '');
+  if (testSubject) {
+    await mc('PATCH', `/campaigns/${id}`, { settings });
+    console.log('restored campaign subject:', subject);
+  }
 }
