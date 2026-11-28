@@ -119,11 +119,11 @@ ${row('$649.99', 'UPPAbaby Kona', '15% = $97 off')}
 '07-big-first-christmas-gifts': shell(`
 <div class="kicker">Gift guide</div>
 <h1 style="font-size:82px">The <em>big gift</em> for baby’s first Christmas</h1>
-<p class="sub">Step2 playhouses and climbers grandparents go in on together (Step2.com, Nov 27).</p>
+<p class="sub">Step2 playhouses and climbers grandparents go in on together (Step2.com, Nov 28).</p>
 <div class="rows" style="gap:12px">
 ${row('18 mo+', 'Lookout Treehouse $199.99', 'Indoor or outdoor climber')}
 ${row('18 mo+', 'Neat & Tidy Cottage $269.99', 'A first outdoor playhouse')}
-${row('2 yrs+', 'Woodland Climber II $399.99', 'Backyard climber and slide')}
+${row('2 yrs+', 'Woodland Climber II $349.99', 'Backyard climber · on sale (was $399.99)')}
 ${row('2 yrs+', 'Charming Cottage $599.99', 'Large outdoor playhouse')}
 </div>
 <div class="tip"><b>Splitting it 4 ways?</b> The Charming Cottage is $150 each (calculated).</div>
@@ -176,7 +176,7 @@ ${row('Nov 27', 'Still $1,274.15', 'At all three stores we track')}
 ${row('Oct 6–7', 'Omni Classic $128.24', 'Prime Big Deal Days on Amazon')}
 ${row('Holiday ’25', 'Up to 40% off', 'Ergobaby.com, through Dec 31, 2025')}
 ${row('Nov 2026', 'Embrace $74 · Aerloom $149', 'Lowest we’ve tracked, Ergobaby.com')}
-${row('Nov 27', 'Omni Classic $126', 'At MacroBaby · our lowest (list $179)')}
+${row('Nov 28', 'Omni Classic $125', 'Ergobaby.com · our lowest (list $179)')}
 </div>
 <div class="tip"><b>BabyBjörn?</b> Harmony $249.99 and Mini $119.99 haven’t moved since Oct 16.</div>
 `, 'Carrier prices', C.sageSoft),

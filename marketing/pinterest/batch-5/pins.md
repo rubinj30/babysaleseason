@@ -53,7 +53,7 @@ Boards: Black Friday Baby Deals, Baby Gear Sales Calendar, Stroller & Car Seat B
 ## 07. Tue Dec 1, 12 PM ET
 - **Image:** `07-big-first-christmas-gifts.png`
 - **Title:** Big Gift Ideas for Baby's First Christmas: Step2 Playhouses & Climbers From $199
-- **Description:** Looking for one big gift for baby's first Christmas, maybe from all the grandparents together? Step2 prices on Step2.com (checked Nov 27): Lookout Treehouse $199.99 and Neat & Tidy Cottage $269.99 (18 months+), Naturally Playful Woodland Climber II $399.99 and the Charming Cottage playhouse $599.99 (2 years+). Ages are Step2's own. Split four ways, the Charming Cottage is $150 each (calculated). Full guide has 15 toddler gifts by age.
+- **Description:** Looking for one big gift for baby's first Christmas, maybe from all the grandparents together? Step2 prices on Step2.com (checked Nov 28): Lookout Treehouse $199.99 and Neat & Tidy Cottage $269.99 (18 months+), Naturally Playful Woodland Climber II $349.99 (on sale, was $399.99) and the Charming Cottage playhouse $599.99 (2 years+). Ages are Step2's own. Split four ways, the Charming Cottage is $150 each (calculated). Full guide has 15 toddler gifts by age.
 - **URL:** https://babysaleseason.com/first-holiday-birthday-gifts?utm_source=pinterest&utm_medium=social&utm_campaign=batch5
 - **Board:** Baby's First Holiday & Birthday Gifts
 
@@ -81,7 +81,7 @@ Boards: Black Friday Baby Deals, Baby Gear Sales Calendar, Stroller & Car Seat B
 ## 11. Thu Dec 3, 12 PM ET
 - **Image:** `11-when-do-baby-carriers-go-on-sale.png`
 - **Title:** When Do Baby Carriers Go on Sale? Ergobaby & BabyBjörn Price History
-- **Description:** Baby carrier sales, by the numbers. Ergobaby Omni Classic was $128.24 on Amazon for Prime Big Deal Days (Oct 6–7). Holiday 2025: Ergobaby ran up to 40% off select carriers through Dec 31, 2025. November 2026 lows: Embrace $74 and Aerloom $149 on Ergobaby.com, and Omni Classic $126 at MacroBaby on Nov 27 (list $179). BabyBjörn's Harmony ($249.99) and Mini ($119.99) haven't changed since we started tracking Oct 16.
+- **Description:** Baby carrier sales, by the numbers. Ergobaby Omni Classic was $128.24 on Amazon for Prime Big Deal Days (Oct 6–7). Holiday 2025: Ergobaby ran up to 40% off select carriers through Dec 31, 2025. November 2026 lows: Embrace $74 and Aerloom $149 on Ergobaby.com, and Omni Classic $125 on Ergobaby.com on Nov 28 (list $179). BabyBjörn's Harmony ($249.99) and Mini ($119.99) haven't changed since we started tracking Oct 16.
 - **URL:** https://babysaleseason.com/carriers?utm_source=pinterest&utm_medium=social&utm_campaign=batch5
 - **Board:** Baby Gear Sales Calendar
 
