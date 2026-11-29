@@ -52,8 +52,8 @@ Boards: Black Friday Baby Deals, Baby Gear Sales Calendar, Stroller & Car Seat B
 
 ## 07. Tue Dec 1, 12 PM ET
 - **Image:** `07-big-first-christmas-gifts.png`
-- **Title:** Big Gift Ideas for Baby's First Christmas: Step2 Playhouses & Climbers From $199
-- **Description:** Looking for one big gift for baby's first Christmas, maybe from all the grandparents together? Step2 prices on Step2.com (checked Nov 28): Lookout Treehouse $199.99 and Neat & Tidy Cottage $269.99 (18 months+), Naturally Playful Woodland Climber II $349.99 (on sale, was $399.99) and the Charming Cottage playhouse $599.99 (2 years+). Ages are Step2's own. Split four ways, the Charming Cottage is $150 each (calculated). Full guide has 15 toddler gifts by age.
+- **Title:** Big Gift Ideas for Baby's First Christmas: Step2 Playhouses & Climbers From $169
+- **Description:** Looking for one big gift for baby's first Christmas, maybe from all the grandparents together? Step2 prices on Step2.com (checked Nov 29): Panda Climber $169.99, Lookout Treehouse $199.99 and Neat & Tidy Cottage $269.99 (18 months+), and the Charming Cottage playhouse $599.99 (2 years+). Ages are Step2's own. Split four ways, the Charming Cottage is $150 each (calculated). Full guide has 15 toddler gifts by age.
 - **URL:** https://babysaleseason.com/first-holiday-birthday-gifts?utm_source=pinterest&utm_medium=social&utm_campaign=batch5
 - **Board:** Baby's First Holiday & Birthday Gifts
 

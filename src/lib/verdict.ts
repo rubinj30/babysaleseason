@@ -29,6 +29,9 @@ export function comparableKnownSale(price: number, listPrice: number | null | un
   return { ref: price, adjusted: false };
 }
 
+// 0 days means Black Friday week is live right now, so never print "0 days away".
+function bfWhen(n: number): string { return n <= 0 ? 'Black Friday sales are on now' : `Black Friday is ${n} day${n === 1 ? '' : 's'} away`; }
+
 export function computeVerdict(i: { best: number | null; lowestSeen: number | null; knownSale: number | null; knownSaleAdjusted?: boolean; msrp: number | null; daysTracked: number; nextBigSale: number | null; brandRange?: [number, number] | null }): Verdict {
   const { best, msrp } = i;
   if (best == null) return { label: 'Too early to call', tone: 'neutral', reason: 'We could not verify a current price yet.', basis: 'none' };
@@ -44,14 +47,14 @@ export function computeVerdict(i: { best: number | null; lowestSeen: number | nu
       : 'the lowest price we have seen';
     if (over <= RULE.goodWithinPct) return { label: 'Good price', tone: 'good', reason: `Today's best price is ${over <= 0 ? 'at or below' : 'within ' + pct(over) + ' of'} ${what}.`, basis: 'history' };
     if (over <= RULE.fairWithinPct) return { label: 'Fair', tone: 'fair', reason: `Today's best price is ${pct(over)} above ${what}.`, basis: 'history' };
-    return { label: 'Wait', tone: 'wait', reason: `Today's best price is ${pct(over)} above ${what}.${i.nextBigSale != null && i.nextBigSale <= RULE.bigSaleWindowDays ? ` Black Friday is ${i.nextBigSale} days away.` : ''}`, basis: 'history' };
+    return { label: 'Wait', tone: 'wait', reason: `Today's best price is ${pct(over)} above ${what}.${i.nextBigSale != null && i.nextBigSale <= RULE.bigSaleWindowDays ? ` ${bfWhen(i.nextBigSale)}.` : ''}`, basis: 'history' };
   }
   if (msrp != null) {
     const off = (msrp - best) / msrp;
     if (off >= RULE.msrpGoodPct) return { label: 'Good price', tone: 'good', reason: `${pct(off)} below MSRP.`, basis: 'msrp' };
     if (off >= RULE.msrpFairPct) return { label: 'Fair', tone: 'fair', reason: `${pct(off)} below MSRP. Decent, but not a standout.`, basis: 'msrp' };
     if (i.nextBigSale != null && i.nextBigSale <= RULE.bigSaleWindowDays && i.nextBigSale >= 0)
-      return { label: 'Wait', tone: 'wait', reason: `${off > 0.005 ? 'Only ' + pct(off) + ' below MSRP' : 'Full price'}, and Black Friday is ${i.nextBigSale} days away.`, basis: 'msrp' };
+      return { label: 'Wait', tone: 'wait', reason: `${off > 0.005 ? 'Only ' + pct(off) + ' below MSRP' : 'Full price'}, and ${bfWhen(i.nextBigSale)}.`, basis: 'msrp' };
     return { label: 'Fair', tone: 'fair', reason: `${off > 0.005 ? pct(off) + ' below MSRP' : 'Full price'}. No big sale is coming up soon.`, basis: 'msrp' };
   }
   if (i.brandRange) return { label: 'Too early to call', tone: 'neutral', reason: `The brand's own price varies by color or version ($${i.brandRange[0].toLocaleString('en-US')}–$${i.brandRange[1].toLocaleString('en-US')}), so there's no single MSRP to compare to. We'll call it once we have ${RULE.minDaysForHistory} days of history.`, basis: 'none' };
