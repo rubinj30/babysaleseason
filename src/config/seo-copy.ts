@@ -76,7 +76,7 @@ export const SRC = {
   uppaBf: { title: 'UPPAbaby: Black Friday', url: 'https://uppababy.com/black-friday-cyber-monday/' },
   // Homepage banner read Nov 22, 2026: "Save 20% on the Greyson collection, beginning November 23rd." (no end date).
   // Nov 23, 2026: banner now "Save 20% Off Greyson" / "Limited time, limited inventory" (sale live, still no end date).
-  uppaHome: { title: 'UPPAbaby homepage: Black Friday Event (checked Nov 23, 2026)', url: 'https://uppababy.com/' },
+  uppaHome: { title: 'UPPAbaby homepage: Black Friday Event (checked Nov 30, 2026)', url: 'https://uppababy.com/' },
   // Car and Driver, published Nov 19, 2026: 20% off the Greyson colorway "starting November 23 and running through November 30".
   cdUppa: { title: 'Car and Driver: UPPAbaby Black Friday 2026, 20% off Greyson (Nov 19, 2026)', url: 'https://www.caranddriver.com/car-accessories/a74443388/uppababy-car-seats-and-strollers-black-friday/' },
   // Doona US Black Friday collection, checked Nov 24, 2026: Grey Hound and Ocean Blue Doona+ $450 (was $550),
@@ -113,7 +113,7 @@ export const SRC = {
 // UPPAbaby Black Friday 2026, verified live Nov 23, 2026. UPPAbaby's pages give the start (Nov 23) but no end date;
 // the end date (Nov 30) is Car and Driver's (published Nov 19, 2026), so it's attributed to them.
 export const UPPA_BF_2026 =
-  'UPPAbaby\'s Greyson sale is live. Before it started, UPPAbaby\'s homepage said "Save 20% on the Greyson collection, beginning November 23rd"; on November 23, 2026 it says "Save 20% Off Greyson" ("limited time, limited inventory"), and its Black Friday page lists Greyson strollers, car seats and accessories (Vista V3, Cruz V3, Minu V3, Mesa V3, Aria V2, Rove, Alta V2 and more). That day UPPAbaby\'s Vista V3 page listed the Greyson (Charcoal Mélange) version at $799.99, against $999.99 for most other colors. UPPAbaby doesn\'t give an end date; Car and Driver (November 19, 2026) reports the sale runs November 23 through November 30, 2026. The 20% applies to the Greyson colorway only. Checked November 23, 2026.';
+  'UPPAbaby\'s Greyson sale is live. Before it started, UPPAbaby\'s homepage said "Save 20% on the Greyson collection, beginning November 23rd"; on November 23, 2026 it says "Save 20% Off Greyson" ("limited time, limited inventory"), and its Black Friday page lists Greyson strollers, car seats and accessories (Vista V3, Cruz V3, Minu V3, Mesa V3, Aria V2, Rove, Alta V2 and more). That day UPPAbaby\'s Vista V3 page listed the Greyson (Charcoal Mélange) version at $799.99, against $999.99 for most other colors. UPPAbaby doesn\'t give an end date; Car and Driver (November 19, 2026) reports the sale runs November 23 through November 30, 2026. The 20% applies to the Greyson colorway only. On Cyber Monday, November 30, 2026, UPPAbaby\'s homepage says the Greyson sale "ends tonight" and adds a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page (Vista V3 James $799.99, was $999.99; Cruz V3 $719.99, was $899.99; Minu V3 $399.99, was $499.99; Aria V2 $319.99, was $399.99). Checked November 30, 2026.';
 
 // `answerBox`, when set, is a short dated answer shown right under the page header (the question searchers ask, answered first).
 export type AnswerBox = { heading: string; text: string; checked: string; sources: Source[] };
@@ -126,7 +126,7 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     answerBox: {
       heading: 'UPPAbaby Black Friday 2026: 20% off Greyson',
       text: UPPA_BF_2026.replace(/ Checked [^.]*\.$/, ''),
-      checked: '2026-11-23',
+      checked: '2026-11-30',
       sources: [SRC.uppaHome, SRC.uppaBf, SRC.cdUppa],
     },
     answer: {
@@ -235,7 +235,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
     points: [
       { text: 'List price is $999.99. UPPAbaby cut it from $1,199.99 on Sept 12, 2025, so older "deals" quoted against $1,199.99 overstate the savings.', sources: [SRC.uppaPriceCut] },
       { text: 'Real sales have been about 20% off: retailers at Black Friday 2025, and Jake-color Vista V3s when UPPAbaby retired Jake in May 2026. 20% off $999.99 is about $800.', sources: [SRC.parentsUppa, SRC.uppaJake] },
-      { text: 'Our take: around $800 (20% off) is a good price, and it\'s where the last two real sales landed. Near $999.99 is full price. For Black Friday 2026, UPPAbaby\'s 20% off the Greyson collection started November 23 (Car and Driver reports it runs through November 30); on November 23, UPPAbaby listed the Greyson Vista V3 at $799.99. That covers the Greyson Vista V3 only; other colors aren\'t included. Otherwise, use a 15% registry completion discount.', sources: [SRC.uppaHome, SRC.cdUppa] },
+      { text: 'Our take: around $800 (20% off) is a good price, and it\'s where the last two real sales landed. Near $999.99 is full price. For Black Friday 2026, UPPAbaby\'s 20% off the Greyson collection started November 23 (Car and Driver reports it runs through November 30); on November 23, UPPAbaby listed the Greyson Vista V3 at $799.99. That covers the Greyson Vista V3 only; other colors aren\'t included. On Cyber Monday, November 30, UPPAbaby also took 20% off the James colorway for that day only (Vista V3 James $799.99). Otherwise, use a 15% registry completion discount.', sources: [SRC.uppaHome, SRC.cdUppa] },
     ],
   },
   'nuna-rava-next': {
