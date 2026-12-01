@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { events, calendarOrder, eventStatus, fmtDate, TODAY } from '../lib/data';
+import { hasEnded, isSpring, saleWindow } from '../lib/sale-window';
 import { graph, breadcrumbLd, itemListLd, faqLd, brandPages } from '../lib/seo';
 const page = pagePath(Astro.url.pathname);
 const ordered = calendarOrder();
@@ -15,10 +16,7 @@ const bbb = events.find((e) => e.id === 'buy-buy-baby')!;
 // "Best time to buy baby stuff on sale": one row per recurring window, in calendar order. Dates come from the
 // latest occurrence in data/sale-events.json; the "good for" notes restate sourced deals shown elsewhere on the site.
 const ev = (id: string) => events.find((e) => e.id === id)!;
-const occOf = (id: string, spring?: boolean) => {
-  const os = [...ev(id).occurrences].sort((a, b) => a.start.localeCompare(b.start)).filter((o) => spring === undefined || (o.start.slice(5, 7) <= '06') === spring);
-  return os.find((o) => o.end >= TODAY) ?? os[os.length - 1] ?? null;
-};
+const occOf = (id: string, spring?: boolean) => saleWindow(ev(id).occurrences, TODAY, (o) => spring === undefined || isSpring(o) === spring).latest;
 const months = [
   { when: 'Late March', id: 'amazon-big-spring-sale', o: occOf('amazon-big-spring-sale'), good: 'Open to everyone, not just Prime. We haven\'t verified premium baby gear deals in it.' },
   { when: 'Mid/late April', id: 'target-car-seat-trade-in', o: occOf('target-car-seat-trade-in', true), good: 'Car seats, strollers and travel systems: a 20% Target Circle bonus when you trade in any old car seat.', href: '/target-car-seat-trade-in' },
@@ -43,7 +41,7 @@ const jsonLd = graph(
   itemListLd('Baby gear sale calendar', [...ordered, registry, models].map((e) => ({ name: e.name, path: `/sales-calendar#${e.id}` }))),
   faqLd(faqs),
 );
-const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && o.end < TODAY && o.redeemUntil >= TODAY);
+const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && hasEnded(o, TODAY) && o.redeemUntil >= TODAY);
 ---
 <Base title="Baby Sale Calendar 2026: Every Big Baby Gear Sale by Month" description="The recurring 2026 baby gear sales that matter on one calendar: Black Friday, Prime Day, Target's car seat trade-in, Nordstrom and registry discounts, by month." jsonLd={jsonLd}>
   <section class="mx-auto max-w-4xl px-5 pt-10">
@@ -75,7 +73,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
         <article class="card px-4 py-3.5" role="listitem">
           <div class="mb-2 inline-flex items-center rounded-full border border-clay/20 bg-clay/10 px-2.5 py-1 text-[11px] font-semibold uppercase leading-tight tracking-wider text-clay-dark">{m.when}</div>
           <a class="block text-[17px] font-semibold leading-snug underline" href={m.href ?? `#${m.id}`}>{ev(m.id).name}</a>
-          {m.o && <p class="mt-1.5 text-[13px] leading-snug text-muted">{m.o.label}{m.o.end < TODAY ? ' (last time)' : ''}</p>}
+          {m.o && <p class="mt-1.5 text-[13px] leading-snug text-muted">{m.o.label}{hasEnded(m.o, TODAY) ? ' (last time)' : ''}</p>}
           <p class="mt-3 text-[11px] font-semibold uppercase tracking-wider text-muted">Good for</p>
           <p class="mt-1 text-sm leading-normal">{m.good}</p>
         </article>
@@ -88,7 +86,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
           {months.map((m) => (
             <tr class="border-b border-line last:border-0 align-top">
               <td class="p-3 font-medium whitespace-nowrap">{m.when}</td>
-              <td class="p-3"><a class="underline" href={m.href ?? `#${m.id}`}>{ev(m.id).name}</a>{m.o && <span class="block text-xs text-muted">{m.o.label}{m.o.end < TODAY ? ' (last time)' : ''}</span>}</td>
+              <td class="p-3"><a class="underline" href={m.href ?? `#${m.id}`}>{ev(m.id).name}</a>{m.o && <span class="block text-xs text-muted">{m.o.label}{hasEnded(m.o, TODAY) ? ' (last time)' : ''}</span>}</td>
               <td class="p-3">{m.good}</td>
             </tr>
           ))}

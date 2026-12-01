@@ -3,6 +3,7 @@
 // Anything hand-written here carries its own source; lines that describe a gap in our data say so.
 import { events, brands, byCategory, fmtDate, TODAY, blackFriday, type Occurrence, type Source, type ProductView } from './data';
 import { SRC } from '../config/seo-copy';
+import { isSpring, saleWindow } from './sale-window';
 
 export type GuideCat = 'car-seats' | 'strollers';
 export type TimelineRow = { when: string; title: string; dates?: string; text: string; sources: Source[]; href?: { url: string; label: string } };
@@ -13,12 +14,7 @@ export const TRADE_IN_SRC = {
 };
 
 const ev = (id: string) => events.find((e) => e.id === id)!;
-const sorted = (id: string) => [...ev(id).occurrences].sort((a, b) => a.start.localeCompare(b.start));
-const latest = (id: string, filter: (o: Occurrence) => boolean = () => true) => {
-  const os = sorted(id).filter(filter);
-  return os.find((o) => o.end >= TODAY) ?? os[os.length - 1] ?? null;
-};
-const isSpring = (o: Occurrence) => o.start.slice(5, 7) <= '06';
+const latest = (id: string, filter?: (o: Occurrence) => boolean) => saleWindow(ev(id).occurrences, TODAY, filter).latest;
 const src = (o: Occurrence | null) => o?.sources ?? [];
 
 export function timeline(cat: GuideCat): TimelineRow[] {
@@ -34,7 +30,7 @@ export function timeline(cat: GuideCat): TimelineRow[] {
   const circle = latest('target-circle-deal-days');
   const bf = blackFriday();
   const bfOcc = bf.status.occurrence ?? latest('black-friday-cyber-monday');
-  const bfPrev = sorted('black-friday-cyber-monday').filter((o) => o.end < TODAY).pop() ?? null;
+  const bfPrev = saleWindow(ev('black-friday-cyber-monday').occurrences, TODAY).last;
   const tradeIn = { url: '/target-car-seat-trade-in', label: 'Target Car Seat Trade-In: dates and rules' };
   const rows: (TimelineRow | null)[] = [
     car ? { when: 'January', title: 'New models (some years)', text: 'Nuna launched the RAVA next convertible on Jan 7, 2026, replacing the RAVA. After a launch, look for the outgoing model. That\'s our advice, not a guaranteed sale.', sources: [SRC.ravaLaunch] } : null,

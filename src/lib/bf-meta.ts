@@ -7,6 +7,7 @@
 // 11:59 p.m. PST on SNOO_SALE_END, which is early the next morning in ET; a nightly rebuild on
 // that next ET morning drops it a few hours after the sale ended, which is acceptable.
 import { events, fmtDate, TODAY, type Occurrence, type SaleEvent } from './data';
+import { hasEnded, saleWindow } from './sale-window';
 import { SNOO_SALE_COMPARE_AT, SNOO_SALE_END, SNOO_SALE_PRICE } from '../config/seo-copy';
 
 const shortDate = (iso: string) => fmtDate(iso, { month: 'short', day: 'numeric' });
@@ -19,13 +20,13 @@ export function snooSalePercent(price = SNOO_SALE_PRICE, compareAt = SNOO_SALE_C
 }
 
 export function saleNotEnded(end: string, today = TODAY) {
-  return today <= end;
+  return !hasEnded({ end }, today);
 }
 
 export function currentStokkeSale(today = TODAY, evts: SaleEvent[] = events): Occurrence | null {
   const sale = evts.find((e) => e.id === 'stokke-holiday-sale') ?? evts.find((e) => e.brand === 'Stokke' && e.kind === 'brand-sale');
   if (!sale) return null;
-  return [...sale.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.end >= today) ?? null;
+  return saleWindow(sale.occurrences, today).current;
 }
 
 export function blackFridayMetaDescription(productCount: number, today = TODAY, evts: SaleEvent[] = events) {

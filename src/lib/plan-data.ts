@@ -2,6 +2,7 @@
 import { PLAN_STEPS } from '../config/plan';
 import { CATEGORIES } from '../config/site';
 import { productViews, events, fmtMoney, TODAY, type Occurrence } from './data';
+import { hasEnded, saleWindow } from './sale-window';
 import { sourceHref, sourceSponsored } from './links';
 import type { PlanData, PlanSale } from './plan-core';
 
@@ -29,8 +30,8 @@ function planSales(): PlanSale[] {
   const out: PlanSale[] = [];
   for (const e of events) {
     if (!e.occurrences.length || e.kind === 'always-on') continue;
-    const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
-    for (const o of occ) if (o.end >= TODAY) out.push({ id: e.id, name: e.name, start: o.start, end: o.end, label: o.label, expected: false, source: trackSrc(o.sources[0] ?? null) });
+    const occ = saleWindow(e.occurrences, TODAY).sorted;
+    for (const o of occ) if (!hasEnded(o, TODAY)) out.push({ id: e.id, name: e.name, start: o.start, end: o.end, label: o.label, expected: false, source: trackSrc(o.sources[0] ?? null) });
     // A single brand's announced sale isn't projected into future years.
     if (e.kind === 'brand-sale') continue;
     const latest: Occurrence = occ[occ.length - 1];
@@ -45,7 +46,7 @@ function planSales(): PlanSale[] {
       out.push({ id: e.id, name: e.name, start, end, label: when, expected: true, source: trackSrc(o.sources[0] ?? null) });
     }
   }
-  return out.filter((s) => s.end >= TODAY).sort((a, b) => a.start.localeCompare(b.start));
+  return out.filter((s) => !hasEnded(s, TODAY)).sort((a, b) => a.start.localeCompare(b.start));
 }
 function addDaysIso(iso: string, n: number) { return new Date(Date.parse(iso + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
 function fmtShort(iso: string) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); }

@@ -9,6 +9,7 @@ import RegistryCTA from '../components/RegistryCTA.astro';
 import BrandSaleDeals from '../components/BrandSaleDeals.astro';
 import { CATEGORIES } from '../config/site';
 import { blackFriday, productViews, fmtMoney, fmtDate, TODAY, events, eventStatus } from '../lib/data';
+import { hasEnded, saleWindow } from '../lib/sale-window';
 import { RULE } from '../lib/verdict';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
 import { BRAND_COPY, SRC, GUIDES_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED, UPPA_BF_2026 } from '../config/seo-copy';
@@ -21,13 +22,13 @@ const stokkeOcc = stokkeSale ? eventStatus(stokkeSale).occurrence : null;
 const stokkeLive = stokkeSale ? eventStatus(stokkeSale).state === 'live' : false;
 
 const { event: e, status } = blackFriday();
-const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
+const occ = saleWindow(e.occurrences, TODAY).sorted;
 const next = status.occurrence; // null once this year's has passed
 // Once this year's Black Friday has ended, `ended` is that occurrence and `prev` stays the year before
 // (e.babyGear describes that earlier year), so the "what went on sale" list keeps its own year.
-const ended = next ? null : occ.filter((o) => o.end < TODAY).pop() ?? null;
+const ended = next ? null : occ.filter((o) => hasEnded(o, TODAY)).pop() ?? null;
 const year = (next ?? ended ?? { start: TODAY }).start.slice(0, 4);
-const prev = occ.filter((o) => o.end < TODAY && o.start.slice(0, 4) < year).pop() ?? null;
+const prev = occ.filter((o) => hasEnded(o, TODAY) && o.start.slice(0, 4) < year).pop() ?? null;
 const prevYear = prev?.start.slice(0, 4);
 const bfBrands = brandPages.map((b) => ({ ...b, w: b.info.windows.filter((w) => /black friday|cyber/i.test(w.when)) })).filter((b) => b.w.length);
 const guideBrands = brandPages.filter((b) => BRAND_COPY[b.brand]);

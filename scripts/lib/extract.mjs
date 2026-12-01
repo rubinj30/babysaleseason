@@ -43,13 +43,13 @@ function ruleMatches(path, pattern) {
   return re.test(path);
 }
 
-export async function robotsAllowed(url) {
+export async function robotsAllowed(url, fetchImpl = globalThis.fetch) {
   const u = new URL(url);
   const origin = u.origin;
   if (!robotsCache.has(origin)) {
     let rules = [];
     try {
-      const r = await fetch(origin + '/robots.txt', { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(15000) });
+      const r = await fetchImpl(origin + '/robots.txt', { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(15000) });
       if (r.ok) rules = parseRobots(await r.text());
     } catch {}
     robotsCache.set(origin, rules);
@@ -191,22 +191,25 @@ export function extractShopifyJson(data) {
   return { price: best.p, priceHigh: high > best.p ? high : null, listPrice: list, currency: 'USD', availability: inStock.length ? 'InStock' : 'OutOfStock', method: 'shopify-ajax', name: data.title ?? null };
 }
 
-async function fetchShopifyJson(url) {
+async function fetchShopifyJson(url, fetchImpl) {
   const jsUrl = shopifyJsonUrl(url);
-  if (!jsUrl || !(await robotsAllowed(jsUrl))) return null;
+  if (!jsUrl || !(await robotsAllowed(jsUrl, fetchImpl))) return null;
   try {
-    const r = await fetch(jsUrl, { headers: { 'user-agent': USER_AGENT, accept: 'application/json', 'accept-language': 'en-US' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
+    const r = await fetchImpl(jsUrl, { headers: { 'user-agent': USER_AGENT, accept: 'application/json', 'accept-language': 'en-US' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
     if (!r.ok || !/json|javascript/i.test(r.headers.get('content-type') || '')) return null;
     const res = extractShopifyJson(await r.json());
     return res ? { ok: true, ...res, finalUrl: r.url } : null;
   } catch { return null; }
 }
 
-export async function fetchPrice(url) {
-  if (!(await robotsAllowed(url))) return { ok: false, error: 'disallowed-by-robots.txt' };
+// Fetch one product page and read its price. Never throws: returns { ok: true, price, ... } or { ok: false, error }.
+// Order: robots.txt check -> HTML page (JSON-LD, meta tags, embedded offers) -> on HTTP 403 only, the Shopify .js
+// fallback. `fetch` is the network adapter (global fetch in the refresh; a fixture fetch in scripts/tests).
+export async function fetchPrice(url, { fetch: fetchImpl = globalThis.fetch } = {}) {
+  if (!(await robotsAllowed(url, fetchImpl))) return { ok: false, error: 'disallowed-by-robots.txt' };
   try {
-    const r = await fetch(url, { headers: { 'user-agent': USER_AGENT, accept: 'text/html', 'accept-language': 'en-US' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
-    if (r.status === 403) return (await fetchShopifyJson(url)) ?? { ok: false, error: 'http-403', finalUrl: r.url };
+    const r = await fetchImpl(url, { headers: { 'user-agent': USER_AGENT, accept: 'text/html', 'accept-language': 'en-US' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
+    if (r.status === 403) return (await fetchShopifyJson(url, fetchImpl)) ?? { ok: false, error: 'http-403', finalUrl: r.url };
     if (!r.ok) return { ok: false, error: `http-${r.status}`, finalUrl: r.url };
     const html = await r.text();
     const res = extractPrice(html);

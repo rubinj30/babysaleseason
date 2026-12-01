@@ -9,6 +9,7 @@ import knownJson from '../../data/known-sale-prices.json';
 import imagesJson from '../../data/product-images.json';
 import { comparableKnownSale, computeVerdict, type Verdict } from './verdict';
 import { findOutliers } from './outliers';
+import { saleWindow } from './sale-window';
 
 export type Source = { title: string; url: string };
 export type Snapshot = {
@@ -164,14 +165,11 @@ export const byCategory = (cat: string) => productViews.filter((p) => p.category
 // ---------- Sale calendar ----------
 export type EventStatus = { state: 'live' | 'upcoming' | 'typical' | 'ended' | 'always'; occurrence: Occurrence | null; last: Occurrence | null; daysAway: number | null; label: string };
 
-export function eventStatus(e: SaleEvent): EventStatus {
+export function eventStatus(e: SaleEvent, today = TODAY): EventStatus {
   if (e.kind === 'always-on') return { state: 'always', occurrence: null, last: null, daysAway: null, label: 'Always on' };
-  const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
-  const live = occ.find((o) => o.start <= TODAY && o.end >= TODAY);
+  const { live, next, last } = saleWindow(e.occurrences, today);
   if (live) return { state: 'live', occurrence: live, last: live, daysAway: 0, label: 'Happening now' };
-  const next = occ.find((o) => o.start > TODAY);
-  if (next) return { state: 'upcoming', occurrence: next, last: occ.filter((o) => o.end < TODAY).pop() ?? null, daysAway: daysBetween(TODAY, next.start), label: next.announced === 'calendar' ? 'Date fixed by calendar' : 'Announced' };
-  const last = occ.filter((o) => o.end < TODAY).pop() ?? null;
+  if (next) return { state: 'upcoming', occurrence: next, last, daysAway: daysBetween(today, next.start), label: next.announced === 'calendar' ? 'Date fixed by calendar' : 'Announced' };
   if (last && e.typicalMonth) return { state: 'typical', occurrence: null, last, daysAway: null, label: `Typically ${e.typicalMonth}` };
   return { state: 'ended', occurrence: null, last, daysAway: null, label: last ? 'Ended' : 'Info' };
 }
