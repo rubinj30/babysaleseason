@@ -53,7 +53,7 @@ if (preview.length > 150) throw new Error(`preview text is ${preview.length} cha
 // Not an Amazon Associates site: plain Amazon links are fine, tagged/short ones are not.
 if (/babysaleseaso-20|href="[^"]*amzn\.|href="[^"]*amazon\.[^"]*[?&](tag|ascsubtag|linkCode)=/i.test(html) || /\bto=https?%3A%2F%2F(www\.)?amazon\.[^"&]*(%3F|%26)(tag|ascsubtag)%3D/i.test(html)) throw new Error('Tagged Amazon link found in the email HTML');
 
-const LABEL: Record<string, string> = { 'black-friday': 'Black Friday', 'cyber-monday': 'Cyber Monday' };
+const LABEL: Record<string, string> = { 'black-friday': 'Black Friday', 'cyber-monday': 'Cyber Monday', 'post-cyber-monday': 'After Cyber Monday' };
 const sendLong = new Date(sendDate + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).replace(/,(?= \w{3} )/, '');
 const title = arg('title') || `Issue #${issue}${edition && LABEL[edition] ? ' ' + LABEL[edition] : ''} (send ${sendLong}) DRAFT`;
 

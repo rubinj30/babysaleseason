@@ -1,5 +1,5 @@
 // Drafts a newsletter issue from the real data in /data.
-// Usage: npm run newsletter -- --issue=1 [--send-date=2026-11-02] [--edition=weekly|black-friday|cyber-monday]
+// Usage: npm run newsletter -- --issue=1 [--send-date=2026-11-02] [--edition=weekly|black-friday|cyber-monday|post-cyber-monday]
 //   Editions: issues 2, 3 and 4 default to black-friday, a later Cyber Monday issue can pass --edition=cyber-monday,
 //   everything else defaults to weekly.
 //   Black Friday / Cyber Monday issues are built the same way from the same data, so re-running the day before the
@@ -37,10 +37,13 @@ import { brandSiteTiedOrBest, isPreferredAffiliateBrand, isPreferredBrandSiteUrl
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const issue = Number(arg('issue') || 1);
 const SEND_DATE = arg('send-date') || TODAY; // the day the email goes out (display + "days to Black Friday")
-type Edition = 'weekly' | 'black-friday' | 'cyber-monday';
+type Edition = 'weekly' | 'black-friday' | 'cyber-monday' | 'post-cyber-monday';
 const EDITION = (arg('edition') || ({ 2: 'black-friday', 3: 'black-friday', 4: 'black-friday', 5: 'black-friday' } as Record<number, string>)[issue] || 'weekly') as Edition;
-if (!['weekly', 'black-friday', 'cyber-monday'].includes(EDITION)) throw new Error(`unknown --edition=${EDITION}`);
-const EDITION_LABEL: Record<Edition, string> = { weekly: '', 'black-friday': 'Black Friday', 'cyber-monday': 'Cyber Monday' };
+if (!['weekly', 'black-friday', 'cyber-monday', 'post-cyber-monday'].includes(EDITION)) throw new Error(`unknown --edition=${EDITION}`);
+const EDITION_LABEL: Record<Edition, string> = { weekly: '', 'black-friday': 'Black Friday', 'cyber-monday': 'Cyber Monday', 'post-cyber-monday': 'After Cyber Monday' };
+// post-cyber-monday (issue 6): the sales that are still going once Cyber Monday is over. Its deals and copy are hand-verified
+// in POST_* below (checked against the brands' own pages), not derived from the verdict rules, and it never says a sale "ends tonight".
+const POST = EDITION === 'post-cyber-monday';
 const sendDateLong = fmtDate(SEND_DATE, { month: 'long', day: 'numeric', year: 'numeric' });
 const FRESH_DAYS = 2;
 const CAMPAIGN = `issue-${issue}`;
@@ -435,7 +438,7 @@ const owletListWhat = () => {
 
 const bf = blackFriday();
 // This year's Black Friday occurrence is the one that hasn't ended by the send date (works before, during and after TODAY).
-const bfOcc = [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.end >= SEND_DATE) ?? bf.status.occurrence!;
+const bfOcc = [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.end >= SEND_DATE) ?? bf.status.occurrence ?? [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).pop()!; // after Cyber Monday: fall back to this year's (already ended) occurrence
 const bfLast = bf.event.occurrences.filter((o) => o.end < bfOcc.start).pop();
 const daysToBf = daysBetween(SEND_DATE, bfOcc.start);
 const bfWhen = daysToBf <= 0 ? 'today' : daysToBf === 1 ? 'tomorrow' : `${daysToBf} days away`;
@@ -447,12 +450,15 @@ const SUBJECT: Record<Edition, string> = {
   weekly: issue === 1 ? 'Expecting? Baby gear that\'s actually on sale now (and what to wait for)' : `Baby gear on sale now, ${daysToBf} days to Black Friday`,
   'black-friday': topDeals.length ? 'Black Friday baby gear: what\'s on sale now, and what to watch for' : 'Black Friday baby gear: what to watch for this week',
   'cyber-monday': topDeals.length ? 'Cyber Monday baby gear deals worth it (and what\'s still full price)' : 'Cyber Monday: what\'s actually on sale in baby gear',
+  'post-cyber-monday': "Cyber Monday's over, but a few baby gear sales are still going",
 };
 // Subject follows Jonathan's two-vs-many rule for official live brand sales (see liveBfList above).
 // This has to survive a rebuild: do not hardcode a Stokke-only subject while more than two sales are live.
 const twoBrandSubject = (a: string, b: string) => `${a} and ${b} have started their Black Friday sales`;
 const manyBrandSubject = 'See which brands have started their Black Friday sales';
-const subject = issue === 3 && SEND_DATE < STOKKE_SALE_START
+const subject = POST
+  ? SUBJECT[EDITION]
+  : issue === 3 && SEND_DATE < STOKKE_SALE_START
   ? "Black Friday deals are starting (and what's on sale now)"
   : liveBfList.length >= 3
     ? manyBrandSubject
@@ -464,12 +470,13 @@ const subject = issue === 3 && SEND_DATE < STOKKE_SALE_START
 // Preview: up to 3 deals in need order, short name + what it is. Qualifiers stay attached. Fewer deals if it won't fit in 150.
 const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi Mini', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp', 'stokke-yoyo3': 'Stokke YOYO³', 'stokke-clikk': 'Stokke Clikk', 'bugaboo-giraffe': 'Bugaboo Giraffe', 'bugaboo-fox-5-renew': 'Bugaboo Fox 5 Renew', 'miku-pro': 'Miku Pro', 'doona-plus': 'Doona+', 'doona-liki-trike-s3': 'Doona Liki S3', 'ergobaby-omni-classic': 'Ergobaby Omni Classic', 'uppababy-mesa-v3': 'UPPAbaby Mesa V3', 'uppababy-minu-v3': 'UPPAbaby Minu V3' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
-const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ' };
-const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.' };
+const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ', 'post-cyber-monday': '' };
+const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.', 'post-cyber-monday': '' };
 const PREVIEW_NONE: Record<Edition, string> = {
   weekly: 'Nothing clears our bar this week. Here\'s what to wait for.',
   'black-friday': `Black Friday is ${weekday(bfOcc.start)}. What went on sale last year, and the prices to beat this week.`,
   'cyber-monday': 'Nothing clears our bar yet. What\'s still full price, and the registry discount that beats most deals.',
+  'post-cyber-monday': "Stokke's sale runs through Dec 8, Ergobaby's US site says Dec 4, and SNOO is still 30% off with no new end date. Prices checked Dec 1.",
 };
 const previewFor = (n: number) => `${PREVIEW_LEAD[EDITION]}${topDeals.slice(0, n).map((d) => `${PREVIEW_NAME[d.slug] ?? d.name} ${fmtMoney(d.price)}${PREVIEW_QUAL[d.slug] ?? ''}`).join(', ')}.${PREVIEW_TAIL[EDITION]}`;
 let preview = PREVIEW_NONE[EDITION];
@@ -512,6 +519,7 @@ if (liveBfList.length >= 2 && topDeals.length) {
   }
   for (const t of candidates) { if (t.length <= 150) { preview = t; break; } }
 }
+if (POST) preview = PREVIEW_NONE[EDITION];
 if (preview.length > 150) throw new Error(`preview text is ${preview.length} chars; Mailchimp cuts it at 150`);
 
 // ---------- blocks (each renders to markdown and to email HTML) ----------
@@ -542,9 +550,57 @@ const stokkeUpcomingDeals: Deal[] = (['stokke-tripp-trapp', 'stokke-yoyo3', 'sto
   })
   .filter((d): d is Deal => !!d);
 
+// ---------- post-cyber-monday (issue 6): hand-verified, nothing ends "tonight" ----------
+// Checked on the brands' own pages Dec 1, 2026 between about 5:55 and 6:15 PM ET (JSON-LD / Shopify product JSON / sale pages).
+// Cut on purpose: Cybex (offers "until December 1st, 2026"), Bugaboo (terms end Dec 1 11:59 PM EST) and Owlet (window ended
+// Dec 1, prices already full) are in the "already over" paragraph, not the live list. Nanit is never in the email.
+// Doona has no published end date and retailers say Dec 1, so it is a hedged one-liner, not a card.
+type PostDeal = { slug: string; price: number; was: number; note: string; snapshotMustMatch?: boolean };
+const POST_DEALS: PostDeal[] = [
+  // stokke.com product JSON-LD, Dec 1: Tripp Trapp $265.00 (sale page: $349 regular), Clikk $119.20 (was $149), YOYO³ frame $299.00.
+  { slug: 'stokke-tripp-trapp', price: 265, was: 349, note: '24% off $349', snapshotMustMatch: true },
+  { slug: 'stokke-clikk', price: 119.2, was: 149, note: '20% off $149', snapshotMustMatch: true },
+  // The YOYO³ frame at this URL has been $299 since Nov 3 (see YOYO_FRAME_REGULAR), so it is not new for the Dec 8 sale.
+  { slug: 'stokke-yoyo3', price: 299, was: 399, note: '$299 since Nov 3, down from the $399 we tracked through Nov 2', snapshotMustMatch: true },
+  // ergobaby.com Shopify product JSON, Dec 1: sale price only on some colors. Our nightly snapshot still says $125 (an earlier 30% price);
+  // the live page is $134 (25% off $179) on most colors and $179 on Mesh Pearl Grey, Soft Olive and Camel.
+  { slug: 'ergobaby-omni-classic', price: 134, was: 179, note: '25% off $179 · most colors; Mesh Pearl Grey, Soft Olive and Camel are still $179' },
+  { slug: 'ergobaby-embrace', price: 74, was: 99, note: '25% off $99 · Cream and Heather Grey only; other colors $99' },
+  { slug: 'ergobaby-aerloom', price: 149, was: 249, note: '40% off $249 · all five colors we checked' },
+  // happiestbaby.com Dec 1: SNOO $1,396.50 (was $1,995), Certified Pre-Loved $976.50 (was $1,395).
+  { slug: 'happiest-baby-snoo', price: 1396.5, was: 1995, note: '30% off $1,995 · Certified Pre-Loved $976.50 (was $1,395)' },
+];
+const postDeal = (d: PostDeal, slot: string): Deal => {
+  const p = productViews.find((x) => x.slug === d.slug);
+  const row = p?.rows.find((r) => r.retailer === 'brand' && r.latest);
+  if (!p || !row) throw new Error(`no brand row for ${d.slug}`);
+  const snap = row.latest!.price;
+  if (d.snapshotMustMatch && Math.abs(snap - d.price) > 0.005) throw new Error(`${d.slug}: verified $${d.price} but the latest snapshot says $${snap}; re-verify before sending`);
+  const kind = KIND[d.slug] ?? CATEGORY_KIND[p.category] ?? '';
+  return { slug: p.slug, name: p.name, price: d.price, store: storeName(p, row), pageHref: site(p.path, slot), storeHref: storeLink(p, row), note: [kind, d.note].filter(Boolean).join(' · ') };
+};
+const postDeals = Object.fromEntries(POST_DEALS.map((d) => [d.slug, postDeal(d, `still-on-${d.slug}`)])) as Record<string, Deal>;
+const pushPostSections = () => {
+  B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **Cyber Monday is over, but a few official brand sales are still going.** Here's what I could confirm on Tuesday, Dec 1. I only give an end date when the brand itself gives one, and some of these could change by the time you read this, so check the price before you buy.` });
+  B.push({ t: 'h2', text: '🛍️ Still on when I checked' });
+  B.push({ t: 'p', text: `**[Stokke](${stokkeSaleHref()}):** the Black Friday and holiday sale runs **through Tuesday, Dec 8**, per Stokke's announcement. Tripp Trapp, Clikk and Nomi are 20% off or better, and Stokke's sale page also lists Snoozi at 35% off and Limas carriers at 30% off (we don't track those). Sale prices can vary by color or bundle.` });
+  B.push({ t: 'deals', items: [postDeals['stokke-tripp-trapp'], postDeals['stokke-clikk'], postDeals['stokke-yoyo3']] });
+  B.push({ t: 'p', text: `**[Ergobaby](${site('/brands/ergobaby', 'ergobaby')}):** Ergobaby's US site says its Cyber Week sale **ends 12/4** (it doesn't give a time or time zone). It's 25% off select best sellers and 40% off last-chance styles, and the discount depends on the color.` });
+  B.push({ t: 'deals', items: [postDeals['ergobaby-omni-classic'], postDeals['ergobaby-embrace'], postDeals['ergobaby-aerloom']] });
+  B.push({ t: 'p', text: `**[Happiest Baby](${site('/brands/happiest-baby', 'happiest-baby')}):** the published sale window ended Nov 29 at 11:59 p.m. PT ("or while supplies last"), but SNOO was still 30% off on Happiest Baby's site on Dec 1 and the homepage still had a Cyber Monday banner. They haven't published a new end date, so the price is live right now but could go any time. If it's on your list, I wouldn't wait.` });
+  B.push({ t: 'deals', items: [postDeals['happiest-baby-snoo']] });
+  B.push({ t: 'p', small: true, text: `Prices checked Dec 1, on each brand's own site. [Every deal, with sources →](${site('/black-friday-baby-gear', 'bf-guide')}) · [Full sale calendar →](${site('/sales-calendar', 'calendar')})` });
+  B.push({ t: 'h2', text: '🤞 Might already be gone' });
+  B.push({ t: 'p', text: `**[Doona](${site('/brands/doona', 'doona')}):** Doona's US store still had the Doona+ in Grey Hound at $450 (was $550) and the Liki Trike S3 in Grey Hound at $230 (was $280) on Dec 1. Doona doesn't publish an end date and retailers listed Dec 1 as the last day, so don't count on it.` });
+  B.push({ t: 'h2', text: '⏹️ Wrapped up' });
+  B.push({ t: 'p', text: `Cybex's and Bugaboo's official US sales were scheduled to finish on Dec 1, and Owlet's promo was too (Dream Sock $299.99, Dream Duo $379.99 and Dream Sight $99.99 were already back to full price when I checked). UPPAbaby's Greyson sale and its Cyber Monday James deal are over, and the Vista V3 Greyson was back to $999.99 on UPPAbaby's site on Dec 1. If you still see a sale price on any of these, treat it as a bonus, not a plan.` });
+};
+
 const B: Block[] = [];
 // Intro: the longer personal intro for the first two issues, then the short 2-sentence version.
-if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
+if (POST) {
+  pushPostSections();
+} else if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
   B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}), issue #3 of the paternity-leave side project I started to help parents catch the real baby-gear deals. **Black Friday is ${bfWhen}, but some of the better brand sales start earlier.** Here are the best prices we're seeing right now, then what's coming this month — including Stokke's holiday sale, Thursday, Nov 19 through Tuesday, Dec 8.` });
 } else if (liveBfList.length >= 3) {
   B.push({ t: 'p', text: `Hi, it's Jonathan from [BabySaleSeason](${site('/', 'intro')}). **Black Friday is ${bfWhen}, and several official brand sales are already live** — including Stokke's, through Tuesday, Dec 8, plus UPPAbaby's Greyson sale and Doona's US store sale. Here's which sales have started, then the best prices we're seeing right now.` });
@@ -566,7 +622,7 @@ if (EDITION === 'black-friday' && !(issue === 3 && SEND_DATE < STOKKE_SALE_START
   B.push({ t: 'p', text: `**Black Friday is ${weekday(bfOcc.start)}, ${md_(bfOcc.start)}, and Cyber Monday is ${md_(bfOcc.end)}.** Last year, brand sales started about a week early (around ${md_(bfLast!.start)}) and some ran into December ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. Here's what's on sale already and what to watch for.` });
 }
 
-if (liveBfList.length) {
+if (!POST && liveBfList.length) {
   B.push({ t: 'h2', text: '🛍️ Black Friday sales that are live' });
   B.push({ t: 'ul', items: liveBfList.map((s) => {
     const what = s.store === 'Owlet' ? owletListWhat() : s.what;
@@ -593,21 +649,23 @@ const goodPricesHeading = EDITION === 'cyber-monday'
     : (issue === 3 && SEND_DATE < STOKKE_SALE_START) || stokkeLive
       ? '🔥 Good prices right now'
       : '🔥 On sale right now';
-B.push({ t: 'h2', text: goodPricesHeading });
-if (topDeals.length) B.push({ t: 'deals', items: topDeals });
-else B.push({ t: 'p', text: 'Nothing clears our bar this week. That happens, and it\'s useful to know.' });
-if (liveAnnounced.length) B.push({ t: 'ul', items: liveAnnounced.map((a) => `**[${a.store}](${announcedLink(a)}):** ${a.what}, through ${md_(a.end)}`) });
-B.push(pricesChecked);
+if (!POST) {
+  B.push({ t: 'h2', text: goodPricesHeading });
+  if (topDeals.length) B.push({ t: 'deals', items: topDeals });
+  else B.push({ t: 'p', text: 'Nothing clears our bar this week. That happens, and it\'s useful to know.' });
+  if (liveAnnounced.length) B.push({ t: 'ul', items: liveAnnounced.map((a) => `**[${a.store}](${announcedLink(a)}):** ${a.what}, through ${md_(a.end)}`) });
+  B.push(pricesChecked);
+}
 B.push({ t: 'button', text: 'See every deal on BabySaleSeason →', href: site('/#good-deals', 'button-all-deals') });
 
-if (issue === 3 && SEND_DATE < STOKKE_SALE_START) {
+if (!POST && issue === 3 && SEND_DATE < STOKKE_SALE_START) {
   B.push({ t: 'h2', text: "🎄 Stokke's holiday sale starts Nov 19" });
   B.push({ t: 'p', text: `Stokke's holiday sale runs **Thursday, Nov 19 through Tuesday, Dec 8**. The percentages below are what Stokke announced. The sale hasn't started yet, so I don't have sale prices to share — just the prices we track today, so you know where each one stands.` });
   B.push({ t: 'deals', items: stokkeUpcomingDeals });
   // Limas is Stokke's carrier, Yoga is the bouncer (Morgane's Nov 10 email swapped the names; discounts and link IDs stay with the real products).
   B.push({ t: 'p', text: `Also in the sale, per Stokke (we don't track these, so I don't have current prices): Steps high chair up to 20% off, Flexi Bath up to 25%, Snoozi bassinet up to 35%, JetKids up to 25%, Limas carrier up to 30%, and the Yoga bouncer up to 20%.` });
   B.push({ t: 'p', small: true, text: `I'll check prices when it goes live and include them in a later email. [Stokke's sale page →](${stokkeSaleHref()}) · [Our Stokke page →](${site('/brands/stokke', 'stokke-brand')}) · [Black Friday guide →](${site('/black-friday-baby-gear', 'stokke-bf-guide')})` });
-} else if (stokkeLive) {
+} else if (!POST && stokkeLive) {
   const featuredAbove = topDeals.filter((d) => d.slug.startsWith('stokke-'));
   const featuredNames = featuredAbove.map((d) => d.name.replace(/^Stokke /, '')).join(', ').replace(/, ([^,]+)$/, ' and $1');
   const remaining = (['stokke-sleepi-mini', 'stokke-nomi', 'stokke-tripp-trapp', 'stokke-yoyo3', 'stokke-clikk'] as const)
@@ -672,7 +730,7 @@ const pushPlan = () => {
 };
 const pushRegistry = () => {
   B.push({ t: 'h2', text: '💡 Registry completion discounts' });
-  B.push({ t: 'p', text: EDITION === 'cyber-monday'
+  B.push({ t: 'p', text: EDITION === 'cyber-monday' || POST
     ? 'Missed a deal, or your stroller never went on sale? Once your registry is set up, most stores give you a discount on whatever is left before baby arrives, and it works on brands that rarely discount (hi, UPPAbaby):'
     : 'Once your registry is set up, most stores give you a discount on whatever is left before baby arrives. It\'s often the best deal on brands that rarely discount (hi, UPPAbaby):' });
   // From data/sale-events.json "registry-completion-discounts" (Amazon/Target/Babylist help pages), reworded for due dates.
@@ -684,7 +742,7 @@ const pushRegistry = () => {
   B.push({ t: 'ul', items: reg.details!.map((d) => `**${d.who}:** ${REG_LINE[d.who] ?? d.what.split(/(?<=\.) /)[0]}`) });
   B.push({ t: 'p', text: `Each needs the registry open 14 to 30 days first, so it pays to start early. [Rules, windows and how to start a registry →](${site('/registry-completion-discounts', 'registry')})` });
 };
-if (EDITION === 'cyber-monday') { pushRegistry(); pushPlan(); } else { pushPlan(); pushRegistry(); }
+if (EDITION === 'cyber-monday' || POST) { pushRegistry(); pushPlan(); } else { pushPlan(); pushRegistry(); }
 
 B.push({ t: 'hr' });
 B.push({ t: 'p', text: 'Not sure which stroller, car seat or crib to get, or when to buy it? Just hit reply. It comes straight to me, and I read every one. And if this was useful, forward it to a friend who\'s expecting.' });
@@ -696,7 +754,9 @@ B.push({ t: 'raw', md: `*You're getting this because you signed up at babysalese
 const issueLine = [`Issue #${issue}`, EDITION_LABEL[EDITION], sendDateLong].filter(Boolean).join(' · ');
 // The site signup form still uses SITE.newsletterName ("...and what to wait for").
 // On a live Black Friday issue, the email H1 should say the sales are on, not that you should wait.
-const headline = EDITION === 'black-friday' && (stokkeLive || liveBfList.length)
+const headline = POST
+  ? 'Baby gear sales still going after Cyber Monday'
+  : EDITION === 'black-friday' && (stokkeLive || liveBfList.length)
   ? 'Black Friday baby gear sales are live'
   : SITE.newsletterName;
 
