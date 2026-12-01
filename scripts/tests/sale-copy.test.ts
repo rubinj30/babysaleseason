@@ -45,7 +45,7 @@ assert.equal(note.includes('Nov 26'), false);
 
 // UPPAbaby: Greyson 20% off live from Nov 23, 2026 (verified Nov 23) (UPPAbaby); through Nov 30 per Car and Driver.
 // The shared wording lives in seo-copy (UPPA_BF_2026) and the BF guide uses it.
-assert.match(bf, /Live now: UPPAbaby/);
+assert.match(bf, /Ended: UPPAbaby/); // Greyson sale ended Nov 30 (homepage banner gone Dec 1)
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
@@ -106,7 +106,7 @@ for (const desc of [BRAND_COPY.Nuna.description, BRAND_COPY['Happiest Baby'].des
   assert.ok(desc.length >= 70 && desc.length <= 170, `${desc.length}: ${desc}`);
 }
 
-assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby takes 20% off its Greyson colorway from Nov 23, 2026; Car and Driver says through Nov 30. Only Greyson. Past UPPAbaby deals and today's prices.");
+assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby took 20% off its Greyson colorway Nov 23–30, 2026 (per UPPAbaby and Car and Driver). Only Greyson. Past UPPAbaby deals and today's prices.");
 assert.ok(BRAND_COPY.UPPAbaby.description.length <= 160, `UPPAbaby desc ${BRAND_COPY.UPPAbaby.description.length}`);
 
 assert.equal(snooSalePercent(), 30);
@@ -151,9 +151,9 @@ assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET 
 
 
 assert.equal(BRAND_COPY['Happiest Baby'].title.includes('will it be 30% off again'), false);
-assert.match(BRAND_COPY['Happiest Baby'].title, /now 30% off through Nov 29/);
-assert.match(BRAND_COPY['Happiest Baby'].h1, /now 30% off, through Nov 29/);
-assert.match(BRAND_COPY['Happiest Baby'].description, /30% off at Happiest Baby through Nov 29, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].title, /30% off \(published end Nov 29 passed\)/);
+assert.match(BRAND_COPY['Happiest Baby'].h1, /30% off, past the published Nov 29 end/);
+assert.match(BRAND_COPY['Happiest Baby'].description, /30% off at Happiest Baby.*published Nov 29, 2026 end/);
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
 
 const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;

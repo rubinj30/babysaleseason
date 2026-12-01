@@ -113,7 +113,7 @@ export const SRC = {
 // UPPAbaby Black Friday 2026, verified live Nov 23, 2026. UPPAbaby's pages give the start (Nov 23) but no end date;
 // the end date (Nov 30) is Car and Driver's (published Nov 19, 2026), so it's attributed to them.
 export const UPPA_BF_2026 =
-  'UPPAbaby\'s Greyson sale is live. Before it started, UPPAbaby\'s homepage said "Save 20% on the Greyson collection, beginning November 23rd"; on November 23, 2026 it says "Save 20% Off Greyson" ("limited time, limited inventory"), and its Black Friday page lists Greyson strollers, car seats and accessories (Vista V3, Cruz V3, Minu V3, Mesa V3, Aria V2, Rove, Alta V2 and more). That day UPPAbaby\'s Vista V3 page listed the Greyson (Charcoal Mélange) version at $799.99, against $999.99 for most other colors. UPPAbaby doesn\'t give an end date; Car and Driver (November 19, 2026) reports the sale runs November 23 through November 30, 2026. The 20% applies to the Greyson colorway only. On Cyber Monday, November 30, 2026, UPPAbaby\'s homepage says the Greyson sale "ends tonight" and adds a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page (Vista V3 James $799.99, was $999.99; Cruz V3 $719.99, was $899.99; Minu V3 $399.99, was $499.99; Aria V2 $319.99, was $399.99). Checked November 30, 2026.';
+  'UPPAbaby\'s Greyson sale started November 23 and, per UPPAbaby\'s homepage, ended the night of November 30; as of December 1 the homepage no longer shows the sale banner (the Greyson prices below were still listed on UPPAbaby\'s product pages in our December 1 check, which is not a promise they continue). Before it started, UPPAbaby\'s homepage said "Save 20% on the Greyson collection, beginning November 23rd"; on November 23, 2026 it says "Save 20% Off Greyson" ("limited time, limited inventory"), and its Black Friday page lists Greyson strollers, car seats and accessories (Vista V3, Cruz V3, Minu V3, Mesa V3, Aria V2, Rove, Alta V2 and more). That day UPPAbaby\'s Vista V3 page listed the Greyson (Charcoal Mélange) version at $799.99, against $999.99 for most other colors. UPPAbaby doesn\'t give an end date; Car and Driver (November 19, 2026) reports the sale runs November 23 through November 30, 2026. The 20% applies to the Greyson colorway only. On Cyber Monday, November 30, 2026, UPPAbaby\'s homepage said the Greyson sale "ends tonight" and added a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page (Vista V3 James $799.99, was $999.99; Cruz V3 $719.99, was $899.99; Minu V3 $399.99, was $499.99; Aria V2 $319.99, was $399.99). Checked November 30, 2026.';
 
 // `answerBox`, when set, is a short dated answer shown right under the page header (the question searchers ask, answered first).
 export type AnswerBox = { heading: string; text: string; checked: string; sources: Source[] };
@@ -122,9 +122,9 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     title: 'UPPAbaby Black Friday 2026: 20% off Greyson, Nov 23–30',
     metaTitle: 'UPPAbaby Black Friday 2026: 20% Off Greyson Nov 23–30',
     h1: 'UPPAbaby Black Friday 2026: 20% off Greyson, past deals & when it goes on sale',
-    description: 'UPPAbaby takes 20% off its Greyson colorway from Nov 23, 2026; Car and Driver says through Nov 30. Only Greyson. Past UPPAbaby deals and today\'s prices.',
+    description: 'UPPAbaby took 20% off its Greyson colorway Nov 23–30, 2026 (per UPPAbaby and Car and Driver). Only Greyson. Past UPPAbaby deals and today\'s prices.',
     answerBox: {
-      heading: 'UPPAbaby Black Friday 2026: 20% off Greyson',
+      heading: 'UPPAbaby Black Friday 2026: 20% off Greyson (ended Nov 30)',
       text: UPPA_BF_2026.replace(/ Checked [^.]*\.$/, ''),
       checked: '2026-11-30',
       sources: [SRC.uppaHome, SRC.uppaBf, SRC.cdUppa],
@@ -158,14 +158,14 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   'Happiest Baby': {
-    title: 'SNOO Black Friday 2026: now 30% off through Nov 29, price history',
-    h1: 'SNOO Black Friday 2026: now 30% off, through Nov 29',
-    description: 'SNOO is 30% off at Happiest Baby through Nov 29, 2026: $1,396.50, down from $1,995 (it was 25% off Nov 10–26). Same 30% as 2024 and 2025.',
+    title: 'SNOO Black Friday 2026: 30% off (published end Nov 29 passed), price history',
+    h1: 'SNOO Black Friday 2026: 30% off, past the published Nov 29 end',
+    description: 'SNOO was 30% off at Happiest Baby ($1,396.50, down from $1,995) through its published Nov 29, 2026 end and still showed that price Dec 1. It was 25% off Nov 10–26.',
     answer: {
       heading: 'Is SNOO 30% off again?',
       points: [
         { text: 'It was in 2024 and 2025. For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned, from about $1,695 to about $1,186, and the same discount showed up on Amazon. Forbes saw that sale live by November 18, 2025, running through December 1, and says it matched the 2024 Black Friday offer. Both years are history. They are not a 2026 price.', sources: [SRC.sheknowsSnoo, SRC.forbesSnoo] },
-        { text: 'For 2026, SNOO is marked down in Happiest Baby\'s Black Friday Sale. The sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30), only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change; it can\'t be combined with other promotions. Sale page reviewed November 27, 2026: the new SNOO Smart Sleeper Bassinet showed $1,995 struck through and $1,396.50 (30% off), and Certified Pre-Loved SNOO $1,395 struck through and $976.50 (30% off); the SNOO product page the same day listed $1,396.50 with a $1,995 compare-at price. That matches the 30% of 2024 and 2025. Earlier in the sale it was 25% off: from our November 10 review through November 26, the new SNOO was $1,496.25 and Pre-Loved $1,046.25. On November 8, before the sale started, SNOO was $1,995 with no struck-through price.', sources: [SRC.hbBf] },
+        { text: 'For 2026, SNOO is marked down in Happiest Baby\'s Black Friday Sale. The sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30), only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change; it can\'t be combined with other promotions. As of December 1, 2026 the published end has passed, but Happiest Baby\'s homepage still shows "Cyber Monday Sale 30% OFF SNOO & PRE-LOVED SNOO" and its SNOO listing still showed $1,396.50; no new end date is published, so treat the price as live but not guaranteed. Sale page reviewed November 27, 2026: the new SNOO Smart Sleeper Bassinet showed $1,995 struck through and $1,396.50 (30% off), and Certified Pre-Loved SNOO $1,395 struck through and $976.50 (30% off); the SNOO product page the same day listed $1,396.50 with a $1,995 compare-at price. That matches the 30% of 2024 and 2025. Earlier in the sale it was 25% off: from our November 10 review through November 26, the new SNOO was $1,496.25 and Pre-Loved $1,046.25. On November 8, before the sale started, SNOO was $1,995 with no struck-through price.', sources: [SRC.hbBf] },
         { text: 'A separate Early Access VIP page says its offer, with code VIP, runs from 12:00 a.m. PST on November 6, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 8, 2026 (2:59 a.m. ET on November 9), on the same site and delivery limits. On November 8 the new SNOO was $1,995 there too, with no struck-through price. No product card on that page showed a struck-through price. We did not test code VIP, so we are not calling any VIP-page item a verified discount.', sources: [SRC.hbEarly] },
       ],
     },
