@@ -106,7 +106,9 @@ for (const desc of [BRAND_COPY.Nuna.description, BRAND_COPY['Happiest Baby'].des
   assert.ok(desc.length >= 70 && desc.length <= 170, `${desc.length}: ${desc}`);
 }
 
-assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby took 20% off its Greyson colorway Nov 23–30, 2026 (per UPPAbaby and Car and Driver). Only Greyson. Past UPPAbaby deals and today's prices.");
+// Dec 1, 2026 rollover: Greyson/James back to full price on uppababy.com, so the title and description are undated.
+assert.equal(BRAND_COPY.UPPAbaby.title, 'UPPAbaby Sale 2026: Past Deals & When UPPAbaby Goes on Sale');
+assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby's Black Friday 2026 sale is over: 20% off Greyson ran Nov 23–30 and James was 20% off on Cyber Monday. Past UPPAbaby deals and today's prices.");
 assert.ok(BRAND_COPY.UPPAbaby.description.length <= 160, `UPPAbaby desc ${BRAND_COPY.UPPAbaby.description.length}`);
 
 assert.equal(snooSalePercent(), 30);

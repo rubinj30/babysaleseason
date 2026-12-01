@@ -110,28 +110,29 @@ export const SRC = {
 // Brand-page overrides (keyed by brand name in data/brands.json). Everything here is sourced or comes
 // from our own price data at build time (the brand page appends the live "what we see now" facts).
 // `title` is also the visible link text on the Black Friday page. `metaTitle`, when set, is the document title only.
+// Dec 1, 2026 (ET, ~9 AM): UPPAbaby rollover. Homepage has no sale banner (holiday "Kona" hero); Vista V3 JSON-LD lists Charcoal Mélange (Greyson) and Black (James, SKU 0303-VSO-NA-JMS) at $999.99, so the Greyson/James sale is over; BRAND_COPY.UPPAbaby retitled undated.
 // UPPAbaby Black Friday 2026, verified live Nov 23, 2026. UPPAbaby's pages give the start (Nov 23) but no end date;
 // the end date (Nov 30) is Car and Driver's (published Nov 19, 2026), so it's attributed to them.
 export const UPPA_BF_2026 =
-  'UPPAbaby\'s Greyson sale started November 23 and, per UPPAbaby\'s homepage, ended the night of November 30; as of December 1 the homepage no longer shows the sale banner (the Greyson prices below were still listed on UPPAbaby\'s product pages in our December 1 check, which is not a promise they continue). Before it started, UPPAbaby\'s homepage said "Save 20% on the Greyson collection, beginning November 23rd"; on November 23, 2026 it says "Save 20% Off Greyson" ("limited time, limited inventory"), and its Black Friday page lists Greyson strollers, car seats and accessories (Vista V3, Cruz V3, Minu V3, Mesa V3, Aria V2, Rove, Alta V2 and more). That day UPPAbaby\'s Vista V3 page listed the Greyson (Charcoal Mélange) version at $799.99, against $999.99 for most other colors. UPPAbaby doesn\'t give an end date; Car and Driver (November 19, 2026) reports the sale runs November 23 through November 30, 2026. The 20% applies to the Greyson colorway only. On Cyber Monday, November 30, 2026, UPPAbaby\'s homepage said the Greyson sale "ends tonight" and added a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page (Vista V3 James $799.99, was $999.99; Cruz V3 $719.99, was $899.99; Minu V3 $399.99, was $499.99; Aria V2 $319.99, was $399.99). Checked November 30, 2026.';
+  'UPPAbaby\'s Greyson sale started November 23 and, per UPPAbaby\'s homepage, ended the night of November 30. It is over: by the morning of December 1, 2026 the homepage no longer showed a sale banner, and UPPAbaby\'s Vista V3 page listed every color at full price again, including the Greyson (Charcoal Mélange) and James (Black) versions at $999.99. Before it started, UPPAbaby\'s homepage said "Save 20% on the Greyson collection, beginning November 23rd"; on November 23, 2026 it says "Save 20% Off Greyson" ("limited time, limited inventory"), and its Black Friday page lists Greyson strollers, car seats and accessories (Vista V3, Cruz V3, Minu V3, Mesa V3, Aria V2, Rove, Alta V2 and more). That day UPPAbaby\'s Vista V3 page listed the Greyson (Charcoal Mélange) version at $799.99, against $999.99 for most other colors. UPPAbaby doesn\'t give an end date; Car and Driver (November 19, 2026) reports the sale runs November 23 through November 30, 2026. The 20% applies to the Greyson colorway only. On Cyber Monday, November 30, 2026, UPPAbaby\'s homepage said the Greyson sale "ends tonight" and added a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page (Vista V3 James $799.99, was $999.99; Cruz V3 $719.99, was $899.99; Minu V3 $399.99, was $499.99; Aria V2 $319.99, was $399.99). Checked December 1, 2026.';
 
 // `answerBox`, when set, is a short dated answer shown right under the page header (the question searchers ask, answered first).
 export type AnswerBox = { heading: string; text: string; checked: string; sources: Source[] };
 export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1: string; description: string; answerBox?: AnswerBox; answer: Editorial }> = {
   UPPAbaby: {
-    title: 'UPPAbaby Black Friday 2026: 20% off Greyson, Nov 23–30',
-    metaTitle: 'UPPAbaby Black Friday 2026: 20% Off Greyson Nov 23–30',
-    h1: 'UPPAbaby Black Friday 2026: 20% off Greyson, past deals & when it goes on sale',
-    description: 'UPPAbaby took 20% off its Greyson colorway Nov 23–30, 2026 (per UPPAbaby and Car and Driver). Only Greyson. Past UPPAbaby deals and today\'s prices.',
+    title: 'UPPAbaby Sale 2026: Past Deals & When UPPAbaby Goes on Sale',
+    h1: 'UPPAbaby sale 2026: past deals & when UPPAbaby goes on sale',
+    description: 'UPPAbaby\'s Black Friday 2026 sale is over: 20% off Greyson ran Nov 23–30 and James was 20% off on Cyber Monday. Past UPPAbaby deals and today\'s prices.',
     answerBox: {
-      heading: 'UPPAbaby Black Friday 2026: 20% off Greyson (ended Nov 30)',
+      heading: 'Past deal: UPPAbaby Black Friday 2026 (ended Nov 30)',
       text: UPPA_BF_2026.replace(/ Checked [^.]*\.$/, ''),
-      checked: '2026-11-30',
+      checked: '2026-12-01',
       sources: [SRC.uppaHome, SRC.uppaBf, SRC.cdUppa],
     },
     answer: {
       heading: 'How UPPAbaby sales have gone',
       points: [
+        { text: 'Black Friday 2026 (past deal): 20% off the Greyson colorway from November 23 through November 30, 2026 (start date from UPPAbaby; end date per Car and Driver and UPPAbaby\'s "ends tonight" banner on November 30), e.g. Vista V3 Greyson $799.99 (was $999.99). On Cyber Monday, November 30 only, the James colorway was also 20% off (Vista V3 $799.99, Cruz V3 $719.99, Minu V3 $399.99, Aria V2 $319.99). Both were back to full price ($999.99 for the Vista V3) on December 1, 2026.', sources: [SRC.uppaBf, SRC.cdUppa] },
         { text: 'Black Friday is the main one. In 2025, retailers took about 20% off the Vista V3 and select Cruz V3 colors. Parents called it a "rare" sale.', sources: [SRC.parentsUppa] },
         { text: 'Retired colors get marked down. On May 13, 2026, UPPAbaby retired its Jake color and took 20% off select Jake products (Vista V3, Cruz V3, Minu V3, Minu Duo, Mesa V3, Aria V2, RumbleSeat V3, Bassinet V3) while supplies lasted. We verified this on UPPAbaby\'s Canadian site.', sources: [SRC.uppaJake] },
         { text: 'List prices came down in Sept 2025: Vista V3 $1,199.99 to $999.99, Cruz V3 $999.99 to $899.99, Minu V3 $549.99 to $499.99, Aria V2 $499.99 to $449.99, Rove $549.99 to $499.99.', sources: [SRC.uppaPriceCut] },

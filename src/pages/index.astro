@@ -6,7 +6,7 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
 import { SITE, CATEGORIES, isCoreCategory, FIRST_GIFTS } from '../config/site';
 import { isNoindexPath } from '../config/indexing.mjs';
-import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY } from '../lib/data';
+import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY, events, eventStatus } from '../lib/data';
 import { brandPages, brandQuestionName } from '../lib/seo';
 import { compareDealDiscount } from '../lib/preferred-affiliates';
 const saleBrands = [...brandPages].filter((b) => !isNoindexPath(b.path)).sort((a, b) => Number(a.products.every((p) => !isCoreCategory(p.category))) - Number(b.products.every((p) => !isCoreCategory(p.category))) || a.brand.localeCompare(b.brand));
@@ -16,6 +16,11 @@ const good = core.filter((p) => p.verdict.tone === 'good').sort(compareDealDisco
 const wait = core.filter((p) => p.verdict.tone === 'wait').sort((a, b) => (b.best?.price ?? 0) - (a.best?.price ?? 0)).slice(0, 6);
 const upcoming = calendarOrder().slice(0, 4);
 const bf = blackFriday();
+// After Black Friday/Cyber Monday ends and before another sale is announced in data/sale-events.json, the hero card
+// says we're between big sales instead of inventing a next date. It lists brand sales still running (sourced in sale-events.json).
+const bfAhead = ['upcoming', 'live'].includes(bf.status.state);
+const bfLast = bf.status.last;
+const liveBrandSales = events.filter((x) => x.kind === 'brand-sale' && eventStatus(x).state === 'live');
 const verified = core.filter((p) => p.best).length;
 const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
 ---
@@ -32,6 +37,7 @@ const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
       <p class="text-xs text-muted mt-4">{verified} of {core.length} products have a verified price today. Prices are read from public retailer pages and dated. Tracking started {fmtDate(firstTrackedDate)}.</p>
     </div>
     <div class="md:col-span-2">
+      {bfAhead ? (
       <div class="card p-6">
         <p class="text-xs uppercase tracking-wide text-muted">Next big sale</p>
         <p class="font-display text-2xl mt-1">{bf.event.name}</p>
@@ -40,6 +46,16 @@ const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
         <p class="text-sm mt-3">Last year, SNOO was 30% off and UPPAbaby had a rare sale. If something on your list is full price today, it's probably worth waiting.</p>
         <a href="/black-friday-baby-gear" class="text-sm underline text-clay-dark mt-3 inline-block">Black Friday baby gear guide: what went on sale last year →</a>
       </div>
+      ) : (
+      <div class="card p-6">
+        <p class="text-xs uppercase tracking-wide text-muted">Next big sale</p>
+        <p class="font-display text-2xl mt-1">Between big sales</p>
+        <p class="text-sm text-muted mt-2">{bfLast ? `${bf.event.name} ${bfLast.start.slice(0, 4)} ended ${fmtDate(bfLast.end, { month: 'short', day: 'numeric' })}.` : `${bf.event.name} has ended.`} No next big sale date is announced yet; we'll put it here once it is.</p>
+        {liveBrandSales.length > 0 && <p class="text-sm mt-3">Still running, per each brand: {liveBrandSales.map((x, i) => <>{i > 0 && '; '}<a class="underline" href={`/sales-calendar#${x.id}`}>{x.brand}</a> through {fmtDate(eventStatus(x).occurrence!.end, { month: 'short', day: 'numeric' })}</>)}.</p>}
+        <p class="text-sm mt-3">If something on your list is full price today, check its price history before you buy.</p>
+        <a href="/black-friday-baby-gear" class="text-sm underline text-clay-dark mt-3 inline-block">What went on sale for Black Friday →</a>
+      </div>
+      )}
     </div>
   </section>
 
