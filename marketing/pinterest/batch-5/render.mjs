@@ -163,7 +163,7 @@ ${row('Due May 1', 'Mar 2 · Target Mar 6', 'Amazon & Babylist · Target')}
 ${row('List', '$1,499', 'Bugaboo.com everyday price')}
 ${row('Nov 7', '$1,274.15 at MacroBaby', 'A short dip, then back to $1,499')}
 ${row('Nov 19', '$1,274.15 again', 'At Bugaboo, Albee Baby and MacroBaby')}
-${row('Nov 27', 'Still $1,274.15', 'At all three stores we track')}
+${row('Dec 2', 'Bugaboo & Albee $1,274.15', 'MacroBaby is back at $1,499')}
 </div>
 <div class="tip"><b>Price to beat:</b> $1,274.15 is 15% ($224.85) under list (calculated) and our lowest.</div>
 `, 'Fox 5 price history', C.skySoft),
