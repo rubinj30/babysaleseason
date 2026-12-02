@@ -74,7 +74,7 @@ Boards: Black Friday Baby Deals, Baby Gear Sales Calendar, Stroller & Car Seat B
 ## 10. Wed Dec 2, 8 PM ET
 - **Image:** `10-bugaboo-fox-5-renew-price-history.png`
 - **Title:** Bugaboo Fox 5 Renew Price History: $1,274.15 Is the Price to Beat
-- **Description:** Bugaboo Fox 5 Renew stroller price history since we started tracking Oct 16: $1,499 list on Bugaboo.com. MacroBaby dipped to $1,274.15 on Nov 7, then went back to $1,499. On Nov 19 it was back to $1,274.15 at Bugaboo, Albee Baby and MacroBaby, and all three still had it there on Nov 27. That's 15% ($224.85) under list (calculated) and the lowest we've seen. Below $1,300 is the number to wait for.
+- **Description:** Bugaboo Fox 5 Renew stroller price history since we started tracking Oct 16: $1,499 list on Bugaboo.com. MacroBaby dipped to $1,274.15 on Nov 7, then went back to $1,499. On Nov 19 it was back to $1,274.15 at Bugaboo, Albee Baby and MacroBaby. As of Dec 2, Bugaboo and Albee Baby still have it there; MacroBaby is back at $1,499. That's 15% ($224.85) under list (calculated) and the lowest we've seen. Below $1,300 is the number to wait for.
 - **URL:** https://babysaleseason.com/strollers/bugaboo-fox-5-renew?utm_source=pinterest&utm_medium=social&utm_campaign=batch5
 - **Board:** Stroller & Car Seat Buying Tips
 
