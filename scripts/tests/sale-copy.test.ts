@@ -1,7 +1,7 @@
 // Locks the November 8, 2026 sale-announcement corrections and the November 10, 2026 live-SNOO-sale update. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END } from '../../src/config/seo-copy';
+import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END, UPPA_BF_2026 } from '../../src/config/seo-copy';
 import { fmtDate, fmtMoney, productViews, type ProductView } from '../../src/lib/data';
 import { BF_META_HISTORY, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
 import { snooFacts, snooFaqs } from '../../src/lib/snoo';
@@ -49,6 +49,13 @@ assert.match(bf, /Ended: UPPAbaby/); // Greyson sale ended Nov 30 (homepage bann
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
+// Dec 2, 2026 rollover: Cybex, Owlet, Babyletto and UPPAbaby ended and moved to the past-deals section; SNOO, Doona, Nanit and Stokke still live.
+for (const b of ['UPPAbaby', 'Cybex', 'Babyletto', 'Owlet']) assert.match(bf, new RegExp(`  ${b}: \\{ ended: true,`));
+for (const b of ['Doona', 'Nanit']) assert.equal(new RegExp(`  ${b}: \\{ ended: true,`).test(bf), false);
+assert.match(bf, /id="ended-2026"/);
+assert.match(bf, /const BF_REVIEWED = '2026-12-02'/);
+assert.equal(/Cybex: \{[^\n]*Live now/.test(bf) || /Owlet: \{[^\n]*Live now/.test(bf), false);
+assert.ok(UPPA_BF_2026.includes('said the Greyson sale "ends tonight" and added a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page'), 'BF page past-tense rewrite of UPPA_BF_2026 still matches');
 assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-28'/);
 assert.match(src, /SNOO_SALE_VERIFIED = '2026-11-27'/);
 assert.match(src, /SNOO_SALE_PRICE = 1396\.5/);
