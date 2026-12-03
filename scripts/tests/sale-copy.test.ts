@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END, UPPA_BF_2026 } from '../../src/config/seo-copy';
 import { fmtDate, fmtMoney, productViews, type ProductView } from '../../src/lib/data';
-import { BF_META_HISTORY, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
+import { BF_META_2026, BF_META_HISTORY, BF_META_RECAP, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
 import { snooFacts, snooFaqs } from '../../src/lib/snoo';
 import { faqLd } from '../../src/lib/seo';
 
@@ -49,11 +49,13 @@ assert.match(bf, /Ended: UPPAbaby/); // Greyson sale ended Nov 30 (homepage bann
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-// Dec 2, 2026 rollover: Cybex, Owlet, Babyletto and UPPAbaby ended and moved to the past-deals section; SNOO, Doona, Nanit and Stokke still live.
+// Dec 3, 2026 recap: Cybex, Owlet, Babyletto and UPPAbaby stay in the past-deals section; SNOO, Doona, Nanit and Stokke still live.
 for (const b of ['UPPAbaby', 'Cybex', 'Babyletto', 'Owlet']) assert.match(bf, new RegExp(`  ${b}: \\{ ended: true,`));
 for (const b of ['Doona', 'Nanit']) assert.equal(new RegExp(`  ${b}: \\{ ended: true,`).test(bf), false);
 assert.match(bf, /id="ended-2026"/);
-assert.match(bf, /const BF_REVIEWED = '2026-12-02'/);
+assert.match(bf, /id="still-on-sale"/);
+assert.match(bf, /What Actually Went on Sale/);
+assert.match(bf, /const BF_REVIEWED = '2026-12-03'/);
 assert.equal(/Cybex: \{[^\n]*Live now/.test(bf) || /Owlet: \{[^\n]*Live now/.test(bf), false);
 assert.ok(UPPA_BF_2026.includes('said the Greyson sale "ends tonight" and added a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page'), 'BF page past-tense rewrite of UPPA_BF_2026 still matches');
 assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-28'/);
@@ -122,13 +124,16 @@ assert.equal(snooSalePercent(), 30);
 const n = productViews.length;
 const both = blackFridayMetaDescription(n, '2026-11-12');
 assert.equal(both, `SNOO is 30% off through Nov 29 and Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${n} products we track.`);
-const snooOnly = blackFridayMetaDescription(n, '2026-11-30'); // day after SNOO_SALE_END
+const snooOnly = blackFridayMetaDescription(n, '2026-11-30'); // day after SNOO_SALE_END, still inside the BF window
 assert.equal(snooOnly, `Stokke's sale runs Nov 19–Dec 8. See what UPPAbaby and Cybex cut last Black Friday, plus prices on the ${n} products we track.`);
 assert.equal(blackFridayMetaDescription(n, SNOO_SALE_END).startsWith('SNOO is 30% off'), true); // end date inclusive
+const recap = blackFridayMetaDescription(n, '2026-12-03');
+assert.equal(recap, BF_META_RECAP(n));
+assert.equal(recap.startsWith("Stokke's sale runs"), false);
 const after = blackFridayMetaDescription(n, '2026-12-09');
-assert.equal(after, BF_META_HISTORY(n));
-assert.equal(blackFridayMetaDescription(n, '2026-12-08').startsWith("Stokke's sale runs"), true); // Stokke end inclusive
-for (const [label, desc] of [['both', both], ['snoo-ended', snooOnly], ['fallback', after], ['history', BF_META_HISTORY(n)]] as const) {
+assert.equal(after, BF_META_2026(n));
+assert.equal(blackFridayMetaDescription(n, '2026-12-08'), BF_META_RECAP(n)); // Stokke still live; recap, not a Stokke-led clause
+for (const [label, desc] of [['both', both], ['snoo-ended', snooOnly], ['recap', recap], ['fallback', after], ['history', BF_META_HISTORY(n)]] as const) {
   assert.ok(desc.length >= 120 && desc.length <= 160, `${label} ${desc.length}: ${desc}`);
 }
 

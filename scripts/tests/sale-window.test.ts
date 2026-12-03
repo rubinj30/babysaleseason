@@ -60,12 +60,15 @@ assert.equal(eventStatus(ev([bf2025, bf2026]), '2026-12-01').state, 'ended');
 assert.equal(eventStatus(ev([bf2025, bf2026], { typicalMonth: 'November' }), '2026-12-01').label, 'Typically November');
 assert.equal(eventStatus(ev([], { kind: 'always-on' }), '2026-12-01').state, 'always');
 
-// Black Friday meta: the Stokke clause stays through its end date and drops the day after.
+// Black Friday meta: after the 2026 window, recap framing is used; it does not lead with Stokke's dates.
+// The Stokke occurrence itself stays current through its end date and drops the day after.
 const stokke = ev([o('2026-11-19', '2026-12-08')], { id: 'stokke-holiday-sale', kind: 'brand-sale', brand: 'Stokke' });
 assert.equal(currentStokkeSale('2026-12-08', [stokke])?.end, '2026-12-08');
 assert.equal(currentStokkeSale('2026-12-09', [stokke]), null);
-assert.match(blackFridayMetaDescription(80, '2026-12-08', [stokke]), /Stokke's sale runs Nov 19–Dec 8/);
+assert.match(blackFridayMetaDescription(80, '2026-12-08', [stokke]), /What actually went on sale for Black Friday 2026/);
+assert.doesNotMatch(blackFridayMetaDescription(80, '2026-12-08', [stokke]), /Stokke's sale runs/);
 assert.doesNotMatch(blackFridayMetaDescription(80, '2026-12-09', [stokke]), /Stokke's sale runs/);
+assert.match(blackFridayMetaDescription(80, '2026-12-09', [stokke]), /including SNOO, Stokke, Nanit and Doona/);
 assert.equal(saleNotEnded('2026-11-30', '2026-11-30'), true);
 assert.equal(saleNotEnded('2026-11-30', '2026-12-01'), false);
 
