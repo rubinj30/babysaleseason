@@ -159,15 +159,15 @@ ${row('9–12 months', 'Convertible car seat', 'Or when baby nears the infant se
 
 '10-ergobaby-embrace-price-history': shell(`
 <div class="kicker">Price history</div>
-<h1 style="font-size:84px">Ergobaby Embrace: <em>$74</em></h1>
+<h1 style="font-size:76px">Ergobaby Embrace: <em>$74 is over</em></h1>
 <p class="sub">Newborn carrier, list $99. Prices since we started tracking Oct 16:</p>
 <div class="rows" style="gap:14px">
 ${row('Oct 16–<br>Nov 19', '$99', 'Ergobaby.com and Albee Baby')}
 ${row('Nov 20', '$74 · $25 off', 'Ergobaby.com · 25% off (calculated)')}
-${row('Dec 4', '$74–$99 by color', 'Ergobaby.com · Albee Baby $99')}
+${row('Dec 6', '$99 again', 'Ergobaby.com and Albee Baby · list price')}
 ${row('Holiday 2025', 'Up to 40% off', 'Select carriers through Dec 31, 2025')}
 </div>
-<div class="tip"><b>No end date published</b> for this price, so check before you buy.</div>
+<div class="tip"><b>Price checked Dec 6.</b> Another sale is possible, but none announced. Check before you buy.</div>
 `, 'Embrace prices', C.honeySoft),
 
 '11-infant-car-seat-due-spring-2027': shell(`

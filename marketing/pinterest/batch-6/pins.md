@@ -75,8 +75,8 @@ Boards: Baby Gear Sales Calendar, Stroller & Car Seat Buying Tips, Baby's First 
 
 ## 10. Wed Dec 9, 8 PM ET
 - **Image:** `10-ergobaby-embrace-price-history.png`
-- **Title:** Ergobaby Embrace Price History: $74 on Ergobaby.com (List $99), Checked Dec 4
-- **Description:** Ergobaby Embrace newborn carrier, price history since Oct 16: $99 at Ergobaby.com and Albee Baby until Nov 20, when Ergobaby.com dropped it to $74 ($25, or 25%, off; calculated). On Dec 4 it was still $74–$99 depending on color at Ergobaby.com and $99 at Albee Baby. Ergobaby runs long holiday sales: in 2025 it had up to 40% off select carriers through Dec 31. No end date is published for this price, so check before you buy. A nice gift for an expecting friend.
+- **Title:** Ergobaby Embrace Price History: $74 Sale Ended, Back to $99 List (Checked Dec 6)
+- **Description:** Ergobaby Embrace newborn carrier, price history since Oct 16: $99 at Ergobaby.com and Albee Baby until Nov 20, when Ergobaby.com dropped it to $74 ($25, or 25%, off; calculated). By Dec 6 Ergobaby.com was back to $99 at both stores, so that price is over. Ergobaby runs long holiday sales: in 2025 it had up to 40% off select carriers through Dec 31, so another round is possible, but we haven't seen one announced. Check the current price before you buy. A nice gift for an expecting friend.
 - **URL:** https://babysaleseason.com/carriers/ergobaby-embrace?utm_source=pinterest&utm_medium=social&utm_campaign=batch6
 - **Board:** Baby Gear Sales Calendar
 
