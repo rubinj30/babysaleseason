@@ -49,13 +49,13 @@ assert.match(bf, /Ended: UPPAbaby/); // Greyson sale ended Nov 30 (homepage bann
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-// Dec 3, 2026 recap: Cybex, Owlet, Babyletto and UPPAbaby stay in the past-deals section; SNOO, Doona, Nanit and Stokke still live.
-for (const b of ['UPPAbaby', 'Cybex', 'Babyletto', 'Owlet']) assert.match(bf, new RegExp(`  ${b}: \\{ ended: true,`));
-for (const b of ['Doona', 'Nanit']) assert.equal(new RegExp(`  ${b}: \\{ ended: true,`).test(bf), false);
+// Dec 7, 2026 recap: SNOO (Happiest Baby) and Doona ended Dec 7; only Nanit and Stokke still live.
+for (const b of ['UPPAbaby', 'Cybex', 'Babyletto', 'Owlet', 'Happiest Baby', 'Doona']) assert.match(bf, new RegExp(`  '?${b}'?: \\{ ended: true,`));
+for (const b of ['Nanit']) assert.equal(new RegExp(`  ${b}: \\{ ended: true,`).test(bf), false);
 assert.match(bf, /id="ended-2026"/);
 assert.match(bf, /id="still-on-sale"/);
 assert.match(bf, /What Actually Went on Sale/);
-assert.match(bf, /const BF_REVIEWED = '2026-12-03'/);
+assert.match(bf, /const BF_REVIEWED = '2026-12-07'/);
 assert.equal(/Cybex: \{[^\n]*Live now/.test(bf) || /Owlet: \{[^\n]*Live now/.test(bf), false);
 assert.ok(UPPA_BF_2026.includes('said the Greyson sale "ends tonight" and added a Cyber Monday surprise: 20% off the James colorway, "today only" on its Black Friday Cyber Monday page'), 'BF page past-tense rewrite of UPPA_BF_2026 still matches');
 assert.match(src, /SALE_ANNOUNCEMENTS_REVIEWED = '2026-11-28'/);
@@ -171,8 +171,8 @@ assert.match(BRAND_COPY['Happiest Baby'].description, /30% off at Happiest Baby.
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
 
 const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;
-assert.equal(liveSnoo.verdict.label, 'Good price'); // Nov 27, 2026: $1,396.50 = 30% off $1,995
-assert.match(liveSnoo.verdict.reason, /at or below the best verified past sale, adjusted for the list-price change since then/);
+assert.equal(liveSnoo.verdict.label, 'Wait'); // Dec 7, 2026: sale ended, brand back to $1,995 (Nov 27 was $1,396.50 = 30% off)
+assert.match(liveSnoo.verdict.reason, /above the best verified past sale, adjusted for the list-price change since then/);
 assert.equal(liveSnoo.knownSales[0].price, 1186.5); // displayed 2025 dollar price is unchanged
 assert.equal(liveSnoo.knownSales[0].listPrice, 1695);
 

@@ -20,7 +20,7 @@
       "low": 899.99,
       "high": 999.99,
       "source": "https://uppababy.com/strollers/full-size/vista-v3/",
-      "verifiedOn": "2026-10-16",
+      "verifiedOn": "2026-12-07",
       "note": "Brand-site price varies by color/version"
     }
   },
@@ -126,7 +126,7 @@
     "name": "Nuna SWIV",
     "brand": "Nuna",
     "category": "strollers",
-    "tagline": "Lightweight, 360\u00b0 swivel wheels",
+    "tagline": "Lightweight, 360° swivel wheels",
     "msrp": null,
     "retailers": [
       {
@@ -172,7 +172,12 @@
     "brand": "Bugaboo",
     "category": "strollers",
     "tagline": "Ultra-compact travel stroller",
-    "msrp": null,
+    "msrp": {
+      "amount": 599,
+      "source": "https://www.bugaboo.com/us-en/strollers/bugaboo-butterfly-2/bugaboo-butterfly-2-complete-black-heritage-black-heritage-black-100338028.html",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "retailers": [
       {
         "retailer": "brand",
@@ -219,7 +224,7 @@
   },
   {
     "slug": "stokke-yoyo3",
-    "name": "Stokke YOYO\u00b3",
+    "name": "Stokke YOYO³",
     "brand": "Stokke",
     "category": "strollers",
     "tagline": "Iconic carry-on travel stroller",
@@ -239,7 +244,12 @@
     "brand": "Thule",
     "category": "strollers",
     "tagline": "Jogging stroller",
-    "msrp": null,
+    "msrp": {
+      "amount": 799.95,
+      "source": "https://www.thule.com/en-us/strollers/jogging-strollers/thule-urban-glide-3-_-10101711",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "retailers": [
       {
         "retailer": "brand",
@@ -604,7 +614,7 @@
       "low": 299.99,
       "high": 379,
       "source": "https://uppababy.com/at-home/playard/remi/",
-      "verifiedOn": "2026-10-16",
+      "verifiedOn": "2026-12-07",
       "note": "Brand-site price varies by color/version"
     }
   },
@@ -637,9 +647,9 @@
     ],
     "brandPriceRange": {
       "low": 1499,
-      "high": 1799,
+      "high": 1899,
       "source": "https://cradlewise.com/en-US/product/smart-crib",
-      "verifiedOn": "2026-10-16",
+      "verifiedOn": "2026-12-07",
       "note": "Brand-site price varies by color/version"
     }
   },
@@ -669,7 +679,12 @@
     "brand": "Nanit",
     "category": "monitors",
     "tagline": "Overhead camera with sleep tracking",
-    "msrp": null,
+    "msrp": {
+      "amount": 289.99,
+      "source": "https://www.nanit.com/products/smart-baby-monitor",
+      "basis": "Brand site's listed original price",
+      "verifiedOn": "2026-12-07"
+    },
     "retailers": [
       {
         "retailer": "brand",
@@ -919,7 +934,12 @@
     "brand": "Ergobaby",
     "category": "carriers",
     "tagline": "Newborn-to-toddler carrier",
-    "msrp": null,
+    "msrp": {
+      "amount": 219,
+      "source": "https://ergobaby.com/products/omni-deluxe-baby-carrier",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "retailers": [
       {
         "retailer": "brand",
@@ -1005,8 +1025,8 @@
   },
   {
     "slug": "babybjorn-harmony",
-    "name": "BabyBj\u00f6rn Baby Carrier Harmony",
-    "brand": "BabyBj\u00f6rn",
+    "name": "BabyBjörn Baby Carrier Harmony",
+    "brand": "BabyBjörn",
     "category": "carriers",
     "tagline": "Premium mesh carrier",
     "msrp": {
@@ -1032,8 +1052,8 @@
   },
   {
     "slug": "babybjorn-mini",
-    "name": "BabyBj\u00f6rn Baby Carrier Mini",
-    "brand": "BabyBj\u00f6rn",
+    "name": "BabyBjörn Baby Carrier Mini",
+    "brand": "BabyBjörn",
     "category": "carriers",
     "tagline": "Simple newborn carrier",
     "msrp": {
@@ -1288,7 +1308,12 @@
     "category": "strollers",
     "tagline": "Simpler folding trike",
     "note": "Black Friday price of $230 is for Grey Hound; other colors we checked are still $280.",
-    "msrp": null,
+    "msrp": {
+      "amount": 280,
+      "source": "https://www.us.doona.com/products/s3-grey-hound",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "retailers": [
       {
         "retailer": "brand",
@@ -1313,7 +1338,12 @@
     "ageLabel": "1+ years old",
     "assembled": "15.5\" H x 27\" W x 29\" D",
     "setting": "indoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 69.99,
+      "source": "https://www.step2.com/products/sports-tastic-activity-center",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 69.99,
       "high": 69.99,
@@ -1337,7 +1367,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "57.5\" H x 25\" W x 66.5\" D",
     "setting": "indoor/outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 199.99,
+      "source": "https://www.step2.com/products/naturally-playful-lookout-treehouse",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 199.99,
       "high": 199.99,
@@ -1361,7 +1396,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "43.5\" H x 33.25\" W x 52.5\" D",
     "setting": "indoor/outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 169.99,
+      "source": "https://www.step2.com/products/panda-climber",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 169.99,
       "high": 169.99,
@@ -1385,7 +1425,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "38.25\" H x 53.25\" W x 35.75\" D",
     "setting": "indoor/outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 149.99,
+      "source": "https://www.step2.com/products/play-ball-fun-climber",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 149.99,
       "high": 149.99,
@@ -1409,7 +1454,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "49.75\" H x 53.25\" W x 33.75\" D",
     "setting": "outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 269.99,
+      "source": "https://www.step2.com/products/neat-tidy-cottage-homestyle-edition-gray",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 269.99,
       "high": 269.99,
@@ -1433,7 +1483,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "39.5\" H x 41\" W x 19.5\" D",
     "setting": "outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 169.99,
+      "source": "https://www.step2.com/products/all-around-canopy-wagon",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 169.99,
       "high": 169.99,
@@ -1486,7 +1541,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "34\" H x 19\" W x 46\" D",
     "setting": "outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 99.99,
+      "source": "https://www.step2.com/products/whisper-ride-cruiser",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 99.99,
       "high": 99.99,
@@ -1510,7 +1570,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "32\" H x 24\" W x 39\" D",
     "setting": "outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 89.99,
+      "source": "https://www.step2.com/products/rain-showers-splash-pond-water-table",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 89.99,
       "high": 89.99,
@@ -1534,7 +1599,12 @@
     "ageLabel": "2+ years old",
     "assembled": "44.75\" H x 35.5\" W x 15.5\" D",
     "setting": "indoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 259.99,
+      "source": "https://www.step2.com/products/lifestyle-dream-kitchen",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 259.99,
       "high": 259.99,
@@ -1558,7 +1628,12 @@
     "ageLabel": "2+ years old",
     "assembled": "46\" H x 39\" W x 16.75\" D",
     "setting": "indoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 179.99,
+      "source": "https://www.step2.com/products/great-gourmet-kitchen",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 179.99,
       "high": 179.99,
@@ -1582,7 +1657,12 @@
     "ageLabel": "2+ years old",
     "assembled": "40.88\" H x 35.75\" W x 12.5\" D",
     "setting": "indoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 139.99,
+      "source": "https://www.step2.com/products/fun-with-friends-kitchen",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 139.99,
       "high": 139.99,
@@ -1606,7 +1686,12 @@
     "ageLabel": "2+ years old",
     "assembled": "58\" H x 58.75\" W x 50.13\" D",
     "setting": "outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 599.99,
+      "source": "https://www.step2.com/products/charming-cottage",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 599.99,
       "high": 599.99,
@@ -1630,7 +1715,12 @@
     "ageLabel": "2+ years old",
     "assembled": "53.75\" H x 47\" W x 75\" D",
     "setting": "outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 399.99,
+      "source": "https://www.step2.com/products/naturally-playful-woodland-climber-ii",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 399.99,
       "high": 399.99,
@@ -1654,7 +1744,12 @@
     "ageLabel": "2+ years old",
     "assembled": "12.75\" H x 110\" W x 27\" D",
     "setting": "indoor/outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 139.99,
+      "source": "https://www.step2.com/products/up-down-roller-coaster-platinum-edition",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 139.99,
       "high": 139.99,
@@ -1678,7 +1773,12 @@
     "ageLabel": "1.5+ years old",
     "assembled": "35.5\" H x 40.75\" W x 17.38\" D",
     "setting": "outdoor",
-    "msrp": null,
+    "msrp": {
+      "amount": 89.99,
+      "source": "https://www.step2.com/products/push-around-buggy-gt",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 89.99,
       "high": 89.99,
@@ -1701,7 +1801,12 @@
     "tagline": "A toddler bed that converts to a twin",
     "ageLabel": "3+ years old",
     "assembled": "46.75\" H x 16.25\" W x 86.25\" D",
-    "msrp": null,
+    "msrp": {
+      "amount": 349.99,
+      "source": "https://www.step2.com/products/roadster-toddler-to-twin-bed",
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2026-12-07"
+    },
     "brandPriceRange": {
       "low": 349.99,
       "high": 349.99,
