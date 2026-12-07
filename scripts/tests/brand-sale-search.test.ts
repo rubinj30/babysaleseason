@@ -38,12 +38,15 @@ for (const b of ['UPPAbaby', 'Nuna', 'Doona']) {
 }
 assert.equal(BRAND_COPY.Nuna.metaTitle, 'Nuna Black Friday 2026: Does Nuna Go on Sale?');
 assert.match(BRAND_COPY.Stokke.answer.points.map((pt) => pt.sources?.map((s) => s.url).join(' ') ?? '').join(' '), /web\.archive\.org\/web\/20251213004425/);
-assert.equal(BRAND_COPY.Doona.metaTitle, 'Doona Black Friday 2026: Sale Dates, Past Deals & Prices');
-assert.match(BRAND_COPY.Doona.answerBox!.text, /Yes, on select colors/);
+assert.equal(BRAND_COPY.Doona.metaTitle, 'When does Doona go on sale? Past Deals & Prices');
+assert.match(BRAND_COPY.Doona.answerBox!.text, /Yes, on select colors, and that sale has ended/);
 assert.match(BRAND_COPY.Doona.answerBox!.text, /\$450 \(was \$550\)/);
 assert.match(BRAND_COPY.Doona.answerBox!.text, /Grey Hound and Ocean Blue/);
-assert.match(BRAND_COPY.Doona.answerBox!.text, /Doona does not state an end date/);
-assert.match(BRAND_COPY.Doona.answerBox!.text, /Albee Baby say the promo ends December 1, 2026/);
+assert.match(BRAND_COPY.Doona.answerBox!.text, /Doona did not state an end date/);
+assert.match(BRAND_COPY.Doona.answerBox!.text, /Albee Baby said the promo ended December 1, 2026/);
+assert.match(BRAND_COPY.Doona.answerBox!.text, /December 7, 2026/);
+assert.match(BRAND_COPY.Doona.answerBox!.text, /back to \$550/);
+assert.equal(BRAND_COPY.Doona.answerBox!.checked, '2026-12-07');
 
 // Step2 pages stay up but are noindexed.
 assert.ok(isNoindexPath('/brands/step2'));

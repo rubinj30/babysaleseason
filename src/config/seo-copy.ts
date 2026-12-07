@@ -1,17 +1,17 @@
-// Seasonal SEO copy in one place. After Cyber Monday (Nov 30, 2026), switch SEASONAL_TITLE_SUFFIX to
-// 'next sale date' and SEASONAL_DESC_PHRASE to 'the next sale'. Every product title and description follows.
-import type { Source } from '../lib/data';
+// Seasonal SEO copy in one place. Product titles use an evergreen suffix (SEASONAL_TITLE_SUFFIX).
+// Product meta descriptions are built separately and are not rewritten by this suffix.
+import { TODAY, productViews, type Source, type ProductView } from '../lib/data';
+import { stokkeHolidaySaleCurrent } from '../lib/brand-sale-status';
 
-export const SEASONAL_TITLE_SUFFIX = 'Black Friday 2026';
+export const SEASONAL_TITLE_SUFFIX = 'next sale';
 export const SEASONAL_DESC_PHRASE = 'Black Friday 2026';
 
-// "[Product] sale: price history & Black Friday 2026". People search "<product> sale", so it leads.
+// "[Product] sale: price history & next sale". People search "<product> sale", so it leads.
 // Trimmed gracefully for long names (~60 chars preferred, 65 max).
 export function productTitle(name: string, max = 65) {
   const options = [
     `${name} sale: price history & ${SEASONAL_TITLE_SUFFIX}`,
-    `${name} sale: ${SEASONAL_TITLE_SUFFIX} & price history`,
-    `${name} sale & ${SEASONAL_TITLE_SUFFIX} price`,
+    `${name} sale: price history`,
     `${name} sale & price history`,
   ];
   return options.find((t) => t.length <= 60) ?? options.find((t) => t.length <= max) ?? options[options.length - 1];
@@ -95,6 +95,7 @@ export const SRC = {
   shompCybex: { title: 'Shomp: Cybex Black Friday sale history (2025)', url: 'https://shomp.com/cybex/sales-history/black-friday' },
   cybexBf: { title: 'Cybex US: Black Friday deals', url: 'https://www.cybex-online.com/en/us/black-friday-deals-sales.html' },
   cybexCallistoSelect: { title: 'Cybex US: Callisto G 360 Select', url: 'https://www.cybex-online.com/en/us/p/cs-go-callisto-g-360-select.html' },
+  cybexHoliday: { title: 'Cybex US: Holiday Offers', url: 'https://www.cybex-online.com/en/us/holiday-offers/' },
   forbesSnoo: { title: 'Forbes: SNOO Black Friday sale, 30% off (Nov 18, 2025)', url: 'https://www.forbes.com/sites/forbes-personal-shopper/2025/11/18/snoo-black-friday-sale/' },
   hbSnoo: { title: 'Happiest Baby: SNOO Smart Sleeper (price and FAQ)', url: 'https://www.happiestbaby.com/products/snoo-smart-bassinet' },
   hbRental: { title: 'Happiest Baby: SNOO rental plans and fees', url: 'https://www.happiestbaby.com/products/snoo-rental' },
@@ -106,6 +107,41 @@ export const SRC = {
   babylistReg: { title: 'Babylist: Registry Completion Discount (brand exclusions)', url: 'https://www.babylist.com/registry-discount' },
   aapCar: { title: 'AAP (HealthyChildren.org): Car seats, information for families', url: 'https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx' },
 } satisfies Record<string, Source>;
+
+// Stokke title/meta: live copy while the Nov 19–Dec 8 window is open, or after that date if the
+// daily refresh still shows brand-site sale prices; past-deal copy once the end has passed and
+// those prices are back to list. See stokkeHolidaySaleCurrent().
+export const STOKKE_COPY_LIVE = {
+  title: 'Stokke Black Friday 2026: Nov 19 – Dec 8 sale & price history',
+  h1: 'When does Stokke go on sale? Black Friday 2026 and sale history',
+  description: 'Stokke says its 2026 Black Friday and holiday sale runs Nov 19 – Dec 8: Tripp Trapp from 20% off, YOYO³ up to 25% off. Sale history and prices.',
+  answer: {
+    heading: 'When Stokke goes on sale',
+    points: [
+      { text: 'Black Friday and Cyber Week. Stokke says its 2026 Black Friday and holiday sale runs Thursday, Nov 19 through Tuesday, Dec 8, with the Tripp Trapp starting at 20% off and the YOYO³ stroller up to 25% off (accessories up to 35%), per Stokke. The full item list is in the holiday sale section below.', sources: [SRC.stokkeSale] },
+      { text: 'In 2025, Stokke had up to 30% off sitewide through Dec 8, 2025.', sources: [SRC.bumpCyberStokke2025] },
+      { text: 'Stokke also runs shorter sales on its own site during the year, like the "up to 20% off" sale that ended Oct 23, 2026. Each dated sale, with its source, is under Stokke sale history below.' },
+    ],
+  },
+};
+
+export const STOKKE_COPY_PAST = {
+  title: 'When does Stokke go on sale? Sale history & past deals',
+  h1: 'When does Stokke go on sale? Sale history and past deals',
+  description: 'Stokke\'s 2026 Black Friday and holiday sale ran Nov 19 – Dec 8: Tripp Trapp from 20% off, YOYO³ up to 25% off. Sale history and today\'s prices.',
+  answer: {
+    heading: 'When Stokke goes on sale',
+    points: [
+      { text: 'Black Friday and Cyber Week. Stokke\'s 2026 Black Friday and holiday sale ran Thursday, Nov 19 through Tuesday, Dec 8, with the Tripp Trapp starting at 20% off and the YOYO³ stroller up to 25% off (accessories up to 35%), per Stokke. The full item list is in the holiday sale section below.', sources: [SRC.stokkeSale] },
+      { text: 'In 2025, Stokke had up to 30% off sitewide through Dec 8, 2025.', sources: [SRC.bumpCyberStokke2025] },
+      { text: 'Stokke also runs shorter sales on its own site during the year, like the "up to 20% off" sale that ended Oct 23, 2026. Each dated sale, with its source, is under Stokke sale history below.' },
+    ],
+  },
+};
+
+export function stokkeBrandCopy(today: string = TODAY, views: ProductView[] = productViews) {
+  return stokkeHolidaySaleCurrent(today, views) ? STOKKE_COPY_LIVE : STOKKE_COPY_PAST;
+}
 
 // Brand-page overrides (keyed by brand name in data/brands.json). Everything here is sourced or comes
 // from our own price data at build time (the brand page appends the live "what we see now" facts).
@@ -159,9 +195,9 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   'Happiest Baby': {
-    title: 'SNOO Black Friday 2026: 30% off (published end Nov 29 passed), price history',
-    h1: 'SNOO Black Friday 2026: 30% off, past the published Nov 29 end',
-    description: 'SNOO was 30% off at Happiest Baby ($1,396.50, down from $1,995) through its published Nov 29, 2026 end and still showed that price Dec 1. It was 25% off Nov 10–26.',
+    title: 'SNOO is $1,995: 30% off 2026 sale ended, price history',
+    h1: 'When does SNOO go on sale? Back to $1,995 after the 2026 sale',
+    description: 'SNOO is $1,995 at Happiest Baby as of Dec 7, 2026; the 30% off sale has ended. It was $1,396.50 in the Nov 9–29, 2026 sale (25% off Nov 10–26).',
     answer: {
       heading: 'Is SNOO 30% off again?',
       points: [
@@ -172,47 +208,36 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   Cybex: {
-    title: 'When does Cybex go on sale? Black Friday 2026 & sale history',
-    h1: 'When does Cybex go on sale? Black Friday 2026 & sale history',
-    description: 'Cybex\'s US Black Friday sale runs Nov 9–Dec 1, 2026: up to 30% off Gazelle S and 25% off Callisto Select. Prices on the Callisto G 360 and more.',
+    title: 'When does Cybex go on sale? Sale history & past deals',
+    h1: 'When does Cybex go on sale? Sale history & past deals',
+    description: 'Cybex\'s US Black Friday 2026 sale ran Nov 9–Dec 1. Holiday offers still include Callisto Select at $487.46 (was $649.95).',
     answer: {
       heading: 'When Cybex goes on sale',
       points: [
         { text: 'Black Friday. In 2025, Cybex\'s US site advertised up to 40% off select car seats, plus stroller discounts and gifts. The sale was seen from Nov 7 to Dec 1, 2025.', sources: [SRC.shompCybex] },
-        { text: 'Cybex\'s US Black Friday page says its 2026 offers run November 9 through December 1, 2026 (Club members got Early Access from November 6), or while stocks last: up to 30% off the Gazelle S stroller and Seat Unit (up to 25% off the e-Gazelle S and Gazelle S Select), 25% off the Callisto G 360 Select, and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. Reviewed November 22, 2026: the Callisto G 360 Select product page showed $487.46, was $649.95. The Callisto G 360 SensorSafe we track was still $699.95 with no markdown on Cybex\'s product page that day.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect] },
+        { text: 'Cybex\'s US Black Friday page said its 2026 offers ran November 9 through December 1, 2026 (Club members got Early Access from November 6), or while stocks last: up to 30% off the Gazelle S stroller and Seat Unit (up to 25% off the e-Gazelle S and Gazelle S Select), 25% off the Callisto G 360 Select, and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. Reviewed November 22, 2026: the Callisto G 360 Select product page showed $487.46, was $649.95. The Callisto G 360 SensorSafe we track was still $699.95 with no markdown on Cybex\'s product page that day. On December 2, 2026 Cybex\'s Black Friday page said "Black Friday 2026 is over." As of December 7, 2026, Cybex has a Holiday Offers page with no end date stated, and the Callisto G 360 Select product page still showed $487.46, was $649.95.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect, SRC.cybexHoliday] },
       ],
     },
   },
   // Stokke's Nov 10, 2026 announcement of its Black Friday / holiday sale. Percentages are Stokke's, not our prices.
-  Stokke: {
-    title: 'Stokke Black Friday 2026: Nov 19 – Dec 8 sale & price history',
-    h1: 'When does Stokke go on sale? Black Friday 2026 and sale history',
-    description: 'Stokke says its 2026 Black Friday and holiday sale runs Nov 19 – Dec 8: Tripp Trapp from 20% off, YOYO³ up to 25% off. Sale history and prices.',
-    answer: {
-      heading: 'When Stokke goes on sale',
-      points: [
-        { text: 'Black Friday and Cyber Week. Stokke says its 2026 Black Friday and holiday sale runs Thursday, Nov 19 through Tuesday, Dec 8, with the Tripp Trapp starting at 20% off and the YOYO³ stroller up to 25% off (accessories up to 35%), per Stokke. The full item list is in the holiday sale section below.', sources: [SRC.stokkeSale] },
-        { text: 'In 2025, Stokke had up to 30% off sitewide through Dec 8, 2025.', sources: [SRC.bumpCyberStokke2025] },
-        { text: 'Stokke also runs shorter sales on its own site during the year, like the "up to 20% off" sale that ended Oct 23, 2026. Each dated sale, with its source, is under Stokke sale history below.' },
-      ],
-    },
-  },
+  // Title/meta roll off automatically after Dec 8 once the refresh shows sale prices are gone.
+  Stokke: stokkeBrandCopy(),
   Doona: {
-    title: 'Doona Black Friday 2026: sale dates, past deals & prices',
-    metaTitle: 'Doona Black Friday 2026: Sale Dates, Past Deals & Prices',
-    h1: 'Doona Black Friday 2026: sale dates, past deals & prices',
-    description: 'Doona\'s US store has the Doona+ in Grey Hound and Ocean Blue at $450 (was $550). Other colors stay $550. Past deals and today\'s prices.',
+    title: 'When does Doona go on sale? Past deals & prices',
+    metaTitle: 'When does Doona go on sale? Past Deals & Prices',
+    h1: 'When does Doona go on sale? Past deals & prices',
+    description: 'Doona\'s US-store $450 Doona+ sale (Grey Hound and Ocean Blue, was $550) ended; those colors were back to $550 on Dec 7, 2026. Past deals and today\'s prices.',
     answerBox: {
-      heading: 'Is Doona on sale for Black Friday 2026?',
-      text: 'Yes, on select colors. On November 24, 2026, Doona\'s US store listed Black Friday prices of $450 (was $550) on the Doona+ in Grey Hound and Ocean Blue, $230 (was $280) on the Liki Trike S3 in Grey Hound, and $60 (was $99) on SensAlert. Other Doona+ colors, including Sahara Sand and Deep Blue, were still $550, and Doona X was still $850. The Doona+ and SensAlert bundle was $600 (was $649). Doona does not state an end date; doona.com says "limited time only, while stock lasts." Retailers including Albee Baby say the promo ends December 1, 2026. Last year: on November 29, 2025, Smarter Savings reported the Doona+ at $550 shipped (was $650) at Albee Baby. That $550 is now the regular price on non-sale colors.',
-      checked: '2026-11-24',
+      heading: 'Did Doona go on sale for Black Friday 2026?',
+      text: 'Yes, on select colors, and that sale has ended. On November 24, 2026, Doona\'s US store listed Black Friday prices of $450 (was $550) on the Doona+ in Grey Hound and Ocean Blue, $230 (was $280) on the Liki Trike S3 in Grey Hound, and $60 (was $99) on SensAlert. Other Doona+ colors, including Sahara Sand and Deep Blue, were still $550, and Doona X was still $850. The Doona+ and SensAlert bundle was $600 (was $649). Doona did not state an end date; doona.com said "limited time only, while stock lasts." Retailers including Albee Baby said the promo ended December 1, 2026. On December 7, 2026, Doona\'s US product page for Doona+ Grey Hound was back to $550 with no compare-at price, and the Black Friday collection URL returned 404. Last year: on November 29, 2025, Smarter Savings reported the Doona+ at $550 shipped (was $650) at Albee Baby. That $550 is now the regular price.',
+      checked: '2026-12-07',
       sources: [SRC.doonaBf, SRC.doonaAlbeeBf2026, SRC.doonaAlbee2025],
     },
     answer: {
       heading: 'When Doona goes on sale',
       points: [
-        { text: 'For 2026, Doona\'s US store has a live Black Friday sale on select colors: Doona+ in Grey Hound and Ocean Blue at $450 (was $550), Liki Trike S3 in Grey Hound at $230 (was $280), and SensAlert at $60 (was $99). Other Doona+ colors stay $550. Doona does not state an end date; Albee Baby says the promo ends December 1, 2026. Each dated price, with its source, is under Doona sale history below.', sources: [SRC.doonaBf, SRC.doonaAlbeeBf2026] },
-        { text: 'In 2025, Albee Baby had the Doona+ for $550 (was $650) on November 29, per Smarter Savings. That $550 is now the regular price on non-sale colors.', sources: [SRC.doonaAlbee2025] },
+        { text: 'For 2026, Doona\'s US store had a Black Friday sale on select colors: Doona+ in Grey Hound and Ocean Blue at $450 (was $550), Liki Trike S3 in Grey Hound at $230 (was $280), and SensAlert at $60 (was $99). Other Doona+ colors stayed $550. Doona did not state an end date; Albee Baby said the promo ended December 1, 2026. On December 7, 2026, Doona\'s US product page for Doona+ Grey Hound was back to $550 with no compare-at price. Each dated price, with its source, is under Doona sale history below.', sources: [SRC.doonaBf, SRC.doonaAlbeeBf2026] },
+        { text: 'In 2025, Albee Baby had the Doona+ for $550 (was $650) on November 29, per Smarter Savings. That $550 is now the regular price.', sources: [SRC.doonaAlbee2025] },
       ],
     },
   },
@@ -260,8 +285,8 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
 // Product-page title/description overrides, keyed by product slug. Descriptions get today's best price at build time.
 export const PRODUCT_META: Record<string, { title: string; description: (best: number | null) => string }> = {
   'happiest-baby-snoo': {
-    title: 'SNOO Black Friday 2026 sale & cost: buy vs rent, price history',
-    description: (best) => `SNOO costs ${best ? `$${best.toLocaleString('en-US')}` : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025; 30% off now (25% earlier) in its Nov 9–29, 2026 sale.`,
+    title: 'SNOO cost: buy vs rent, price history & next sale',
+    description: (best) => `SNOO costs ${best ? '$' + best.toLocaleString('en-US') : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025, and in its Nov 9–29, 2026 sale (25% earlier).`,
   },
 };
 
@@ -280,4 +305,3 @@ export const SNOO_RENTAL = {
   returnShipping: 79, // contiguous 48 states
   bf2025Pct: 30,
 };
-

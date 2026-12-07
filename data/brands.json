@@ -42,7 +42,7 @@
     ]
   },
   "Happiest Baby": {
-    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. In Happiest Baby's November 9\u201329, 2026 (PST) Black Friday Sale, the new SNOO was marked down to $1,496.25 from $1,995 (25% off) when we checked on November 10, 2026, and to $1,396.50 (30% off) when we checked on November 27, 2026. On November 8, before the sale started, it was $1,995 with no marked discount.",
+    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. In Happiest Baby's November 9\u201329, 2026 (PST) Black Friday Sale, the new SNOO was marked down to $1,496.25 from $1,995 (25% off) when we checked on November 10, 2026, and to $1,396.50 (30% off) when we checked on November 27, 2026. On December 7, 2026, Happiest Baby's SNOO product page was back to $1,995 with no compare-at price, so that sale has ended. On November 8, before the sale started, it was $1,995 with no marked discount.",
     "windows": [
       {
         "when": "Black Friday / Cyber Week",
@@ -61,8 +61,8 @@
         }
       },
       {
-        "when": "Black Friday 2026 (live, select products)",
-        "detail": "Happiest Baby's Black Friday Sale page says the offer runs from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30), only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Reviewed November 10, 2026: the new SNOO showed $1,995 struck through and $1,496.25 (25% off), and Certified Pre-Loved SNOO $1,395 struck through and $1,046.25. Reviewed November 27, 2026: deepened to $1,396.50 (30% off) new and $976.50 Pre-Loved. On November 8, before the sale started, the new SNOO was $1,995 with no struck-through price.",
+        "when": "Black Friday 2026 (ended Dec 7; published end was Nov 29)",
+        "detail": "Happiest Baby's Black Friday Sale page said the offer ran from 12:00 a.m. PST on November 9, 2026 (3:00 a.m. ET) through 11:59 p.m. PST on November 29, 2026 (2:59 a.m. ET on November 30), only on happiestbaby.com for delivery in the US, on select products as marked, while supplies last, and subject to change. Reviewed November 10, 2026: the new SNOO showed $1,995 struck through and $1,496.25 (25% off), and Certified Pre-Loved SNOO $1,395 struck through and $1,046.25. Reviewed November 27, 2026: deepened to $1,396.50 (30% off) new and $976.50 Pre-Loved. The sale ran past the published end: on December 7, 2026 (morning ET) the SNOO product page was back to $1,995 with no compare-at price, so the 30% off has ended. On November 8, before the sale started, the new SNOO was $1,995 with no struck-through price.",
         "source": {
           "title": "Happiest Baby: Black Friday Sale",
           "url": "https://www.happiestbaby.com/collections/black-friday-sale"
@@ -195,7 +195,7 @@
     ]
   },
   "Doona": {
-    "pattern": "Black Friday discounts on select colors. Doona's US store has the Doona+ in Grey Hound and Ocean Blue at $450 (was $550); other colors stay $550.",
+    "pattern": "Black Friday discounts on select colors. In 2026, Doona's US store had the Doona+ in Grey Hound and Ocean Blue at $450 (was $550); on December 7, 2026 those colors were back to $550.",
     "windows": [
       {
         "when": "Black Friday 2025",
@@ -206,8 +206,8 @@
         }
       },
       {
-        "when": "Black Friday 2026 (live, select colors)",
-        "detail": "Live on Doona's US store when we checked November 24, 2026: Doona+ in Grey Hound and Ocean Blue $450 (was $550), Liki Trike S3 in Grey Hound $230 (was $280), and SensAlert $60 (was $99). Other Doona+ colors, including Sahara Sand and Deep Blue, were still $550, and Doona X was still $850. The Doona+ and SensAlert bundle was $600 (was $649). Doona's pages do not state an end date (doona.com says limited time only, while stock lasts). Retailers including Albee Baby say the promo ends December 1, 2026.",
+        "when": "Black Friday 2026 (ended Dec 7, select colors)",
+        "detail": "On Doona's US store when we checked November 24, 2026: Doona+ in Grey Hound and Ocean Blue $450 (was $550), Liki Trike S3 in Grey Hound $230 (was $280), and SensAlert $60 (was $99). Other Doona+ colors, including Sahara Sand and Deep Blue, were still $550, and Doona X was still $850. The Doona+ and SensAlert bundle was $600 (was $649). Doona's pages did not state an end date (doona.com said limited time only, while stock lasts). Retailers including Albee Baby said the promo ended December 1, 2026. On December 7, 2026, Doona's US product page for Doona+ Grey Hound was back to $550 with no compare-at price, and the Black Friday collection URL returned 404.",
         "source": {
           "title": "Doona US: Black Friday collection (checked Nov 24, 2026)",
           "url": "https://www.us.doona.com/collections/black-friday"
@@ -269,8 +269,8 @@
         }
       },
       {
-        "when": "Black Friday 2026 (live, Nov 9 – Dec 1)",
-        "detail": "Cybex's US Black Friday page says offers run November 9 through December 1, 2026 (Club members got Early Access from November 6) in the Cybex Online Shop US, or while stocks last: up to 30% off the Gazelle S stroller and Seat Unit (up to 25% off the e-Gazelle S and Gazelle S Select), 25% off the Callisto G 360 Select, and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. Reviewed November 22, 2026: the Callisto G 360 Select product page showed $487.46, was $649.95. The Callisto G 360 SensorSafe we track was still $699.95 with no markdown on Cybex's product page that day.",
+        "when": "Black Friday 2026 (ended Dec 1)",
+        "detail": "Cybex's US Black Friday page said offers ran November 9 through December 1, 2026 (Club members got Early Access from November 6) in the Cybex Online Shop US, or while stocks last: up to 30% off the Gazelle S stroller and Seat Unit (up to 25% off the e-Gazelle S and Gazelle S Select), 25% off the Callisto G 360 Select, and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. Reviewed November 22, 2026: the Callisto G 360 Select product page showed $487.46, was $649.95. The Callisto G 360 SensorSafe we track was still $699.95 with no markdown on Cybex's product page that day. On December 2, 2026 Cybex's Black Friday page said Black Friday 2026 is over. As of December 7, 2026, Cybex has a Holiday Offers page with no end date stated, and the Callisto G 360 Select product page still showed $487.46, was $649.95.",
         "source": {
           "title": "Cybex US: Black Friday deals",
           "url": "https://www.cybex-online.com/en/us/black-friday-deals-sales.html"

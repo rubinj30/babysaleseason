@@ -1,7 +1,7 @@
 // Locks the November 8, 2026 sale-announcement corrections and the November 10, 2026 live-SNOO-sale update. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END, UPPA_BF_2026 } from '../../src/config/seo-copy';
+import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END, UPPA_BF_2026, productTitle, SEASONAL_TITLE_SUFFIX, STOKKE_COPY_LIVE, STOKKE_COPY_PAST, stokkeBrandCopy } from '../../src/config/seo-copy';
 import { fmtDate, fmtMoney, productViews, type ProductView } from '../../src/lib/data';
 import { BF_META_2026, BF_META_HISTORY, BF_META_RECAP, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
 import { snooFacts, snooFaqs } from '../../src/lib/snoo';
@@ -165,9 +165,10 @@ assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET 
 
 
 assert.equal(BRAND_COPY['Happiest Baby'].title.includes('will it be 30% off again'), false);
-assert.match(BRAND_COPY['Happiest Baby'].title, /30% off \(published end Nov 29 passed\)/);
-assert.match(BRAND_COPY['Happiest Baby'].h1, /30% off, past the published Nov 29 end/);
-assert.match(BRAND_COPY['Happiest Baby'].description, /30% off at Happiest Baby.*published Nov 29, 2026 end/);
+assert.match(BRAND_COPY['Happiest Baby'].title, /SNOO is \$1,995: 30% off 2026 sale ended/);
+assert.match(BRAND_COPY['Happiest Baby'].h1, /Back to \$1,995 after the 2026 sale/);
+assert.match(BRAND_COPY['Happiest Baby'].description, /SNOO is \$1,995 at Happiest Baby as of Dec 7, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].description, /30% off sale has ended/);
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
 
 const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;
@@ -175,5 +176,40 @@ assert.equal(liveSnoo.verdict.label, 'Wait'); // Dec 7, 2026: sale ended, brand 
 assert.match(liveSnoo.verdict.reason, /above the best verified past sale, adjusted for the list-price change since then/);
 assert.equal(liveSnoo.knownSales[0].price, 1186.5); // displayed 2025 dollar price is unchanged
 assert.equal(liveSnoo.knownSales[0].listPrice, 1695);
+
+// Evergreen product title template: one suffix, product name first, no dated Black Friday 2026.
+assert.equal(SEASONAL_TITLE_SUFFIX, 'next sale');
+assert.equal(productTitle('UPPAbaby Kona'), 'UPPAbaby Kona sale: price history & next sale');
+assert.equal(productTitle('Nuna RAVA next'), 'Nuna RAVA next sale: price history & next sale');
+assert.equal(productTitle('Cybex Callisto G 360 SensorSafe').includes('Black Friday'), false);
+assert.match(productTitle('Cybex Callisto G 360 SensorSafe'), /^Cybex Callisto G 360 SensorSafe sale:/);
+assert.ok(productTitle('Cybex Callisto G 360 SensorSafe').length <= 65);
+
+// Stokke title/meta: still live today (Dec 7, sale through Dec 8 and brand prices still marked down).
+assert.equal(BRAND_COPY.Stokke, STOKKE_COPY_LIVE);
+assert.equal(stokkeBrandCopy('2026-12-07'), STOKKE_COPY_LIVE);
+assert.equal(stokkeBrandCopy('2026-12-08'), STOKKE_COPY_LIVE);
+// After the announced end, stay live if sale prices are still up.
+assert.equal(stokkeBrandCopy('2026-12-09'), STOKKE_COPY_LIVE);
+// Once the refresh shows brand prices back at list, use past-deal copy.
+const stokkeAtList = productViews.map((p) => {
+  if (!['stokke-tripp-trapp', 'stokke-clikk', 'stokke-nomi'].includes(p.slug)) return p;
+  const list = p.msrp?.amount ?? 0;
+  return {
+    ...p,
+    rows: p.rows.map((r) => r.retailer === 'brand' && r.latest
+      ? { ...r, latest: { ...r.latest, price: list, listPrice: list } }
+      : r),
+  };
+});
+assert.equal(stokkeBrandCopy('2026-12-09', stokkeAtList), STOKKE_COPY_PAST);
+assert.equal(STOKKE_COPY_PAST.title, 'When does Stokke go on sale? Sale history & past deals');
+assert.match(STOKKE_COPY_PAST.description, /sale ran Nov 19 – Dec 8/);
+assert.ok(STOKKE_COPY_PAST.description.length <= 160, `Stokke past desc ${STOKKE_COPY_PAST.description.length}`);
+assert.ok(BRAND_COPY.Cybex.description.length <= 160, `Cybex desc ${BRAND_COPY.Cybex.description.length}`);
+assert.equal(BRAND_COPY.Cybex.title, 'When does Cybex go on sale? Sale history & past deals');
+assert.match(BRAND_COPY.Cybex.description, /sale ran Nov 9–Dec 1/);
+assert.match(BRAND_COPY.Cybex.description, /Holiday offers still include Callisto Select at \$487\.46/);
+assert.equal(/sale runs Nov 9/.test(BRAND_COPY.Cybex.description), false);
 
 console.log('sale-copy: ok');

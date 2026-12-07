@@ -10,6 +10,7 @@ import BrandSaleDeals from '../../components/BrandSaleDeals.astro';
 import { CATEGORIES, FIRST_GIFTS, isCoreCategory } from '../../config/site';
 import { RULE } from '../../lib/verdict';
 import { blackFriday, fmtMoney, fmtDate, events, eventStatus, TODAY } from '../../lib/data';
+import { brandSaleIsCurrent } from '../../lib/brand-sale-status';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd, itemListLd } from '../../lib/seo';
 import { BRAND_COPY, EDITORIAL_UPDATED, SALE_ANNOUNCEMENTS_REVIEWED, SRC, UPPA_BF_2026 } from '../../config/seo-copy';
 import { brandExtraFaqs } from '../../lib/brand-sale-search';
@@ -45,8 +46,8 @@ const trackingSince = products.map((p) => p.trackingSince).filter(Boolean).sort(
 // Most recent verified price reading for this brand (not the sitewide editorial date).
 const lastCheck = products.flatMap((p) => [p.best?.date, p.staleBest?.date, ...p.rows.map((r) => r.latest?.date)].filter((d): d is string => !!d)).sort().at(-1);
 // This brand's own announced sale (data/sale-events.json kind 'brand-sale'), shown until it ends.
-const brandSale = events.find((e) => e.kind === 'brand-sale' && e.brand === B && ['upcoming', 'live'].includes(eventStatus(e).state));
-const brandSaleOcc = brandSale ? eventStatus(brandSale).occurrence : null;
+const brandSale = events.find((e) => e.kind === 'brand-sale' && e.brand === B && brandSaleIsCurrent(e));
+const brandSaleOcc = brandSale ? (eventStatus(brandSale).occurrence ?? eventStatus(brandSale).last) : null;
 const brandSaleLine = brandSale && brandSaleOcc ? `${B} says its ${brandSaleOcc.start.slice(0, 4)} Black Friday and holiday sale runs ${fmtDate(brandSaleOcc.start, { month: 'long', day: 'numeric' })} to ${fmtDate(brandSaleOcc.end)}: ${(brandSale.announcedDeals ?? []).slice(0, 2).map((d) => `${d.name} ${d.discount}`).join(', ')}, per ${B}. ` : '';
 const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
 

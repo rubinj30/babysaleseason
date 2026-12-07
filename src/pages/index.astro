@@ -7,6 +7,7 @@ import RegistryCTA from '../components/RegistryCTA.astro';
 import { SITE, CATEGORIES, isCoreCategory, FIRST_GIFTS } from '../config/site';
 import { isNoindexPath } from '../config/indexing.mjs';
 import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY, events, eventStatus } from '../lib/data';
+import { brandSaleIsCurrent } from '../lib/brand-sale-status';
 import { brandPages, brandQuestionName } from '../lib/seo';
 import { compareDealDiscount } from '../lib/preferred-affiliates';
 const saleBrands = [...brandPages].filter((b) => !isNoindexPath(b.path)).sort((a, b) => Number(a.products.every((p) => !isCoreCategory(p.category))) - Number(b.products.every((p) => !isCoreCategory(p.category))) || a.brand.localeCompare(b.brand));
@@ -20,7 +21,7 @@ const bf = blackFriday();
 // says we're between big sales instead of inventing a next date. It lists brand sales still running (sourced in sale-events.json).
 const bfAhead = ['upcoming', 'live'].includes(bf.status.state);
 const bfLast = bf.status.last;
-const liveBrandSales = events.filter((x) => x.kind === 'brand-sale' && eventStatus(x).state === 'live');
+const liveBrandSales = events.filter((x) => x.kind === 'brand-sale' && brandSaleIsCurrent(x));
 const verified = core.filter((p) => p.best).length;
 const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
 ---
@@ -51,7 +52,7 @@ const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
         <p class="text-xs uppercase tracking-wide text-muted">Next big sale</p>
         <p class="font-display text-2xl mt-1">Between big sales</p>
         <p class="text-sm text-muted mt-2">{bfLast ? `${bf.event.name} ${bfLast.start.slice(0, 4)} ended ${fmtDate(bfLast.end, { month: 'short', day: 'numeric' })}.` : `${bf.event.name} has ended.`} No next big sale date is announced yet; we'll put it here once it is.</p>
-        {liveBrandSales.length > 0 && <p class="text-sm mt-3">Still running, per each brand: {liveBrandSales.map((x, i) => <>{i > 0 && '; '}<a class="underline" href={`/sales-calendar#${x.id}`}>{x.brand}</a> through {fmtDate(eventStatus(x).occurrence!.end, { month: 'short', day: 'numeric' })}</>)}.</p>}
+        {liveBrandSales.length > 0 && <p class="text-sm mt-3">Still running, per each brand: {liveBrandSales.map((x, i) => { const st = eventStatus(x); const end = st.occurrence?.end ?? st.last?.end; return <>{i > 0 && '; '}<a class="underline" href={`/sales-calendar#${x.id}`}>{x.brand}</a>{st.state === 'live' && end ? <> through {fmtDate(end, { month: 'short', day: 'numeric' })}</> : <> (sale prices still up)</>}</>; })}.</p>}
         <p class="text-sm mt-3">If something on your list is full price today, check its price history before you buy.</p>
         <a href="/black-friday-baby-gear" class="text-sm underline text-clay-dark mt-3 inline-block">What went on sale for Black Friday →</a>
       </div>
