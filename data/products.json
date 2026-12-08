@@ -291,10 +291,10 @@
     "category": "car-seats",
     "tagline": "Lightweight infant seat",
     "msrp": {
-      "amount": 449.99,
+      "amount": 399.99,
       "source": "https://uppababy.com/car-seats/infant/aria-v2/",
-      "basis": "Brand site's everyday price (no sale marked)",
-      "verifiedOn": "2026-10-16"
+      "basis": "Brand site's list price equals its selling price ($399.99, no markdown); our tracker shows $399.99 since Oct 21, 2026 (it was $449.99 Oct 16–20)",
+      "verifiedOn": "2026-12-08"
     },
     "retailers": [
       {
@@ -382,7 +382,7 @@
     "brand": "Doona",
     "category": "car-seats",
     "tagline": "Infant car seat with built-in wheels",
-    "note": "Black Friday prices of $450 are for Grey Hound and Ocean Blue; other colors are still $550.",
+    "note": "Black Friday 2026 prices of $450 were for Grey Hound and Ocean Blue; that sale has ended, and every retailer we track was back to $550 on Dec 8, 2026.",
     "msrp": {
       "amount": 550,
       "source": "https://www.doona.com/en-us/car-seat-stroller/collections/doona-nitro-black",
@@ -1307,7 +1307,7 @@
     "brand": "Doona",
     "category": "strollers",
     "tagline": "Simpler folding trike",
-    "note": "Black Friday price of $230 is for Grey Hound; other colors we checked are still $280.",
+    "note": "The Black Friday 2026 price of $230 was for Grey Hound; that sale has ended, and every retailer we track was back to $280 on Dec 8, 2026.",
     "msrp": {
       "amount": 280,
       "source": "https://www.us.doona.com/products/s3-grey-hound",

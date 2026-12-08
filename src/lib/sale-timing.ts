@@ -30,7 +30,11 @@ export function timeline(cat: GuideCat): TimelineRow[] {
   const circle = latest('target-circle-deal-days');
   const bf = blackFriday();
   const bfOcc = bf.status.occurrence ?? latest('black-friday-cyber-monday');
-  const bfPrev = saleWindow(ev('black-friday-cyber-monday').occurrences, TODAY).last;
+  // The "In <year>:" label introduces last year's Black Friday history, so it must be the occurrence
+  // before the one the "For 2026" sentence describes (once the 2026 event ended, `.last` was 2026 itself).
+  const bfSorted = [...ev('black-friday-cyber-monday').occurrences].sort((x, y) => x.start.localeCompare(y.start));
+  const bfShown = bfOcc;
+  const bfPrev = bfShown ? bfSorted.filter((o) => o.start < bfShown.start).pop() ?? null : null;
   const tradeIn = { url: '/target-car-seat-trade-in', label: 'Target Car Seat Trade-In: dates and rules' };
   const rows: (TimelineRow | null)[] = [
     car ? { when: 'January', title: 'New models (some years)', text: 'Nuna launched the RAVA next convertible on Jan 7, 2026, replacing the RAVA. After a launch, look for the outgoing model. That\'s our advice, not a guaranteed sale.', sources: [SRC.ravaLaunch] } : null,
@@ -45,8 +49,8 @@ export function timeline(cat: GuideCat): TimelineRow[] {
     bfOcc && {
       when: 'Late November', title: 'Black Friday and Cyber Week (the big one)', dates: bfOcc.label,
       text: car
-        ? `For 2026, Cybex's US Black Friday page says offers run November 9 through December 1, including 25% off the Callisto G 360 Select and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. ${bfPrev ? `In ${bfPrev.start.slice(0, 4)}: ` : ''}Cybex's US site had up to 40% off select car seats (seen Nov 7 – Dec 1, 2025), and the Doona+ was $550 (was $650) at Albee Baby.`
-        : `For 2026, Cybex's US Black Friday page says offers run November 9 through December 1, including up to 30% off the Gazelle S stroller. ${bfPrev ? `In ${bfPrev.start.slice(0, 4)}: ` : ''}about 20% off UPPAbaby Vista V3 and select Cruz V3 colors at retailers, up to 30% off Stokke sitewide, and stroller discounts on Cybex's US site. Bugaboo runs a Black Friday page too.`,
+        ? `For 2026, Cybex's US Black Friday sale ran November 9 through December 1, including 25% off the Callisto G 360 Select and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. ${bfPrev ? `In ${bfPrev.start.slice(0, 4)}: ` : ''}Cybex's US site had up to 40% off select car seats (seen Nov 7 – Dec 1, 2025), and the Doona+ was $550 (was $650) at Albee Baby.`
+        : `For 2026, Cybex's US Black Friday sale ran November 9 through December 1, including up to 30% off the Gazelle S stroller. ${bfPrev ? `In ${bfPrev.start.slice(0, 4)}: ` : ''}about 20% off UPPAbaby Vista V3 and select Cruz V3 colors at retailers, up to 30% off Stokke sitewide, and stroller discounts on Cybex's US site. Bugaboo runs a Black Friday page too.`,
       sources: car ? [SRC.cybexBf, SRC.shompCybex, brands.Doona.windows[0].source] : [SRC.cybexBf, SRC.parentsUppa, SRC.bumpCyberStokke2025, SRC.shompCybex, brands.Bugaboo.windows[0].source],
       href: { url: '/black-friday-baby-gear', label: 'Black Friday baby deals guide' },
     },
