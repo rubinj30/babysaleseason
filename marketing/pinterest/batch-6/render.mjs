@@ -214,7 +214,7 @@ ${row('Watch out', 'Brand exclusions change', 'Doona spring 2025 · UPPAbaby fal
 <h1 style="font-size:80px">January brings <em>new models</em>, not big sales</h1>
 <p class="sub">Nuna launched the RAVA next convertible on Jan 7, 2026, replacing the RAVA.</p>
 <div class="rows" style="gap:12px">
-${row('Today', 'RAVA next $580', 'Albee Baby + MacroBaby, checked Dec 4')}
+${row('Dec 4', 'RAVA next $580', 'Albee Baby + MacroBaby')}
 ${row('Since Oct 16', 'No change', 'We haven’t verified any Nuna sale')}
 ${row('Registry', 'Babylist excludes Nuna', 'Check Amazon and Target eligibility')}
 ${row('Timing', 'Often needed at 9–12 mo', 'So you may have time to wait')}

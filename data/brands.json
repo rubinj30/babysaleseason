@@ -137,11 +137,11 @@
     ]
   },
   "Stokke": {
-    "pattern": "Stokke runs sales on its own site fairly often, plus a sitewide Cyber Week sale. For 2026, Stokke says its Black Friday and holiday sale runs Nov 19 to Dec 8.",
+    "pattern": "Stokke runs sales on its own site fairly often, plus a sitewide Cyber Week sale. For 2026, Stokke said its Black Friday and holiday sale ran Nov 19 to Dec 8.",
     "windows": [
       {
-        "when": "Black Friday & Holiday 2026 (live Nov 19 – Dec 8)",
-        "detail": "Live on Stokke's US site when we checked around 1 AM ET on November 19, 2026: Tripp Trapp $265 (was $349), Clikk $119.20 (was $149) and the Sleepi Mini bundle $712.10 (was $798); the Nomi was not marked down yet. By about 12:50 AM ET on November 20, Stokke's sale page said \"Black Friday is live\" (up to 30% off) and the Nomi was 20% off ($295.20, was $369). Stokke says the sale runs through December 8, 2026; \"up to\" discounts don't cover every color or bundle.",
+        "when": "Black Friday & Holiday 2026 (Nov 19 – Dec 8; ended)",
+        "detail": "Live on Stokke's US site when we checked around 1 AM ET on November 19, 2026: Tripp Trapp $265 (was $349), Clikk $119.20 (was $149) and the Sleepi Mini bundle $712.10 (was $798); the Nomi was not marked down yet. By about 12:50 AM ET on November 20, Stokke's sale page said \"Black Friday is live\" (up to 30% off) and the Nomi was 20% off ($295.20, was $369). Stokke said the sale ran through December 8, 2026; \"up to\" discounts don't cover every color or bundle. On December 9, 2026 (early morning ET) the Stokke.com product pages we track were back to list price: Tripp Trapp $349, Clikk $149, Nomi $369 and the Sleepi Mini bundle $798. Stokke's homepage still showed a \"Holiday Sale - Up to 30% off\" banner, but its tile prices did not match those product pages.",
         "source": {
           "title": "Stokke US: Tripp Trapp",
           "url": "https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html"

@@ -185,12 +185,12 @@ assert.equal(productTitle('Cybex Callisto G 360 SensorSafe').includes('Black Fri
 assert.match(productTitle('Cybex Callisto G 360 SensorSafe'), /^Cybex Callisto G 360 SensorSafe sale:/);
 assert.ok(productTitle('Cybex Callisto G 360 SensorSafe').length <= 65);
 
-// Stokke title/meta: still live today (Dec 7, sale through Dec 8 and brand prices still marked down).
-assert.equal(BRAND_COPY.Stokke, STOKKE_COPY_LIVE);
+// Stokke title/meta: live through the announced end (Dec 8) while brand prices were marked down.
 assert.equal(stokkeBrandCopy('2026-12-07'), STOKKE_COPY_LIVE);
 assert.equal(stokkeBrandCopy('2026-12-08'), STOKKE_COPY_LIVE);
-// After the announced end, stay live if sale prices are still up.
-assert.equal(stokkeBrandCopy('2026-12-09'), STOKKE_COPY_LIVE);
+// Dec 9, 2026 refresh (second read, ~12:45 AM ET): tracked Stokke brand prices back at list, so past-deal copy today.
+assert.equal(BRAND_COPY.Stokke, STOKKE_COPY_PAST);
+assert.equal(stokkeBrandCopy('2026-12-09'), STOKKE_COPY_PAST);
 // Once the refresh shows brand prices back at list, use past-deal copy.
 const stokkeAtList = productViews.map((p) => {
   if (!['stokke-tripp-trapp', 'stokke-clikk', 'stokke-nomi'].includes(p.slug)) return p;
