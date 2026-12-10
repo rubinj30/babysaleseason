@@ -139,8 +139,24 @@ export const STOKKE_COPY_PAST = {
   },
 };
 
+// After the announced Dec 8 end, if brand-site prices are still marked down, don't say the sale
+// "runs through Dec 8": say it was scheduled to end then but Stokke's site still shows sale prices.
+export const STOKKE_COPY_LATE = {
+  ...STOKKE_COPY_LIVE,
+  title: 'Stokke Holiday Sale still showing: sale history & price history',
+  description: 'Stokke\'s holiday sale was announced through Dec 8, but its site still shows sale prices with no new end date. Sale history and prices.',
+  answer: {
+    ...STOKKE_COPY_LIVE.answer,
+    points: [
+      { text: 'Black Friday and Cyber Week. Stokke announced its 2026 Black Friday and holiday sale for Thursday, Nov 19 through Tuesday, Dec 8, with the Tripp Trapp starting at 20% off and the YOYO³ stroller up to 25% off (accessories up to 35%), per Stokke. Its site still shows Holiday Sale prices after Dec 8 with no new end date, so check the price before you buy. The full item list is in the holiday sale section below.', sources: [SRC.stokkeSale] },
+      ...STOKKE_COPY_LIVE.answer.points.slice(1),
+    ],
+  },
+};
+
 export function stokkeBrandCopy(today: string = TODAY, views: ProductView[] = productViews) {
-  return stokkeHolidaySaleCurrent(today, views) ? STOKKE_COPY_LIVE : STOKKE_COPY_PAST;
+  if (!stokkeHolidaySaleCurrent(today, views)) return STOKKE_COPY_PAST;
+  return today > '2026-12-08' ? STOKKE_COPY_LATE : STOKKE_COPY_LIVE;
 }
 
 // Brand-page overrides (keyed by brand name in data/brands.json). Everything here is sourced or comes

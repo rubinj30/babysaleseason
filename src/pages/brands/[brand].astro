@@ -48,7 +48,7 @@ const lastCheck = products.flatMap((p) => [p.best?.date, p.staleBest?.date, ...p
 // This brand's own announced sale (data/sale-events.json kind 'brand-sale'), shown until it ends.
 const brandSale = events.find((e) => e.kind === 'brand-sale' && e.brand === B && brandSaleIsCurrent(e));
 const brandSaleOcc = brandSale ? (eventStatus(brandSale).occurrence ?? eventStatus(brandSale).last) : null;
-const brandSaleLine = brandSale && brandSaleOcc ? `${B} says its ${brandSaleOcc.start.slice(0, 4)} Black Friday and holiday sale runs ${fmtDate(brandSaleOcc.start, { month: 'long', day: 'numeric' })} to ${fmtDate(brandSaleOcc.end)}: ${(brandSale.announcedDeals ?? []).slice(0, 2).map((d) => `${d.name} ${d.discount}`).join(', ')}, per ${B}. ` : '';
+const brandSaleLine = brandSale && brandSaleOcc ? `${B} ${brandSaleOcc.end < TODAY ? 'announced' : 'says'} its ${brandSaleOcc.start.slice(0, 4)} Black Friday and holiday sale ${brandSaleOcc.end < TODAY ? 'for' : 'runs'} ${fmtDate(brandSaleOcc.start, { month: 'long', day: 'numeric' })} to ${fmtDate(brandSaleOcc.end)}${brandSaleOcc.end < TODAY ? ' (its site still showed sale prices after that, with no new end date)' : ''}: ${(brandSale.announcedDeals ?? []).slice(0, 2).map((d) => `${d.name} ${d.discount}`).join(', ')}, per ${B}. ` : '';
 const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
 
 const bfDates = bfOcc ? `${bf.event.name} ${year}: ${bfOcc.label}.` : '';

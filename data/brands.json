@@ -42,7 +42,7 @@
     ]
   },
   "Happiest Baby": {
-    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. In Happiest Baby's November 9\u201329, 2026 (PST) Black Friday Sale, the new SNOO was marked down to $1,496.25 from $1,995 (25% off) when we checked on November 10, 2026, and to $1,396.50 (30% off) when we checked on November 27, 2026. On December 7, 2026, Happiest Baby's SNOO product page was back to $1,995 with no compare-at price, so that sale has ended. On November 8, before the sale started, it was $1,995 with no marked discount.",
+    "pattern": "SNOO was 30% off for Black Friday in 2024 and 2025. In Happiest Baby's November 9–29, 2026 (PST) Black Friday Sale, the new SNOO was marked down to $1,496.25 from $1,995 (25% off) when we checked on November 10, 2026, and to $1,396.50 (30% off) when we checked on November 27, 2026. On December 7, 2026, Happiest Baby's SNOO product page was back to $1,995 with no compare-at price, so that sale has ended. On November 8, before the sale started, it was $1,995 with no marked discount.",
     "windows": [
       {
         "when": "Black Friday / Cyber Week",
@@ -82,7 +82,7 @@
     "pattern": "Brand-site promos around Black Friday, plus Prime events.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
         "detail": "Prime Big Deal Days 2026: Dream Sock $219.99 and Dream Duo 3 $299.99 on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -90,7 +90,7 @@
         }
       },
       {
-        "when": "Black Friday Cyber Monday 2026 (Nov 15 \u2013 Dec 1, 2026)",
+        "when": "Black Friday Cyber Monday 2026 (Nov 15 – Dec 1, 2026)",
         "detail": "Black Friday Cyber Monday 2026: $100 off Dream Sock, $110 off Dream Duo 3, $30 off Dream Sight on owletcare.com (automatic at checkout), plus a free swaddle with select purchases.",
         "source": {
           "title": "Owlet: Black Friday Cyber Monday 2026 promo terms",
@@ -98,7 +98,7 @@
         }
       },
       {
-        "when": "Black Friday 2025 (Nov 20 \u2013 Dec 2)",
+        "when": "Black Friday 2025 (Nov 20 – Dec 2)",
         "detail": "$100 off Dream Sock, $110 off Dream Duo 3, $30 off Dream Sight on owletcare.com.",
         "source": {
           "title": "Owlet: Black Friday 2025 promo terms",
@@ -111,7 +111,7 @@
     "pattern": "Prime Day and Black Friday/Cyber Week.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
         "detail": "Prime Big Deal Days 2026: Nanit monitor $217.49 (was $289.99) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -137,19 +137,19 @@
     ]
   },
   "Stokke": {
-    "pattern": "Stokke runs sales on its own site fairly often, plus a sitewide Cyber Week sale. For 2026, Stokke said its Black Friday and holiday sale ran Nov 19 to Dec 8.",
+    "pattern": "Stokke runs sales on its own site fairly often, plus a sitewide Cyber Week sale. For 2026, Stokke announced its Black Friday and holiday sale for Nov 19 to Dec 8; its site still showed sale prices on Dec 10.",
     "windows": [
       {
-        "when": "Black Friday & Holiday 2026 (Nov 19 – Dec 8; ended)",
-        "detail": "Live on Stokke's US site when we checked around 1 AM ET on November 19, 2026: Tripp Trapp $265 (was $349), Clikk $119.20 (was $149) and the Sleepi Mini bundle $712.10 (was $798); the Nomi was not marked down yet. By about 12:50 AM ET on November 20, Stokke's sale page said \"Black Friday is live\" (up to 30% off) and the Nomi was 20% off ($295.20, was $369). Stokke said the sale ran through December 8, 2026; \"up to\" discounts don't cover every color or bundle. On December 9, 2026 (early morning ET) the Stokke.com product pages we track were back to list price: Tripp Trapp $349, Clikk $149, Nomi $369 and the Sleepi Mini bundle $798. Stokke's homepage still showed a \"Holiday Sale - Up to 30% off\" banner, but its tile prices did not match those product pages.",
+        "when": "Black Friday & Holiday 2026 (Nov 19 – Dec 8 announced; sale prices still showing Dec 10)",
+        "detail": "Live on Stokke's US site when we checked around 1 AM ET on November 19, 2026: Tripp Trapp $265 (was $349), Clikk $119.20 (was $149) and the Sleepi Mini bundle $712.10 (was $798); the Nomi was not marked down yet. By about 12:50 AM ET on November 20, Stokke's sale page said \"Black Friday is live\" (up to 30% off) and the Nomi was 20% off ($295.20, was $369). Stokke said the sale ran through December 8, 2026; \"up to\" discounts don't cover every color or bundle. On December 9, 2026 (early morning ET) the Stokke.com product pages we track were back to list price: Tripp Trapp $349, Clikk $149, Nomi $369 and the Sleepi Mini bundle $798. Stokke's homepage still showed a \"Holiday Sale - Up to 30% off\" banner, but its tile prices did not match those product pages. On December 10, 2026 (about 12:40 AM ET) the same product pages showed sale prices again: Tripp Trapp $265, Clikk $119.20, Nomi $295.20 and Sleepi Mini bundle $712.10, and the homepage banner and tiles (Clikk $119.20, was $149) matched. No new end date was posted, so check the price before you buy.",
         "source": {
           "title": "Stokke US: Tripp Trapp",
           "url": "https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html"
         }
       },
       {
-        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
-        "detail": "Prime Big Deal Days 2026: YOYO\u00b3 $399.20 (was $499.99) on Amazon.",
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
+        "detail": "Prime Big Deal Days 2026: YOYO³ $399.20 (was $499.99) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
           "url": "https://www.thebump.com/a/amazon-prime-day-deals"
@@ -177,7 +177,7 @@
     "pattern": "Long holiday sale on its own site.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
         "detail": "Prime Big Deal Days 2026: Omni Classic $128.24 (was $179) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -229,10 +229,10 @@
     ]
   },
   "Baby Brezza": {
-    "pattern": "Baby Brezza runs a rotating weekly sale on its own site and joins Amazon's Prime events. Formula makers and the Bottle Washer Pro have been about 20\u201325% off in recent events.",
+    "pattern": "Baby Brezza runs a rotating weekly sale on its own site and joins Amazon's Prime events. Formula makers and the Bottle Washer Pro have been about 20–25% off in recent events.",
     "windows": [
       {
-        "when": "Prime Big Deal Days (Oct 6\u20137, 2026)",
+        "when": "Prime Big Deal Days (Oct 6–7, 2026)",
         "detail": "Bottle Washer Pro was $239.99 (was $299.99) on Amazon.",
         "source": {
           "title": "The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)",
@@ -261,7 +261,7 @@
     "pattern": "Cybex runs a Black Friday sale on its own US site, with the biggest cuts on select car seats. Retailers discount some seats and colors at other times.",
     "windows": [
       {
-        "when": "Black Friday 2025 (seen Nov 7 \u2013 Dec 1)",
+        "when": "Black Friday 2025 (seen Nov 7 – Dec 1)",
         "detail": "Cybex's US site advertised up to 40% off select car seats, plus stroller discounts and gifts.",
         "source": {
           "title": "Shomp: Cybex Black Friday sale history (2025)",

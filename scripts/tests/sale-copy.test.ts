@@ -1,7 +1,7 @@
 // Locks the November 8, 2026 sale-announcement corrections and the November 10, 2026 live-SNOO-sale update. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END, UPPA_BF_2026, productTitle, SEASONAL_TITLE_SUFFIX, STOKKE_COPY_LIVE, STOKKE_COPY_PAST, stokkeBrandCopy } from '../../src/config/seo-copy';
+import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END, UPPA_BF_2026, productTitle, SEASONAL_TITLE_SUFFIX, STOKKE_COPY_LIVE, STOKKE_COPY_PAST, STOKKE_COPY_LATE, stokkeBrandCopy } from '../../src/config/seo-copy';
 import { fmtDate, fmtMoney, productViews, type ProductView } from '../../src/lib/data';
 import { BF_META_2026, BF_META_HISTORY, BF_META_RECAP, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
 import { snooFacts, snooFaqs } from '../../src/lib/snoo';
@@ -189,8 +189,9 @@ assert.ok(productTitle('Cybex Callisto G 360 SensorSafe').length <= 65);
 assert.equal(stokkeBrandCopy('2026-12-07'), STOKKE_COPY_LIVE);
 assert.equal(stokkeBrandCopy('2026-12-08'), STOKKE_COPY_LIVE);
 // Dec 9, 2026 refresh (second read, ~12:45 AM ET): tracked Stokke brand prices back at list, so past-deal copy today.
-assert.equal(BRAND_COPY.Stokke, STOKKE_COPY_PAST);
-assert.equal(stokkeBrandCopy('2026-12-09'), STOKKE_COPY_PAST);
+// Dec 10, 2026: Stokke's site again shows Holiday Sale prices (flip-flops); late copy, not 'runs through Dec 8'.
+assert.equal(BRAND_COPY.Stokke, stokkeBrandCopy());
+assert.equal(/runs/.test(STOKKE_COPY_LATE.answer.points[0].text), false);
 // Once the refresh shows brand prices back at list, use past-deal copy.
 const stokkeAtList = productViews.map((p) => {
   if (!['stokke-tripp-trapp', 'stokke-clikk', 'stokke-nomi'].includes(p.slug)) return p;
