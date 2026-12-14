@@ -85,7 +85,7 @@ const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
 
   <section class="mx-auto max-w-6xl px-5 py-8">
     <h2 class="font-display text-3xl">Worth waiting for</h2>
-    <p class="text-muted mt-1 text-sm">Full price today, with a sale window coming soon.</p>
+    <p class="text-muted mt-1 text-sm">Full price today. The next likely sale windows are on our <a class="underline" href="/sales-calendar">sale calendar</a>.</p>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">{wait.map((p) => <ProductCard p={p} />)}</div>
   </section>
 

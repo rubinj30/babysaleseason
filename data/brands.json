@@ -82,6 +82,14 @@
     "pattern": "Brand-site promos around Black Friday, plus Prime events.",
     "windows": [
       {
+        "when": "Last Chance Sale 2026 (Dec 13 – Dec 19, 2026)",
+        "detail": "Owlet's Last Chance Sale 2026, December 13 to December 19, 2026: $60 off Dream Sock, $80 off Dream Duo 3 and $20 off Dream Sight on owletcare.com, plus a free fabric sock with Dream Duo or Dream Sock while supplies last. The discount is applied automatically in the cart; product pages still showed list prices. In the cart on December 14, 2026: Dream Sock $239.99 (list $299.99), Dream Duo 3 $299.99 (list $379.99), Dream Sight $79.99 (list $99.99).",
+        "source": {
+          "title": "Owlet: Last Chance Sale 2026 promo terms",
+          "url": "https://owletcare.com/pages/last-chance-sale-2026-promo-terms"
+        }
+      },
+      {
         "when": "Prime Big Deal Days (Oct 6–7, 2026)",
         "detail": "Prime Big Deal Days 2026: Dream Sock $219.99 and Dream Duo 3 $299.99 on Amazon.",
         "source": {

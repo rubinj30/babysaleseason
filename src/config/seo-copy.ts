@@ -192,10 +192,10 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   Nuna: {
-    title: 'Nuna Black Friday 2026: Does Nuna go on sale?',
-    metaTitle: 'Nuna Black Friday 2026: Does Nuna Go on Sale?',
-    h1: 'Nuna Black Friday 2026: Does Nuna go on sale?',
-    description: 'Rarely. Nuna seldom discounts, and we haven\'t verified a Nuna sale on Nuna Direct or at a retailer. Nuna Black Friday 2026 status and today\'s Nuna prices.',
+    title: 'Does Nuna go on sale? Nuna price history & sale timing',
+    metaTitle: 'Does Nuna Go on Sale? Nuna Price History & Sale Timing',
+    h1: 'Does Nuna go on sale? Nuna price history & sale timing',
+    description: 'Rarely. Nuna seldom discounts, and we haven\'t verified a Nuna sale on Nuna Direct or at a retailer. Nuna price history, sale timing and today\'s Nuna prices.',
     answerBox: {
       heading: 'Short answer: rarely',
       text: 'Nuna rarely discounts. We have not verified a sale on Nuna Direct, and Nuna\'s US site showed no sale when we checked on November 22, 2026. We have not seen a Nuna Black Friday 2026 discount announced.',
