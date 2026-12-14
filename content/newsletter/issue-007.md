@@ -40,16 +40,6 @@ Stokke's site is still showing its holiday sale prices this morning. Stokke hasn
 
 **[See every deal on BabySaleSeason →](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-7&utm_content=button-all-deals#good-deals)** · [Full sale calendar →](https://babysaleseason.com/sales-calendar?utm_source=newsletter&utm_medium=email&utm_campaign=issue-7&utm_content=calendar)
 
-## 💡 Registry completion discounts
-
-Missed a deal, or your stroller never went on sale? Once your registry is set up, most stores give you a discount on whatever is left before baby arrives, and it works on brands that rarely discount (hi, UPPAbaby):
-
-- **Amazon:** 15% off eligible items left on your registry for Prime members (up to $300 off), from 60 days before your due date.
-- **Target:** 15% Target Circle offer, from 8 weeks before your due date.
-- **Babylist:** 15% off items bought in the Babylist Shop (up to $600 off), from 60 days before your due date.
-
-Each needs the registry open 14 to 30 days first, so it pays to start early. [Rules, windows and how to start a registry →](https://babysaleseason.com/registry-completion-discounts?utm_source=newsletter&utm_medium=email&utm_campaign=issue-7&utm_content=registry)
-
 ## 🗓️ Plan it by your due date
 
 Enter your due date at **[babysaleseason.com/plan](https://babysaleseason.com/plan?utm_source=newsletter&utm_medium=email&utm_campaign=issue-7&utm_content=plan)** and get a 6-step timeline: what to buy when, and which sales land in each window. No account needed.
