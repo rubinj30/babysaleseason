@@ -211,8 +211,8 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   'Happiest Baby': {
-    title: 'SNOO is $1,995: 30% off 2026 sale ended, price history',
-    h1: 'When does SNOO go on sale? Back to $1,995 after the 2026 sale',
+    title: 'Does SNOO Go on Sale? SNOO Price History & Sale Timing',
+    h1: 'When does SNOO go on sale?',
     description: 'SNOO is $1,995 at Happiest Baby as of Dec 7, 2026; the 30% off sale has ended. It was $1,396.50 in the Nov 9–29, 2026 sale (25% off Nov 10–26).',
     answer: {
       heading: 'Is SNOO 30% off again?',

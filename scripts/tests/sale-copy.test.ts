@@ -165,8 +165,8 @@ assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET 
 
 
 assert.equal(BRAND_COPY['Happiest Baby'].title.includes('will it be 30% off again'), false);
-assert.match(BRAND_COPY['Happiest Baby'].title, /SNOO is \$1,995: 30% off 2026 sale ended/);
-assert.match(BRAND_COPY['Happiest Baby'].h1, /Back to \$1,995 after the 2026 sale/);
+assert.match(BRAND_COPY['Happiest Baby'].title, /Does SNOO Go on Sale\?/);
+assert.match(BRAND_COPY['Happiest Baby'].h1, /When does SNOO go on sale/);
 assert.match(BRAND_COPY['Happiest Baby'].description, /SNOO is \$1,995 at Happiest Baby as of Dec 7, 2026/);
 assert.match(BRAND_COPY['Happiest Baby'].description, /30% off sale has ended/);
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
