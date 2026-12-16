@@ -50,9 +50,8 @@ assert.match(bf, /Ended: UPPAbaby/); // Greyson sale ended Nov 30 (homepage bann
 assert.match(bf, /UPPA_BF_2026/);
 assert.match(src, /November 23 through November 30, 2026/);
 assert.equal(bf.includes('Retailer start dates for 2026'), false);
-// Dec 7, 2026 recap: SNOO (Happiest Baby) and Doona ended Dec 7; only Nanit and Stokke still live.
-for (const b of ['UPPAbaby', 'Cybex', 'Babyletto', 'Owlet', 'Happiest Baby', 'Doona']) assert.match(bf, new RegExp(`  '?${b}'?: \\{ ended: true,`));
-for (const b of ['Nanit']) assert.equal(new RegExp(`  ${b}: \\{ ended: true,`).test(bf), false);
+// Dec 7, 2026 recap: SNOO (Happiest Baby) and Doona ended Dec 7. Nanit's sale ended by Dec 15, 2026 (back to $289.99); only Stokke still live.
+for (const b of ['UPPAbaby', 'Cybex', 'Babyletto', 'Owlet', 'Happiest Baby', 'Doona', 'Nanit']) assert.match(bf, new RegExp(`  '?${b}'?: \\{ ended: true,`));
 assert.match(bf, /id="ended-2026"/);
 assert.match(bf, /id="still-on-sale"/);
 assert.match(bf, /What Actually Went on Sale/);
