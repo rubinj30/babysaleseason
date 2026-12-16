@@ -20,7 +20,7 @@ export const BRAND_EXTRA_FAQS: Record<string, SearchFaq[]> = {
   'Happiest Baby': [
     {
       q: 'Is the SNOO on sale in 2026?',
-      a: `Yes. Happiest Baby marked the new SNOO down to ${fmtMoney(SNOO_SALE_PRICE)} from ${fmtMoney(SNOO_SALE_COMPARE_AT)} (30% off) in its November 9–29, 2026 (PST) Black Friday Sale, when we checked on ${snooChecked}. Certified Pre-Loved SNOO was $976.50, down from $1,395. That matches the 30% of 2024 and 2025. Earlier in the sale (our checks November 10–26) it was 25% off: $1,496.25 new, $1,046.25 Pre-Loved. On November 8, before the sale started, the new SNOO was $1,995 with no marked discount.`,
+      a: `Yes. Happiest Baby's Holiday Sale (December 15 to December 31, 2026, PST, per its Holiday Sale page) has the new SNOO at $1,396.50, down from $1,995 (30% off), and Certified Pre-Loved SNOO at $837, down from $1,395 (40% off), when we checked on December 16, 2026. Earlier, Happiest Baby marked the new SNOO down to ${fmtMoney(SNOO_SALE_PRICE)} from ${fmtMoney(SNOO_SALE_COMPARE_AT)} (30% off) in its November 9–29, 2026 (PST) Black Friday Sale, when we checked on ${snooChecked}. Certified Pre-Loved SNOO was $976.50, down from $1,395. That matches the 30% of 2024 and 2025. Earlier in the sale (our checks November 10–26) it was 25% off: $1,496.25 new, $1,046.25 Pre-Loved. On November 8, before the sale started, the new SNOO was $1,995 with no marked discount.`,
     },
   ],
   UPPAbaby: [

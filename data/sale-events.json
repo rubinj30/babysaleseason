@@ -264,6 +264,41 @@
     ]
   },
   {
+    "id": "happiest-baby-holiday-sale-2026",
+    "name": "Happiest Baby Holiday Sale 2026",
+    "retailer": "Happiest Baby (happiestbaby.com)",
+    "kind": "brand-sale",
+    "brand": "Happiest Baby",
+    "summary": "Happiest Baby's own Holiday Sale on its US site. Its Holiday Sale page says the offer is valid from 12:00 a.m. PST on December 15, 2026 (3:00 a.m. ET) to 11:59 p.m. PST on December 31, 2026 (2:59 a.m. ET on January 1, 2027), or while supplies last, on select products as marked.",
+    "occurrences": [
+      {
+        "start": "2026-12-15",
+        "end": "2026-12-31",
+        "label": "Tuesday, Dec 15 – Thursday, Dec 31, 2026 (PST)",
+        "announced": true,
+        "note": "Dates and terms per Happiest Baby's Holiday Sale page. Checked December 16, 2026: new SNOO $1,396.50 (was $1,995, 30% off), Certified Pre-Loved SNOO $837 (was $1,395, 40% off).",
+        "sources": [
+          {
+            "title": "Happiest Baby: Holiday Sale",
+            "url": "https://www.happiestbaby.com/collections/holiday-sale"
+          }
+        ]
+      }
+    ],
+    "babyGear": [
+      "New SNOO: $1,396.50, was $1,995 (30% off), checked Dec 16, 2026",
+      "Certified Pre-Loved SNOO: $837, was $1,395 (40% off), checked Dec 16, 2026"
+    ],
+    "shopLinks": [
+      {
+        "store": "happiest-baby",
+        "brand": "Happiest Baby",
+        "url": "https://www.happiestbaby.com/collections/holiday-sale",
+        "label": "Happiest Baby Holiday Sale page"
+      }
+    ]
+  },
+  {
     "id": "prime-big-deal-days",
     "name": "Amazon Prime Big Deal Days",
     "retailer": "Amazon",

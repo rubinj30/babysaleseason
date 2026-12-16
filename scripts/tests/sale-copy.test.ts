@@ -1,3 +1,4 @@
+// Dec 16, 2026: a Holiday Sale point was added as points[0] on the Happiest Baby brand page, so the Black Friday 2026 point moved from [1] to [2] and the Early Access VIP point from [2] to [3].
 // Locks the November 8, 2026 sale-announcement corrections and the November 10, 2026 live-SNOO-sale update. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,10 +31,10 @@ assert.match(hb, /November 27, 2026/);
 assert.match(hb, /\$1,496\.25/); // earlier 25% phase kept as history
 assert.match(hb, /November 10/);
 assert.equal(/only SNOO Black Friday we've verified/.test(BRAND_COPY['Happiest Baby'].answer.points.map((p) => p.text).join(' ')), false);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /12:00 a\.m\. PST on November 9, 2026/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /11:59 p\.m\. PST on November 29, 2026/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /\$1,995 struck through and \$1,396\.50 \(30% off\)/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /reviewed November 27, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /12:00 a\.m\. PST on November 9, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /11:59 p\.m\. PST on November 29, 2026/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /\$1,995 struck through and \$1,396\.50 \(30% off\)/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /reviewed November 27, 2026/);
 // No surface may still say the 2026 SNOO sale is unverified.
 for (const t of [JSON.stringify(brands['Happiest Baby']), BRAND_COPY['Happiest Baby'].answer.points.map((p) => p.text).join(' '), bf, fs.readFileSync('src/components/SnooGuide.astro', 'utf8'), fs.readFileSync('src/lib/snoo.ts', 'utf8')]) {
   assert.equal(/not a verified SNOO discount|not calling SNOO discounted|No verified 2026 SNOO discount|not verified a 2026 discount on the new SNOO/.test(t), false);
@@ -159,21 +160,22 @@ assert.equal(cybexEvent.occurrences[0].start, '2026-11-09');
 assert.equal(cybexEvent.occurrences[0].end, '2026-12-01');
 
 // Happiest Baby official clocks stay in PST, with ET equivalents added.
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /3:00 a\.m\. ET/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[1].text, /2:59 a\.m\. ET on November 30/);
-assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET on November 9/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /3:00 a\.m\. ET/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[2].text, /2:59 a\.m\. ET on November 30/);
+assert.match(BRAND_COPY['Happiest Baby'].answer.points[3].text, /2:59 a\.m\. ET on November 9/);
 
 
 assert.equal(BRAND_COPY['Happiest Baby'].title.includes('will it be 30% off again'), false);
 assert.match(BRAND_COPY['Happiest Baby'].title, /Does SNOO Go on Sale\?/);
 assert.match(BRAND_COPY['Happiest Baby'].h1, /When does SNOO go on sale/);
-assert.match(BRAND_COPY['Happiest Baby'].description, /SNOO is \$1,995 at Happiest Baby as of Dec 7, 2026/);
-assert.match(BRAND_COPY['Happiest Baby'].description, /30% off sale has ended/);
+// Dec 16, 2026: Happiest Baby's Holiday Sale (Dec 15-31, 2026 PST) has the new SNOO at $1,396.50 (30% off $1,995).
+assert.match(BRAND_COPY['Happiest Baby'].description, /SNOO is \$1,396\.50 at Happiest Baby \(30% off \$1,995\) in its Holiday Sale/);
+assert.equal(/sale has ended/.test(BRAND_COPY['Happiest Baby'].description), false);
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
 
 const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;
-assert.equal(liveSnoo.verdict.label, 'Wait'); // Dec 7, 2026: sale ended, brand back to $1,995 (Nov 27 was $1,396.50 = 30% off)
-assert.match(liveSnoo.verdict.reason, /above the best verified past sale, adjusted for the list-price change since then/);
+assert.equal(liveSnoo.verdict.label, 'Good price'); // Dec 16, 2026: Holiday Sale, brand $1,396.50 (30% off $1,995). Dec 7-15 it was $1,995, 'Wait'.
+assert.match(liveSnoo.verdict.reason, /at or below the best verified past sale, adjusted for the list-price change since then/);
 assert.equal(liveSnoo.knownSales[0].price, 1186.5); // displayed 2025 dollar price is unchanged
 assert.equal(liveSnoo.knownSales[0].listPrice, 1695);
 
