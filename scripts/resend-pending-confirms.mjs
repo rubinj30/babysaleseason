@@ -9,6 +9,14 @@
 // Output: counts, subscriber hashes (MD5 of the lowercased email) and pending ages only, never emails.
 // Log: data/confirm-resends.json = [{ email_hash, resent_at }]. Anyone in it is skipped forever.
 //
+// Failures: if Mailchimp rejects the "transactional"/"unsubscribed" PATCH or the "pending" PATCH, that person is
+// counted as failed (reason printed, exit non-zero), even if they are still "pending" afterward. They stay in the
+// log (written before the attempt), so they never get a second automatic try.
+//
+// Likely bots: a pending member whose signup IP is in a known hosting/datacenter range AND whose BABYSTAGE and
+// DUEDATE are both blank is printed as "skipped (likely bot)" and never resent or logged. Nothing is archived,
+// deleted or unsubscribed. Extra ranges: --bot-prefixes=a,b or BOT_IP_PREFIXES=a,b (comma-separated IP prefixes).
+//
 // Method (Mailchimp Marketing API has no "resend confirmation" endpoint):
 //   PATCH status "pending" on a member who is ALREADY pending is not guaranteed to send anything (widely reported
 //   as a no-op); Mailchimp reliably sends the opt-in email on a transition INTO "pending". Their own docs (E-Commerce guide) describe the
@@ -56,7 +64,7 @@ const saveLog = () => { fs.mkdirSync(path.dirname(LOG), { recursive: true }); fs
 // --- pending members ---
 const members = [];
 for (let offset = 0; ; offset += 500) {
-  const j = await mc('GET', `/lists/${LIST}/members?status=pending&count=500&offset=${offset}&fields=total_items,members.id,members.status,members.timestamp_signup,members.timestamp_opt,members.last_changed`);
+  const j = await mc('GET', `/lists/${LIST}/members?status=pending&count=500&offset=${offset}&fields=total_items,members.id,members.status,members.timestamp_signup,members.timestamp_opt,members.last_changed,members.ip_signup,members.ip_opt,members.merge_fields`);
   members.push(...j.members);
   if (members.length >= j.total_items || j.members.length === 0) break;
 }
@@ -66,11 +74,42 @@ const since = (m) => Date.parse(m.timestamp_signup || m.timestamp_opt || m.last_
 const ageH = (m) => (now - since(m)) / 3600000;
 const fmt = (h) => `${h.toFixed(1)}h (${(h / 24).toFixed(1)}d)`;
 
+// --- likely-bot check: datacenter signup IP + blank baby fields ---
+// Prefixes are matched case-insensitively against the start of the IP (Mailchimp may shorten IPv6).
+const DATACENTER_PREFIXES = [
+  // seen in the Dec 15-17 bot signups
+  '2001:19f0:', // Linode / Akamai
+  '2a03:f80:', '2a05:f480:', // EDIS
+  '2401:c080:', // Vultr
+  // DigitalOcean
+  '2604:a880:', '2400:6180:',
+  // OVH
+  '2001:41d0:', '2402:1f00:', '2607:5300:',
+  // Hetzner
+  '2a01:4f8:', '2a01:4f9:',
+  // AWS
+  '2600:1f', '2406:da', '2a05:d0',
+  // Google Cloud
+  '2600:1900:', '2600:1901:',
+];
+const extra = `${arg('bot-prefixes', '')},${process.env.BOT_IP_PREFIXES || ''}`
+  .split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+const prefixes = [...new Set([...DATACENTER_PREFIXES.map((x) => x.toLowerCase()), ...extra])];
+const blank = (v) => v == null || String(v).trim() === '';
+const likelyBot = (m) => {
+  const ip = String(m.ip_signup || m.ip_opt || '').trim().toLowerCase();
+  if (!ip || !prefixes.some((p) => ip.startsWith(p))) return false;
+  const mf = m.merge_fields || {};
+  return blank(mf.BABYSTAGE) && blank(mf.DUEDATE);
+};
+
 const over = members.filter((m) => ageH(m) > HOURS);
 const already = over.filter((m) => done.has(m.id));
-const todo = over.filter((m) => !done.has(m.id));
-console.log(`${DRY ? '[dry-run] ' : ''}list ${LIST}: ${members.length} pending, ${over.length} pending > ${HOURS}h, ${already.length} already resent before, ${todo.length} to resend now`);
-for (const m of members) console.log(`  ${m.id}  pending ${fmt(ageH(m))}  ${done.has(m.id) ? 'already resent' : ageH(m) > HOURS ? (DRY ? 'would resend' : 'resend') : 'too new'}`);
+const bots = over.filter((m) => !done.has(m.id) && likelyBot(m));
+const todo = over.filter((m) => !done.has(m.id) && !likelyBot(m));
+const label = (m) => done.has(m.id) ? 'already resent' : ageH(m) <= HOURS ? 'too new' : likelyBot(m) ? 'skipped (likely bot)' : DRY ? 'would resend' : 'resend';
+console.log(`${DRY ? '[dry-run] ' : ''}list ${LIST}: ${members.length} pending, ${over.length} pending > ${HOURS}h, ${already.length} already resent before, ${bots.length} skipped (likely bot), ${todo.length} to resend now`);
+for (const m of members) console.log(`  ${m.id}  pending ${fmt(ageH(m))}  ${label(m)}`);
 if (DRY || todo.length === 0) process.exit(0);
 
 let sent = 0, failed = 0;
@@ -80,11 +119,17 @@ for (const m of todo) {
   log.push({ email_hash: m.id, resent_at: new Date().toISOString() });
   saveLog();
   let via = 'transactional';
+  let rejected = ''; // set when Mailchimp rejects a status change; such a person is failed, never resent
   try {
     try { await mc('PATCH', p, { status: 'transactional' }); }
-    catch (e) { console.error(`  ${m.id}: transactional rejected (${e.message}), falling back to unsubscribed`); via = 'unsubscribed'; await mc('PATCH', p, { status: 'unsubscribed' }); }
+    catch (e) {
+      console.error(`  ${m.id}: transactional rejected (${e.message}), falling back to unsubscribed`); via = 'unsubscribed';
+      try { await mc('PATCH', p, { status: 'unsubscribed' }); }
+      catch (e2) { rejected = `transactional and unsubscribed rejected (${e2.message})`; throw e2; }
+    }
     await sleep(1500);
-    await mc('PATCH', p, { status: 'pending' });
+    try { await mc('PATCH', p, { status: 'pending' }); }
+    catch (e) { rejected = `pending rejected (${e.message})`; throw e; }
   } catch (e) { console.error(`  ${m.id}: ${e.message}`); }
   // Verify and repair: the member must end up "pending".
   let status = '';
@@ -94,7 +139,8 @@ for (const m of todo) {
     if (status === 'pending') break;
     await mc('PATCH', p, { status: 'pending' }).catch((e) => console.error(`  ${m.id}: repair attempt ${i + 1}: ${e.message}`));
   }
-  if (status === 'pending') { sent++; console.log(`  ${m.id}: resent via ${via} -> pending (was pending ${fmt(ageH(m))})`); }
+  if (rejected) { failed++; console.error(`  ${m.id}: FAILED, not resent: ${rejected}${status && status !== 'pending' ? ` (status now ${status})` : ''}`); }
+  else if (status === 'pending') { sent++; console.log(`  ${m.id}: resent via ${via} -> pending (was pending ${fmt(ageH(m))})`); }
   else { failed++; console.error(`  ${m.id}: NOT pending after resend (status ${status || 'unknown'}), needs a manual look in Mailchimp`); }
 }
 console.log(`resent ${sent}, failed ${failed}; log: data/confirm-resends.json (${log.length} total)`);
