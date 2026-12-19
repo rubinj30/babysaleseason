@@ -6,7 +6,7 @@ Mix: seasonal (01 last-minute gifts, 02 Stokke holiday price, 05 New Year regist
 
 Timing notes (re-check before uploading):
 - Pin 01 is a holiday-gift pin: post it before ~Dec 20 or drop it / reword as "gifts for new parents" (no holiday wording in the pin itself except the "Last-minute gifts" kicker). Re-check prices on upload day.
-- Pin 02: Stokke announced its sale through Dec 8 but still showed sale prices on Dec 10–11 with no new end date. If the Sleepi Mini is back to $798 on upload day, skip this pin or reword it to past tense.
+- Pin 02: Stokke announced its sale through Dec 8 but kept showing sale prices through Dec 18. The Sleepi Mini was back to $798 on Dec 19, so on Dec 19 this pin (text + image) was reworded to past tense.
 - Pins 04, 06, 07 quote Dec 11 prices; re-check the product pages on upload day.
 
 UTM: `?utm_source=pinterest&utm_medium=social&utm_campaign=batch7`
@@ -22,8 +22,8 @@ Boards: Baby Gear Sales Calendar, Stroller & Car Seat Buying Tips, plus one prop
 
 ## 02. Day 2, 12 PM ET
 - **Image:** `02-stokke-sleepi-mini-price-history.png`
-- **Title:** Stokke Sleepi Mini Price History: $712.10 Holiday Price vs $798 (Checked Dec 11)
-- **Description:** Stokke Sleepi Mini bundle (mini bed, mattress, drape rod, sheet) on Stokke.com: $798 when we started tracking Nov 12, $712.10 from Nov 19 in Stokke's Black Friday & Holiday sale. Stokke announced the sale through Dec 8; it read $798 on Dec 9, then $712.10 again Dec 10 and 11 with no new end date posted. That's $85.90 off, about 11% (calculated). It could end any day, so check the price first. An oval mini crib that fits small rooms.
+- **Title:** Stokke Sleepi Mini Price History: $712.10 Holiday Sale Price, Back to $798 (Dec 19)
+- **Description:** Stokke Sleepi Mini bundle (mini bed, mattress, drape rod, sheet) on Stokke.com: $798 when we started tracking Nov 12, $712.10 from Nov 19 in Stokke's Black Friday & Holiday sale. Stokke announced the sale through Dec 8; it read $798 on Dec 9, then $712.10 again from Dec 10 with no new end date posted, through Dec 18. On Dec 19 it was back to $798. The $712.10 price was $85.90 off, about 11% (calculated). Check the current price before you buy. An oval mini crib that fits small rooms.
 - **URL:** https://babysaleseason.com/sleep/stokke-sleepi-mini?utm_source=pinterest&utm_medium=social&utm_campaign=batch7
 - **Board:** Baby Gear Sales Calendar
 
@@ -51,7 +51,7 @@ Boards: Baby Gear Sales Calendar, Stroller & Car Seat Buying Tips, plus one prop
 ## 06. Day 6, 12 PM ET
 - **Image:** `06-same-gear-different-price.png`
 - **Title:** Same Baby Gear, Different Price: Why You Should Check Every Store ($199.98 Gap)
-- **Description:** The same car seat can cost very different amounts depending on the store. In-stock prices for the color we track, Dec 11: Cybex Aton G Swivel $299.97 at Albee Baby vs $499.95 at MacroBaby, a $199.98 gap. Stokke Clikk high chair $119.20 at Stokke and Albee vs $179.99 at MacroBaby ($60.79). Baby Brezza Formula Pro Advanced $229.99 at Baby Brezza vs $264.99 at MacroBaby ($35). Gaps are calculated; match the exact color and version.
+- **Description:** The same car seat can cost very different amounts depending on the store. In-stock prices for the color we track, Dec 19: Cybex Aton G Swivel $299.97 at Albee Baby vs $499.95 at MacroBaby, a $199.98 gap. Stokke Clikk high chair $149 at Stokke and Albee vs $179.99 at MacroBaby ($30.99). Baby Brezza Formula Pro Advanced $229.99 at Baby Brezza vs $264.99 at MacroBaby ($35). Gaps are calculated; match the exact color and version.
 - **URL:** https://babysaleseason.com/car-seats/cybex-aton-g-swivel?utm_source=pinterest&utm_medium=social&utm_campaign=batch7
 - **Board:** Stroller & Car Seat Buying Tips
 

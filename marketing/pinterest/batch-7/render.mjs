@@ -54,15 +54,16 @@ ${row('$149.99', 'Baby Brezza Sterilizer Dryer', 'Advanced model · Baby Brezza 
 
 '02-stokke-sleepi-mini-price-history': shell(`
 <div class="kicker">Price history</div>
-<h1 style="font-size:80px">Stokke Sleepi Mini: <em>$712.10</em> vs $798</h1>
+<h1 style="font-size:80px">Stokke Sleepi Mini: <em>$712.10</em> sale, now $798</h1>
 <p class="sub">Sleepi Mini bundle (bed, mattress, drape rod, sheet) on Stokke.com:</p>
 <div class="rows" style="gap:12px">
 ${row('Nov 12', '$798', 'Bundle price when we started tracking it')}
 ${row('Nov 19', '$712.10', 'Stokke Black Friday & Holiday sale price')}
 ${row('Dec 9', 'Briefly $798', 'The day after the announced Dec 8 end')}
-${row('Dec 10–11', '$712.10 again', 'No new end date posted')}
+${row('Dec 10–18', '$712.10 again', 'No new end date posted')}
+${row('Dec 19', '$798', 'Back to the regular bundle price')}
 </div>
-<div class="tip"><b>Could end any day.</b> $85.90 off, about 11% (calculated). Check first.</div>
+<div class="tip"><b>Sale price ended.</b> $712.10 was $85.90 off, about 11% (calculated). Check today’s price.</div>
 `, 'Sleepi Mini prices', C.skySoft),
 
 '03-prime-day-vs-black-friday-2026': shell(`
@@ -108,10 +109,10 @@ ${row('$249.99', 'BabyBjörn Harmony', 'BabyBjörn + MacroBaby')}
 '06-same-gear-different-price': shell(`
 <div class="kicker">Before you buy</div>
 <h1 style="font-size:80px">Same gear, <em>different price</em></h1>
-<p class="sub">In-stock prices for the color we track, checked Dec 11, 2026:</p>
+<p class="sub">In-stock prices for the color we track, checked Dec 19, 2026:</p>
 <div class="rows" style="gap:12px">
 ${row('Cybex Aton G Swivel', '$299.97 vs $499.95', 'Albee Baby vs MacroBaby · $199.98 gap')}
-${row('Stokke Clikk', '$119.20 vs $179.99', 'Stokke + Albee vs MacroBaby · $60.79 gap')}
+${row('Stokke Clikk', '$149 vs $179.99', 'Stokke + Albee vs MacroBaby · $30.99 gap')}
 ${row('Brezza Formula Pro', '$229.99 vs $264.99', 'Advanced · Baby Brezza vs MacroBaby · $35 gap')}
 </div>
 <div class="tip"><b>Gaps are calculated.</b> Colors and versions can price differently, so match the exact one.</div>
