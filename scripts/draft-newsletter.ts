@@ -219,7 +219,7 @@ const dealNote = (p: ProductView, price: number) => {
 const VERIFIED_SALE: Record<string, { price: number; was: number; note: string; checked: string }> = {
   // happiestbaby.com SNOO and BF collection, reviewed Nov 27, 2026: new SNOO $1,396.50 (was $1,995, 30% off);
   // Certified Pre-Loved $976.50 (was $1,395). Sale terms still through Nov 29 11:59 p.m. PST. It was $1,496.25 (25% off) Nov 10–26.
-  'happiest-baby-snoo': { price: 1396.5, was: 1995, note: '30% off $1,995 · Black Friday sale through Nov 29 · Certified Pre-Loved $976.50 (was $1,395)', checked: '2026-11-27' },
+  'happiest-baby-snoo': { price: 1396.5, was: 1995, note: '30% off $1,995 · Holiday Sale through Dec 31', checked: '2026-12-21' },
   // albeebaby.com product JSON: Beach Blue $299.97, compare-at $499.95 (MacroBaby $499.95 same day), in stock. Checked 2026-11-09.
   'cybex-aton-g-swivel': { price: 299.97, was: 499.95, note: '40% off $499.95 · Beach Blue color', checked: '2026-11-09' },
   // albeebaby.com product JSON: Black/Midnight Black complete $769.30, compare-at $1,099, in stock. Checked 2026-11-09.
@@ -377,7 +377,7 @@ const OFFICIAL_BF_SALES: OfficialBfSale[] = [
   // us.doona.com/collections/black-friday, checked Nov 24: Doona+ Grey Hound and Ocean Blue $450 (was $550),
   // Liki S3 Grey Hound $230 (was $280), SensAlert $60 (was $99). Doona states no end date; Albee says Dec 1.
   // Nov 25 refresh still showed Doona+ $450 and Liki S3 $230; other colors/SensAlert were not re-checked that morning.
-  { store: 'Doona', start: '2026-11-24', end: null,
+  { store: 'Doona', start: '2026-11-24', end: '2026-12-06',
     what: 'Doona+ Grey Hound and Ocean Blue $450 (was $550), Liki S3 Grey Hound $230 (was $280), SensAlert $60 (was $99). Doona doesn\'t state an end date; retailers say Dec 1',
     url: 'https://www.us.doona.com/collections/black-friday', id: 'doona-sale', email: true, inSection: 'list', verifiedOn: '2026-11-24' },
   // bugaboo.com/us-en/black-friday-terms-and-conditions/: "available from November 19th 2026, 12:00AM EST to December 1 2026, 11:59PM EST." Rechecked Nov 25.
@@ -447,7 +447,7 @@ const md_ = (iso: string) => fmtDate(iso, { month: 'short', day: 'numeric' });
 const weekday = (iso: string) => fmtDate(iso, { weekday: 'long' });
 
 const SUBJECT: Record<Edition, string> = {
-  weekly: issue === 1 ? 'Expecting? Baby gear that\'s actually on sale now (and what to wait for)' : `Baby gear on sale now, ${daysToBf} days to Black Friday`,
+  weekly: issue === 1 ? 'Expecting? Baby gear that\'s actually on sale now (and what to wait for)' : daysToBf > 0 ? `Baby gear on sale now, ${daysToBf} days to Black Friday` : 'This week\'s baby gear deals',
   'black-friday': topDeals.length ? 'Black Friday baby gear: what\'s on sale now, and what to watch for' : 'Black Friday baby gear: what to watch for this week',
   'cyber-monday': topDeals.length ? 'Cyber Monday baby gear deals worth it (and what\'s still full price)' : 'Cyber Monday: what\'s actually on sale in baby gear',
   'post-cyber-monday': 'See which baby gear sales are still going after Cyber Monday',
@@ -471,7 +471,7 @@ const subject = POST
 const PREVIEW_NAME: Record<string, string> = { 'cybex-aton-g-swivel': 'Cybex Aton G Swivel car seat', 'bugaboo-dragonfly': 'Bugaboo Dragonfly', 'uppababy-aria-v2': 'UPPAbaby Aria V2 car seat', 'stokke-sleepi-mini': 'Stokke Sleepi Mini', 'stokke-nomi': 'Stokke Nomi high chair', 'happiest-baby-snoo': 'SNOO', 'uppababy-cruz-v3': 'UPPAbaby Cruz V3', 'uppababy-vista-v3': 'UPPAbaby Vista V3', 'owlet-dream-sock': 'Owlet Dream Sock', 'stokke-tripp-trapp': 'Stokke Tripp Trapp', 'stokke-yoyo3': 'Stokke YOYO³', 'stokke-clikk': 'Stokke Clikk', 'bugaboo-giraffe': 'Bugaboo Giraffe', 'bugaboo-fox-5-renew': 'Bugaboo Fox 5 Renew', 'miku-pro': 'Miku Pro', 'doona-plus': 'Doona+', 'doona-liki-trike-s3': 'Doona Liki S3', 'ergobaby-omni-classic': 'Ergobaby Omni Classic', 'uppababy-mesa-v3': 'UPPAbaby Mesa V3', 'uppababy-minu-v3': 'UPPAbaby Minu V3' };
 const PREVIEW_QUAL: Record<string, string> = { 'stokke-nomi': ' (select colors)' };
 const PREVIEW_LEAD: Record<Edition, string> = { weekly: 'On sale now: ', 'black-friday': 'On sale now: ', 'cyber-monday': 'Cyber Monday: ', 'post-cyber-monday': '' };
-const PREVIEW_TAIL: Record<Edition, string> = { weekly: ' Plus what to wait for.', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.', 'post-cyber-monday': '' };
+const PREVIEW_TAIL: Record<Edition, string> = { weekly: daysToBf > 0 ? ' Plus what to wait for.' : '', 'black-friday': ' Plus last year\'s Black Friday deals to watch for.', 'cyber-monday': ' Plus what\'s still full price.', 'post-cyber-monday': '' };
 const PREVIEW_NONE: Record<Edition, string> = {
   weekly: 'Nothing clears our bar this week. Here\'s what to wait for.',
   'black-friday': `Black Friday is ${weekday(bfOcc.start)}. What went on sale last year, and the prices to beat this week.`,
@@ -591,7 +591,7 @@ const postDeal = (d: PostDeal, slot: string): Deal => {
   const kind = KIND[d.slug] ?? CATEGORY_KIND[p.category] ?? '';
   return { slug: p.slug, name: p.name, price: d.price, store: storeName(p, row), pageHref: site(p.path, slot), storeHref: storeLink(p, row), note: [kind, d.note].filter(Boolean).join(' · ') };
 };
-const postDeals = Object.fromEntries(POST_DEALS.map((d) => [d.slug, postDeal(d, `still-on-${d.slug}`)])) as Record<string, Deal>;
+const postDeals = POST ? Object.fromEntries(POST_DEALS.map((d) => [d.slug, postDeal(d, `still-on-${d.slug}`)])) as Record<string, Deal> : ({} as Record<string, Deal>);
 const doonaSaleHref = () => {
   const href = trackedRetailerLink('brand', 'https://www.us.doona.com/collections/black-friday', { page: NL_PAGE, id: 'doona-sale', brand: 'Doona' });
   if (!href.startsWith('/go?')) throw new Error(`expected a /go link for the Doona sale page, got ${href}`);
@@ -716,7 +716,7 @@ if (!POST && issue === 3 && SEND_DATE < STOKKE_SALE_START) {
   B.push({ t: 'p', small: true, text: `[Stokke's sale page →](${stokkeSaleHref()}) · [Our Stokke page →](${site('/brands/stokke', 'stokke-brand')}) · [Black Friday guide →](${site('/black-friday-baby-gear', 'stokke-bf-guide')})` });
 }
 
-if (EDITION === 'weekly') {
+if (EDITION === 'weekly' && daysToBf > 0) {
   B.push({ t: 'h2', text: '⏳ Buy now or wait for Black Friday?' });
   B.push({ t: 'p', text: `**Black Friday ${md_(bfOcc.start)} · Cyber Monday ${md_(bfOcc.end)}.** Last year, brand sales started about a week early (around ${md_(bfLast!.start)}) ${src(bfLast!.sources.find((x) => x.url.includes('owletcare'))?.url ?? bfLast!.sources[0].url)}. If baby is due before then, get the car seat now: you need it to bring baby home. Otherwise, these are full price today, with Black Friday ${bfWhen}, and worth holding off on:` });
   B.push({ t: 'deals', items: waitDeals });
@@ -759,7 +759,7 @@ const pushRegistry = () => {
   B.push({ t: 'ul', items: reg.details!.map((d) => `**${d.who}:** ${REG_LINE[d.who] ?? d.what.split(/(?<=\.) /)[0]}`) });
   B.push({ t: 'p', text: `Each needs the registry open 14 to 30 days first, so it pays to start early. [Rules, windows and how to start a registry →](${site('/registry-completion-discounts', 'registry')})` });
 };
-if (EDITION === 'cyber-monday' || POST) { pushRegistry(); pushPlan(); } else { pushPlan(); pushRegistry(); }
+pushPlan();
 
 B.push({ t: 'hr' });
 B.push({ t: 'p', text: 'Not sure which stroller, car seat or crib to get, or when to buy it? Just hit reply. It comes straight to me, and I read every one. And if this was useful, forward it to a friend who\'s expecting.' });
