@@ -2,16 +2,16 @@
 title: "Holiday deals live this week: Issue #8"
 subject: "SNOO is 30% off through New Year's Eve"
 preview: "SNOO $1,396.50 through Dec 31, Bugaboo Dragonfly back in stock at $769.30, Cybex Aton G Swivel $299.97, and Stokke YOYO³ $299."
-send_date: 2026-12-21
+send_date: 2026-12-22
 edition: weekly
-prices_checked: 2026-12-21T05:40:10.360Z
+prices_checked: 2026-12-22T05:38:15.866Z
 status: draft
 ---
 
 # Holiday deals live this week
-*Issue #8 · December 21, 2026*
+*Issue #8 · December 22, 2026*
 
-Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-8&utm_content=intro). Most holiday sales have wrapped up, but **Happiest Baby's Holiday Sale is live through Thursday, Dec 31** with the SNOO back at its Black Friday price, and the Bugaboo Dragonfly just restocked at 30% off. Here's what I checked this morning, Monday, Dec 21.
+Hi, it's Jonathan from [BabySaleSeason](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-8&utm_content=intro). Most holiday sales have wrapped up, but **Happiest Baby's Holiday Sale is live through Thursday, Dec 31** with the SNOO back at its Black Friday price, and the Bugaboo Dragonfly back in stock at 30% off. Here's what I checked this morning, Tuesday, Dec 22.
 
 ## 🎁 Happiest Baby Holiday Sale: through Dec 31
 
@@ -26,7 +26,7 @@ The SNOO is 30% off ($1,995 regular price), matching its lowest price from Black
 - **[Stokke YOYO³](https://babysaleseason.com/strollers/stokke-yoyo3?utm_source=newsletter&utm_medium=email&utm_campaign=issue-8&utm_content=deal-yoyo)**: **$299** at [Stokke](https://babysaleseason.com/go?to=https%3A%2F%2Fwww.anrdoezrs.net%2Fclick-101912541-17380569%3Fsid%3Dstokke-yoyo3.newsletter_issue-8%26url%3Dhttps%3A%2F%2Fwww.stokke.com%2FUSA%2Fen-us%2Fstrollers%2Fyoyo-strollers%2F6480.html&s=stokke&id=stokke-yoyo3&p=%2Fnewsletter%2Fissue-8)
 - **[Miku Pro Smart Baby Monitor](https://babysaleseason.com/monitors/miku-pro?utm_source=newsletter&utm_medium=email&utm_campaign=issue-8&utm_content=deal-miku)**: **$99.99** at [Miku](https://babysaleseason.com/go?to=https%3A%2F%2Fmikucare.com%2Fproducts%2Fmiku-pro-smart-baby-monitor&s=brand&id=miku-pro&p=%2Fnewsletter%2Fissue-8)
 
-*Prices checked Dec 21. They change, so check the store before you buy.*
+*Prices checked Dec 22. They change, so check the store before you buy.*
 
 **[See every deal on BabySaleSeason →](https://babysaleseason.com/?utm_source=newsletter&utm_medium=email&utm_campaign=issue-8&utm_content=button-all-deals#good-deals)** · [Full sale calendar →](https://babysaleseason.com/sales-calendar?utm_source=newsletter&utm_medium=email&utm_campaign=issue-8&utm_content=calendar)
 
