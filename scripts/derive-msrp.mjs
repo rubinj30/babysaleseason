@@ -12,6 +12,9 @@ for (const p of P) {
   const s = snaps.filter((x) => x.product === p.slug && x.retailer === 'brand').sort((a, b) => b.ts.localeCompare(a.ts))[0]; // latest check
   if (!s) continue;
   if (s.listPrice) p.msrp = { amount: s.listPrice, source: s.url, basis: "Brand site's listed original price", verifiedOn: s.date };
+  // A product whose brand price varied by color/version keeps that range: a later single price can be a
+  // temporary sale on every color (e.g. UPPAbaby Vista V3 "Final Sale" $799.99 on Dec 23, 2026), not a new MSRP.
+  else if (!s.priceHigh && p.brandPriceRange) { /* keep the recorded range */ }
   else if (!s.priceHigh) p.msrp = { amount: s.price, source: s.url, basis: "Brand site's everyday price (no sale marked)", verifiedOn: s.date };
   else p.brandPriceRange = { low: s.price, high: s.priceHigh, source: s.url, verifiedOn: s.date, note: 'Brand-site price varies by color/version' };
   n++;

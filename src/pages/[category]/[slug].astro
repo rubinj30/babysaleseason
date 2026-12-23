@@ -197,7 +197,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
       <section class="mt-10" id="worth-it">
         <h2 class="font-display text-2xl">{editorial.heading}</h2>
         <ul class="card p-5 mt-4 text-sm space-y-3">
-          {p.best && <li><span class="font-medium">Today:</span> {fmtMoney(p.best.price)} at {names[p.best.retailer]}{p.brandPriceRange ? `; ${p.brand}'s site ranges ${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)} by color` : ''}. Lowest we've seen since {fmtDate(p.trackingSince!)}: {fmtMoney(p.lowestSeen?.price)}.</li>}
+          {p.best && <li><span class="font-medium">Today:</span> {fmtMoney(p.best.price)} at {names[p.best.retailer]}{p.brandPriceRange ? (p.best.price < p.brandPriceRange.low ? `; ${p.brand}'s site listed ${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)} by color when we checked on ${fmtDate(p.brandPriceRange.verifiedOn)}` : `; ${p.brand}'s site ranges ${fmtMoney(p.brandPriceRange.low)}–${fmtMoney(p.brandPriceRange.high)} by color`) : ''}. Lowest we've seen since {fmtDate(p.trackingSince!)}: {fmtMoney(p.lowestSeen?.price)}.</li>}
           {editorial.points.map((pt) => <li>{pt.text}{pt.sources?.map((src) => <> <a class="underline text-muted" href={sourceHref(src.url, { page })} rel={sourceRel(src.url)} target="_blank">{src.title}</a></>)}</li>)}
         </ul>
         <p class="text-xs text-muted mt-2">{p.slug === 'nuna-rava-next' ? <>Sale guidance reviewed {fmtDate(SALE_ANNOUNCEMENTS_REVIEWED)}. The registry sentence above keeps its own October 30, 2026 check. Prices on this page keep their own check dates.</> : <>Last updated {fmtDate(EDITORIAL_UPDATED)}.</>}</p>

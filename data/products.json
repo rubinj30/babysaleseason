@@ -246,14 +246,14 @@
     "tagline": "Jogging stroller",
     "msrp": {
       "amount": 799.95,
-      "source": "https://www.thule.com/en-us/strollers/jogging-strollers/thule-urban-glide-3-_-10101711",
+      "source": "https://www.thule.com/en-us/strollers/jogging-strollers/thule-urban-glide-3-_-10101991",
       "basis": "Brand site's everyday price (no sale marked)",
       "verifiedOn": "2026-12-07"
     },
     "retailers": [
       {
         "retailer": "brand",
-        "url": "https://www.thule.com/en-us/strollers/jogging-strollers/thule-urban-glide-3-_-10101711"
+        "url": "https://www.thule.com/en-us/strollers/jogging-strollers/thule-urban-glide-3-_-10101991"
       },
       {
         "retailer": "albee",
@@ -614,7 +614,7 @@
       "low": 299.99,
       "high": 379,
       "source": "https://uppababy.com/at-home/playard/remi/",
-      "verifiedOn": "2026-12-22",
+      "verifiedOn": "2026-12-23",
       "note": "Brand-site price varies by color/version"
     }
   },
@@ -649,7 +649,7 @@
       "low": 1499,
       "high": 1899,
       "source": "https://cradlewise.com/en-US/product/smart-crib",
-      "verifiedOn": "2026-12-22",
+      "verifiedOn": "2026-12-23",
       "note": "Brand-site price varies by color/version"
     }
   },
