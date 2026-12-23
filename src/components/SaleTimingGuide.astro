@@ -18,8 +18,9 @@ interface Props {
   dueRows: { due: string; advice: string; sources?: Source[] }[]; dueIntro: string;
   brandNotes: Record<string, Note>; faqs: { q: string; a: string }[];
   related: { href: string; label: string }[];
+  updated?: string; // editorial refresh date, shown next to "Guide written" when the copy was revised later
 }
-const { cat, noun, h1, intro, short, discounts, dueRows, dueIntro, brandNotes, faqs, related } = Astro.props;
+const { cat, noun, h1, intro, short, discounts, dueRows, dueIntro, brandNotes, faqs, related, updated } = Astro.props;
 const rows = timeline(cat);
 const prices = productRows(cat);
 const deals = belowMsrp(cat);
@@ -34,7 +35,7 @@ const S = (sources: Source[] | undefined) => (sources ?? []).filter((s, i, a) =>
     <p class="font-medium">Short answer</p>
     <ul class="mt-2 space-y-1 list-disc pl-5">{short.map((s) => <li>{s}</li>)}</ul>
   </div>
-  <p class="text-xs text-muted mt-2">Dates and deals link to their sources. Prices are from our daily checks of brand and specialty retailer pages, updated {fmtDate(TODAY)}. Guide written {fmtDate(GUIDES_UPDATED)}.</p>
+  <p class="text-xs text-muted mt-2">Dates and deals link to their sources. Prices are from our daily checks of brand and specialty retailer pages, updated {fmtDate(TODAY)}. Guide written {fmtDate(GUIDES_UPDATED)}.{updated && updated > GUIDES_UPDATED && <> Updated {fmtDate(updated)}.</>}</p>
   <nav class="flex flex-wrap gap-2 mt-4 text-sm">
     <a href="#month-by-month" class="rounded-full bg-paper border border-line px-3 py-1">Month by month</a>
     <a href="#discounts" class="rounded-full bg-paper border border-line px-3 py-1">How big the discounts are</a>

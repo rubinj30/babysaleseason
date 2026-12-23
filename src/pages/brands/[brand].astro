@@ -65,9 +65,10 @@ if (withLow.length) faqs.push({ q: `What's the lowest ${B} price you've seen?`, 
 if (registryWindow) faqs.push({ q: `Can I use a registry completion discount on ${Q}?`, a: `${registryWindow.detail} Amazon, Target and Babylist each give about 15% off what's left on your registry, with different rules and caps.` });
 
 const copy = BRAND_COPY[B];
-const defaultTitle = `When does ${Q} go on sale? Sale history & ${year} dates`;
+// Dec 23, 2026: evergreen fallback (was "Sale history & <year> dates"), matching the Cybex/Stokke framing.
+const defaultTitle = `When does ${Q} go on sale? Sale history & past deals`;
 const firstSentence = b.info.pattern.split(/(?<=\.)\s/)[0];
-const tail = `${B} sale history with sources, today's prices on ${products.length} model${products.length > 1 ? 's' : ''}, the lowest we've seen, and Black Friday ${year} dates.`;
+const tail = `${B} sale history with sources, today's prices on ${products.length} model${products.length > 1 ? 's' : ''}, the lowest we've seen, and verified past deals.`;
 const defaultDescription = (firstSentence + ' ' + tail).length <= 165 ? `${firstSentence} ${tail}` : tail;
 const title = copy?.metaTitle ?? copy?.title ?? defaultTitle;
 const description = copy?.description ?? defaultDescription;

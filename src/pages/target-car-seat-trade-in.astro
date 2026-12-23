@@ -6,8 +6,9 @@ import Base from '../layouts/Base.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { events, fmtDate, TODAY } from '../lib/data';
 import { graph, breadcrumbLd, faqLd, articleLd } from '../lib/seo';
-import { EDITORIAL_UPDATED } from '../config/seo-copy';
 const page = pagePath(Astro.url.pathname);
+// Dec 23, 2026: title and H1 rolled to 2027 (expected spring 2027).
+const TRADE_IN_UPDATED = '2026-12-23';
 
 const e = events.find((x) => x.id === 'target-car-seat-trade-in')!;
 const occ = [...e.occurrences].sort((a, b) => a.start.localeCompare(b.start));
@@ -42,20 +43,22 @@ const faqs = [
   { q: 'Do you need Target Circle for the car seat trade-in?', a: 'Yes. The 20% comes as a Target Circle bonus. Circle is free to join. Scan the barcode at the drop-off box in the Target app to add it.' },
 ];
 
-const title = `Target car seat trade-in ${TODAY.slice(0, 4)}: dates, rules & next event`;
+// Title year follows the next event: next year once this year's fall event is over and nothing new is announced. Dec 23, 2026: rolled from 2026 to 2027.
+const titleYear = next ? next.start.slice(0, 4) : live ? live.start.slice(0, 4) : last && last.start.slice(0, 4) === TODAY.slice(0, 4) && last.start.slice(5, 7) > '06' ? nextYear : TODAY.slice(0, 4);
+const title = `Target car seat trade-in ${titleYear}: ${titleYear !== TODAY.slice(0, 4) || (!next && !live) ? 'expected dates' : 'dates'}, rules & history`;
 const description = `When the next Target Car Seat Trade-In is (expected spring ${nextYear}), how the 20% Target Circle bonus works, what it covers, the exclusions, and every past event date.`;
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: 'Target Car Seat Trade-In', path: '/target-car-seat-trade-in' }]),
-  articleLd({ headline: title, description, path: '/target-car-seat-trade-in', datePublished: '2026-10-23', dateModified: EDITORIAL_UPDATED }),
+  articleLd({ headline: title, description, path: '/target-car-seat-trade-in', datePublished: '2026-10-23', dateModified: TRADE_IN_UPDATED }),
   faqLd(faqs),
 );
 ---
 <Base title={title} description={description} jsonLd={jsonLd} ogType="article">
   <article class="mx-auto max-w-4xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Target Car Seat Trade-In</span></nav>
-    <h1 class="font-display text-4xl leading-tight mt-4">Target car seat trade-in {TODAY.slice(0, 4)}: dates, rules &amp; next event</h1>
+    <h1 class="font-display text-4xl leading-tight mt-4">Target car seat trade-in {titleYear}: {!next && !live ? 'expected dates' : 'dates'}, rules &amp; history</h1>
     <p class="text-lg text-muted mt-3">Drop off any old car seat at a Target store and get 20% off new baby gear. It runs twice a year, spring and fall. Here's when, how it works, and what it doesn't cover.</p>
-    <p class="text-xs text-muted mt-2">Last updated {fmtDate(EDITORIAL_UPDATED)}. Rules from <a class="underline" href={sourceHref(S.target.url, { page })} rel={sourceRel(S.target.url)} target="_blank">Target's event page</a>.</p>
+    <p class="text-xs text-muted mt-2">Last updated {fmtDate(TRADE_IN_UPDATED)}. Rules from <a class="underline" href={sourceHref(S.target.url, { page })} rel={sourceRel(S.target.url)} target="_blank">Target's event page</a>.</p>
 
     <section class="card p-6 mt-6">
       <p class="text-xs uppercase tracking-wide text-muted">Next event</p>

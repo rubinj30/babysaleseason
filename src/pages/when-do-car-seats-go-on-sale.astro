@@ -9,9 +9,14 @@ import { SRC, GUIDES_UPDATED } from '../config/seo-copy';
 import { TRADE_IN_SRC, addDays, shortDate } from '../lib/sale-timing';
 
 const path = '/when-do-car-seats-go-on-sale';
+// Dec 23, 2026: rolled this guide to 2027 timing (title, H1, meta and short answer).
+const GUIDE_REFRESHED = '2026-12-23';
 const year = TODAY.slice(0, 4);
 const bf = blackFriday();
 const bfOcc = bf.status.state === 'upcoming' ? bf.status.occurrence : null;
+// The year this guide looks ahead to: next year once this year's Black Friday is over (December), otherwise this year.
+const bfEndedThisYear = TODAY.slice(5, 7) === '12' && [...bf.event.occurrences].some((o) => o.start.slice(0, 4) === year && o.end < TODAY);
+const guideYear = bfEndedThisYear ? String(Number(year) + 1) : year;
 const bfLabel = bfOcc ? `Black Friday (${fmtDate(bfOcc.start)})` : 'Black Friday';
 const trade = events.find((e) => e.id === 'target-car-seat-trade-in')!;
 const tradeOcc = [...trade.occurrences].sort((a, b) => a.start.localeCompare(b.start));
@@ -22,23 +27,21 @@ const regSrc = reg.map((d) => d.source);
 const tradeSrc = { title: 'Target: Car Seat Trade-In (official page)', url: trade.extraSources?.[0]?.url ?? 'https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu' };
 const springPattern = springs.length ? `the last ${springs.length} spring events started ${springs.map((o) => shortDate(o.start)).join(' and ')}` : '';
 
-const title = 'When Do Car Seats Go on Sale? Black Friday & 2026 Dates';
-// Prefer the upcoming or live Black Friday occurrence; otherwise this year's, otherwise the latest known.
-const bfMetaOcc = (bf.status.state === 'upcoming' || bf.status.state === 'live' ? bf.status.occurrence : null)
-  ?? [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.start.slice(0, 4) === year)
-  ?? [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).at(-1)
-  ?? null;
-const bfMetaDate = bfMetaOcc ? fmtDate(bfMetaOcc.start) : null;
-const description = bfMetaDate
-  ? `Yes, car seats go on sale for Black Friday (${bfMetaDate}). Target's trade-in adds a 20% bonus in April and September; registry discounts take 15%.`
-  : `Yes, car seats go on sale for Black Friday. Target's trade-in adds a 20% bonus in April and September; registry discounts take 15%.`;
+const title = `When Do Car Seats Go on Sale? ${guideYear} Timing & Sale History`;
+// After this year's Black Friday, lead with the next windows (spring trade-in, registry discounts) and cite the past Black Friday as history.
+const bfPast = [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.start)).filter((o) => o.end < TODAY).at(-1) ?? null;
+const bfPastYear = bfPast?.start.slice(0, 4) ?? year;
+const description = guideYear !== year
+  ? `Next up for ${guideYear}: Target's spring Car Seat Trade-In (20% bonus, expected April) and 15% registry completion discounts. Black Friday ${bfPastYear} deals as history.`
+  : `Yes, car seats go on sale for Black Friday${bfOcc ? ` (${fmtDate(bfOcc.start)})` : ''}. Target's trade-in adds a 20% bonus in April and September; registry discounts take 15%.`;
 
-const short = [
-  `Black Friday and Cyber Week (late November) bring the biggest brand discounts. For 2026, Cybex's US sale ran November 9 through December 1, including 25% off the Callisto G 360 Select. In 2025 Cybex had up to 40% off select car seats on its US site.`,
-  `Target's Car Seat Trade-In, every spring (April) and fall (September), gives a 20% Target Circle bonus on new car seats for any old seat.${nextTrade ? ` Next: ${nextTrade.label}.` : ' The next one isn\'t announced yet.'}`,
-  `Near your due date, a registry completion discount takes 15% off what's left on your registry at Amazon, Target or Babylist.`,
-  `Don't wait past your due date for a sale: we suggest having the infant seat installed about a month before.`,
-];
+const tradeInNext = nextTrade ? ` Next: ${nextTrade.label}.` : ` The next one isn\'t announced yet${guideYear !== year ? `; expect spring ${guideYear}, since ${springPattern}` : ''}.`;
+const bfShort = `Black Friday and Cyber Week (late November) bring the biggest brand discounts. ${bfEndedThisYear ? 'In' : 'For'} 2026, Cybex's US sale ran November 9 through December 1, including 25% off the Callisto G 360 Select. In 2025 Cybex had up to 40% off select car seats on its US site.`;
+const tradeShort = `Target's Car Seat Trade-In, every spring (April) and fall (September), gives a 20% Target Circle bonus on new car seats for any old seat.${tradeInNext}`;
+const regShort = `Near your due date, a registry completion discount takes 15% off what's left on your registry at Amazon, Target or Babylist.`;
+const timingShort = `Don't wait past your due date for a sale: we suggest having the infant seat installed about a month before.`;
+// Once Black Friday has passed, lead with the next windows instead of the sale that's over.
+const short = bfEndedThisYear ? [tradeShort, regShort, bfShort, timingShort] : [bfShort, tradeShort, regShort, timingShort];
 
 let dueRows: { due: string; advice: string; sources?: { title: string; url: string }[] }[];
 if (bfOcc) {
@@ -52,7 +55,8 @@ if (bfOcc) {
 } else {
   dueRows = [
     { due: 'Within ~2 months', advice: 'Buy now and use your registry completion discount if its window is open.', sources: regSrc },
-    { due: 'Later', advice: `Watch for Target's next trade-in (${springPattern}) and next Black Friday.`, sources: [tradeSrc] },
+    { due: `Spring ${guideYear}`, advice: `If you have an old car seat, Target's spring Car Seat Trade-In gives a 20% Target Circle bonus on new car seats: ${springPattern}. Spring ${guideYear} dates aren't announced yet. Target takes any seat, even expired or damaged.`, sources: [tradeSrc, ...springs.flatMap((o) => o.sources)] },
+    { due: `Later in ${guideYear}`, advice: `Black Friday, in late November, is still the best-documented brand sale; the ${bfPastYear} deals above show how big it got. Until then, your registry completion discount (15%) is the dependable fallback once its window opens.`, sources: regSrc },
   ];
 }
 
@@ -90,9 +94,9 @@ const jsonLd = graph(
 <Base title={title} description={description} jsonLd={jsonLd} ogType="article">
   <SaleTimingGuide
     cat="car-seats" noun="car seats"
-    h1={`When do car seats go on sale? The ${year} month-by-month guide`}
+    h1={`When do car seats go on sale? The ${guideYear} month-by-month guide`}
     intro="Premium car seats from Nuna, UPPAbaby, Cybex, Clek and Doona don't go on sale often, and you can't wait forever: the seat has to be in the car before the baby comes home. Here's when the real discounts have happened, how big they were, and when to buy based on your due date."
-    short={short} discounts={discounts} dueRows={dueRows} brandNotes={brandNotes} faqs={faqs}
+    short={short} updated={GUIDE_REFRESHED} discounts={discounts} dueRows={dueRows} brandNotes={brandNotes} faqs={faqs}
     dueIntro="The AAP says every baby should ride rear-facing from the very first ride home, and suggests having a certified technician check the install before baby arrives. We suggest having the infant seat installed about a month before your due date, so the dates below build that in."
     related={[{ href: '/car-seats', label: 'All car seat prices' }, { href: '/target-car-seat-trade-in', label: 'Target Car Seat Trade-In' }, { href: '/when-do-strollers-go-on-sale', label: 'When do strollers go on sale?' }, { href: '/black-friday-baby-gear', label: 'Black Friday baby deals' }, { href: '/plan', label: 'Plan by due date' }]}
   />

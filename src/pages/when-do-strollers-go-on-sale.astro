@@ -9,10 +9,15 @@ import { SRC, GUIDES_UPDATED } from '../config/seo-copy';
 import { TRADE_IN_SRC, addDays, shortDate } from '../lib/sale-timing';
 
 const path = '/when-do-strollers-go-on-sale';
+// Dec 23, 2026: rolled this guide to 2027 timing (title, H1, meta and short answer), with 2026 Black Friday deals as history.
+const GUIDE_REFRESHED = '2026-12-23';
 const year = TODAY.slice(0, 4);
 const next = String(Number(year) + 1);
 const bf = blackFriday();
 const bfOcc = bf.status.state === 'upcoming' ? bf.status.occurrence : null;
+// The year this guide looks ahead to: next year once this year's Black Friday is over (December), otherwise this year.
+const bfEndedThisYear = TODAY.slice(5, 7) === '12' && [...bf.event.occurrences].some((o) => o.start.slice(0, 4) === year && o.end < TODAY);
+const guideYear = bfEndedThisYear ? next : year;
 const trade = events.find((e) => e.id === 'target-car-seat-trade-in')!;
 const nextTrade = [...trade.occurrences].sort((a, b) => a.start.localeCompare(b.start)).find((o) => o.start > TODAY) ?? null;
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!.details!;
@@ -20,15 +25,19 @@ const regSrc = reg.map((d) => d.source);
 const tradeSrc = { title: 'Target: Car Seat Trade-In (official page)', url: trade.extraSources?.[0]?.url ?? 'https://www.target.com/c/car-seat-trade-in-event/-/N-v41nu' };
 const bump = { title: 'The Bump: October Prime Day 2026 baby deals (updated Oct 6, 2026)', url: 'https://www.thebump.com/a/amazon-prime-day-deals' };
 
-const title = 'When Do Strollers Go on Sale? Black Friday & 2026 Dates';
-const description = "The biggest stroller sales come at Black Friday: about 20% off UPPAbaby and up to 30% at Stokke in 2025, plus Target's trade-in and registry discounts.";
+const title = `When Do Strollers Go on Sale? ${guideYear} Timing & Sale History`;
+const description = guideYear !== year
+  ? `Next up for ${guideYear}: Target's spring Car Seat Trade-In (20% off strollers, expected April) and 15% registry discounts. Black Friday ${year}: up to 30% off the Cybex Gazelle S.`
+  : "The biggest stroller sales come at Black Friday: about 20% off UPPAbaby and up to 30% at Stokke in 2025, plus Target's trade-in and registry discounts.";
 
-const short = [
-  'Black Friday and Cyber Week (late November) are the best-documented stroller sales: about 20% off UPPAbaby Vista V3 and Cruz V3 at retailers in 2025, up to 30% off Stokke sitewide.',
-  'Amazon\'s October Prime Big Deal Days had stroller deals in 2026 (Stokke YOYO³ at $399.20, was $499.99).',
-  `Target's Car Seat Trade-In (April and September) gives 20% off strollers too, if you have an old car seat to trade.${nextTrade ? ` Next: ${nextTrade.label}.` : ''}`,
-  'Your registry completion discount (15%) is the most dependable fallback, especially for brands that rarely discount.',
-];
+const bfShort = bfEndedThisYear
+  ? `Black Friday and Cyber Week (late November) are the best-documented stroller sales. In 2026, Cybex's US sale (November 9 through December 1) included up to 30% off the Gazelle S, Stokke's sale ran November 19 through December 8, and UPPAbaby took 20% off its Greyson collection. In 2025: about 20% off UPPAbaby Vista V3 and Cruz V3 at retailers, up to 30% off Stokke sitewide.`
+  : `Black Friday and Cyber Week (late November) are the best-documented stroller sales: about 20% off UPPAbaby Vista V3 and Cruz V3 at retailers in 2025, up to 30% off Stokke sitewide.`;
+const pbddShort = `Amazon's October Prime Big Deal Days had stroller deals in 2026 (Stokke YOYO³ at $399.20, was $499.99).`;
+const tradeShort = `Target's Car Seat Trade-In (April and September) gives 20% off strollers too, if you have an old car seat to trade.${nextTrade ? ` Next: ${nextTrade.label}.` : bfEndedThisYear ? ` The next one isn't announced yet; expect spring ${guideYear}.` : ''}`;
+const regShort = `Your registry completion discount (15%) is the most dependable fallback, especially for brands that rarely discount.`;
+// Once Black Friday has passed, lead with the next windows instead of the sale that's over.
+const short = bfEndedThisYear ? [tradeShort, regShort, bfShort, pbddShort] : [bfShort, pbddShort, tradeShort, regShort];
 
 const dueRows = bfOcc
   ? [
@@ -39,7 +48,8 @@ const dueRows = bfOcc
     ]
   : [
       { due: 'Within ~2 months', advice: 'Buy now and use your registry completion discount if its window is open.', sources: regSrc },
-      { due: 'Later', advice: 'Target\'s spring trade-in, Prime Big Deal Days in October and next Black Friday are the windows to watch.', sources: [tradeSrc] },
+      { due: `Spring ${guideYear}`, advice: `If you have an old car seat, Target's spring Car Seat Trade-In gives 20% off strollers too. It started mid-to-late April in 2025 and 2026; ${guideYear} dates aren't announced yet.`, sources: [tradeSrc] },
+      { due: `Later in ${guideYear}`, advice: `Prime Day (June in 2026), Prime Big Deal Days in October and Black Friday in late November are the windows to watch, plus your registry completion discount (15%).`, sources: [tradeSrc] },
     ];
 
 const discounts = [
@@ -61,7 +71,7 @@ const brandNotes = {
 const faqs = [
   { q: 'When do strollers go on sale?', a: `Mostly at Black Friday and Cyber Week in late November${bfOcc ? ` (${bfOcc.label})` : ''}. Smaller windows: Amazon's October Prime Big Deal Days (Stokke YOYO³ was 20% off in 2026), Target's Car Seat Trade-In in April and September (20% for an old car seat), and one-off retired-color sales like UPPAbaby's in May 2026. Your 15% registry completion discount works any time in its window.` },
   { q: 'What is the best month to buy a stroller?', a: 'November. For 2026, Cybex\'s US sale included up to 30% off the Gazelle S (November 9 through December 1) and Stokke\'s sale ran November 19 through December 8. In 2025, UPPAbaby (about 20% off Vista V3 and Cruz V3 at retailers), Stokke (up to 30% sitewide) and Cybex all discounted strollers around Black Friday.' },
-  { q: 'When does UPPAbaby go on sale?', a: 'Rarely. The real windows have been Black Friday (about 20% off the Vista V3 and select Cruz V3 colors in 2025; for 2026, UPPAbaby\'s 20% off the Greyson collection started November 23, and Car and Driver reports it runs through November 30) and retired colors (20% off Jake products in May 2026). UPPAbaby also cut its list prices in Sept 2025. Otherwise, a 15% registry completion discount is the dependable route.' },
+  { q: 'When does UPPAbaby go on sale?', a: 'Rarely. The real windows have been Black Friday (about 20% off the Vista V3 and select Cruz V3 colors in 2025; for 2026, UPPAbaby\'s 20% off the Greyson collection started November 23 and, per UPPAbaby\'s homepage, ended the night of November 30) and retired colors (20% off Jake products in May 2026). UPPAbaby also cut its list prices in Sept 2025. Otherwise, a 15% registry completion discount is the dependable route.' },
   { q: 'How much do strollers go on sale for?', a: 'In what we\'ve verified: 15% (registry completion), about 20% (UPPAbaby at Black Friday 2025, Target\'s trade-in, Stokke YOYO³ in October 2026) up to 30% at Stokke, and up to 40% on select Ergobaby gear in holiday 2025.' },
   { q: 'Is a registry completion discount better than waiting for Black Friday?', a: 'It depends on the brand. 15% beats nothing for brands that rarely discount. Black Friday has gone deeper for some (up to 30% at Stokke). Amazon and Babylist say their completion discounts can\'t be combined with other offers, so pick the bigger one.' },
   { q: 'When is the best time to buy baby stuff on sale?', a: 'Black Friday and Cyber Week for big-ticket gear (strollers, car seats, SNOO), October Prime Big Deal Days for monitors and carriers, Target\'s trade-in in April and September for car seats and strollers, and your registry completion discount in the last two months before your due date. Our sale calendar has every date.' },
@@ -76,9 +86,9 @@ const jsonLd = graph(
 <Base title={title} description={description} jsonLd={jsonLd} ogType="article">
   <SaleTimingGuide
     cat="strollers" noun="strollers"
-    h1={`When do strollers go on sale? The ${year} month-by-month guide`}
+    h1={`When do strollers go on sale? The ${guideYear} month-by-month guide`}
     intro="A premium stroller is one of the biggest things you'll buy before the baby comes, and brands like UPPAbaby and Nuna rarely discount. Here's when stroller sales have really happened, how big they were, today's prices, and whether to buy now or wait based on your due date."
-    short={short} discounts={discounts} dueRows={dueRows} brandNotes={brandNotes} faqs={faqs}
+    short={short} updated={GUIDE_REFRESHED} discounts={discounts} dueRows={dueRows} brandNotes={brandNotes} faqs={faqs}
     dueIntro="Unlike the car seat, you don't need a stroller for the ride home, so you usually have more room to wait for a sale. If the stroller has to fit your infant car seat, choose them together."
     related={[{ href: '/strollers', label: 'All stroller prices' }, { href: '/when-do-car-seats-go-on-sale', label: 'When do car seats go on sale?' }, { href: '/black-friday-baby-gear', label: 'Black Friday baby deals' }, { href: '/registry-completion-discounts', label: 'Registry completion discounts' }, { href: '/plan', label: 'Plan by due date' }]}
   />

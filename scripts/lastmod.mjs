@@ -75,7 +75,9 @@ const map = {};
 for (const p of products) map[`/${p.category}/${p.slug}`] = productDate(p);
 const cats = [...new Set(products.map((p) => p.category))];
 for (const c of cats) map[`/${c}`] = max(...products.filter((p) => p.category === c).map(productDate));
-for (const b of brands) map[`/brands/${brandSlug(b)}`] = max(...products.filter((p) => p.brand === b).map(productDate), brandsJsonDates[b], brandCopyDates[b]);
+// Brands without a BRAND_COPY entry use the template's fallback title/meta, so a template change updates them too.
+const brandTemplateDate = gitDate('src/pages/brands/[brand].astro');
+for (const b of brands) map[`/brands/${brandSlug(b)}`] = max(...products.filter((p) => p.brand === b).map(productDate), brandsJsonDates[b], brandCopyDates[b], brandCopyDates[b] ? '' : brandTemplateDate);
 map['/brands'] = max(...brands.map((b) => map[`/brands/${brandSlug(b)}`]), gitDate('src/pages/brands/index.astro'));
 
 const events = gitDate('data/sale-events.json');

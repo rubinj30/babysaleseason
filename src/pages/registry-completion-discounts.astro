@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { events, fmtMoney, fmtDate, productViews } from '../lib/data';
+import { events, fmtMoney, fmtDate, productViews, TODAY } from '../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
 import { FIRST_GIFTS } from '../config/site';
 const page = pagePath(Astro.url.pathname);
@@ -25,16 +25,19 @@ const details = reg.details ?? [];
 const rare = brandPages.filter((b) => /rarely/i.test(b.info.pattern) || b.info.windows.some((w) => /registry/i.test(w.when)));
 const picks = rare.flatMap((b) => b.products.filter((p) => p.best)).sort((a, b) => b.best!.price - a.best!.price);
 const src = Object.fromEntries(details.map((d) => [d.who, d.source]));
-const walmart = { title: 'Walmart: Baby Registry (perks and welcome box)', url: 'https://www.walmart.com/cp/baby-registry/1229485', checked: '2026-10-30' };
+const walmart = { title: 'Walmart: Baby Registry (perks and welcome box)', url: 'https://www.walmart.com/cp/baby-registry/1229485', checked: '2026-12-23' };
 // Per-store terms, read on each store's own official help page. Only bump `checked` for a store we re-read that day.
 // Amazon, Target and Babylist re-read Nov 30, 2026. Walmart's registry page was blocked, so its date stays Oct 30.
+// Dec 23, 2026: Amazon, Target, Babylist and Walmart re-read on their official pages; all terms unchanged. Walmart's page loaded this time.
 const stores = [
-  { who: 'Amazon', discount: '15% off eligible items left on your registry', cap: 'Applies to up to $2,000 of orders, so at most $300 off; up to 50 items', when: '60 days before to 90 days after your arrival date', active: '14 days', who2: 'Registry owner (primary registrant) only', rules: 'Can\'t be combined with other offers like Lightning Deals. The discount isn\'t refunded if you return items. Once used or expired, no new one for 8 months.', source: src.Amazon, checked: '2026-11-30' },
-  { who: 'Target', discount: '15% off storewide, as a Target Circle offer', cap: 'No cap listed', when: 'From 8 weeks before your expected arrival; expires 6 months later', active: '14 days', who2: 'One offer per Target Circle member in a 12-month period', rules: 'Usable twice, online or in store. Exclusions apply.', source: src.Target, checked: '2026-11-30' },
-  { who: 'Babylist', discount: '15% off in the Babylist Shop, applied automatically', cap: 'Up to $600 off (a $4,000 order)', when: '60 days before to 90 days after your arrival date', active: '30 days', who2: 'Registry owner and partner', rules: 'Can\'t be combined with other offers. Doesn\'t apply to gift cards or shipping. Excludes Cradlewise, Guava Family, Lovevery subscription play kits, Million Dollar Baby (Carter\'s by daVinci and daVinci), Nuna and Nurture&.', source: src.Babylist, checked: '2026-11-30' },
+  { who: 'Amazon', discount: '15% off eligible items left on your registry', cap: 'Applies to up to $2,000 of orders, so at most $300 off; up to 50 items', when: '60 days before to 90 days after your arrival date', active: '14 days', who2: 'Registry owner (primary registrant) only', rules: 'Can\'t be combined with other offers like Lightning Deals. The discount isn\'t refunded if you return items. Once used or expired, no new one for 8 months.', source: src.Amazon, checked: '2026-12-23' },
+  { who: 'Target', discount: '15% off storewide, as a Target Circle offer', cap: 'No cap listed', when: 'From 8 weeks before your expected arrival; expires 6 months later', active: '14 days', who2: 'One offer per Target Circle member in a 12-month period', rules: 'Usable twice, online or in store. Exclusions apply.', source: src.Target, checked: '2026-12-23' },
+  { who: 'Babylist', discount: '15% off in the Babylist Shop, applied automatically', cap: 'Up to $600 off (a $4,000 order)', when: '60 days before to 90 days after your arrival date', active: '30 days', who2: 'Registry owner and partner', rules: 'Can\'t be combined with other offers. Doesn\'t apply to gift cards or shipping. Excludes Cradlewise, Guava Family, Lovevery subscription play kits, Million Dollar Baby (Carter\'s by daVinci and daVinci), Nuna and Nurture&.', source: src.Babylist, checked: '2026-12-23' },
 ];
 const tableCheckedDates = [...new Set(stores.map((s) => s.checked))];
 const pageUpdated = [...stores.map((s) => s.checked), walmart.checked].sort().at(-1)!;
+// Title year: next year during December (looking ahead), otherwise this year. Dec 23, 2026: rolled from 2026 to 2027.
+const guideYear = TODAY.slice(5, 7) === '12' ? String(Number(TODAY.slice(0, 4)) + 1) : TODAY.slice(0, 4);
 const faqs = [
   { q: 'How do the Amazon, Target and Babylist registry completion discounts compare?', a: details.map((d) => `${d.who}: ${d.what}`).join(' ') },
   { q: 'When can I use a registry completion discount?', a: `${reg.summary} ${details.map((d) => `${d.who}: ${d.what.split('. ').filter((s) => /window|before|after|active/i.test(s)).join('. ')}`).join(' ')}`.replace(/\s+/g, ' ').trim() },
@@ -47,10 +50,10 @@ const faqs = [
 ];
 const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale calendar', path: '/sales-calendar' }, { name: 'Registry completion discounts', path: '/registry-completion-discounts' }]), faqLd(faqs));
 ---
-<Base title="Baby registry completion discount 2026: Amazon, Target & more" description="2026 baby registry completion discounts compared: 15% at Amazon (up to $300 off), Target (from 8 weeks before your due date) and Babylist (up to $600 off). Rules." jsonLd={jsonLd} ogType="article" image={lead?.photo ? { src: lead.photo.hero, alt: lead.photo.alt } : undefined}>
+<Base title={`Baby registry completion discount ${guideYear}: Amazon, Target & more`} description={`${guideYear} baby registry completion discounts compared: 15% at Amazon (up to $300 off), Target (from 8 weeks before your due date) and Babylist (up to $600 off). Rules.`} jsonLd={jsonLd} ogType="article" image={lead?.photo ? { src: lead.photo.hero, alt: lead.photo.alt } : undefined}>
   <article class="mx-auto max-w-4xl px-5 pt-8">
     <nav class="text-sm text-muted" aria-label="Breadcrumb"><a href="/" class="hover:text-ink">Home</a> / <a href="/sales-calendar" class="hover:text-ink">Sale calendar</a> / <span class="text-ink">Registry completion discounts</span></nav>
-    <h1 class="font-display text-4xl leading-tight mt-4">Baby registry completion discounts 2026: Amazon vs Target vs Babylist</h1>
+    <h1 class="font-display text-4xl leading-tight mt-4">Baby registry completion discounts {guideYear}: Amazon vs Target vs Babylist</h1>
     <p class="text-sm text-muted mt-2">Rules checked against each retailer's own help page (linked). Updated {fmtDate(pageUpdated)}. Rules change, so confirm before you rely on one.</p>
     <div class="mt-5 space-y-3 text-base">
       <p><strong>Amazon:</strong> 15% off eligible remaining registry items for the primary registrant, from 60 days before to 90 days after your arrival date. The registry must be active 14 days, and the discount applies to up to $2,000 of orders (at most $300 off, and up to 50 items). <a class="underline text-clay-dark" href={sourceHref(src.Amazon.url, { page })} rel={sourceRel(src.Amazon.url)} target="_blank">Amazon's help page</a></p>
