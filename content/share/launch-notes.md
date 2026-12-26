@@ -12,10 +12,10 @@ Hey all! Small side project I'm excited about: with a new baby at home this summ
 
 Hi all, I'm a dad of two (our youngest was born this July). Buying the big stuff, I kept wondering whether "sale" prices were real or if I should wait for Black Friday. So I started tracking it. A few things I found that might help anyone shopping right now:
 
-- **Black Friday is Nov 27 and Cyber Monday is Nov 30.** Last year a lot of baby brands started their sales around Nov 20.
-- **UPPAbaby barely ever discounts.** Last Black Friday was a rare ~20% off the Vista V3 and some Cruz V3 colors. Otherwise, the registry completion discount (about 15% at Amazon, Target and Babylist) is usually your best bet.
-- **Doona+ is $550 everywhere I checked right now.** That's the same price it was on sale for last Black Friday, so it's not a "deal," it's just the new normal.
-- **Stokke's own Black Friday and holiday sale runs Nov 19 to Dec 8.** Per Stokke: Tripp Trapp starting at 20% off, YOYO³ up to 25% off, Clikk and Nomi up to 20% off.
+- **Black Friday was Nov 27 and Cyber Monday was Nov 30, 2026.** A lot of baby brands started their sales around Nov 20.
+- **UPPAbaby barely ever discounts.** Black Friday 2026 was a rare ~20% off the Vista V3 and some Cruz V3 colors. Otherwise, the registry completion discount (about 15% at Amazon, Target and Babylist) is usually your best bet.
+- **Doona+ is $550 everywhere I checked right now.** That's the same price it was on sale for at Albee Baby last Black Friday (2025), so it's not a "deal," it's just the new normal.
+- **Stokke's own Black Friday and holiday sale ran Nov 19 to Dec 8, 2026.** Per Stokke: Tripp Trapp starting at 20% off, YOYO³ up to 25% off, Clikk and Nomi up to 20% off.
 
 I put all of it in a free site, BabySaleSeason (https://babysaleseason.com): price checks on about 80 premium items, a sale calendar with a source for every date, and a due-date planner that tells you what to buy when (https://babysaleseason.com/plan).
 
@@ -25,4 +25,4 @@ Full disclosure: I made it, and some links are affiliate links (including Amazon
 
 ## (c) Text / iMessage one-liner
 
-I built a little site for new parents that tells you when strollers, car seats and baby gear actually go on sale (Black Friday is Nov 27!): https://babysaleseason.com
+I built a little site for new parents that tells you when strollers, car seats and baby gear actually go on sale: https://babysaleseason.com
