@@ -14,7 +14,7 @@ export const BRAND_EXTRA_FAQS: Record<string, SearchFaq[]> = {
   Stokke: [
     {
       q: 'How much does Stokke go on sale for?',
-      a: 'The discounts we have verified: up to 30% off sitewide in Cyber Week 2025 (through December 8, 2025), and up to 20% off in the October 2026 site sale that ended October 23 (Tripp Trapp was $295.90, list $349, when we checked October 17, 2026). For the 2026 holiday sale, Stokke has announced starting-at and up-to percentages. Treat those as the brand\'s announcement, and check the live price on each product page.',
+      a: 'The discounts we have verified: up to 30% off sitewide in Cyber Week 2025 (through December 8, 2025), and up to 20% off in the October 2026 site sale that ended October 23 (Tripp Trapp was $295.90, list $349, when we checked October 17, 2026). For the 2026 Black Friday and holiday sale (announced for November 19 through December 8; sale prices stayed up through December 18), Stokke announced starting-at and up-to percentages. That sale has ended, so check the live price on each product page.',
     },
   ],
   'Happiest Baby': [

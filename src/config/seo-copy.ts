@@ -294,7 +294,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
   'cybex-callisto-g-360': {
     heading: 'Is the Callisto G 360 on sale for Black Friday 2026?',
     points: [
-      { text: 'Cybex\'s US Black Friday sale, November 9 through December 1, 2026, includes 25% off the Callisto G 360 Select. On November 22, 2026, Cybex\'s Select product page showed $487.46, was $649.95, and a Black Friday offer of 25% off.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect] },
+      { text: 'Cybex\'s US Black Friday sale, November 9 through December 1, 2026, included 25% off the Callisto G 360 Select. On November 22, 2026, Cybex\'s Select product page showed $487.46, was $649.95, and a Black Friday offer of 25% off.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect] },
       { text: 'The Callisto G 360 SensorSafe we track is a different model. On November 22, 2026, its Cybex product page still listed $699.95 with no markdown. The price table and Good price / Wait rating on this page are for the SensorSafe model, not the Select.', sources: [SRC.cybexBf] },
     ],
   },
