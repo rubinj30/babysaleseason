@@ -44,6 +44,17 @@ const jsonLd = graph(
   itemListLd('Baby gear sale calendar', [...ordered, registry, models].map((e) => ({ name: e.name, path: `/sales-calendar#${e.id}` }))),
   faqLd(faqs),
 );
+// Jan–Feb: no 2027 dates announced as of Dec 28, 2026. These rows are what covered brands ran around Presidents' Day 2026,
+// each backed by a page we fetched (The Bump's Presidents' Day roundup, updated Feb 10, 2026, and Wayback copies of brand homepages).
+const BUMP_PD_2026 = { title: 'The Bump: Presidents\' Day sales (updated Feb 10, 2026)', url: 'https://www.thebump.com/a/presidents-day-sales' };
+const janFeb = [
+  { brand: 'Happiest Baby', href: '/brands/happiest-baby', text: 'Presidents\' Day weekend 2026: 25% off Certified Pre-Loved SNOO (The Bump listed it at $896.25, was $1,195) and up to 40% off select sleep essentials. Happiest Baby\'s homepage on Feb 15, 2026 showed "Valentine\'s Day Sale: 25% off Pre-Loved SNOO." New SNOO was not part of it.', sources: [BUMP_PD_2026, { title: 'Happiest Baby homepage, Feb 15, 2026 (Wayback Machine)', url: 'https://web.archive.org/web/20260215045101/https://www.happiestbaby.com/' }] },
+  { brand: 'Nanit', href: '/brands/nanit', text: '2026: 20% off the Smart Baby Monitor System on nanit.com through Feb 16 ("Sweeter Together Sale"), plus 15% off bundles.', sources: [BUMP_PD_2026, { title: 'Nanit homepage, Feb 15, 2026 (Wayback Machine)', url: 'https://web.archive.org/web/20260215160606/https://www.nanit.com/' }] },
+  { brand: 'Stokke', href: '/brands/stokke', text: '2026: a Winter Sale through Feb 27 on Stokke.com and Amazon, with the Tripp Trapp 15% off and the YOYO stroller 20% off, per The Bump.', sources: [BUMP_PD_2026] },
+  { brand: 'Baby Brezza', href: '/brands/baby-brezza', text: '2026: up to 22% off sitewide through Feb 22, per The Bump.', sources: [BUMP_PD_2026] },
+  { brand: 'Bugaboo', href: '/brands/bugaboo', text: '2026: 20% off select spring stroller accessories (cup holders, snack trays, parasols, travel bags) through Feb 16, per The Bump. Strollers themselves weren\'t listed.', sources: [BUMP_PD_2026] },
+];
+const showJanFeb = TODAY <= '2027-02-28';
 const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occurrences.find((o) => o.redeemUntil && hasEnded(o, TODAY) && o.redeemUntil >= TODAY);
 ---
 <Base title={`Baby Sale Calendar ${guideYear}: Every Big Baby Gear Sale by Month`} description={guideYear !== yearNow ? `Baby gear sales to watch in ${guideYear}, month by month: Target's spring car seat trade-in, Prime Day and Black Friday ${guideYear}, plus verified ${yearNow} deals and registry discounts.` : "The recurring 2026 baby gear sales that matter on one calendar: Black Friday, Prime Day, Target's car seat trade-in, Nordstrom and registry discounts, by month."} jsonLd={jsonLd}>
@@ -63,6 +74,7 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
     )}
     <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links are affiliate links, and we may earn a small commission at no cost to you. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
     <nav class="flex flex-wrap gap-2 mt-5 text-sm">
+      {showJanFeb && <a href="#jan-feb-2027" class="rounded-full bg-paper border border-line px-3 py-1">Jan–Feb 2027</a>}
       <a href="#best-time" class="rounded-full bg-paper border border-line px-3 py-1">Best time to buy</a>
       <a href="#by-brand" class="rounded-full bg-paper border border-line px-3 py-1">Brand by brand</a>
       <a href="#coming-up" class="rounded-full bg-paper border border-line px-3 py-1">Coming up</a>
@@ -78,6 +90,18 @@ const fallTradeIn = events.find((e) => e.id === 'target-car-seat-trade-in')!.occ
 
     {fallTradeIn && (
       <p class="mt-6 rounded-xl bg-honey-soft border border-honey/30 px-4 py-3 text-sm"><strong>Ends soon:</strong> If you traded in a car seat at Target this fall, your 20% Target Circle bonus is usable through {fmtDate(fallTradeIn.redeemUntil!)}. <a class="underline" href={sourceHref(fallTradeIn.sources[fallTradeIn.sources.length - 1].url, { page })} target="_blank" rel={sourceRel(fallTradeIn.sources[fallTradeIn.sources.length - 1].url)}>Source</a></p>
+    )}
+
+    {showJanFeb && (
+      <section id="jan-feb-2027" class="mt-10 scroll-mt-24">
+        <h2 class="font-display text-2xl">January–February 2027: Presidents' Day (Mon, Feb 15)</h2>
+        <p class="text-sm text-muted mt-2">No covered brand has announced a January or February 2027 sale yet. These are expected based on past years: what each brand ran around Presidents' Day 2026, with sources. Dates and discounts for 2027 may differ.</p>
+        <div class="card mt-4 divide-y divide-line">
+          {janFeb.map((r) => (
+            <div class="p-4 text-sm"><p class="font-medium"><a class="underline" href={r.href}>{r.brand}</a> <span class="text-xs font-normal text-muted">· expected based on past years</span></p><p class="text-muted mt-1">{r.text} {r.sources.map((src, i) => <>{i > 0 && ' · '}<a class="underline" href={sourceHref(src.url, { page })} target="_blank" rel={sourceRel(src.url)}>{src.title}</a></>)}</p></div>
+          ))}
+        </div>
+      </section>
     )}
 
     <h2 id="best-time" class="font-display text-2xl mt-10 scroll-mt-24">The best time to buy baby stuff on sale, month by month</h2>

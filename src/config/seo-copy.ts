@@ -228,12 +228,12 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
   Cybex: {
     title: 'When does Cybex go on sale? Sale history & past deals',
     h1: 'When does Cybex go on sale? Sale history & past deals',
-    description: 'Cybex\'s US Black Friday 2026 sale ran Nov 9–Dec 1. Holiday offers still include Callisto Select at $487.46 (was $649.95).',
+    description: 'Cybex\'s US Black Friday 2026 sale ran Nov 9–Dec 1. On Dec 28, its Holiday Offers still had Callisto Select at $487.46 (was $649.95).',
     answer: {
       heading: 'When Cybex goes on sale',
       points: [
         { text: 'Black Friday. In 2025, Cybex\'s US site advertised up to 40% off select car seats, plus stroller discounts and gifts. The sale was seen from Nov 7 to Dec 1, 2025.', sources: [SRC.shompCybex] },
-        { text: 'Cybex\'s US Black Friday page said its 2026 offers ran November 9 through December 1, 2026 (Club members got Early Access from November 6), or while stocks last: up to 30% off the Gazelle S stroller and Seat Unit (up to 25% off the e-Gazelle S and Gazelle S Select), 25% off the Callisto G 360 Select, and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. Reviewed November 22, 2026: the Callisto G 360 Select product page showed $487.46, was $649.95. The Callisto G 360 SensorSafe we track was still $699.95 with no markdown on Cybex\'s product page that day. On December 2, 2026 Cybex\'s Black Friday page said "Black Friday 2026 is over." As of December 7, 2026, Cybex has a Holiday Offers page with no end date stated, and the Callisto G 360 Select product page still showed $487.46, was $649.95.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect, SRC.cybexHoliday] },
+        { text: 'Cybex\'s US Black Friday page said its 2026 offers ran November 9 through December 1, 2026 (Club members got Early Access from November 6), or while stocks last: up to 30% off the Gazelle S stroller and Seat Unit (up to 25% off the e-Gazelle S and Gazelle S Select), 25% off the Callisto G 360 Select, and 20% off the Cloud G Pro, Aton G Swivel and Solution G2. Reviewed November 22, 2026: the Callisto G 360 Select product page showed $487.46, was $649.95. The Callisto G 360 SensorSafe we track was still $699.95 with no markdown on Cybex\'s product page that day. On December 2, 2026 Cybex\'s Black Friday page said "Black Friday 2026 is over." As of December 7, 2026, Cybex had a Holiday Offers page with no end date stated, and the Callisto G 360 Select product page still showed $487.46, was $649.95. On December 28, 2026, the Holiday Offers page still listed the Callisto G 360 Select at $487.46, was $649.95 (marked "Holiday Offer - 25%"), and its product page showed the same price, still with no end date stated.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect, SRC.cybexHoliday] },
       ],
     },
   },

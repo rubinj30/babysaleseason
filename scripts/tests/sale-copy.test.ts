@@ -211,7 +211,8 @@ assert.ok(STOKKE_COPY_PAST.description.length <= 160, `Stokke past desc ${STOKKE
 assert.ok(BRAND_COPY.Cybex.description.length <= 160, `Cybex desc ${BRAND_COPY.Cybex.description.length}`);
 assert.equal(BRAND_COPY.Cybex.title, 'When does Cybex go on sale? Sale history & past deals');
 assert.match(BRAND_COPY.Cybex.description, /sale ran Nov 9–Dec 1/);
-assert.match(BRAND_COPY.Cybex.description, /Holiday offers still include Callisto Select at \$487\.46/);
+assert.match(BRAND_COPY.Cybex.description, /Holiday Offers still had Callisto Select at \$487\.46/);
+assert.match(BRAND_COPY.Cybex.description, /On Dec 28/); // dated check, so the meta doesn't read as an undated 'still'
 assert.equal(/sale runs Nov 9/.test(BRAND_COPY.Cybex.description), false);
 
 console.log('sale-copy: ok');
