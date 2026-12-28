@@ -153,7 +153,7 @@ const KIND: Record<string, string> = {
   'stokke-nomi': 'High chair, from about 6 months',
   'stokke-tripp-trapp': 'High chair, from about 6 months',
   'stokke-clikk': 'High chair',
-  'stokke-yoyo3': 'Travel stroller (frame; seat sold separately)',
+  'stokke-yoyo3': 'Travel stroller (YOYO³ frame, listed under Last Chance; 6+ color pack sold separately)',
   'doona-liki-trike-s3': 'Folding trike',
 };
 const CATEGORY_KIND: Record<string, string> = { 'car-seats': 'Car seat', strollers: 'Stroller', sleep: 'Sleep', monitors: 'Baby monitor', carriers: 'Baby carrier', 'high-chairs': 'High chair', feeding: 'Feeding' };
