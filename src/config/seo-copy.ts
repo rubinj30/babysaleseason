@@ -1,6 +1,6 @@
 // Seasonal SEO copy in one place. Product titles use an evergreen suffix (SEASONAL_TITLE_SUFFIX).
 // Product meta descriptions are built separately and are not rewritten by this suffix.
-import { TODAY, productViews, type Source, type ProductView } from '../lib/data';
+import { TODAY, fmtMoney, productViews, type Source, type ProductView } from '../lib/data';
 import { stokkeHolidaySaleCurrent } from '../lib/brand-sale-status';
 
 export const SEASONAL_TITLE_SUFFIX = 'next sale';
@@ -304,7 +304,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
 export const PRODUCT_META: Record<string, { title: string; description: (best: number | null) => string }> = {
   'happiest-baby-snoo': {
     title: 'SNOO cost: buy vs rent, price history & next sale',
-    description: (best) => `SNOO costs ${best ? '$' + best.toLocaleString('en-US') : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025, and in its Nov 9–29, 2026 sale (25% earlier).`,
+    description: (best) => `SNOO costs ${best ? fmtMoney(best) : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025, and in its Nov 9–29, 2026 sale (25% earlier).`,
   },
 };
 
