@@ -28,7 +28,7 @@
 //   - No Amazon links (direct or via /go) in the email, and never an Amazon Associates tag (we're not in the program).
 //     Amazon links live on the site pages the email links to.
 import fs from 'node:fs';
-import { productViews, fmtMoney, fmtDate, TODAY, blackFriday, events, daysBetween, type ProductView } from '../src/lib/data';
+import { productViews, fmtMoney, fmtDate, TODAY, blackFriday, daysBetween, type ProductView } from '../src/lib/data';
 import { SITE } from '../src/config/site';
 import { trackedRetailerLink, isAmazonUrl, goLink } from '../src/lib/links';
 import { NETWORK_HOSTS } from '../src/config/outbound';
@@ -442,7 +442,6 @@ const bfOcc = [...bf.event.occurrences].sort((a, b) => a.start.localeCompare(b.s
 const bfLast = bf.event.occurrences.filter((o) => o.end < bfOcc.start).pop();
 const daysToBf = daysBetween(SEND_DATE, bfOcc.start);
 const bfWhen = daysToBf <= 0 ? 'today' : daysToBf === 1 ? 'tomorrow' : `${daysToBf} days away`;
-const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
 const md_ = (iso: string) => fmtDate(iso, { month: 'short', day: 'numeric' });
 const weekday = (iso: string) => fmtDate(iso, { weekday: 'long' });
 
@@ -745,20 +744,7 @@ const pushPlan = () => {
   B.push({ t: 'h2', text: '🗓️ Plan it by your due date' });
   B.push({ t: 'p', text: `Enter your due date at **[babysaleseason.com/plan](${site('/plan', 'plan')})** and get a 6-step timeline: what to buy when, and which sales land in each window. No account needed.` });
 };
-const pushRegistry = () => {
-  B.push({ t: 'h2', text: '💡 Registry completion discounts' });
-  B.push({ t: 'p', text: EDITION === 'cyber-monday' || POST
-    ? 'Missed a deal, or your stroller never went on sale? Once your registry is set up, most stores give you a discount on whatever is left before baby arrives, and it works on brands that rarely discount (hi, UPPAbaby):'
-    : 'Once your registry is set up, most stores give you a discount on whatever is left before baby arrives. It\'s often the best deal on brands that rarely discount (hi, UPPAbaby):' });
-  // From data/sale-events.json "registry-completion-discounts" (Amazon/Target/Babylist help pages), reworded for due dates.
-  const REG_LINE: Record<string, string> = {
-    Amazon: '15% off eligible items left on your registry for Prime members (up to $300 off), from 60 days before your due date.',
-    Target: '15% Target Circle offer, from 8 weeks before your due date.',
-    Babylist: '15% off items bought in the Babylist Shop (up to $600 off), from 60 days before your due date.',
-  };
-  B.push({ t: 'ul', items: reg.details!.map((d) => `**${d.who}:** ${REG_LINE[d.who] ?? d.what.split(/(?<=\.) /)[0]}`) });
-  B.push({ t: 'p', text: `Each needs the registry open 14 to 30 days first, so it pays to start early. [Rules, windows and how to start a registry →](${site('/registry-completion-discounts', 'registry')})` });
-};
+// No registry section: Jonathan asked on Dec 14, 2026 to drop "Registry completion discounts" from the newsletter.
 pushPlan();
 
 B.push({ t: 'hr' });
@@ -775,7 +761,7 @@ const headline = POST
   ? 'Baby gear sales still going after Cyber Monday'
   : EDITION === 'black-friday' && (stokkeLive || liveBfList.length)
   ? 'Black Friday baby gear sales are live'
-  : SITE.newsletterName;
+  : EDITION === 'weekly' && daysToBf <= 0 ? "This week's baby gear deals" : SITE.newsletterName;
 
 // ---------- markdown ----------
 const dealMd = (d: Deal) => `- **[${d.name}](${d.pageHref})**: **${fmtMoney(d.price)}** at [${d.store}](${d.storeHref})${d.note ? ` · ${d.note}` : ''}`;
