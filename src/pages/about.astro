@@ -1,28 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { VERDICT_RULES } from '../lib/verdict';
-import { productViews, firstTrackedDate, fmtDate } from '../lib/data';
+import { TOTAL_PRODUCT_COUNT, VERIFIED_PRODUCT_COUNT, firstTrackedDate, fmtDate } from '../lib/data';
 import { SITE } from '../config/site';
 import { graph, breadcrumbLd, abs, ORG_ID } from '../lib/seo';
-const verified = productViews.filter((p) => p.best).length;
 const jsonLd = graph(
   { '@type': 'AboutPage', '@id': abs('/about') + '#webpage', url: abs('/about'), name: `About ${SITE.name}`, about: { '@id': ORG_ID() }, mainEntity: { '@id': ORG_ID() } },
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
 );
 ---
-<Base title="About BabySaleSeason and how we track prices" description="Who makes BabySaleSeason, how we collect prices from public retailer pages, and the exact rule behind our Good price / Fair / Wait verdicts." jsonLd={jsonLd}>
+<Base title="About BabySaleSeason and how we track prices" description="Who makes BabySaleSeason, how we keep track of public retailer prices, and the exact rule behind our Good price / Fair / Wait verdicts." jsonLd={jsonLd}>
   <section class="mx-auto max-w-3xl px-5 pt-10 prose-lite">
     <h1 class="font-display text-4xl">About BabySaleSeason</h1>
     <p class="text-lg text-muted">Premium baby gear is expensive, and "sales" are often noise. We built one calm place to answer two questions: <em>when should I buy this?</em> and <em>is today's price actually good?</em></p>
-    <p><strong>{SITE.name}</strong> ({SITE.url.replace('https://', '')}) is an independent price tracker and sale calendar for premium baby gear. {SITE.description} We're not owned by or affiliated with any brand or retailer.</p>
+    <p><strong>{SITE.name}</strong> ({SITE.url.replace('https://', '')}) is an independent site with buying guides and price history to help parents shop for baby gear. {SITE.description} We're not owned by or affiliated with any brand or retailer.</p>
     <p>BabySaleSeason is made by a frontend engineer and parent of a young baby who got tired of refreshing five tabs to find out whether a stroller was really on sale.</p>
 
-    <h2 id="how-we-collect-prices" class="font-display text-2xl mt-10">How we collect prices</h2>
+    <h2 id="how-we-collect-prices" class="font-display text-2xl mt-10">How we keep track of prices</h2>
     <ul class="list-disc pl-5 space-y-2">
-      <li>We read the price from each retailer's <strong>public product page</strong>, using the structured data (schema.org) that the page publishes for search engines. If a Shopify store's product page isn't available to us, we read the same price from the store's public product data feed (<code>/products/&lt;name&gt;.js</code>) that its own pages load in your browser. We don't log in, use private APIs or get around bot protection, and we respect each site's robots.txt.</li>
+      <li>We check the public prices on retailers' websites daily and keep a dated price history, so parents can tell when a sale is real.</li>
       <li>Every price we collect is saved as a <strong>dated snapshot</strong>. History only grows. We never backfill, estimate or invent past prices.</li>
       <li>A price we haven't been able to re-check in the last 3 days is never shown as today's or the best price. It stays in the retailer table with its date, marked as not re-verified.</li>
-      <li>If we can't verify a price, we say so rather than guess. Today {verified} of {productViews.length} products have a verified price. Tracking started {fmtDate(firstTrackedDate)}.</li>
+      <li>If we can't verify a price, we say so rather than guess. Today {VERIFIED_PRODUCT_COUNT} of {TOTAL_PRODUCT_COUNT} products have a verified price. Tracking started {fmtDate(firstTrackedDate)}.</li>
       <li>We don't collect Amazon or Target prices yet. We link to Amazon (a product page or a search) so you can compare.</li>
       <li>Prices are for the specific color or version we link. Others can differ.</li>
     </ul>

@@ -6,7 +6,7 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
 import { SITE, CATEGORIES, isCoreCategory, FIRST_GIFTS } from '../config/site';
 import { isNoindexPath } from '../config/indexing.mjs';
-import { productViews, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY, events, eventStatus } from '../lib/data';
+import { productViews, TOTAL_PRODUCT_COUNT, VERIFIED_PRODUCT_COUNT, calendarOrder, blackFriday, fmtDate, firstTrackedDate, byCategory, TODAY, events, eventStatus } from '../lib/data';
 import { brandSaleIsCurrent } from '../lib/brand-sale-status';
 import { brandPages, brandQuestionName } from '../lib/seo';
 import { compareDealDiscount } from '../lib/preferred-affiliates';
@@ -22,7 +22,6 @@ const bf = blackFriday();
 const bfAhead = ['upcoming', 'live'].includes(bf.status.state);
 const bfLast = bf.status.last;
 const liveBrandSales = events.filter((x) => x.kind === 'brand-sale' && brandSaleIsCurrent(x));
-const verified = core.filter((p) => p.best).length;
 const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
 ---
 <Base title={`${SITE.name}: premium baby gear price tracker & sale calendar`}>
@@ -30,12 +29,12 @@ const showFirstGiftsCard = [11, 12].includes(Number(TODAY.slice(5, 7)));
     <div class="md:col-span-3">
       <p class="text-sm text-clay-dark font-medium">Baby gear price tracker and sale calendar for new and expecting parents</p>
       <h1 class="font-display text-4xl md:text-5xl leading-tight mt-2">Know when to buy.<br />Know when to wait.</h1>
-      <p class="text-lg text-muted mt-4 max-w-xl">We track prices on {core.length} premium strollers, car seats, bassinets, monitors, high chairs, carriers and feeding gadgets, and tell you plainly whether today's price is a good one.</p>
+      <p class="text-lg text-muted mt-4 max-w-xl">We track prices on {TOTAL_PRODUCT_COUNT} baby products, including premium strollers, car seats, bassinets, monitors, high chairs, carriers, feeding gadgets and gifts for growing babies, and tell you plainly whether today's price is a good one.</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href="#good-deals" class="rounded-full bg-clay text-white px-5 py-2.5 font-medium hover:bg-clay-dark focus-ring">See good deals now</a>
         <a href="/sales-calendar" class="rounded-full border border-ink/20 px-5 py-2.5 font-medium hover:bg-paper focus-ring">Sale calendar</a>
       </div>
-      <p class="text-xs text-muted mt-4">{verified} of {core.length} products have a verified price today. Prices are read from public retailer pages and dated. Tracking started {fmtDate(firstTrackedDate)}.</p>
+      <p class="text-xs text-muted mt-4">{VERIFIED_PRODUCT_COUNT} of {TOTAL_PRODUCT_COUNT} products have a verified price today. Prices are read from public retailer pages and dated. Tracking started {fmtDate(firstTrackedDate)}.</p>
     </div>
     <div class="md:col-span-2">
       {bfAhead ? (

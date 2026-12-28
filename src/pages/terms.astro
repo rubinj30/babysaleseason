@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+<Base title="Terms of Use" description="The simple terms for using BabySaleSeason: informational content, changing prices, affiliate links, and how to contact us.">
+  <section class="mx-auto max-w-3xl px-5 pt-10 prose-lite">
+    <h1 class="font-display text-4xl">Terms of Use</h1>
+    <p class="text-sm text-muted">Last updated December 28, 2026.</p>
+    <p>By using BabySaleSeason, you agree to these terms.</p>
+
+    <h2 class="font-display text-2xl mt-6">General information, no warranties</h2>
+    <p>We publish buying guides, price history and sale information to help parents shop for baby gear. We try to keep everything accurate, but we can make mistakes. The site is provided as is, without warranties of any kind. To the extent permitted by law, we're not responsible for losses from using the site or relying on its content.</p>
+
+    <h2 class="font-display text-2xl mt-6">Prices and purchases</h2>
+    <p>Prices, availability and sale terms can change at any time. Check the retailer's site before you buy. We don't sell products ourselves, and any purchase you make is between you and the retailer, subject to its own terms.</p>
+
+    <h2 class="font-display text-2xl mt-6">Affiliate links</h2>
+    <p>Some links are affiliate links, and we may earn a small commission at no cost to you. It never affects our picks. See our <a href="/disclosure">affiliate disclosure</a> and <a href="/privacy">privacy policy</a>.</p>
+
+    <h2 class="font-display text-2xl mt-6">Contact</h2>
+    <p>We may update these terms from time to time. Questions? Email <a href={'mailto:' + SITE.contactEmail}>{SITE.contactEmail}</a>.</p>
+  </section>
+</Base>

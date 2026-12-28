@@ -1,24 +1,17 @@
 ---
-import { sourceHref, sourceRel, pagePath, trackedRetailerLink } from '../lib/links';
+import { sourceHref, sourceRel, pagePath } from '../lib/links';
 // Registry completion discount guide, from the "registry-completion-discounts" entry in data/sale-events.json.
 import Base from '../layouts/Base.astro';
 import RegistryCTA from '../components/RegistryCTA.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
-import ProductCard from '../components/ProductCard.astro';
 import { events, fmtMoney, fmtDate, productViews, TODAY } from '../lib/data';
 import { brandPages, brandQuestionName, graph, breadcrumbLd, faqLd } from '../lib/seo';
 import { FIRST_GIFTS } from '../config/site';
 const page = pagePath(Astro.url.pathname);
-const growsSlugs = ['step2-roadster-toddler-to-twin-bed', 'step2-push-around-buggy-gt', 'step2-panda-climber', 'step2-whisper-ride-cruiser'] as const;
-const grows = growsSlugs.map((s) => productViews.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => !!p);
-// Lead / social image: a tracked registry staple (UPPAbaby rarely discounts; 15% is often the best route), not the Step2 bed further down the page.
+
+
+// Lead / social image: a tracked registry staple (UPPAbaby rarely discounts; 15% is often the best route).
 const lead = productViews.find((p) => p.slug === 'uppababy-vista-v3');
-const growsShop = (p: (typeof grows)[number]) => {
-  const r = p.retailers.find((x) => x.retailer === 'brand') ?? p.retailers[0];
-  return trackedRetailerLink(r.retailer, r.url, { page, id: p.slug, brand: p.brand, store: r.retailer });
-};
-
-
 const reg = events.find((e) => e.id === 'registry-completion-discounts')!;
 const details = reg.details ?? [];
 // Brands our sourced data describes as rarely discounting, or where the registry discount is called out as the best route.
@@ -125,16 +118,7 @@ const jsonLd = graph(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Sale ca
       <div class="mt-4 space-y-3">{faqs.map((f) => <details class="card p-4" open><summary class="font-medium cursor-pointer">{f.q}</summary><p class="text-sm text-muted mt-2">{f.a}</p></details>)}</div>
     </section>
 
-    {grows.length > 0 && (
-      <section class="mt-12 scroll-mt-24" id="grows-with-baby">
-        <h2 class="font-display text-2xl">Grows with baby</h2>
-        <p class="text-xs text-muted mt-3 bg-paper border border-line rounded-lg px-3 py-2 inline-block">Some links are affiliate links, and we may earn a small commission at no cost to you. It never affects our picks. <a href="/disclosure" class="underline">Disclosure</a></p>
-        <p class="text-sm text-muted mt-3">After the crib and stroller, these are the next-stage Step2 pieces grandparents often ask about: a toddler bed, a first push car, a first climber. Age badges are Step2's own stated ranges. <a class="underline text-clay-dark" href={FIRST_GIFTS.path}>See the full first holiday and first birthday gift guide →</a></p>
-        <div class="grid sm:grid-cols-2 gap-4 mt-6">
-          {grows.map((p) => <ProductCard p={p} showDetails={true} shopHref={growsShop(p)} />)}
-        </div>
-      </section>
-    )}
+    <p class="mt-10 text-sm">Looking for a gift for later on? See our <a class="underline text-clay-dark" href={FIRST_GIFTS.path}>first holiday and first birthday gift guide</a>.</p>
 
     <section class="mt-10 grid gap-6"><RegistryCTA /><NewsletterForm source="registry-guide" /></section>
     <p class="mt-8 text-sm"><a class="underline text-clay-dark" href="/black-friday-baby-gear">Black Friday baby gear guide →</a> · <a class="underline text-clay-dark" href="/sales-calendar">Full sale calendar →</a> · <a class="underline text-clay-dark" href="/target-car-seat-trade-in">Target Car Seat Trade-In →</a></p>

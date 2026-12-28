@@ -158,6 +158,9 @@ export function productView(p: Product): ProductView {
 }
 
 export const productViews = products.map(productView);
+// Site-wide totals include every tracked product, including the first-gifts guide.
+export const TOTAL_PRODUCT_COUNT = productViews.length;
+export const VERIFIED_PRODUCT_COUNT = productViews.filter((p) => p.best).length;
 // Every reading the outlier filter ignores, across all products (printed by scripts/list-outliers.ts).
 export const ignoredReadings = productViews.flatMap((p) => p.ignored);
 export const byCategory = (cat: string) => productViews.filter((p) => p.category === cat);

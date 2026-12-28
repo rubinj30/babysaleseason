@@ -94,6 +94,7 @@ Object.assign(map, {
   '/plan': max(page('plan.astro'), events),
   '/about': page('about.astro'),
   '/privacy': page('privacy.astro'),
+  '/terms': page('terms.astro'),
   '/disclosure': page('disclosure.astro'),
   '/newsletter': page('newsletter/index.astro'),
 });
