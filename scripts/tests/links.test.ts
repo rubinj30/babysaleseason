@@ -52,7 +52,7 @@ assert.equal(sourceRel('https://www.target.com/help/article/000062273'), 'noopen
   assert.equal(go.searchParams.get('s'), 'stokke');
   assert.equal(go.searchParams.get('id'), 'cite-sale');
   assert.equal(go.searchParams.get('p'), '/brands/stokke');
-  assert.equal(to.origin + to.pathname, 'https://www.anrdoezrs.net/click-101912541-17380569');
+  assert.equal(to.origin + to.pathname, 'https://www.anrdoezrs.net/click-101912541-15735383');
   assert.equal(to.searchParams.get('url'), stokkeSale);
   assert.equal(to.searchParams.get('sid'), 'cite-sale.brands_stokke');
   assert.match(go.searchParams.get('to') || '', /sid=cite-sale%2Ebrands_stokke/);
@@ -62,7 +62,7 @@ assert.equal(sourceRel('https://www.target.com/help/article/000062273'), 'noopen
   const productCite = new URL(sourceHref('https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html', { page: '/high-chairs/stokke-tripp-trapp', id: 'stokke-tripp-trapp' }), 'https://babysaleseason.com');
   const productTo = new URL(productCite.searchParams.get('to') || '');
   assert.equal(productCite.searchParams.get('id'), 'cite-stokke-tripp-trapp');
-  assert.equal(productTo.origin + productTo.pathname, 'https://www.anrdoezrs.net/click-101912541-17380569', 'citations use the default Stokke link ID, not the product ID');
+  assert.equal(productTo.origin + productTo.pathname, 'https://www.anrdoezrs.net/click-101912541-15735383', 'citations use the same Stokke evergreen link ID');
 }
 {
   const nanit = 'https://www.nanit.com/products/smart-baby-monitor';
@@ -174,7 +174,7 @@ const regGo = new URL(trackedRetailerLink('brand', 'https://www.step2.com/produc
 assert.equal(new URL(regGo.searchParams.get('to') || '').searchParams.get('clickref'), 'step2-roadster-toddler-to-twin-bed.registry');
 assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy-vista-v3'); assert.equal(pagePath('/'), '/'); assert.equal(pagePath('/brands/nuna/'), '/brands/nuna');
 
-// Stokke (CJ, PID 101912541): one link ID per product, sale-page ID for the four products whose email IDs were duplicates.
+// Stokke (CJ, PID 101912541): every product and the sale page use the evergreen deep-linking ID.
 {
   const products = JSON.parse(fs.readFileSync('data/products.json', 'utf8'));
   const events = JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8'));
@@ -184,8 +184,8 @@ assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy
     return { go, to: new URL(go.searchParams.get('to') || '') };
   };
   const expected: Record<string, string> = {
-    'stokke-tripp-trapp': '17384114', 'stokke-clikk': '17384331', 'stokke-nomi': '17384332',
-    'stokke-yoyo3': '17380569', 'stokke-sleepi-mini': '17380569',
+    'stokke-tripp-trapp': '15735383', 'stokke-clikk': '15735383', 'stokke-nomi': '15735383',
+    'stokke-yoyo3': '15735383', 'stokke-sleepi-mini': '15735383',
   };
   const tracked = products.filter((p: any) => p.brand === 'Stokke').map((p: any) => p.slug);
   assert.deepEqual([...tracked].sort(), Object.keys(expected).sort(), 'every tracked Stokke product has an expected CJ link ID');
@@ -202,7 +202,7 @@ assert.equal(pagePath('/strollers/uppababy-vista-v3.html'), '/strollers/uppababy
   }
   assert.equal(cj('stokke-tripp-trapp', '/black-friday-baby-gear').to.searchParams.get('sid'), 'stokke-tripp-trapp.bf');
   // Untracked sale items and the sale page.
-  const ids: Record<string, string> = { 'stokke-snoozi': '17384327', 'stokke-jetkids': '17384328', 'stokke-limas': '17384335', 'stokke-yoga': '17384337', 'stokke-steps': '17380569', 'stokke-flexi-bath': '17380569', 'stokke-holiday-sale': '17380569' };
+  const ids: Record<string, string> = { 'stokke-snoozi': '15735383', 'stokke-jetkids': '15735383', 'stokke-limas': '15735383', 'stokke-yoga': '15735383', 'stokke-steps': '15735383', 'stokke-flexi-bath': '15735383', 'stokke-holiday-sale': '15735383' };
   const sale = events.find((e: any) => e.id === 'stokke-holiday-sale');
   assert.equal(sale.occurrences[0].start, '2026-11-19'); assert.equal(sale.occurrences[0].end, '2026-12-08');
   for (const d of sale.announcedDeals.filter((x: any) => !x.product)) {

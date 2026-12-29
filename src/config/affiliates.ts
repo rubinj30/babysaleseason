@@ -3,8 +3,8 @@
 //
 // Step2 (US) on Awin is live: advertiser id 85105, publisher id 3135721 (Gizmo Signal). Both were confirmed
 // in Step2's October 28, 2026 welcome email, which also gave the default cread.php tracking link.
-// Stokke US on CJ is live: advertiser CID 5389032, property PID 101912541, approved Nov 10, 2026. The per-product
-// link IDs come from Stokke's Nov 10, 2026 Black Friday / Holiday email (see BRANDS.Stokke below).
+// Stokke US on CJ is live: advertiser CID 5389032, property PID 101912541, approved Nov 10, 2026. All Stokke links
+// use evergreen link ID 15735383, with url= deep-linking to the destination (see BRANDS.Stokke below).
 // Nanit on CJ is live: advertiser CID 7812250, property PID 101912541, approved Nov 16, 2026 (offer accepted
 // in the CJ dashboard the same day). Same publisher 8107809 / property PID as Stokke. Default wrap is evergreen
 // homepage link ID 17318628, with url= deep-linking to the product page. Promo link IDs are recorded on BRANDS.Nanit
@@ -81,26 +81,14 @@ export const BRANDS: Record<string, Wrap> = {
     store: 'step2',
   },
   // CJ deep link: https://www.anrdoezrs.net/click-<PID>-<LINK ID>?sid=<slug>.<placement>&url=<encoded stokke.com URL>
-  // Link IDs from Stokke's Nov 10, 2026 email. That email gave YOYO³ and Sleepi the same ID (17384325), and Steps and
-  // Flexi the same ID (17384121), so those four use the sale-page ID (17380569) with url= pointing at the product page.
-  // Keys are our product slugs (data/products.json) or the slugs of untracked items in the Stokke sale (data/sale-events.json).
+  // 15735383 is CJ's "Evergreen Link for Stokke", used by CJ's Deep Link Generator. The Nov 10, 2026 email's
+  // link IDs had deep linking disabled and all redirected to Stokke's US homepage (checked Dec 28, 2026).
   Stokke: {
     param: null,
-    template: 'https://www.anrdoezrs.net/click-101912541-{lid}?sid={subid}&url={url}',
+    template: 'https://www.anrdoezrs.net/click-101912541-15735383?sid={subid}&url={url}',
     subId: 'product-page',
     encodeDots: true,
     store: 'stokke',
-    defaultLinkId: '17380569', // US sale page
-    linkIds: {
-      'stokke-tripp-trapp': '17384114',
-      'stokke-clikk': '17384331',
-      'stokke-nomi': '17384332',
-      'stokke-snoozi': '17384327',
-      'stokke-jetkids': '17384328',
-      'stokke-limas': '17384335',
-      'stokke-yoga': '17384337',
-      // stokke-yoyo3, stokke-sleepi-mini, stokke-steps, stokke-flexi-bath, stokke-sale: defaultLinkId (see above)
-    },
   },
   // CJ deep link, same PID and template as Stokke. Link IDs from the CJ dashboard Nov 16, 2026.
   // Evergreen homepage link 17318628 is the default (also available: general homepage text link 17316959, unused).

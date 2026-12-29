@@ -64,11 +64,17 @@ const products = JSON.parse(fs.readFileSync('data/products.json', 'utf8'));
 for (const p of (Array.isArray(products) ? products : products.products)) for (const x of p.retailers) assert.ok(safeDestination(x.url), `${p.slug} ${x.url}`);
 for (const e of JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8'))) for (const l of e.shopLinks ?? []) assert.ok(safeDestination(l.url), `${e.id} ${l.url}`);
 for (const e of JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8'))) for (const d of e.announcedDeals ?? []) assert.ok(safeDestination(d.url), `${e.id} ${d.url}`);
-// Stokke and Nanit CJ deep links (anrdoezrs.net) are allowed and redirect as-is.
+// Stokke and Nanit CJ deep links (anrdoezrs.net) are allowed; current links redirect as-is.
+// Legacy Stokke links from old pages and sent newsletters are upgraded, keeping sid and url.
 {
-  const cjUrl = 'https://www.anrdoezrs.net/click-101912541-17384114?sid=stokke-tripp-trapp.bf&url=' + encodeURIComponent('https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html');
+  const tail = '?sid=stokke-tripp-trapp%2Ebf&url=' + encodeURIComponent('https://www.stokke.com/USA/en-us/high-chairs/tripp-trapp/stokke-tripp-trapp-highchair.html');
+  const cjUrl = 'https://www.anrdoezrs.net/click-101912541-15735383' + tail;
   const rr = handleGo(req(goLink(cjUrl, { store: 'stokke', id: 'stokke-tripp-trapp', page: '/black-friday-baby-gear' })), {});
   assert.equal(rr.status, 302); assert.equal(rr.headers.get('location'), cjUrl);
+  for (const old of ['17380569', '17384325', '17384114', '17384331', '17384332', '17384327', '17384328', '17384335', '17384337', '17384121']) {
+    const legacy = handleGo(req(goLink('https://www.anrdoezrs.net/click-101912541-' + old + tail, { store: 'stokke', id: 'stokke-tripp-trapp' })), {});
+    assert.equal(legacy.status, 302); assert.equal(legacy.headers.get('location'), cjUrl, old);
+  }
   const nanitUrl = 'https://www.anrdoezrs.net/click-101912541-17318628?sid=nanit-pro.monitors_nanit-pro&url=' + encodeURIComponent('https://www.nanit.com/products/smart-baby-monitor');
   const nr = handleGo(req(goLink(nanitUrl, { store: 'nanit', id: 'nanit-pro', page: '/monitors/nanit-pro' })), {});
   assert.equal(nr.status, 302); assert.equal(nr.headers.get('location'), nanitUrl);

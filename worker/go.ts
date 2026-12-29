@@ -7,6 +7,11 @@
 // No bindings (or a write error) -> still redirects, just without logging.
 import { safeDestination, AMAZON_TRACKING_PARAMS } from '../src/config/outbound';
 
+// Stokke's Nov 10, 2026 CJ link IDs ignore url= and redirect to the homepage.
+// Older pages and sent newsletters still carry them, so /go replaces them with the evergreen deep link.
+const LEGACY_STOKKE_IDS = new Set(['17380569', '17384325', '17384114', '17384331', '17384332', '17384327', '17384328', '17384335', '17384337', '17384121']);
+const CJ_HOSTS = new Set(['www.anrdoezrs.net', 'www.dpbolvw.net', 'www.jdoqocy.com', 'www.kqzyfj.com', 'www.tkqlhce.com']);
+
 export interface ClicksEnv { CLICKS?: AnalyticsEngineDataset; CLICKS_DB?: D1Database }
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
@@ -34,6 +39,17 @@ export function handleGo(request: Request, env: ClicksEnv, ctx?: Ctx): Response 
   const dest = safeDestination(url.searchParams.get('to'));
   // Legacy links (old pages, sent newsletters) may carry our closed Amazon Associates tag: send them on untagged.
   if (dest && /(^|\.)amazon\.com$/i.test(dest.hostname)) for (const k of AMAZON_TRACKING_PARAMS) dest.searchParams.delete(k);
+  if (dest && CJ_HOSTS.has(dest.hostname.toLowerCase())) {
+    const m = dest.pathname.match(/^\/click-101912541-(\d+)$/);
+    if (m && LEGACY_STOKKE_IDS.has(m[1]) && dest.searchParams.get('url')) {
+      try {
+        const target = new URL(dest.searchParams.get('url')!);
+        if (target.protocol === 'https:' && (target.hostname === 'stokke.com' || target.hostname === 'www.stokke.com')) {
+          dest.pathname = '/click-101912541-15735383';
+        }
+      } catch { /* leave malformed legacy destinations unchanged */ }
+    }
+  }
   if (!dest) {
     return new Response('This link points somewhere we don\'t send visitors. Go back to https://babysaleseason.com', { status: 400, headers: { ...HEADERS, 'content-type': 'text/plain; charset=utf-8' } });
   }
