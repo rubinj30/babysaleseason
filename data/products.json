@@ -13,7 +13,8 @@
       },
       {
         "retailer": "macrobaby",
-        "url": "https://www.macrobaby.com/products/uppababy-vista-v3-stroller-greyson-charcoal-melange-carbon-frame-saddle-leather-1"
+        "url": "https://www.macrobaby.com/products/uppababy-vista-v3-stroller-greyson-charcoal-melange-carbon-frame-saddle-leather-1",
+        "listingGone": true
       }
     ],
     "brandPriceRange": {
@@ -607,7 +608,8 @@
       },
       {
         "retailer": "macrobaby",
-        "url": "https://www.macrobaby.com/products/uppababy-remi-playard-charlie-sand-melange"
+        "url": "https://www.macrobaby.com/products/uppababy-remi-playard-charlie-sand-melange",
+        "listingGone": true
       }
     ],
     "brandPriceRange": {

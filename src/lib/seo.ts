@@ -52,7 +52,7 @@ function availabilityUrl(a: string | null) {
 // no verified current price (a Product without offers/reviews/ratings is invalid for Google).
 // No priceValidUntil: retailer prices change without notice and we re-check daily, so any date would be a guess.
 export function productLd(p: ProductView, categoryName: string) {
-  const fresh = p.rows.filter((r) => r.latest && !r.stale); // stale readings aren't current offers
+  const fresh = p.rows.filter((r) => r.latest && !r.stale && !r.listingGone); // stale readings and removed listings aren't current offers
   const offers = fresh
     .map((r) => {
       const s = r.latest!;

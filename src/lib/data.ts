@@ -25,7 +25,7 @@ export type Product = {
   assembled?: string; // exact "Assembled Dimensions" string from the Step2 product page
   setting?: 'indoor' | 'outdoor' | 'indoor/outdoor'; // only from Step2's Indoor Toys / Outdoor Toys tags
   brandPriceRange?: { low: number; high: number; source: string; verifiedOn: string; note: string };
-  retailers: { retailer: string; url: string }[];
+  retailers: { retailer: string; url: string; listingGone?: boolean }[];
 };
 export type KnownSale = { price: number; event: string; date: string; source: Source; listPrice?: number; listSource?: Source };
 export type Occurrence = { start: string; end: string; label: string; announced?: boolean | string; note?: string; redeemUntil?: string; sources: Source[] };
@@ -81,6 +81,7 @@ export const isStale = (s: Pick<Snapshot, 'date'>, today = TODAY) => daysBetween
 export type RetailerRow = {
   retailer: string; retailerName: string; url: string; latest: Snapshot | null; collectable: boolean;
   stale: boolean; // latest reading is older than STALE_AFTER_DAYS
+  listingGone: boolean; // retailer product URL now 404s and no same-variant replacement exists
 };
 
 export type ProductView = Product & {
@@ -136,7 +137,7 @@ export function productView(p: Product): ProductView {
   const ignored = all.filter((s) => outliers.has(s));
   const rows: RetailerRow[] = p.retailers.map((r) => {
     const latest = [...history].reverse().find((s) => s.retailer === r.retailer) ?? null;
-    return { retailer: r.retailer, retailerName: r.retailer === 'brand' ? `${p.brand} (brand site)` : retailers[r.retailer]?.name ?? r.retailer, url: r.url, latest, collectable: true, stale: !!latest && isStale(latest) };
+    return { retailer: r.retailer, retailerName: r.retailer === 'brand' ? `${p.brand} (brand site)` : retailers[r.retailer]?.name ?? r.retailer, url: r.url, latest, collectable: true, stale: !!latest && isStale(latest), listingGone: !!r.listingGone };
   });
   // Latest snapshot per retailer; only fresh readings (checked in the last STALE_AFTER_DAYS) count as current prices
   const minPrice = (xs: Snapshot[]) => xs.reduce<Snapshot | null>((m, s) => (!m || s.price < m.price ? s : m), null);

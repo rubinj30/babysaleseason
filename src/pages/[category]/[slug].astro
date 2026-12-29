@@ -154,7 +154,7 @@ const rowHref = (r: { retailer: string; url: string }) => trackedRetailerLink(r.
                   <td class="p-3">{r.latest ? <span>{fmtMoney(r.latest.price)}{r.latest.priceHigh && <span class="text-muted"> – {fmtMoney(r.latest.priceHigh)}</span>}</span> : <span class="text-muted">Couldn't verify</span>}</td>
                   <td class="p-3 hidden sm:table-cell text-muted">{r.latest ? availability(r.latest.availability) : ''}</td>
                   <td class="p-3 hidden md:table-cell text-muted">{r.latest ? fmtDate(r.latest.date) : '—'}{r.stale && <span class="block text-xs text-clay-dark">Not re-verified since; not used as current price</span>}</td>
-                  <td class="p-3 text-right"><a href={rowHref(r)} data-retailer={r.retailer} data-product={p.slug} data-page={page} rel="sponsored nofollow noopener" target="_blank" class={`inline-block rounded-full px-3 py-1 whitespace-nowrap ${isBest ? 'bg-ink text-cream hover:bg-clay-dark' : 'border border-ink/15 hover:bg-cream'}`}>View →</a></td>
+                  <td class="p-3 text-right">{r.listingGone ? <span class="text-xs text-muted">Listing removed</span> : <a href={rowHref(r)} data-retailer={r.retailer} data-product={p.slug} data-page={page} rel="sponsored nofollow noopener" target="_blank" class={`inline-block rounded-full px-3 py-1 whitespace-nowrap ${isBest ? 'bg-ink text-cream hover:bg-clay-dark' : 'border border-ink/15 hover:bg-cream'}`}>View →</a>}</td>
                 </tr>
               );
             })}
