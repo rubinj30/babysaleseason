@@ -47,6 +47,7 @@ const trackingSince = products.map((p) => p.trackingSince).filter(Boolean).sort(
 const lastCheck = products.flatMap((p) => [p.best?.date, p.staleBest?.date, ...p.rows.map((r) => r.latest?.date)].filter((d): d is string => !!d)).sort().at(-1);
 // This brand's own announced sale (data/sale-events.json kind 'brand-sale'), shown until it ends.
 const brandSale = events.find((e) => e.kind === 'brand-sale' && e.brand === B && brandSaleIsCurrent(e));
+const brandSaleYear = brandSale ? (eventStatus(brandSale).occurrence ?? { start: TODAY }).start.slice(0, 4) : '';
 const brandSaleOcc = brandSale ? (eventStatus(brandSale).occurrence ?? eventStatus(brandSale).last) : null;
 const brandSaleLine = brandSale && brandSaleOcc ? `${B} ${brandSaleOcc.end < TODAY ? 'announced' : 'says'} its ${brandSaleOcc.start.slice(0, 4)} Black Friday and holiday sale ${brandSaleOcc.end < TODAY ? 'for' : 'runs'} ${fmtDate(brandSaleOcc.start, { month: 'long', day: 'numeric' })} to ${fmtDate(brandSaleOcc.end)}${brandSaleOcc.end < TODAY ? ' (its site still showed sale prices after that, with no new end date)' : ''}: ${(brandSale.announcedDeals ?? []).slice(0, 2).map((d) => `${d.name} ${d.discount}`).join(', ')}, per ${B}. ` : '';
 const otherEvents = events.filter((e) => e.id !== 'black-friday-cyber-monday' && (e.babyGear ?? []).concat(e.summary, e.name).some((t) => t.includes(B) || t.includes(Q)));
@@ -124,7 +125,7 @@ const jsonLd = graph(
 
     {brandSale && (
       <section class="mt-10 scroll-mt-24" id="holiday-sale">
-        <h2 class="font-display text-2xl">{brandSale.name} {(eventStatus(brandSale).occurrence ?? { start: TODAY }).start.slice(0, 4)}</h2>
+        <h2 class="font-display text-2xl">{brandSale.name}{brandSaleYear && !brandSale.name.includes(brandSaleYear) ? ` ${brandSaleYear}` : ''}</h2>
         <p class="text-sm text-muted mt-1">{brandSale.summary}</p>
         <div class="mt-4"><BrandSaleDeals e={brandSale} /></div>
         {brandSale.tips && <p class="text-sm mt-3 bg-paper rounded-lg px-3 py-2 border border-line"><strong>Tip:</strong> {brandSale.tips}</p>}

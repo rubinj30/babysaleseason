@@ -17,7 +17,7 @@ const avail = (a: string | null) => (a && /OutOfStock|SoldOut/i.test(a) ? 'out o
 const be = (n: number) => Math.round(f.breakEven(n) * 10) / 10;
 ---
 <section class="mt-10" id="black-friday">
-  <h2 class="font-display text-2xl">SNOO Black Friday sale: what to expect in 2026</h2>
+  <h2 class="font-display text-2xl">SNOO Black Friday and holiday sale history</h2>
   <ul class="card p-5 mt-4 text-sm space-y-3">
     <li><span class="font-medium">2024 and 2025: 30% off.</span> For Black Friday 2025, Happiest Baby took 30% off SNOO, new and pre-owned. Forbes saw it live by Nov 18, running through Dec 1, and says it matched the 2024 Black Friday offer. <a class="underline text-muted" href={s(SRC.forbesSnoo).href} rel={s(SRC.forbesSnoo).rel} target="_blank">{SRC.forbesSnoo.title}</a></li>
     <li>That took SNOO from about $1,695 to about {f.bf2025 ? fmtMoney(f.bf2025.price) : '$1,186'}, and the same discount showed up on Amazon. <a class="underline text-muted" href={s(SRC.sheknowsSnoo).href} rel={s(SRC.sheknowsSnoo).rel} target="_blank">{SRC.sheknowsSnoo.title}</a></li>
