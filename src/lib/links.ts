@@ -1,4 +1,4 @@
-import { AFFILIATES, BRANDS, isPlaceholder, type Wrap } from '../config/affiliates';
+import { AFFILIATES, BRANDS, PRODUCT_LINK_OVERRIDES, isPlaceholder, type Wrap } from '../config/affiliates';
 import { AMAZON_TRACKING_PARAMS } from '../config/outbound';
 export { AMAZON_TRACKING_PARAMS };
 
@@ -62,8 +62,16 @@ export function applyWrap(url: string, w: Wrap | undefined, meta: LinkMeta = {})
 }
 
 // The store's own product URL, affiliate-wrapped if configured. Returns { href, sponsored } so templates add rel="sponsored".
+function productLinkOverride(retailer: string, url: string, meta: LinkMeta & { brand?: string }) {
+  if (retailer !== 'brand' || !meta.id || !Object.prototype.hasOwnProperty.call(PRODUCT_LINK_OVERRIDES, meta.id)) return undefined;
+  const o = PRODUCT_LINK_OVERRIDES[meta.id];
+  return o && o.brand === meta.brand && o.url === url ? o : undefined;
+}
+
 export function retailerLink(retailer: string, url: string, meta: LinkMeta & { brand?: string } = {}) {
   new URL(url); // throws on a malformed URL at build time
+  const override = productLinkOverride(retailer, url, meta);
+  if (override) return { href: override.href, sponsored: true };
   return { href: isAmazonUrl(url) ? amazonPlain(url) : applyWrap(url, wrapFor(retailer, meta.brand), meta), sponsored: true };
 }
 
@@ -88,7 +96,7 @@ export function trackedRetailerLink(retailer: string, url: string, meta: LinkMet
   // (Step2 keeps s=step2 on every row, as before.)
   const program = meta.brand ? BRANDS[meta.brand]?.store : undefined;
   const store = program && (retailer === 'brand' || meta.brand === 'Step2') ? program : (meta.store ?? retailer);
-  return goLink(retailerLink(retailer, url, meta).href, { ...meta, store });
+  return goLink(retailerLink(retailer, url, meta).href, { ...meta, store: productLinkOverride(retailer, url, meta)?.store ?? store });
 }
 
 // A tracked /go link to a live brand program's own site (e.g. Stokke's sale page or an untracked product in a brand sale).

@@ -63,7 +63,7 @@ CREATE INDEX clicks_day ON clicks(day);
 `blob4` destination host, `blob5` country, `blob6` referrer host, `blob7` device; `double1` = 1; `index1` = store.
 
 `store` values in new /go visits include `amazon`, `step2` (Step2 via Awin), `stokke` (Stokke via CJ), `brand` (other brand websites; see `host`), `albee`, `macrobaby`,
-`target`, `walmart`, `babylist`, `nordstrom`, and `buybuybaby`. `id` is the product slug, sale-event id, `registry`,
+`target`, `walmart`, `babylist`, `nordstrom`, `buybuybaby`, and `sovrn` (Sovrn Commerce manual links). `id` is the product slug, sale-event id, `registry`,
 a help-article slug (`help-<id>`), or a short path slug for other citation pages.
 
 ## How to see click counts
@@ -132,6 +132,10 @@ so network reports show which product/page earned the sale. Network limits are e
 (`stokke-clikk.high-chairs`, not `...high-chairs_stokke-clikk`). `scripts/tests/affiliate-wrap.test.ts` fails the build if any
 Stokke, Nanit or Step2 commerce link bypasses its CJ/Awin wrap (editorial citation links to the brand site stay direct, not sponsored). Add the network's click host to
 `NETWORK_HOSTS` in `src/config/outbound.ts` if it isn't there yet.
+
+## Sovrn Commerce
+
+Added Dec 28, 2026. Account: hello@babysaleseason.com. Manual links only; do not add Sovrn's site-wide JavaScript, so existing Stokke, Nanit and Step2 links stay unchanged. The only Sovrn link is for the Cybex Callisto G 360's Cybex-brand-site store link (`PRODUCT_LINK_OVERRIDES` in `src/config/affiliates.ts`). It still goes through `/go`, with `s=sovrn`. Awaiting the first real visitor click, then Sovrn's site review; clicks before approval earn nothing. Do not click the Sovrn link for testing.
 
 # Newsletter signup funnel (`signup_events`)
 

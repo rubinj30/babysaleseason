@@ -22,6 +22,7 @@ export const NETWORK_HOSTS = [
   'www.awin1.com', 'awin1.com',                            // Awin
   'sjv.io', 'goto.target.com',                             // Impact (brand.sjv.io/c/..., goto.<brand>.com)
   'www.anrdoezrs.net', 'www.dpbolvw.net', 'www.jdoqocy.com', 'www.kqzyfj.com', 'www.tkqlhce.com', // CJ
+  'sovrn.co',                                               // Sovrn Commerce (manual links)
   'click.linksynergy.com',                                 // Rakuten
   'prf.hn',                                                // Partnerize
 ];

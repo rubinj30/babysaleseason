@@ -105,6 +105,7 @@ if (fs.existsSync('dist')) {
   const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   const dec = (s: string) => s.replace(/&#38;|&amp;/g, '&');
   let wrapped = 0;
+  let sovrn = 0;
   for (const f of walk('dist')) {
     const html = fs.readFileSync(f, 'utf8');
     for (const m of html.matchAll(/<a\s[^>]*>/g)) {
@@ -113,6 +114,16 @@ if (fs.existsSync('dist')) {
       if (href.startsWith('/go?')) {
         const to = new URL(new URL(href, 'https://x.test').searchParams.get('to') || 'https://invalid.test');
         assert.equal(isProgramHost(to.hostname), false, `${f}: /go link goes straight to ${to.hostname} without CJ/Awin wrapping`);
+        if (to.hostname === 'sovrn.co') {
+          const g = new URL(href, 'https://x.test');
+          assert.equal(to.toString(), 'https://sovrn.co/dx63qu3', f);
+          assert.equal(g.searchParams.get('s'), 'sovrn', f);
+          assert.equal(g.searchParams.get('id'), 'cybex-callisto-g-360', f);
+          assert.equal((tag.match(/data-retailer="([^"]*)"/) || [])[1], 'brand', f);
+          assert.match(tag, /rel="sponsored nofollow noopener"/, f);
+          assert.ok(safeDestination(to.toString()), f);
+          sovrn++;
+        }
         if (CJ_HOSTS.test(to.hostname) || to.hostname === 'www.awin1.com') {
           const dest = new URL(to.searchParams.get('url') || to.searchParams.get('ued') || 'https://invalid.test');
           const brand = Object.keys(SITE).find((b) => SITE[b].test(dest.hostname));
@@ -125,11 +136,14 @@ if (fs.existsSync('dist')) {
           else assert.doesNotMatch(id, /^cite-/, `${f}: commerce /go id should not use the cite- prefix (${href.slice(0, 80)})`);
           wrapped++;
         }
+      } else if (/^https?:\/\/sovrn\.co(?:\/|$)/.test(href)) {
+        assert.fail(`${f}: Sovrn link must go through /go: ${href}`);
       } else if (/^https?:/.test(href) && isProgramHost(new URL(href).hostname)) {
         assert.fail(`${f}: unwrapped program-brand <a> href ${href}`);
       }
     }
   }
+  assert.ok(sovrn > 0, 'built pages include the tracked Sovrn link');
   assert.ok(wrapped > 100, 'saw the wrapped brand links in dist, got ' + wrapped);
 } else console.log('affiliate-wrap: dist/ not built, skipped built-page checks');
 console.log('affiliate-wrap: all tests passed');

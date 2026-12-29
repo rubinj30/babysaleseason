@@ -112,4 +112,15 @@ export const BRANDS: Record<string, Wrap> = {
   },
 };
 
+// Fixed, manually created affiliate links for a single product's own brand-site store link.
+// Citation links and other retailers are not affected. Sovrn Commerce: manual links only, no site-wide JavaScript.
+export const PRODUCT_LINK_OVERRIDES: Record<string, { brand: string; url: string; href: string; store: string }> = {
+  'cybex-callisto-g-360': {
+    brand: 'Cybex',
+    url: 'https://www.cybex-online.com/en/us/p/cs-go-callisto-g-360-sensorsafe-3.html',
+    href: 'https://sovrn.co/dx63qu3',
+    store: 'sovrn',
+  },
+};
+
 export const isPlaceholder = (v: string | null | undefined) => !v || v.startsWith('TODO') || /<[A-Z_]+>/.test(v);
