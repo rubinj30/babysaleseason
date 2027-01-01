@@ -30,10 +30,10 @@
     "lastSuccess": "2027-01-01T05:40:06.818Z"
   },
   "happiest-baby-snoo|brand": {
-    "lastAttempt": "2027-01-01T05:40:06.818Z",
+    "lastAttempt": "2027-01-01T08:16:09.857Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2027-01-01T05:40:06.818Z"
+    "lastSuccess": "2027-01-01T08:16:09.857Z"
   },
   "halo-bassinest-swivel-3|brand": {
     "lastAttempt": "2027-01-01T05:40:06.818Z",
@@ -312,7 +312,7 @@
     "lastSuccess": "2027-01-01T05:40:06.818Z"
   },
   "happiest-baby-snoo|macrobaby": {
-    "lastAttempt": "2027-01-01T05:40:06.818Z",
+    "lastAttempt": "2027-01-01T08:16:09.857Z",
     "ok": false,
     "error": "no-structured-price",
     "lastSuccess": "2026-12-29T05:38:38.107Z"
@@ -366,10 +366,10 @@
     "lastSuccess": "2027-01-01T05:40:06.818Z"
   },
   "happiest-baby-snoo|albee": {
-    "lastAttempt": "2027-01-01T05:40:06.818Z",
+    "lastAttempt": "2027-01-01T08:16:09.857Z",
     "ok": true,
     "error": null,
-    "lastSuccess": "2027-01-01T05:40:06.818Z"
+    "lastSuccess": "2027-01-01T08:16:09.857Z"
   },
   "ergobaby-omni-deluxe|macrobaby": {
     "lastAttempt": "2027-01-01T05:40:06.818Z",
