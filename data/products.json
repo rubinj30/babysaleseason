@@ -617,7 +617,7 @@
       "low": 299.99,
       "high": 379,
       "source": "https://uppababy.com/at-home/playard/remi/",
-      "verifiedOn": "2026-12-31",
+      "verifiedOn": "2027-01-01",
       "note": "Brand-site price varies by color/version"
     }
   },
@@ -652,7 +652,7 @@
       "low": 1499,
       "high": 1899,
       "source": "https://cradlewise.com/en-US/product/smart-crib",
-      "verifiedOn": "2026-12-31",
+      "verifiedOn": "2027-01-01",
       "note": "Brand-site price varies by color/version"
     }
   },
@@ -683,10 +683,10 @@
     "category": "monitors",
     "tagline": "Overhead camera with sleep tracking",
     "msrp": {
-      "amount": 289.99,
+      "amount": 299,
       "source": "https://www.nanit.com/products/smart-baby-monitor",
-      "basis": "Brand site's listed original price",
-      "verifiedOn": "2026-12-07"
+      "basis": "Brand site's everyday price (no sale marked)",
+      "verifiedOn": "2027-01-01"
     },
     "retailers": [
       {
@@ -695,10 +695,10 @@
       }
     ],
     "brandPriceRange": {
-      "low": 289.99,
-      "high": 399,
+      "low": 299,
+      "high": 499,
       "source": "https://www.nanit.com/products/smart-baby-monitor",
-      "verifiedOn": "2026-10-16",
+      "verifiedOn": "2027-01-01",
       "note": "Brand-site price varies by color/version"
     }
   },

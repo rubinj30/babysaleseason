@@ -9,7 +9,7 @@ import knownJson from '../../data/known-sale-prices.json';
 import imagesJson from '../../data/product-images.json';
 import { comparableKnownSale, computeVerdict, type Verdict } from './verdict';
 import { findOutliers } from './outliers';
-import { saleWindow } from './sale-window';
+import { hasEnded, isLive, saleWindow } from './sale-window';
 
 export type Source = { title: string; url: string };
 export type Snapshot = {
@@ -28,7 +28,7 @@ export type Product = {
   retailers: { retailer: string; url: string; listingGone?: boolean }[];
 };
 export type KnownSale = { price: number; event: string; date: string; source: Source; listPrice?: number; listSource?: Source };
-export type Occurrence = { start: string; end: string; label: string; announced?: boolean | string; note?: string; redeemUntil?: string; sources: Source[] };
+export type Occurrence = { start: string; end: string; startsAt?: string; endsAt?: string; label: string; announced?: boolean | string; note?: string; redeemUntil?: string; sources: Source[] };
 export type SaleEvent = {
   id: string; name: string; retailer: string; kind: string; summary: string; occurrences: Occurrence[];
   typicalMonth?: string; babyGear?: string[]; tips?: string; extraSources?: Source[];
@@ -48,7 +48,19 @@ export const TODAY = process.env.TODAY || new Intl.DateTimeFormat('en-CA', { tim
 export const products = productsJson as Product[];
 export const retailers = retailersJson as Record<string, { name: string; note: string }>;
 export const events = eventsJson as SaleEvent[];
-export const brands = brandsJson as Record<string, { pattern: string; windows: { when: string; detail: string; source: Source }[] }>;
+export const brands = structuredClone(brandsJson) as Record<string, { pattern: string; windows: { when: string; detail: string; source: Source }[] }>;
+
+export const hbHolidayOccurrence = events.find((e) => e.id === 'happiest-baby-holiday-sale-2026')!.occurrences[0];
+export const hbHolidayEnded = hasEnded(hbHolidayOccurrence, TODAY);
+export const hbHolidayLive = isLive(hbHolidayOccurrence, TODAY);
+
+if (hbHolidayEnded) {
+  const hb = brands['Happiest Baby'];
+  hb.pattern = hb.pattern.replace("Happiest Baby's Holiday Sale is on now:", "Happiest Baby's Holiday Sale has ended:");
+} else if (hbHolidayLive && TODAY > hbHolidayOccurrence.end) {
+  const hb = brands['Happiest Baby'];
+  hb.pattern = hb.pattern.replace("Happiest Baby's Holiday Sale is on now:", "Happiest Baby's Holiday Sale is still on until 2:59 a.m. ET on January 1, 2027:");
+}
 const known = knownJson as Record<string, KnownSale[]>;
 
 function loadSnapshots(): Snapshot[] {

@@ -274,9 +274,11 @@
       {
         "start": "2026-12-15",
         "end": "2026-12-31",
+        "startsAt": "2026-12-15T00:00:00-08:00",
+        "endsAt": "2027-01-01T00:00:00-08:00",
         "label": "Tuesday, Dec 15 – Thursday, Dec 31, 2026 (PST)",
         "announced": true,
-        "note": "Dates and terms per Happiest Baby's Holiday Sale page. Checked December 16, 2026: new SNOO $1,396.50 (was $1,995, 30% off), Certified Pre-Loved SNOO $837 (was $1,395, 40% off). Rechecked December 28, 2026: same terms and prices on the Holiday Sale page.",
+        "note": "Dates and terms per Happiest Baby's Holiday Sale page. Checked December 16, 2026: new SNOO $1,396.50 (was $1,995, 30% off), Certified Pre-Loved SNOO $837 (was $1,395, 40% off). Rechecked December 28, 2026: same terms and prices on the Holiday Sale page. Rechecked January 1, 2027 (early morning ET, before the sale ended): same terms and prices on the Holiday Sale page.",
         "sources": [
           {
             "title": "Happiest Baby: Holiday Sale",

@@ -1,7 +1,7 @@
 // Sale window rules: live / upcoming / ended for dated sale occurrences, through one interface. Run: npm test
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { saleWindow, hasEnded, isSpring } from '../../src/lib/sale-window';
+import { saleWindow, hasEnded, isLive, isSpring } from '../../src/lib/sale-window';
 import { currentStokkeSale, blackFridayMetaDescription, saleNotEnded } from '../../src/lib/bf-meta';
 import { eventStatus, type SaleEvent } from '../../src/lib/data';
 
@@ -83,4 +83,17 @@ for (const e of events) for (const x of e.occurrences) {
   assert.ok(x.start <= x.end, `${e.id}: start ${x.start} is after end ${x.end}`);
   if (x.redeemUntil) assert.ok(x.redeemUntil >= x.end, `${e.id}: redeemUntil before end`);
 }
+// Happiest Baby's Holiday Sale ended at 11:59 p.m. PST Dec 31, 2026 = 2:59 a.m. ET Jan 1, 2027.
+const timed = { ...o('2026-12-15', '2026-12-31'), startsAt: '2026-12-15T00:00:00-08:00', endsAt: '2027-01-01T00:00:00-08:00' };
+assert.equal(hasEnded(timed, '2026-12-31', Date.parse('2026-12-31T23:00:00-05:00')), false);
+assert.equal(isLive(timed, '2026-12-15', Date.parse('2026-12-15T02:59:00-05:00')), false);
+assert.equal(isLive(timed, '2026-12-15', Date.parse('2026-12-15T03:00:00-05:00')), true);
+assert.equal(isLive(timed, '2027-01-01', Date.parse('2027-01-01T00:40:00-05:00')), true);
+assert.equal(isLive(timed, '2027-01-01', Date.parse('2027-01-01T02:59:59-05:00')), true);
+assert.equal(hasEnded(timed, '2027-01-01', Date.parse('2027-01-01T03:00:00-05:00')), true);
+assert.equal(hasEnded(timed, '2027-01-02', Date.parse('2027-01-01T00:40:00-05:00')), true);
+assert.equal(hasEnded(timed, '2026-12-31', Date.parse('2027-01-02T00:40:00-05:00')), false);
+const hbEvent = (JSON.parse(fs.readFileSync('data/sale-events.json', 'utf8')) as SaleEvent[]).find((e) => e.id === 'happiest-baby-holiday-sale-2026')!;
+assert.equal(hbEvent.occurrences[0].endsAt, timed.endsAt);
+
 console.log('sale-window: all tests passed');

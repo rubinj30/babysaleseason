@@ -1,6 +1,6 @@
 // Seasonal SEO copy in one place. Product titles use an evergreen suffix (SEASONAL_TITLE_SUFFIX).
 // Product meta descriptions are built separately and are not rewritten by this suffix.
-import { TODAY, fmtMoney, productViews, type Source, type ProductView } from '../lib/data';
+import { TODAY, fmtMoney, productViews, hbHolidayEnded, type Source, type ProductView } from '../lib/data';
 import { stokkeHolidaySaleCurrent } from '../lib/brand-sale-status';
 
 export const SEASONAL_TITLE_SUFFIX = 'next sale';
@@ -173,8 +173,8 @@ export const UPPA_BF_2026 =
 export type AnswerBox = { heading: string; text: string; checked: string; sources: Source[] };
 export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1: string; description: string; answerBox?: AnswerBox; answer: Editorial }> = {
   UPPAbaby: {
-    title: 'UPPAbaby Sale 2026: Past Deals & When UPPAbaby Goes on Sale',
-    h1: 'UPPAbaby sale 2026: past deals & when UPPAbaby goes on sale',
+    title: 'UPPAbaby Sales: Past Deals & When UPPAbaby Goes on Sale',
+    h1: 'UPPAbaby sales: past deals & when UPPAbaby goes on sale',
     description: 'UPPAbaby\'s Black Friday 2026 sale is over: 20% off Greyson ran Nov 23–30 and James was 20% off on Cyber Monday. Past UPPAbaby deals and today\'s prices.',
     answerBox: {
       heading: 'Past deal: UPPAbaby Black Friday 2026 (ended Nov 30)',
@@ -260,9 +260,9 @@ export const BRAND_COPY: Record<string, { title: string; metaTitle?: string; h1:
     },
   },
   Step2: {
-    title: 'When does Step2 go on sale? Black Friday history & 2026 dates',
+    title: 'When does Step2 go on sale? Black Friday history & past sales',
     h1: 'When does Step2 go on sale?',
-    description: "Step2 marks down select toys on step2.com during the year, and bigger cuts often show up at retailers around Black Friday. 2026 dates and today's prices.",
+    description: "Step2 marks down select toys on step2.com during the year, and bigger cuts often show up at retailers around Black Friday. Past sales and today's prices.",
     answer: {
       heading: 'When Step2 goes on sale',
       points: [
@@ -292,7 +292,7 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
     ],
   },
   'cybex-callisto-g-360': {
-    heading: 'Is the Callisto G 360 on sale for Black Friday 2026?',
+    heading: 'Was the Callisto G 360 on sale for Black Friday 2026?',
     points: [
       { text: 'Cybex\'s US Black Friday sale, November 9 through December 1, 2026, included 25% off the Callisto G 360 Select. On November 22, 2026, Cybex\'s Select product page showed $487.46, was $649.95, and a Black Friday offer of 25% off.', sources: [SRC.cybexBf, SRC.cybexCallistoSelect] },
       { text: 'The Callisto G 360 SensorSafe we track is a different model. On November 22, 2026, its Cybex product page still listed $699.95 with no markdown. The price table and Good price / Wait rating on this page are for the SensorSafe model, not the Select.', sources: [SRC.cybexBf] },
@@ -323,3 +323,16 @@ export const SNOO_RENTAL = {
   returnShipping: 79, // contiguous 48 states
   bf2025Pct: 30,
 };
+
+// Keep the Happiest Baby brand summary and its FAQ/structured data consistent when the Holiday Sale ends.
+if (hbHolidayEnded) {
+  const hb = BRAND_COPY['Happiest Baby'];
+  const current = productViews.find((p) => p.slug === 'happiest-baby-snoo')?.rows.find((r) => r.retailer === 'brand');
+  const price = current?.latest && !current.stale ? current.latest.price : null;
+  hb.description = price != null
+    ? "SNOO is " + fmtMoney(price) + " at Happiest Baby. Its Dec 15–31, 2026 (PST) Holiday Sale ended at 2:59 a.m. ET on Jan 1, 2027."
+    : "SNOO price history and sale timing. Happiest Baby's Dec 15–31, 2026 (PST) Holiday Sale ended at 2:59 a.m. ET on Jan 1, 2027.";
+  const point = hb.answer.points[0];
+  point.text = point.text.replace('Yes, right now.', 'That Holiday Sale has ended (at 2:59 a.m. ET on January 1, 2027).');
+  point.text = point.text.replace('Holiday Sale page says the offer is valid', 'Holiday Sale page said the offer was valid');
+}

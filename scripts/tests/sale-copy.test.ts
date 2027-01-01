@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { BRAND_COPY, PRODUCT_COPY, PRODUCT_META, SRC, SNOO_PRICE_CHECKED, SNOO_PRICE_ON_CHECK, SNOO_SALE_END, UPPA_BF_2026, productTitle, SEASONAL_TITLE_SUFFIX, STOKKE_COPY_LIVE, STOKKE_COPY_PAST, STOKKE_COPY_LATE, stokkeBrandCopy } from '../../src/config/seo-copy';
-import { fmtDate, fmtMoney, productViews, type ProductView } from '../../src/lib/data';
+import { fmtDate, fmtMoney, productViews, hbHolidayEnded, type ProductView } from '../../src/lib/data';
 import { BF_META_2026, BF_META_HISTORY, BF_META_RECAP, blackFridayMetaDescription, snooSalePercent } from '../../src/lib/bf-meta';
 import { snooFacts, snooFaqs } from '../../src/lib/snoo';
 import { faqLd } from '../../src/lib/seo';
@@ -116,7 +116,7 @@ for (const desc of [BRAND_COPY.Nuna.description, BRAND_COPY['Happiest Baby'].des
 }
 
 // Dec 1, 2026 rollover: Greyson/James back to full price on uppababy.com, so the title and description are undated.
-assert.equal(BRAND_COPY.UPPAbaby.title, 'UPPAbaby Sale 2026: Past Deals & When UPPAbaby Goes on Sale');
+assert.equal(BRAND_COPY.UPPAbaby.title, 'UPPAbaby Sales: Past Deals & When UPPAbaby Goes on Sale');
 assert.equal(BRAND_COPY.UPPAbaby.description, "UPPAbaby's Black Friday 2026 sale is over: 20% off Greyson ran Nov 23–30 and James was 20% off on Cyber Monday. Past UPPAbaby deals and today's prices.");
 assert.ok(BRAND_COPY.UPPAbaby.description.length <= 160, `UPPAbaby desc ${BRAND_COPY.UPPAbaby.description.length}`);
 
@@ -168,8 +168,14 @@ assert.equal(BRAND_COPY['Happiest Baby'].title.includes('will it be 30% off agai
 assert.match(BRAND_COPY['Happiest Baby'].title, /Does SNOO Go on Sale\?/);
 assert.match(BRAND_COPY['Happiest Baby'].h1, /When does SNOO go on sale/);
 // Dec 16, 2026: Happiest Baby's Holiday Sale (Dec 15-31, 2026 PST) has the new SNOO at $1,396.50 (30% off $1,995).
-assert.match(BRAND_COPY['Happiest Baby'].description, /SNOO is \$1,396\.50 at Happiest Baby \(30% off \$1,995\) in its Holiday Sale/);
-assert.equal(/sale has ended/.test(BRAND_COPY['Happiest Baby'].description), false);
+if (hbHolidayEnded) {
+  assert.doesNotMatch(BRAND_COPY['Happiest Baby'].description, /in its Holiday Sale/);
+  assert.match(BRAND_COPY['Happiest Baby'].description, /Holiday Sale ended/);
+  assert.doesNotMatch(BRAND_COPY['Happiest Baby'].answer.points[0].text, /Yes, right now/);
+} else {
+  assert.match(BRAND_COPY['Happiest Baby'].description, /SNOO is \$1,396\.50 at Happiest Baby \(30% off \$1,995\) in its Holiday Sale/);
+  assert.equal(/sale has ended/.test(BRAND_COPY['Happiest Baby'].description), false);
+}
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
 
 const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;

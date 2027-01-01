@@ -31,7 +31,7 @@ function planSales(): PlanSale[] {
   for (const e of events) {
     if (!e.occurrences.length || e.kind === 'always-on') continue;
     const occ = saleWindow(e.occurrences, TODAY).sorted;
-    for (const o of occ) if (!hasEnded(o, TODAY)) out.push({ id: e.id, name: e.name, start: o.start, end: o.end, label: o.label, expected: false, source: trackSrc(o.sources[0] ?? null) });
+    for (const o of occ) if (!hasEnded(o, TODAY)) out.push({ id: e.id, name: e.name, start: o.start, end: o.end, ...(o.endsAt ? { endsAt: o.endsAt } : {}), label: o.label, expected: false, source: trackSrc(o.sources[0] ?? null) });
     // A single brand's announced sale isn't projected into future years.
     if (e.kind === 'brand-sale') continue;
     const latest: Occurrence = occ[occ.length - 1];

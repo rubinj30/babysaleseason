@@ -7,7 +7,7 @@
 // - Occurrences are considered in start-date order, whatever order the data file lists them in.
 // Pure: no data loading, no clock. Callers pass `today`.
 
-export type Dated = { start: string; end: string };
+export type Dated = { start: string; end: string; startsAt?: string; endsAt?: string };
 
 export type SaleWindow<O extends Dated> = {
   sorted: O[]; // every (filtered) occurrence, by start date
@@ -18,8 +18,23 @@ export type SaleWindow<O extends Dated> = {
   latest: O | null; // current, else the last occurrence on record (ended)
 };
 
-export const hasEnded = (o: Pick<Dated, 'end'>, today: string) => o.end < today;
-export const isLive = (o: Dated, today: string) => o.start <= today && !hasEnded(o, today);
+// One clock per build, so every page describes the same moment.
+const BUILD_TIME = Date.now();
+const etDate = (ms: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(ms));
+// Occurrences with an exact end time (exclusive) use it; others end at the end of their ET end date.
+// When a caller asks about a different calendar day, only the dates are compared.
+export function hasEnded(o: Pick<Dated, 'end'> & { endsAt?: string }, today: string, now = BUILD_TIME): boolean {
+  if (!o.endsAt) return o.end < today;
+  const endMs = Date.parse(o.endsAt);
+  const endDay = etDate(endMs);
+  if (today !== etDate(now)) return today > endDay ? true : today < endDay ? false : o.end < today;
+  return now >= endMs;
+}
+export function isLive(o: Dated, today: string, now = BUILD_TIME): boolean {
+  if (hasEnded(o, today, now)) return false;
+  if (o.startsAt && today === etDate(now)) return now >= Date.parse(o.startsAt);
+  return o.start <= today;
+}
 // Spring (Jan-Jun) vs fall occurrences of twice-a-year sales (Target trade-in, Walmart deals).
 export const isSpring = (o: Pick<Dated, 'start'>) => o.start.slice(5, 7) <= '06';
 

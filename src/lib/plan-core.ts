@@ -1,7 +1,7 @@
 // Pure timeline math for /plan. Runs in the browser (and in unit tests). No storage, no network.
 export type PlanProduct = { slug: string; name: string; brand: string; path: string; price: number | null; priceText: string; verdict: string; tone: string };
 export type PlanSource = { title: string; url: string; sponsored?: boolean };
-export type PlanSale = { id: string; name: string; start: string; end: string; label: string; expected: boolean; source: PlanSource | null };
+export type PlanSale = { id: string; name: string; start: string; end: string; endsAt?: string; label: string; expected: boolean; source: PlanSource | null };
 export type PlanStepData = {
   id: string; title: string; why: string; window: [number, number]; windowLabel: string;
   safety?: { text: string; sources: { title: string; url: string }[] };
@@ -61,7 +61,7 @@ export function buildPlan(data: PlanData, input: PlanInput, today: string): { an
       : "Usually sorted by now. If not, no stress; it's still easy to get.";
     // Sales that overlap the part of the window that hasn't happened yet
     const from = today > start ? today : start;
-    const sales = status === 'done' ? [] : data.sales.filter((x) => x.end >= from && x.start <= end).sort((a, b) => a.start.localeCompare(b.start));
+    const sales = status === 'done' ? [] : data.sales.filter((x) => (x.endsAt ? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(Date.parse(x.endsAt) - 1)) : x.end) >= from && x.start <= end).sort((a, b) => a.start.localeCompare(b.start));
     return { ...s, start, end, status, statusText, sales, picks: pickProducts(s.groups) };
   });
   const registry = input.stage === 'expecting'

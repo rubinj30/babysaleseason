@@ -41,7 +41,7 @@ const shopHref = (p: (typeof items)[number]) => {
   return trackedRetailerLink(r.retailer, r.url, { page, id: p.slug, brand: p.brand, store: r.retailer });
 };
 
-const title = "Baby's first holiday & birthday gift guide 2026";
+const title = "Baby's first holiday & birthday gift guide";
 const description = "Big Step2 gifts for baby's first holiday or first birthday, the ones grandparents ask about. Play kitchens, climbers, wagons and more, with today's prices from Step2.com.";
 const jsonLd = graph(
   breadcrumbLd([{ name: 'Home', path: '/' }, { name: FIRST_GIFTS.name, path: FIRST_GIFTS.path }]),
