@@ -304,7 +304,11 @@ export const PRODUCT_COPY: Record<string, Editorial> = {
 export const PRODUCT_META: Record<string, { title: string; description: (best: number | null) => string }> = {
   'happiest-baby-snoo': {
     title: 'SNOO cost: buy vs rent, price history & next sale',
-    description: (best) => `SNOO costs ${best ? fmtMoney(best) : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025, and in its Nov 9–29, 2026 sale (25% earlier).`,
+    description: () => {
+      const brand = productViews.find((p) => p.slug === 'happiest-baby-snoo')?.rows.find((r) => r.retailer === 'brand');
+      const price = brand?.latest && !brand.stale ? brand.latest.price : null;
+      return `SNOO costs ${price != null ? fmtMoney(price) : '$1,995'} new at Happiest Baby or $159/month to rent (plus fees). 30% off in 2024 and 2025, and in its Nov 9–29, 2026 sale (25% earlier).`;
+    },
   },
 };
 

@@ -179,8 +179,12 @@ if (hbHolidayEnded) {
 assert.match(BRAND_COPY['Happiest Baby'].answer.heading, /Is SNOO 30% off again/);
 
 const liveSnoo = productViews.find((p) => p.slug === 'happiest-baby-snoo')!;
-assert.equal(liveSnoo.verdict.label, 'Good price'); // Dec 16, 2026: Holiday Sale, brand $1,396.50 (30% off $1,995). Dec 7-15 it was $1,995, 'Wait'.
-assert.match(liveSnoo.verdict.reason, /at or below the best verified past sale, adjusted for the list-price change since then/);
+if (hbHolidayEnded) {
+  assert.equal(liveSnoo.verdict.label, 'Wait'); // After the Holiday Sale ended, SNOO is back at $1,995 at Happiest Baby.
+} else {
+  assert.equal(liveSnoo.verdict.label, 'Good price'); // Dec 16, 2026: Holiday Sale, brand $1,396.50 (30% off $1,995). Dec 7-15 it was $1,995, 'Wait'.
+  assert.match(liveSnoo.verdict.reason, /at or below the best verified past sale, adjusted for the list-price change since then/);
+}
 assert.equal(liveSnoo.knownSales[0].price, 1186.5); // displayed 2025 dollar price is unchanged
 assert.equal(liveSnoo.knownSales[0].listPrice, 1695);
 
