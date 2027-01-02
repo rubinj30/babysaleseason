@@ -5,7 +5,7 @@ import { SITE } from '../config/site';
 <Base title="Privacy policy" description="BabySaleSeason privacy policy: what we collect (very little: your email if you sign up for the newsletter), how we use it, and how to delete it.">
   <section class="mx-auto max-w-3xl px-5 pt-10 prose-lite">
     <h1 class="font-display text-4xl">Privacy policy</h1>
-    <p class="text-sm text-muted">Last updated November 10, 2026.</p>
+    <p class="text-sm text-muted">Last updated January 2, 2027.</p>
     <h2 class="font-display text-2xl mt-6">What we collect</h2>
     <ul class="list-disc pl-5 space-y-1">
       <li><strong>Newsletter:</strong> if you subscribe, your email address, the date and which page you signed up from are stored by our email provider, Mailchimp (Intuit), which sends a confirmation email first. We only use it to send the newsletter. Every email has an unsubscribe link.</li>
@@ -17,6 +17,14 @@ import { SITE } from '../config/site';
       <li id="signup-stats"><strong>Newsletter form counts:</strong> to see how well the signup form works, we count anonymous form events (shown, clicked into, submitted, succeeded or failed with an error type) with the time, the page and form placement, the referring site's domain, your country and a device type. We never record your email, name, IP address, full browser user agent or any cookie in these counts.</li>
       <li><strong>No accounts, no ad trackers.</strong> This site sets no cookies of its own (the /plan page keeps your date in your browser's local storage only).</li>
       <li><strong>Server logs:</strong> our host may keep standard request logs (IP address, browser) for security.</li>
+    </ul>
+    <h2 id="pinterest" class="font-display text-2xl mt-6">Pinterest</h2>
+    <p>When connected, we will use the Pinterest API only to publish BabySaleSeason's own pins to its own Pinterest business account and to read that account's own boards. Site visitors and other Pinterest users can't connect their accounts to this integration, and we don't ask for or store Pinterest passwords.</p>
+    <ul class="list-disc pl-5 space-y-1">
+      <li><strong>What we access:</strong> OAuth access and refresh tokens for our own account, and the IDs and names of our own boards, which tell the integration where to publish each pin. We also receive a response when Pinterest creates a pin, which we use to confirm that it was published.</li>
+      <li><strong>How we store it:</strong> tokens are kept in encrypted secret storage. We never sell our Pinterest tokens or board data, and we don't share them with anyone. The tokens are sent only to Pinterest to authenticate our requests. We don't use Pinterest data to train AI models.</li>
+      <li><strong>How long we keep it:</strong> we keep the tokens only while the connection is in use, replacing them as they're refreshed. We read board IDs and names at the time of publishing and don't save them. We delete the stored tokens and any remaining Pinterest data promptly, and no later than 30 days, after we learn that access was revoked, receive a deletion request, or stop using the integration.</li>
+      <li><strong>How to revoke access:</strong> remove the app from the connected apps in Pinterest's account settings, or email <a href="mailto:hello@babysaleseason.com">hello@babysaleseason.com</a>. Revoking access or deleting our stored data doesn't remove pins already published on Pinterest; those can be deleted on Pinterest.</li>
     </ul>
     <h2 class="font-display text-2xl mt-6">Store links</h2>
     <p>When you click through to a retailer, that retailer's own cookies and privacy policy apply on its site.</p>
